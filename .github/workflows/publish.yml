@@ -1,0 +1,50 @@
+# One-click release: Actions > "Publish to npm and the MCP Registry" > Run workflow.
+# Needs one repository secret, NPM_TOKEN (an npm "granular access token" allowed to publish the tax-guard package).
+# The MCP Registry step signs in with GitHub's own short-lived token (OIDC): no second secret.
+name: Publish to npm and the MCP Registry
+on:
+  workflow_dispatch:
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write   # for the MCP Registry sign-in
+      contents: read
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.1
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+      - name: Versions agree (package.json, server.json, plugin.json)
+        run: |
+          v=$(node -p "require('./package.json').version")
+          for f in server.json .claude-plugin/plugin.json; do
+            test "$(node -p "require('./$f').version")" = "$v" || { echo "$f version differs from package.json ($v)"; exit 1; }
+          done
+          test "$(node -p "require('./server.json').packages[0].version")" = "$v" || { echo "server.json package version differs"; exit 1; }
+          echo "VERSION=$v" >> "$GITHUB_ENV"
+      - run: npm install --no-audit --no-fund
+      - name: Smoke test (starts the server, runs one calculation)
+        run: npm test
+      - name: Publish to npm (skipped if this version is already there)
+        run: |
+          if npm view "tax-guard@$VERSION" version >/dev/null 2>&1; then echo "tax-guard@$VERSION already on npm"; else npm publish --access public; fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" "$archive"
+          tar xzf "$archive" mcp-publisher
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish

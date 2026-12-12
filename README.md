@@ -11,14 +11,29 @@ each rule quotes the IRS document it comes from.
 
 ## Install
 
-In Claude Code or in Cowork in the Claude desktop app. Requires Node 20 or later.
+Requires Node 22 or later. The engine runs on your computer, so it works in apps that can
+start a local program, and not in web chat (claude.ai, ChatGPT or Gemini on the web).
+
+**Claude Code, or Cowork in the Claude desktop app** (includes the skill that tells the
+assistant how to use the tools):
 
 ```
 /plugin marketplace add iandriver/tax-guard
 /plugin install tax-guard@tax-guard
 ```
 
-It does not work in claude.ai web or mobile chat, because the engine runs on your computer.
+**Any other MCP app** runs the same server from npm with `npx -y tax-guard`:
+
+| App | Setup |
+|---|---|
+| Codex and the ChatGPT desktop app | `codex mcp add tax-guard -- npx -y tax-guard`, or in ChatGPT desktop: Settings, MCP servers, Add server, STDIO, command `npx -y tax-guard` |
+| VS Code (Copilot) | Add to `.vscode/mcp.json`: `{"servers": {"tax-guard": {"command": "npx", "args": ["-y", "tax-guard"]}}}` |
+| Cursor | Add to `~/.cursor/mcp.json`: `{"mcpServers": {"tax-guard": {"command": "npx", "args": ["-y", "tax-guard"]}}}` |
+| Gemini CLI | `gemini mcp add tax-guard npx -y tax-guard` |
+
+Outside Claude, copy `skills/tax-1099-guard/SKILL.md` into the app's instructions (for
+example AGENTS.md for Codex) so the assistant follows the same rules. It is also listed
+in the official MCP Registry as `io.github.iandriver/tax-guard`.
 
 ## What it covers
 
@@ -39,8 +54,9 @@ Federal returns for tax years 2025 and 2026:
 When a case falls outside this list, the tools stop and say so rather than guess.
 State returns are not covered.
 
-Some 2026 rules come from IRS draft forms, which can still change. Treat 2026 results
-as provisional until the final forms come out in January 2027.
+Most 2026 rules now cite the final 2026 IRS forms. A few (including the Form 1040
+instructions and Schedules A and D) still cite drafts until those finals come out; the
+tool warns when its rules are out of date.
 
 ## Your data
 

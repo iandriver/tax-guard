@@ -1,11 +1,43 @@
 {
   "name": "tax-guard",
   "version": "0.24.0",
-  "description": "Checkable W-2 and 1099 rules for tax year 2026 on the IRS Fact Graph engine, served over MCP",
+  "mcpName": "io.github.iandriver/tax-guard",
+  "description": "Checked federal tax rules (2025, 2026) for AI assistants, served over MCP. Runs locally; not tax advice.",
   "type": "module",
-  "private": true,
   "license": "MIT",
+  "bin": {
+    "tax-guard": "mcp/server.bundle.mjs"
+  },
+  "files": [
+    "mcp/",
+    "engine/",
+    "graph/",
+    "irs_sources/",
+    "build/",
+    "skills/",
+    "PRIVACY.md",
+    "THIRD_PARTY_LICENSES.txt"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "tax",
+    "irs",
+    "1040",
+    "fact-graph"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iandriver/tax-guard.git"
+  },
   "scripts": {
-    "start": "node mcp/server.bundle.mjs"
+    "start": "node mcp/server.bundle.mjs",
+    "test": "node tests/smoke.mjs"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
   }
 }

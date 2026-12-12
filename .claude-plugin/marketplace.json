@@ -1,0 +1,12 @@
+{
+  "name": "tax-guard",
+  "owner": { "name": "iandriver" },
+  "metadata": { "description": "Checked tax rules for AI assistants" },
+  "plugins": [
+    {
+      "name": "tax-guard",
+      "source": "./",
+      "description": "Checked federal tax rules for W-2, 1099, deductions and more (tax years 2025 and 2026). Not tax advice."
+    }
+  ]
+}

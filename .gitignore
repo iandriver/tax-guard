@@ -1,0 +1,6 @@
+node_modules/
+private*/
+_sync/
+*.tgz
+.DS_Store
+filled*/

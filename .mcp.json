@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tax-1099-fact-graph": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/server.bundle.mjs"]
+    }
+  }
+}

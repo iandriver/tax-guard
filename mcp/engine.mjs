@@ -21,7 +21,7 @@ const NUM = '\\d+[a-z]?', SEP = '(?:,? and |, |-| or | through )'
 // every number in '4, 7, 10 and 15' moves once, so 18->17 never becomes 16
 const seq = (t, m) => t.replace(new RegExp(NUM, 'g'), n => m[n] || n)
 const relabel = (s, form) => s.replace(new RegExp(`\\b([Ll]ines? )(${NUM}(?:${SEP}${NUM})*)\\b`, 'g'), (_, w, ls) => w + seq(ls, YMAP.lines[form]))
-const relabelRefs = s => s.replace(new RegExp(`\\b(Schedule 1-A|Schedule A|Form 8959|Schedule 2)( \\(Form 1040\\))?(,? lines?) (${NUM}(?:${SEP}${NUM})*)\\b`, 'g'),
+const relabelRefs = s => s.replace(new RegExp(`\\b(Schedule 1-A|Schedule A|Form 8959|Schedule 2|Form 8995)( \\(Form 1040\\))?(,? lines?) (${NUM}(?:${SEP}${NUM})*)\\b`, 'g'),
   (_, f, x, w, ls) => `${f}${x || ''}${w} ${seq(ls, YMAP.lines[YMAP.formRefs[f]])}`)
 const swap13 = s => s.replace(/\b(lines?|Line) 13([ab])\b/g, (_, w, l) => `${w} 13${l === 'a' ? 'b' : 'a'}`)
 // same steps as tools/year2025.py to2025()
@@ -104,7 +104,13 @@ const FILER_ANSWERS = {
   spouseStudentOrDisabled: ['/writableSpouseStudentOrDisabled', bool],
   priorYearCareExpenses: ['/writablePriorYearCareExpenses', bool],
   dependentCareBenefitSpecialCases: ['/writableDependentCareBenefitSpecialCases', bool],
+  // layer 13: QBI deduction (Form 8995)
+  qbiOtherSources: ['/writableQbiOtherSources', bool],
+  qbiHasCarryforward: ['/writableQbiHasCarryforward', bool],
+  qbiLossCarryforward: ['/writableQbiLossCarryforward', money],
+  qbiReitLossCarryforward: ['/writableQbiReitLossCarryforward', money],
 }
+export const QBI_ANSWERS = ['qbiOtherSources', 'qbiHasCarryforward', 'qbiLossCarryforward', 'qbiReitLossCarryforward']
 export const FAMILY_ANSWERS = ['otherIncomeIncludesEarnedIncome', 'owesScheduleTwoPartOne', 'hasOtherNonrefundableCredits', 'ctcFilerSsn', 'eicFilerConditions',
   'eicQualifyingChildOfAnother', 'eicChildlessAgeHome', 'publicBenefitEligible', 'careProviderQualifies', 'spouseStudentOrDisabled', 'priorYearCareExpenses',
   'dependentCareBenefitSpecialCases']
@@ -128,14 +134,16 @@ const DED_ANSWERS = {
   hasExcludedForeignIncome: ['/writableHasExcludedForeignIncome', bool],
   giftsOfAppreciatedProperty: ['/writableGiftsOfAppreciatedProperty', bool],
   hasOtherItemizedDeductions: ['/writableHasOtherItemizedDeductions', bool],
-  form1040Line13b: ['/form1040WritableLine13b', money],
-  qbiDeduction: ['/form1040WritableLine13b', money],   // same: the QBI line is 13b in 2026 and 13a in 2025
+  // typed QBI deduction: used only where Form 8995 isn't figured (above its threshold, K-1s and the like)
+  form1040Line13b: [['/writableQbiTyped', '/writableQbiTypedTopBracket'], money],
+  qbiDeduction: [['/writableQbiTyped', '/writableQbiTypedTopBracket'], money],   // same: the QBI line is 13b in 2026 and 13a in 2025
   cashGiftsEligibleForLine12f: ['/writableCashGiftsEligibleForLine12f', money],
 }
 const ITEM_ANSWERS = {
   holdingPeriodMet: ['writableHoldingPeriodMet', bool],
   nonQualifyingPortionOf1b: ['writableNonQualifyingPortionOf1b', money],
   box3ExceedsBasis: ['writableBox3ExceedsBasis', bool],
+  box5HeldOver45Days: ['writableBox5HeldOver45Days', bool],
 }
 // Sale fields -> writable fact names inside /sales/#id/
 const SALE_FORMS = ['1099b', '1099da', 'noneSecurity', 'noneDigital']
@@ -210,6 +218,7 @@ export const SC_EXPENSES = { advertising: '8', commissions: '10', contractLabor:
   repairs: '21', supplies: '22', taxesLicenses: '23', travel: '24a', utilities: '25', wages: '26', energyEfficientBuildings: '27a', otherExpenses: '27b' }
 const SC_FIELDS = { name: ['name', v => ({ $type: W('String'), item: String(v) })], isSpouse: ['writableIsSpouse', bool], forProfit: ['writableForProfit', bool],
   specialCases: ['writableSpecialCases', bool], materiallyParticipated: ['writableMateriallyParticipated', bool], allAtRisk: ['writableAllAtRisk', bool],
+  qbiOtherAdjustments: ['writableQbiOtherAdjustments', money],
   grossReceipts: ['writableLine1', money], returns: ['writableLine2', money], costOfGoodsSold: ['writableLine4', money], otherIncome: ['writableLine6', money],
   carActual: ['writableCarActual', money], milesJanJun: ['writableMilesJanJun', money], milesJulDec: ['writableMilesJulDec', money], parkingTolls: ['writableParkingTolls', money],
   mealsPaid: ['writableMealsPaid', money], homeOfficeSqFt: ['writableHomeOfficeSqFt', money],
@@ -465,7 +474,7 @@ export function toFactGraphJson(input) {
   for (const [k, v] of Object.entries(input.deductions || {})) {
     if (!DED_ANSWERS[k]) throw new Error(`unknown deductions field "${k}". Known: ${DEDUCTION_FIELDS.join(', ')}`)
     if (v === undefined || v === null || v === '') continue
-    const [p, f] = DED_ANSWERS[k]; facts[p] = f(v)
+    const [p, f] = DED_ANSWERS[k]; for (const q of [p].flat().filter(q => FACT_META[q] || !Array.isArray(p))) facts[q] = f(v)
   }
   // Layer 10: gambling winnings/losses (Schedule 1 line 8b, Schedule A) and Form 6781 section 1256 net gain
   for (const [grp, fields] of Object.entries(OTHER_FIELDS)) for (const [k, v] of Object.entries(input[grp] || {})) {
@@ -557,7 +566,15 @@ const OUTPUT_LINES_ALL = [
   ['/scheduleBPartIIIRequired', 'Schedule B Part III (foreign accounts) must be answered'],
   ['/schedule3Line1', 'Schedule 3 line 1, foreign tax credit without Form 1116'],
   ['/form6251Line2g', 'Form 6251 line 2g, private activity bond interest'],
-  ['/form8995QualifiedReitDividends', 'Form 8995, section 199A dividends (if held >45 days)'],
+  ['/form8995QualifiedReitDividends', '1099-DIV box 5 section 199A dividends (before the 45-day test)'],
+  ['/form8995Line2', 'Form 8995 line 2, total qualified business income or (loss)'],
+  ['/form8995Line6', 'Form 8995 line 6, qualified REIT dividends'],
+  ['/form8995Line11', 'Form 8995 line 11, taxable income before the QBI deduction'],
+  ['/form8995Line15', 'Form 8995 line 15'],
+  ['/form8995Line16', 'Form 8995 line 16, $400 minimum deduction'],
+  ['/form8995Line17', 'Form 8995 line 17, QBI deduction'],
+  ['/form8995Line18', 'Form 8995 line 18, QBI loss carryforward'],
+  ['/form8995Line19', 'Form 8995 line 19, REIT/PTP loss carryforward'],
   ['/form1040Line16', 'Form 1040 line 16, tax'],
   ['/form1040Line17', 'Form 1040 line 17, Schedule 2 line 3 (0 unless you owe AMT or premium tax credit repayment; asked when credits apply)'],
   ['/form1040Line18', 'Form 1040 line 18, lines 16 and 17'],
@@ -581,7 +598,7 @@ const OUTPUT_LINES_ALL = [
   ['/form1040Line12e', 'Form 1040 line 12e, standard deduction or itemized deductions'],
   ['/form1040Line12f', 'Form 1040 line 12f, charitable deduction for non-itemizers'],
   ['/form1040Line13a', 'Form 1040 line 13a, Schedule 1-A additional deductions (tips, overtime, car loan interest, seniors)'],
-  ['/form1040Line13b', 'Form 1040 line 13b, qualified business income deduction (typed)'],
+  ['/form1040Line13b', 'Form 1040 line 13b, qualified business income deduction'],
   ['/schedule1ALine15', 'Schedule 1-A line 15, qualified tips deduction'],
   ['/schedule1ALine27', 'Schedule 1-A line 27, qualified overtime deduction'],
   ['/schedule1ALine36', 'Schedule 1-A line 36, car loan interest deduction'],
@@ -600,7 +617,7 @@ const SCHED_D_LINES = [
   ...['1a', '1b', '2', '3'].map(l => [l, 'dEgh']), ['4', null], ['6', null], ['7', null],
   ...['8a', '8b', '9', '10'].map(l => [l, 'dEgh']), ['11', null], ['13', null], ['14', null], ['15', null], ['16', null], ['21', null],
 ]
-const FLAGS_ALL = [['/flagsTipsOverWageBase', 'A W-2 with tips has box 5 over $176,100: box 7 may understate tips; your Forms 4070 total may be more accurate (w2s[].qualifiedTips)'], ['/flagsMortgageInsuranceNotDeductible', 'A 1098 shows mortgage insurance premiums (box 5): not deductible for 2025, so they were left out'], ['/flagsMortgageInterestRefund', 'Form 1098 box 4 refund: may be income on Schedule 1 line 8z'], ['/flagsForm8283', 'Noncash charitable gifts over $500: attach Form 8283'], ['/flagsCheckAmt', 'Check Form 6251 (alternative minimum tax)'], ['/flagsCheckNiit', 'Check Form 8960 (net investment income tax)'], ['/flagsForm8995', 'Section 199A dividends present: Form 8995 may lower line 15'],
+const FLAGS_ALL = [['/flagsTipsOverWageBase', 'A W-2 with tips has box 5 over $176,100: box 7 may understate tips; your Forms 4070 total may be more accurate (w2s[].qualifiedTips)'], ['/flagsMortgageInsuranceNotDeductible', 'A 1098 shows mortgage insurance premiums (box 5): not deductible for 2025, so they were left out'], ['/flagsMortgageInterestRefund', 'Form 1098 box 4 refund: may be income on Schedule 1 line 8z'], ['/flagsForm8283', 'Noncash charitable gifts over $500: attach Form 8283'], ['/flagsCheckAmt', 'Check Form 6251 (alternative minimum tax)'], ['/flagsCheckNiit', 'Check Form 8960 (net investment income tax)'], ['/flagsQbiTyped', 'The QBI deduction (line 13b) was typed, not figured: Form 8995-A or K-1 amounts'], ['/flagsQbiCarryforward', 'Form 8995 loss carryforward: keep it for next year'],
   ['/flagsAgiTyped', 'AGI was typed because of other income: only the parts from these forms were checked'],
   ['/flagsGamblingLossesLostToStandardDeduction', 'Gambling losses only count if you itemize: with the standard deduction, all of the gambling winnings are taxed'],
   ['/flagsSection1256Disclosure', 'Form 6781 amounts entered: if these are prediction-market contracts, section 1256 treatment is not settled; consider disclosing on Form 8275'],
@@ -619,7 +636,6 @@ const FLAGS_ALL = [['/flagsTipsOverWageBase', 'A W-2 with tips has box 5 over $1
   ['/flagsIraContributionOverLimit', 'Form 8606 line 1 is over $8,600, the most anyone can put in an IRA for 2026 ($7,500 under age 50): the excess has a 6% yearly tax (Form 5329)'],
   ['/flagsNecMoreThanReceipts', 'Your 1099-NEC, 1099-MISC and 1099-K business amounts add up to more than Schedule C line 1 gross receipts: line 1 must include them (attach a statement if a 1099 is wrong)'],
   ['/flagsForm4562', 'Depreciation on Schedule C line 13: attach Form 4562 (not checked here)'],
-  ['/flagsQbiScheduleC', 'Schedule C profit may qualify for the QBI deduction (Form 8995, line 13b), which is typed, not figured, here'],
   ['/flagsEstimatedTax', 'Self-employment tax is owed and nothing was withheld for it: plan quarterly estimated payments (Form 1040-ES) for 2027'],
   ['/flagsCareExpensesNotQualifying', 'Care expenses were entered for someone who is not a qualifying person (a dependent qualifying child under 13); they were left out'],
   ['/flagsEicChildWithoutSsn', 'A child meets the EIC tests but has no valid SSN, or did not live with you in the U.S.: that child does not count toward the EIC'],
@@ -663,6 +679,7 @@ export function evaluate(input) {
       ask(`dividends[${i}]`, 'holdingPeriodMet', `/dividendReports/#${id}/holdingPeriodMet`, `/dividendReports/#${id}/writableHoldingPeriodMet`),
       value(graph, `/dividendReports/#${id}/holdingPeriodMet`) !== false ? null : ask(`dividends[${i}]`, 'nonQualifyingPortionOf1b', `/dividendReports/#${id}/nonQualifyingPortionOf1b`, `/dividendReports/#${id}/writableNonQualifyingPortionOf1b`),
       ask(`dividends[${i}]`, 'box3ExceedsBasis', `/dividendReports/#${id}/box3ExceedsBasis`, `/dividendReports/#${id}/writableBox3ExceedsBasis`),
+      ask(`dividends[${i}]`, 'box5HeldOver45Days', `/dividendReports/#${id}/box5HeldOver45Days`, `/dividendReports/#${id}/writableBox5HeldOver45Days`),
     ]),
     ask('answers', 'hasOtherIncomeOrAdjustments', '/hasOtherIncomeOrAdjustments', '/writableHasOtherIncomeOrAdjustments'),
     ask('answers', 'deferralsOverLimitAreCatchUp', '/deferralsOverLimitAreCatchUp', '/writableDeferralsOverLimitAreCatchUp'),
@@ -681,7 +698,7 @@ export function evaluate(input) {
       ask(`form8606.${W8606.toLowerCase()}`, k, `/form8606${W8606}${l}`, `/form8606${W8606}Writable${l}`))),
     ...necIds.flatMap((id, i) => ['isSpouse', 'selfEmploymentIncome'].map(k =>
       ask(`nec[${i}]`, k, `/form1099Necs/#${id}/${k}`, `/form1099Necs/#${id}/writable${k[0].toUpperCase() + k.slice(1)}`))),
-    ...bizIds.flatMap((id, i) => ['isSpouse', 'forProfit', 'specialCases', 'materiallyParticipated', 'allAtRisk'].map(k =>
+    ...bizIds.flatMap((id, i) => ['isSpouse', 'forProfit', 'specialCases', 'materiallyParticipated', 'allAtRisk', 'qbiOtherAdjustments'].map(k =>
       ask(`businesses[${i}]`, k, `/businesses/#${id}/${k}`, `/businesses/#${id}/writable${k[0].toUpperCase() + k.slice(1)}`))),
     ...rIds.flatMap((id, i) => ['rolledOver', 'qcd', 'rothFiveYearsMet', 'earlyExceptionClaimed', 'convertedToRoth', 'isSpouse8606'].map(k =>
       ask(`retirement[${i}]`, k, `/form1099Rs/#${id}/${k}`, `/form1099Rs/#${id}/writable${k[0].toUpperCase() + k.slice(1)}`))),
@@ -699,6 +716,7 @@ export function evaluate(input) {
       return [...need, ...qs, id1]
     }),
     ...FAMILY_ANSWERS.filter(k => FACT_META[`/${k}`]).map(k => ask('answers', k, `/${k}`, FILER_ANSWERS[k][0])),
+    ...QBI_ANSWERS.map(k => ask('answers', k, `/${k}`, FILER_ANSWERS[k][0])),
     ...[['misc', '/form1099Miscs', miscIds, ['isSpouse', 'box3Business', 'box3PrizeOrAward']], ['k1099', '/form1099Ks', kIds, ['isSpouse', 'allBusiness', 'gainSalesEntered']],
         ['sa1099', '/form1099Sas', saIds, ['isSpouse']], ['hsa', '/hsas', hsaIds, HSA_QUESTIONS]].flatMap(([key, root, ids, ks]) =>
       ids.flatMap((id, i) => ks.map(k => ask(`${key}[${i}]`, k, `${root}/#${id}/${k}`, `${root}/#${id}/writable${cap(k)}`)))),
@@ -715,9 +733,12 @@ export function evaluate(input) {
     }
     for (const [k, w] of SALE_Q) { const q = ask(`sales[${i}]`, k, `${b}/${k}`, `${b}/${w}`); if (q) questions.push(q) }
   }
-  for (const k of ['canBeClaimedAsDependent', 'spouseItemizes', 'mortgageSpecialSituations', 'hasExcludedForeignIncome', 'giftsOfAppreciatedProperty', 'hasOtherItemizedDeductions', 'form1040Line13b', 'cashGiftsEligibleForLine12f']) {
+  for (const k of ['canBeClaimedAsDependent', 'spouseItemizes', 'mortgageSpecialSituations', 'hasExcludedForeignIncome', 'giftsOfAppreciatedProperty', 'hasOtherItemizedDeductions', 'cashGiftsEligibleForLine12f']) {
     if (!FACT_META[`/${k}`]) continue
     const q = ask('deductions', k, `/${k}`, DED_ANSWERS[k][0]); if (q) questions.push(q)
+  }
+  for (const t of ['/qbiTyped', '/qbiTypedTopBracket'].filter(t => FACT_META[t])) {   // the typed QBI deduction, under its input name
+    const q = ask('deductions', 'form1040Line13b', t, '/writable' + t.slice(1, 2).toUpperCase() + t.slice(2)); if (q) questions.push(q)
   }
   for (const k of ['hasOtherScheduleDItems', 'hasCapitalLossCarryover', 'anyEmployerStockSales', 'hasUnreportedWashSale', 'prior2025Line15', 'prior2025SchedDLine21', 'prior2025SchedDLine7', 'prior2025SchedDLine15']) {
     if (k.startsWith('prior2025') && value(graph, '/hasCapitalLossCarryover') !== true) continue   // asked once the carryover answer is yes
@@ -779,6 +800,7 @@ export function evaluate(input) {
       ...Object.fromEntries(['contributions:line2', 'line3', 'archerMsaContributions:line4', 'line5', 'line6', 'line7', 'line8', 'line9', 'fundingDistribution:line10', 'line11', 'line12', 'line13',
         'line14a', 'line14b', 'line14c', 'qualifiedMedicalExpenses:line15', 'line16', 'line17a', 'line17b'].map(x => { const [f, l] = x.includes(':') ? x.split(':') : [x, x]; return [l, value(graph, `/hsas/#${id}/${f}`)] })),
       excessContribution: value(graph, `/hsas/#${id}/excess`) })) : undefined,
+    form8995: value(graph, '/form8995Needed') ? form8995Out(graph, bizIds, input) : undefined,
     form1099K: kIds.length ? kIds.map((id, i) => ({ k1099: i, box1a: value(graph, `/form1099Ks/#${id}/box1a`), business: value(graph, `/form1099Ks/#${id}/businessAmount`),
       schedule1Entry: value(graph, `/form1099Ks/#${id}/schedule1Entry`), personalGain: value(graph, `/form1099Ks/#${id}/personalGainPart`) })) : undefined,
     family: depIds.length || value(graph, '/form1040Line27a') > 0 || value(graph, '/form2441Line12') > 0 ? {
@@ -848,3 +870,23 @@ export function rulesForBox(form, box) {
 }
 
 export const DICTIONARY_INFO = { modules: fs.readdirSync(GRAPH_DIR).filter(f => f.endsWith('.xml')), facts: Object.keys(FACT_META).length, engineCommit: fs.readFileSync(path.join(ROOT, 'engine', 'FACT_GRAPH_COMMIT'), 'utf8').trim() }
+
+// Form 8995 in form order. Line 1 splits each person's SE tax deduction over that person's profitable businesses in
+// proportion to profit (a judgment call; line 2, the total, doesn't depend on it). Business names are the filer's own labels.
+function form8995Out(graph, bizIds, input) {
+  const L = l => value(graph, `/form8995Line${l}`)
+  const rows = bizIds.map((id, i) => ({ business: i, name: input.businesses[i].name ?? null, spouse: value(graph, `/businesses/#${id}/isSpouse`) === true,
+    line31: value(graph, `/businesses/#${id}/line31`) ?? 0, other: value(graph, `/businesses/#${id}/qbiOtherAdjustments`) ?? 0 })).filter(r => r.line31 !== 0)
+  for (const who of ['You', 'Spouse']) {
+    const mine = rows.filter(r => r.spouse === (who === 'Spouse') && r.line31 > 0)
+    const se = value(graph, `/scheduleSE${who}Line13`) ?? 0; const tot = mine.reduce((a, r) => a + r.line31, 0)
+    let left = se
+    mine.forEach((r, k) => { const share = k === mine.length - 1 ? left : Math.round(se * r.line31 / tot); left -= share; r.seShare = share })
+  }
+  const line1 = rows.map(r => ({ business: r.business, name: r.name, qbi: Math.round(r.line31 - (r.seShare ?? 0) - r.other),
+    from: `Schedule C line 31 ${r.line31} less SE tax deduction share ${r.seShare ?? 0}` + (r.other ? ` and health insurance/retirement ${r.other}` : '') }))
+  const lines = Object.fromEntries(['2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19']
+    .filter(l => FACT_META[`/form8995Line${l}`]).map(l => [`line${Y25 ? ({ 18: '16', 19: '17' }[l] ?? l) : l}`, L(l)]))
+  return { line1, lines, deduction: value(graph, '/form8995Deduction'), toForm1040: Y25 ? 'line 13a' : 'line 13b',
+    note: 'Line 1 splits each person\'s SE tax deduction over their profitable businesses in proportion to profit; only the total on line 2 is used.' }
+}

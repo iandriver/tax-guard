@@ -25,7 +25,8 @@ It does not work in claude.ai web or mobile chat, because the engine runs on you
 Federal returns for tax years 2025 and 2026:
 
 - W-2s and 1099-INT, -DIV, -B, -DA, -R, -NEC, -MISC, -K and -SA; SSA-1099 and RRB-1099
-- Schedules B, C, D, SE, A and 1-A, and Forms 8949, 8606, 8889 (HSAs), 8959 and 6781
+- Schedules B, C, D, SE, A and 1-A, and Forms 8949, 8606, 8889 (HSAs), 8959, 6781 and 8995
+  (the QBI deduction, when taxable income is under the Form 8995 threshold)
 - Dependents and family credits: child tax credit and credit for other dependents
   (Schedule 8812), earned income credit, and the child and dependent care credit
   (Form 2441)

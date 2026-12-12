@@ -344,6 +344,20 @@ Deductions (standard or Schedule A):
 - Excess contributions taken out by the due date (1099-SA code 2) aren't taxed as a
   payout, but the earnings on them are other income.
 
+QBI deduction (Form 8995):
+
+- Wages are never qualified business income; Schedule C profit is, after taking off
+  the deductible half of SE tax and the health insurance and SEP/solo 401(k)
+  amounts for that business. 20% of that, capped at 20% of taxable income before
+  the deduction minus qualified dividends and net capital gain.
+- Section 199A dividends (1099-DIV box 5) count only from shares held more than
+  45 days. Ask; never assume.
+- A loss (this year's or last year's carryforward) reduces QBI and can carry on.
+- 2026 adds a $400 minimum when the filer materially participates in businesses
+  with at least $1,000 of QBI.
+- Above the threshold, or with K-1, PTP or cooperative amounts, the deduction
+  needs Form 8995-A: the tools ask for it typed and say so. Don't figure it yourself.
+
 Interest and dividends:
 
 - Box 1b (qualified dividends) is part of box 1a, not extra income.
@@ -365,4 +379,4 @@ Interest and dividends:
 
 End any answer that includes return numbers with one line: these numbers come
 from a rules engine checked against 2026 and 2025 IRS documents for W-2, 1099-R, SSA-1099, RRB-1099, Schedule 1-A, 1099-INT, 1099-DIV,
-1099-B, 1099-DA, 1099-MISC, 1099-K, 1099-SA, Form 8889, Form 1098, Schedule A, Schedule 8812, the EIC and Form 2441 only, and the filer should review them before signing.
+1099-B, 1099-DA, 1099-MISC, 1099-K, 1099-SA, Forms 8889 and 8995, Form 1098, Schedule A, Schedule 8812, the EIC and Form 2441 only, and the filer should review them before signing.

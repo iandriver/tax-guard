@@ -32,6 +32,8 @@ Federal returns for tax years 2025 and 2026:
 - Dependents and family credits: child tax credit and credit for other dependents
   (Schedule 8812), earned income credit, and the child and dependent care credit
   (Form 2441)
+- Education credits (Form 8863: American opportunity and lifetime learning credits) from
+  Forms 1098-T, and the student loan interest deduction from Form 1098-E
 - Gambling winnings and losses, plus prediction-market contracts. The IRS hasn't
   said how to treat these contracts, so the plugin shows all three possible
   treatments next to each other.

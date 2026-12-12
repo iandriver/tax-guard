@@ -111,8 +111,14 @@ const FILER_ANSWERS = {
   // layer 14: net investment income tax (Form 8960) and AMT (Form 6251)
   niitOtherItems: ['/writableNiitOtherItems', bool],
   amtOtherItems: ['/writableAmtOtherItems', bool],
+  // layer 15: education credits (Form 8863) and student loan interest
+  educationSpecialCases: ['/writableEducationSpecialCases', bool],
+  educationFilerIdOk: ['/writableEducationFilerIdOk', bool],
+  aotcRefundNotAllowed: ['/writableAotcRefundNotAllowed', bool],
+  studentLoanQualifies: ['/writableStudentLoanQualifies', bool],
 }
 export const NIIT_AMT_ANSWERS = ['niitOtherItems', 'amtOtherItems']
+export const EDUCATION_ANSWERS = ['educationSpecialCases', 'educationFilerIdOk', 'aotcRefundNotAllowed', 'studentLoanQualifies']
 export const QBI_ANSWERS = ['qbiOtherSources', 'qbiHasCarryforward', 'qbiLossCarryforward', 'qbiReitLossCarryforward']
 export const FAMILY_ANSWERS = ['otherIncomeIncludesEarnedIncome', 'owesScheduleTwoPartOne', 'hasOtherNonrefundableCredits', 'ctcFilerSsn', 'eicFilerConditions',
   'eicQualifyingChildOfAnother', 'eicChildlessAgeHome', 'publicBenefitEligible', 'careProviderQualifies', 'spouseStudentOrDisabled', 'priorYearCareExpenses',
@@ -141,6 +147,9 @@ const DED_ANSWERS = {
   form1040Line13b: [['/writableQbiTyped', '/writableQbiTypedTopBracket'], money],
   qbiDeduction: [['/writableQbiTyped', '/writableQbiTypedTopBracket'], money],   // same: the QBI line is 13b in 2026 and 13a in 2025
   cashGiftsEligibleForLine12f: ['/writableCashGiftsEligibleForLine12f', money],
+  // student loan interest (Schedule 1 line 21): interest actually paid (1098-E box 1 is the starting point) and the part paid with tax-free 529 earnings
+  studentLoanInterestPaid: ['/writableStudentLoanInterestPaid', money],
+  studentLoanPaidFrom529Earnings: ['/writableStudentLoanPaidFrom529Earnings', money],
 }
 const ITEM_ANSWERS = {
   holdingPeriodMet: ['writableHoldingPeriodMet', bool],
@@ -266,6 +275,12 @@ const ISO_FIELDS = { shares: ['shares', shareCount], exercisePrice: ['writableEx
   soldSameYear: ['writableSoldSameYear', bool], vestedAtExercise: ['writableVestedAtExercise', bool] }
 export const ISO_FIELD_NAMES = Object.keys(ISO_FIELDS)
 export const ISO_QUESTIONS = ['soldSameYear', 'vestedAtExercise']
+// Layer 15: students for the education credits (Form 8863 Part III), one item per student
+const STUDENT_MONEY = ['tuitionPaid', 'courseMaterials', 'taxFreeAssistance', 'refunds', 'paidWith529']
+export const STUDENT_QUESTIONS = ['isDependent', 'received1098T', 'idOk', 'aotcClaimed4Years', 'halfTimeDegree', 'firstFourYearsDone', 'felonyDrug']
+const STUDENT_FIELDS = { name: ['name', v => ({ $type: W('String'), item: String(v) })], ...boxMap(STUDENT_MONEY),
+  ...Object.fromEntries(STUDENT_QUESTIONS.map(k => [k, [`writable${cap(k)}`, bool]])) }
+export const STUDENT_FIELD_NAMES = Object.keys(STUDENT_FIELDS)
 const F8606_FIELDS = { nondeductibleContributions: 'Line1', priorBasis: 'Line2', contributionsMadeNextYear: 'Line4', yearEndValue: 'Line6' }
 export const F8606_FIELD_NAMES = Object.keys(F8606_FIELDS)
 export const MORTGAGE_BOXES = ['1', '2', '4', '5', '6']
@@ -460,6 +475,7 @@ export function toFactGraphJson(input) {
   })
   const hsaIds = items('hsa', '/hsas', HSA_FIELDS)
   const isoIds = items('iso', '/isoExercises', ISO_FIELDS)
+  const studentIds = items('students', '/students', STUDENT_FIELDS)
   ;(input.iso || []).forEach((r, i) => { for (const k of ['shares', 'exercisePrice', 'fmvAtExercise']) if (r[k] === undefined || r[k] === null || r[k] === '') throw new Error(`iso[${i}] needs ${k} (Form 3921 boxes 5, 3 and 4)`) })
   for (const [who, nums] of Object.entries(input.form8606 || {})) {
     const W8606 = { you: 'You', spouse: 'Spouse' }[who]
@@ -502,7 +518,7 @@ export function toFactGraphJson(input) {
     if (born && born[1] !== String(YEAR - 64)) throw new Error(`answers.${k} is the wrong year's age question: for ${YEAR} use ${k.replace(born[1], YEAR - 64)} (born before January 2, ${YEAR - 64})`)
     const [p, f] = FILER_ANSWERS[k]; facts[p] = f(v)
   }
-  return { facts, intIds, divIds, saleIds, w2Ids, rIds, ssIds, vlIds, necIds, bizIds, depIds, miscIds, kIds, saIds, hsaIds, isoIds }
+  return { facts, intIds, divIds, saleIds, w2Ids, rIds, ssIds, vlIds, necIds, bizIds, depIds, miscIds, kIds, saIds, hsaIds, isoIds, studentIds }
 }
 
 function value(graph, p) {
@@ -560,6 +576,7 @@ const OUTPUT_LINES_ALL = [
   ['/form1040Line9', 'Form 1040 line 9, total income'],
   ['/schedule1Line15', 'Schedule 1 line 15, deductible part of self-employment tax'],
   ['/schedule1Line18', 'Schedule 1 line 18, early withdrawal penalty'],
+  ['/schedule1Line21', 'Schedule 1 line 21, student loan interest deduction'],
   ['/form1040Line10', 'Form 1040 line 10, adjustments to income'],
   ['/form1040Line11a', 'Form 1040 line 11a, adjusted gross income (added up from these forms)'],
   ['/adjustedGrossIncome', 'AGI used for deductions (added up, or typed when there is other income)'],
@@ -615,12 +632,15 @@ const OUTPUT_LINES_ALL = [
   ['/schedule1Line8z', 'Schedule 1 line 8z, other income (1099-MISC boxes 3 and 8, HSA excess earnings)'],
   ['/schedule1Line13', 'Schedule 1 line 13, HSA deduction (Form 8889 line 13)'],
   ['/schedule2Line13c', 'Schedule 2 line 13c, additional 20% tax on HSA distributions (Form 8889 line 17b)'],
-  ['/schedule3Line8', 'Schedule 3 line 8, nonrefundable credits (lines 1 and 2)'],
+  ['/form8863Line19', 'Form 8863 line 19, nonrefundable education credits (after the Credit Limit Worksheet)'],
+  ['/schedule3Line3', 'Schedule 3 line 3, education credits (Form 8863 line 19)'],
+  ['/schedule3Line8', 'Schedule 3 line 8, nonrefundable credits (lines 1, 2 and 3)'],
   ['/form1040Line20', 'Form 1040 line 20, Schedule 3 line 8'],
   ['/form1040Line21', 'Form 1040 line 21, lines 19 and 20'],
   ['/form1040Line22', 'Form 1040 line 22, line 18 less line 21'],
   ['/form1040Line27a', 'Form 1040 line 27a, earned income credit (EIC)'],
   ['/form1040Line28', 'Form 1040 line 28, additional child tax credit (Schedule 8812 line 27)'],
+  ['/form1040Line29', 'Form 1040 line 29, American opportunity credit, refundable part (Form 8863 line 8)'],
   ['/form1040DigitalAssetQuestionYes', 'Form 1040 page 1 digital asset question: Yes'],
   ['/form1040Line12e', 'Form 1040 line 12e, standard deduction or itemized deductions'],
   ['/form1040Line12f', 'Form 1040 line 12f, charitable deduction for non-itemizers'],
@@ -644,7 +664,10 @@ const SCHED_D_LINES = [
   ...['1a', '1b', '2', '3'].map(l => [l, 'dEgh']), ['4', null], ['6', null], ['7', null],
   ...['8a', '8b', '9', '10'].map(l => [l, 'dEgh']), ['11', null], ['13', null], ['14', null], ['15', null], ['16', null], ['21', null],
 ]
-const FLAGS_ALL = [['/flagsTipsOverWageBase', 'A W-2 with tips has box 5 over $176,100: box 7 may understate tips; your Forms 4070 total may be more accurate (w2s[].qualifiedTips)'], ['/flagsMortgageInsuranceNotDeductible', 'A 1098 shows mortgage insurance premiums (box 5): not deductible for 2025, so they were left out'], ['/flagsMortgageInterestRefund', 'Form 1098 box 4 refund: may be income on Schedule 1 line 8z'], ['/flagsForm8283', 'Noncash charitable gifts over $500: attach Form 8283'], ['/flagsCheckAmt', 'AMT not figured because taxable income was typed: check Form 6251 (private activity bond interest or ISOs)'], ['/flagsAmtCreditLater', 'AMT from ISO exercises: keep Form 6251 and each AMT basis; a Form 8801 credit can come back in later years'], ['/flagsAmtCreditFromEarlierYears', 'ISO holder: a Form 8801 credit from AMT paid in an earlier year is not figured here'], ['/flagsAmtConsiderItemizing', 'You owe AMT with the standard deduction: itemizing can lower the total'], ['/flagsNiitStateTaxNotAllocated', 'Form 8960 line 9b is 0: allocating state and local income tax to investment income can lower the NIIT'], ['/flagsQbiTyped', 'The QBI deduction (line 13b) was typed, not figured: Form 8995-A or K-1 amounts'], ['/flagsQbiCarryforward', 'Form 8995 loss carryforward: keep it for next year'],
+const FLAGS_ALL = [['/flagsEducationNo1098T', 'A student was left out of the education credits: no Form 1098-T (and no exception) or no ID number in time'],
+  ['/flagsEducationScholarshipChoice', 'Scholarships cut the education credit: including part of a scholarship in the student\'s income can raise the credit (Pub. 970); the tool does not choose'],
+  ['/flagsEducationNotAllowed', 'No education credit: married filing separately, someone can claim you as a dependent, modified AGI at or over the limit, or no valid ID number'],
+  ['/flagsStudentLoanInTypedAgi', 'Student loan interest entered but AGI is typed: figure Schedule 1 line 21 yourself and include it in the AGI you typed'], ['/flagsTipsOverWageBase', 'A W-2 with tips has box 5 over $176,100: box 7 may understate tips; your Forms 4070 total may be more accurate (w2s[].qualifiedTips)'], ['/flagsMortgageInsuranceNotDeductible', 'A 1098 shows mortgage insurance premiums (box 5): not deductible for 2025, so they were left out'], ['/flagsMortgageInterestRefund', 'Form 1098 box 4 refund: may be income on Schedule 1 line 8z'], ['/flagsForm8283', 'Noncash charitable gifts over $500: attach Form 8283'], ['/flagsCheckAmt', 'AMT not figured because taxable income was typed: check Form 6251 (private activity bond interest or ISOs)'], ['/flagsAmtCreditLater', 'AMT from ISO exercises: keep Form 6251 and each AMT basis; a Form 8801 credit can come back in later years'], ['/flagsAmtCreditFromEarlierYears', 'ISO holder: a Form 8801 credit from AMT paid in an earlier year is not figured here'], ['/flagsAmtConsiderItemizing', 'You owe AMT with the standard deduction: itemizing can lower the total'], ['/flagsNiitStateTaxNotAllocated', 'Form 8960 line 9b is 0: allocating state and local income tax to investment income can lower the NIIT'], ['/flagsQbiTyped', 'The QBI deduction (line 13b) was typed, not figured: Form 8995-A or K-1 amounts'], ['/flagsQbiCarryforward', 'Form 8995 loss carryforward: keep it for next year'],
   ['/flagsAgiTyped', 'AGI was typed because of other income: only the parts from these forms were checked'],
   ['/flagsGamblingLossesLostToStandardDeduction', 'Gambling losses only count if you itemize: with the standard deduction, all of the gambling winnings are taxed'],
   ['/flagsSection1256Disclosure', 'Form 6781 amounts entered: if these are prediction-market contracts, section 1256 treatment is not settled; consider disclosing on Form 8275'],
@@ -677,7 +700,7 @@ const STOPS = Object.keys(FACT_META).filter(p => p.startsWith('/stops') && p !==
 
 /** Evaluate. Returns lines, worksheet, open questions, stops and flags, each with citations. */
 export function evaluate(input) {
-  const { facts, intIds, divIds, saleIds, w2Ids, rIds, ssIds, vlIds, necIds, bizIds, depIds, miscIds, kIds, saIds, hsaIds, isoIds } = toFactGraphJson(input)
+  const { facts, intIds, divIds, saleIds, w2Ids, rIds, ssIds, vlIds, necIds, bizIds, depIds, miscIds, kIds, saIds, hsaIds, isoIds, studentIds } = toFactGraphJson(input)
   const graph = fg.GraphFactory.fromJSON(dictionary, JSON.stringify(facts))
   const lines = OUTPUT_LINES.map(([p, label]) => {
     const v = value(graph, p)
@@ -746,8 +769,10 @@ export function evaluate(input) {
     ...FAMILY_ANSWERS.filter(k => FACT_META[`/${k}`]).map(k => ask('answers', k, `/${k}`, FILER_ANSWERS[k][0])),
     ...QBI_ANSWERS.map(k => ask('answers', k, `/${k}`, FILER_ANSWERS[k][0])),
     ...NIIT_AMT_ANSWERS.map(k => ask('answers', k, `/${k}`, FILER_ANSWERS[k][0])),
+    ...EDUCATION_ANSWERS.map(k => ask('answers', k, `/${k}`, FILER_ANSWERS[k][0])),
     ...[['misc', '/form1099Miscs', miscIds, ['isSpouse', 'box3Business', 'box3PrizeOrAward']], ['k1099', '/form1099Ks', kIds, ['isSpouse', 'allBusiness', 'gainSalesEntered']],
-        ['sa1099', '/form1099Sas', saIds, ['isSpouse']], ['hsa', '/hsas', hsaIds, HSA_QUESTIONS], ['iso', '/isoExercises', isoIds, ISO_QUESTIONS]].flatMap(([key, root, ids, ks]) =>
+        ['sa1099', '/form1099Sas', saIds, ['isSpouse']], ['hsa', '/hsas', hsaIds, HSA_QUESTIONS], ['iso', '/isoExercises', isoIds, ISO_QUESTIONS],
+        ['students', '/students', studentIds, STUDENT_QUESTIONS]].flatMap(([key, root, ids, ks]) =>
       ids.flatMap((id, i) => ks.map(k => ask(`${key}[${i}]`, k, `${root}/#${id}/${k}`, `${root}/#${id}/writable${cap(k)}`)))),
     value(graph, '/filingStatus') === null ? { where: 'filingStatus', answerKey: 'filingStatus', question: 'Filing status (single, mfj, mfs, hoh, qss)', rules: [] } : null,
   ].filter(Boolean)
@@ -839,6 +864,10 @@ export function evaluate(input) {
       iso: isoIds.length ? isoIds.map((id, i) => ({ iso: i, spread: value(graph, `/isoExercises/#${id}/bargainElement`), line2i: value(graph, `/isoExercises/#${id}/line2iAmount`),
         amtBasis: value(graph, `/isoExercises/#${id}/amtBasis`), note: 'AMT basis = price paid + the line 2i amount. Keep it with Form 3921: it sets the AMT gain when you sell.' })) : undefined,
     } : undefined,
+    form8863: studentIds.length ? form8863Out(graph, studentIds, input) : undefined,
+    studentLoanWorksheet: value(graph, '/studentLoanInterestPaid') > 0 ? { line1: value(graph, '/studentLoanLine1'), line4: value(graph, '/studentLoanLine4'),
+      line6: value(graph, '/studentLoanLine6'), line7: thousandths(value(graph, '/studentLoanLine7Times1000')), line8: value(graph, '/studentLoanLine8'),
+      line9: value(graph, '/schedule1Line21'), toSchedule1Line21: value(graph, '/schedule1Line21') } : undefined,
     form1099K: kIds.length ? kIds.map((id, i) => ({ k1099: i, box1a: value(graph, `/form1099Ks/#${id}/box1a`), business: value(graph, `/form1099Ks/#${id}/businessAmount`),
       schedule1Entry: value(graph, `/form1099Ks/#${id}/schedule1Entry`), personalGain: value(graph, `/form1099Ks/#${id}/personalGainPart`) })) : undefined,
     family: depIds.length || value(graph, '/form1040Line27a') > 0 || value(graph, '/form2441Line12') > 0 ? {
@@ -927,4 +956,24 @@ function form8995Out(graph, bizIds, input) {
     .filter(l => FACT_META[`/form8995Line${l}`]).map(l => [`line${Y25 ? ({ 18: '16', 19: '17' }[l] ?? l) : l}`, L(l)]))
   return { line1, lines, deduction: value(graph, '/form8995Deduction'), toForm1040: Y25 ? 'line 13a' : 'line 13b',
     note: 'Line 1 splits each person\'s SE tax deduction over their profitable businesses in proportion to profit; only the total on line 2 is used.' }
+}
+
+const thousandths = v => v === null || v === undefined ? null : Math.round(v) / 1000
+// Form 8863 in form order: Part III per student (lines 27-31), then Parts I and II and the Credit Limit Worksheet
+function form8863Out(graph, studentIds, input) {
+  const L = l => value(graph, `/form8863Line${l}`)
+  const students = studentIds.map((id, i) => { const b = `/students/#${id}`
+    const counted = value(graph, `${b}/counted`), aotc = value(graph, `${b}/aotcEligible`)
+    return { student: i, name: input.students[i].name ?? null, counted,
+      credit: counted === null ? null : !counted ? 'left out' : aotc === null ? null : aotc ? 'American opportunity credit' : 'lifetime learning credit',
+      adjustedExpenses: aotc ? value(graph, `${b}/adjustedAotc`) : value(graph, `${b}/adjustedLlc`),
+      ...(aotc ? Object.fromEntries(['27', '28', '29', '30'].map(l => [`line${l}`, value(graph, `${b}/line${l}`)])) : { line31: value(graph, `${b}/line31`) }) } })
+  const line4 = L('4')
+  return { needed: value(graph, '/form8863Needed'), students,
+    lines: { line1: L('1'), line2: L('2'), line3: L('3'), line4, line5: L('5'), line6: line4 > 0 ? thousandths(L('6Times1000')) : null, line7: L('7'),
+      line7Box: value(graph, '/aotcRefundNotAllowed') === true, line8: L('8'), line9: L('9'), line10: L('10'), line11: L('11'), line12: L('12'),
+      line13: L('2'), line14: L('3'), line15: L('15'), line16: L('5'), line17: L('15') > 0 ? thousandths(L('17Times1000')) : null, line18: L('18'),
+      creditLimitWorksheetLine6: value(graph, '/form8863LimitLine6'), line19: L('19') },
+    toForm1040Line29: L('8'), toSchedule3Line3: L('19'),
+    note: 'The American opportunity credit is used whenever a student qualifies (it is always the larger). Lines 22a(4) EIN and student names/SSNs are yours to copy from Form 1098-T.' }
 }

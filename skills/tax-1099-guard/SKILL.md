@@ -96,7 +96,7 @@ disagree for that reason alone. Amending (Form 1040-X) is the filer's decision.
    `questions` is empty.
 5. Report:
    - each line with its value and one-line reason with the quoted source;
-   - any `flags` (AMT credit, NIIT line 9b, Form 8995) as "check this";
+   - any `flags` (AMT credit, NIIT line 9b, Form 8995, scholarship choice, a student left out) as "check this";
    - any `stops`, as in rule 3;
    - lines that are still `null`, as unknown.
 6. Line 15 (taxable income) and line 16 (tax) are figured once AGI and the
@@ -379,6 +379,32 @@ Net investment income tax and AMT (Forms 8960 and 6251):
   can come back later as a Form 8801 credit: tell the filer to keep Form 6251 and
   the AMT basis the tool reports for each exercise.
 
+Education credits and student loan interest (Form 8863, Schedule 1 line 21):
+
+- Enter one `students` item per student. Use what was actually paid in the year,
+  not 1098-T box 1 by itself. Room and board, insurance, student health fees and
+  travel never count. Subtract tax-free scholarships and grants, refunds, and
+  anything already used to make a 529 or ESA payout tax free.
+- The tool uses the American opportunity credit whenever a student qualifies (it
+  is always the larger) and the lifetime learning credit otherwise. Don't pick for
+  the filer. AOTC is per student (up to $2,500, 40% refundable); the LLC limit of
+  $10,000 of expenses is per return.
+- Ask the four AOTC questions (4 earlier years, half-time degree program, first
+  4 years done, felony drug) and the under-24 question when the tool lists them.
+  A student 23 or younger whose parents support them gets no refund part.
+- New for 2026: no education credit without an SSN valid for work (one spouse is
+  enough on a joint return), and a dependent student needs an SSN. In 2025 a TIN
+  was enough, and only the AOTC needed one for the filer.
+- Married filing separately gets neither credit nor the student loan deduction.
+- The education credit comes out of the tax before the child tax credit.
+- Student loan interest: enter what was paid in `deductions.studentLoanInterestPaid`;
+  the tool caps it at $2,500 and phases it out ($85,000-$100,000; joint
+  $175,000-$205,000 for 2026, $170,000-$200,000 for 2025). With AGI typed, the
+  deduction isn't figured: a flag says to include it in the typed AGI.
+- If a scholarship could pay room and board, the student may choose to include
+  part of it in income to raise the credit (Pub. 970). A flag mentions it. That
+  is the filer's choice; never make it for them.
+
 Interest and dividends:
 
 - Box 1b (qualified dividends) is part of box 1a, not extra income.
@@ -400,4 +426,4 @@ Interest and dividends:
 
 End any answer that includes return numbers with one line: these numbers come
 from a rules engine checked against 2026 and 2025 IRS documents for W-2, 1099-R, SSA-1099, RRB-1099, Schedule 1-A, 1099-INT, 1099-DIV,
-1099-B, 1099-DA, 1099-MISC, 1099-K, 1099-SA, Form 3921, Forms 6251, 8889, 8960 and 8995, Form 1098, Schedule A, Schedule 8812, the EIC and Form 2441 only, and the filer should review them before signing.
+1099-B, 1099-DA, 1099-MISC, 1099-K, 1099-SA, Form 3921, Forms 1098-T and 1098-E, Forms 6251, 8863, 8889, 8960 and 8995, Form 1098, Schedule A, Schedule 8812, the EIC and Form 2441 only, and the filer should review them before signing.

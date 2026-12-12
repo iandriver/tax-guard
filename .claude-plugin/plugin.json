@@ -1,6 +1,6 @@
 {
   "name": "tax-guard",
-  "version": "0.18.0",
+  "version": "0.19.0",
   "description": "Checked federal tax rules for W-2, 1099, deductions and more (tax years 2025 and 2026). Every number comes from a rules engine whose rules quote pinned IRS documents, so an assistant can't make the arithmetic up. Not tax advice; the filer reviews and signs.",
   "author": {
     "name": "iandriver"

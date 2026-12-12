@@ -76,7 +76,6 @@ const FILER_ANSWERS = {
   hasOtherIncomeOrAdjustments: ['/writableHasOtherIncomeOrAdjustments', bool],
   deferralsOverLimitAreCatchUp: ['/writableDeferralsOverLimitAreCatchUp', bool],
   iraBasisOrConversion: ['/writableIraBasisOrConversion', bool],
-  modifiedAgi: ['/modifiedAgi', money],
   ssLivedApartAllYear: ['/writableSsLivedApartAllYear', bool],
   ssWorksheetExceptions: ['/writableSsWorksheetExceptions', bool],
   ssLumpSumForEarlierYear: ['/writableSsLumpSumForEarlierYear', bool],
@@ -109,7 +108,11 @@ const FILER_ANSWERS = {
   qbiHasCarryforward: ['/writableQbiHasCarryforward', bool],
   qbiLossCarryforward: ['/writableQbiLossCarryforward', money],
   qbiReitLossCarryforward: ['/writableQbiReitLossCarryforward', money],
+  // layer 14: net investment income tax (Form 8960) and AMT (Form 6251)
+  niitOtherItems: ['/writableNiitOtherItems', bool],
+  amtOtherItems: ['/writableAmtOtherItems', bool],
 }
+export const NIIT_AMT_ANSWERS = ['niitOtherItems', 'amtOtherItems']
 export const QBI_ANSWERS = ['qbiOtherSources', 'qbiHasCarryforward', 'qbiLossCarryforward', 'qbiReitLossCarryforward']
 export const FAMILY_ANSWERS = ['otherIncomeIncludesEarnedIncome', 'owesScheduleTwoPartOne', 'hasOtherNonrefundableCredits', 'ctcFilerSsn', 'eicFilerConditions',
   'eicQualifyingChildOfAnother', 'eicChildlessAgeHome', 'publicBenefitEligible', 'careProviderQualifies', 'spouseStudentOrDisabled', 'priorYearCareExpenses',
@@ -257,6 +260,12 @@ const HSA_FIELDS = { ...Object.fromEntries(HSA_BOOLS.map(k => [k, [`writable${ca
 export const HSA_FIELD_NAMES = Object.keys(HSA_FIELDS)
 export const HSA_QUESTIONS = ['isSpouse', 'monthsSelfOnly', 'monthsFamily', 'eligibleOnDecember1', 'familyOnDecember1', 'useLastMonthRule', 'age55OrOlder', 'spouseHasSeparateHsa',
   'employerTimingIssue', 'excessWithdrawn', 'testingPeriodFailure', 'qualifiedMedicalExpenses', 'exceptedAmount']
+// Layer 14: incentive stock option exercises (Form 3921), one item per exercise
+const shareCount = v => { const n = Number(v); if (!Number.isInteger(n) || n <= 0) throw new Error('iso shares must be a whole number of shares (Form 3921 box 5)'); return { $type: W('Int'), item: n } }
+const ISO_FIELDS = { shares: ['shares', shareCount], exercisePrice: ['writableExercisePrice', money], fmvAtExercise: ['writableFmvAtExercise', money],
+  soldSameYear: ['writableSoldSameYear', bool], vestedAtExercise: ['writableVestedAtExercise', bool] }
+export const ISO_FIELD_NAMES = Object.keys(ISO_FIELDS)
+export const ISO_QUESTIONS = ['soldSameYear', 'vestedAtExercise']
 const F8606_FIELDS = { nondeductibleContributions: 'Line1', priorBasis: 'Line2', contributionsMadeNextYear: 'Line4', yearEndValue: 'Line6' }
 export const F8606_FIELD_NAMES = Object.keys(F8606_FIELDS)
 export const MORTGAGE_BOXES = ['1', '2', '4', '5', '6']
@@ -450,6 +459,8 @@ export function toFactGraphJson(input) {
     if (r.account === undefined) facts[`${base}/archerOrMa`] = bool(false)
   })
   const hsaIds = items('hsa', '/hsas', HSA_FIELDS)
+  const isoIds = items('iso', '/isoExercises', ISO_FIELDS)
+  ;(input.iso || []).forEach((r, i) => { for (const k of ['shares', 'exercisePrice', 'fmvAtExercise']) if (r[k] === undefined || r[k] === null || r[k] === '') throw new Error(`iso[${i}] needs ${k} (Form 3921 boxes 5, 3 and 4)`) })
   for (const [who, nums] of Object.entries(input.form8606 || {})) {
     const W8606 = { you: 'You', spouse: 'Spouse' }[who]
     if (!W8606) throw new Error(`form8606 has a person this graph does not know: ${who}. Known: you, spouse`)
@@ -491,7 +502,7 @@ export function toFactGraphJson(input) {
     if (born && born[1] !== String(YEAR - 64)) throw new Error(`answers.${k} is the wrong year's age question: for ${YEAR} use ${k.replace(born[1], YEAR - 64)} (born before January 2, ${YEAR - 64})`)
     const [p, f] = FILER_ANSWERS[k]; facts[p] = f(v)
   }
-  return { facts, intIds, divIds, saleIds, w2Ids, rIds, ssIds, vlIds, necIds, bizIds, depIds, miscIds, kIds, saIds, hsaIds }
+  return { facts, intIds, divIds, saleIds, w2Ids, rIds, ssIds, vlIds, necIds, bizIds, depIds, miscIds, kIds, saIds, hsaIds, isoIds }
 }
 
 function value(graph, p) {
@@ -565,7 +576,23 @@ const OUTPUT_LINES_ALL = [
   ['/scheduleBAbpAdjustment', 'Schedule B ABP Adjustment (subtract)'],
   ['/scheduleBPartIIIRequired', 'Schedule B Part III (foreign accounts) must be answered'],
   ['/schedule3Line1', 'Schedule 3 line 1, foreign tax credit without Form 1116'],
+  ['/form8960Line8', 'Form 8960 line 8, total investment income (interest, dividends, capital gain or loss)'],
+  ['/form8960Line12', 'Form 8960 line 12, net investment income'],
+  ['/form8960Line15', 'Form 8960 line 15, modified AGI over the threshold'],
+  ['/form8960Line17', 'Form 8960 line 17, net investment income tax (3.8% of the smaller of line 12 or 15)'],
+  ['/schedule2Line6', 'Schedule 2 line 6, net investment income tax (Form 8960 line 17)'],
+  ['/form6251Line1a', 'Form 6251 line 1a, Form 1040 line 14 less the senior deduction'],
+  ['/form6251Line2a', 'Form 6251 line 2a, taxes (Schedule A line 7) or the standard deduction'],
   ['/form6251Line2g', 'Form 6251 line 2g, private activity bond interest'],
+  ['/form6251Line2i', 'Form 6251 line 2i, incentive stock options exercised and kept'],
+  ['/form6251Line4', 'Form 6251 line 4, alternative minimum taxable income'],
+  ['/form6251Line5', 'Form 6251 line 5, exemption'],
+  ['/form6251Line6', 'Form 6251 line 6'],
+  ['/form6251Line7', 'Form 6251 line 7 (26%/28%, or Part III line 40)'],
+  ['/form6251Line9', 'Form 6251 line 9, tentative minimum tax'],
+  ['/form6251Line10', 'Form 6251 line 10, regular tax less the foreign tax credit'],
+  ['/form6251Line11', 'Form 6251 line 11, alternative minimum tax'],
+  ['/schedule2Line2', 'Schedule 2 line 2, alternative minimum tax (Form 6251 line 11)'],
   ['/form8995QualifiedReitDividends', '1099-DIV box 5 section 199A dividends (before the 45-day test)'],
   ['/form8995Line2', 'Form 8995 line 2, total qualified business income or (loss)'],
   ['/form8995Line6', 'Form 8995 line 6, qualified REIT dividends'],
@@ -576,7 +603,7 @@ const OUTPUT_LINES_ALL = [
   ['/form8995Line18', 'Form 8995 line 18, QBI loss carryforward'],
   ['/form8995Line19', 'Form 8995 line 19, REIT/PTP loss carryforward'],
   ['/form1040Line16', 'Form 1040 line 16, tax'],
-  ['/form1040Line17', 'Form 1040 line 17, Schedule 2 line 3 (0 unless you owe AMT or premium tax credit repayment; asked when credits apply)'],
+  ['/form1040Line17', 'Form 1040 line 17, Schedule 2 line 3 (alternative minimum tax, figured here; 0 with a flag when taxable income was typed)'],
   ['/form1040Line18', 'Form 1040 line 18, lines 16 and 17'],
   ['/schedule8812Line14', 'Schedule 8812 line 14, child tax credit and credit for other dependents'],
   ['/form1040Line19', 'Form 1040 line 19, child tax credit and credit for other dependents'],
@@ -617,7 +644,7 @@ const SCHED_D_LINES = [
   ...['1a', '1b', '2', '3'].map(l => [l, 'dEgh']), ['4', null], ['6', null], ['7', null],
   ...['8a', '8b', '9', '10'].map(l => [l, 'dEgh']), ['11', null], ['13', null], ['14', null], ['15', null], ['16', null], ['21', null],
 ]
-const FLAGS_ALL = [['/flagsTipsOverWageBase', 'A W-2 with tips has box 5 over $176,100: box 7 may understate tips; your Forms 4070 total may be more accurate (w2s[].qualifiedTips)'], ['/flagsMortgageInsuranceNotDeductible', 'A 1098 shows mortgage insurance premiums (box 5): not deductible for 2025, so they were left out'], ['/flagsMortgageInterestRefund', 'Form 1098 box 4 refund: may be income on Schedule 1 line 8z'], ['/flagsForm8283', 'Noncash charitable gifts over $500: attach Form 8283'], ['/flagsCheckAmt', 'Check Form 6251 (alternative minimum tax)'], ['/flagsCheckNiit', 'Check Form 8960 (net investment income tax)'], ['/flagsQbiTyped', 'The QBI deduction (line 13b) was typed, not figured: Form 8995-A or K-1 amounts'], ['/flagsQbiCarryforward', 'Form 8995 loss carryforward: keep it for next year'],
+const FLAGS_ALL = [['/flagsTipsOverWageBase', 'A W-2 with tips has box 5 over $176,100: box 7 may understate tips; your Forms 4070 total may be more accurate (w2s[].qualifiedTips)'], ['/flagsMortgageInsuranceNotDeductible', 'A 1098 shows mortgage insurance premiums (box 5): not deductible for 2025, so they were left out'], ['/flagsMortgageInterestRefund', 'Form 1098 box 4 refund: may be income on Schedule 1 line 8z'], ['/flagsForm8283', 'Noncash charitable gifts over $500: attach Form 8283'], ['/flagsCheckAmt', 'AMT not figured because taxable income was typed: check Form 6251 (private activity bond interest or ISOs)'], ['/flagsAmtCreditLater', 'AMT from ISO exercises: keep Form 6251 and each AMT basis; a Form 8801 credit can come back in later years'], ['/flagsAmtCreditFromEarlierYears', 'ISO holder: a Form 8801 credit from AMT paid in an earlier year is not figured here'], ['/flagsAmtConsiderItemizing', 'You owe AMT with the standard deduction: itemizing can lower the total'], ['/flagsNiitStateTaxNotAllocated', 'Form 8960 line 9b is 0: allocating state and local income tax to investment income can lower the NIIT'], ['/flagsQbiTyped', 'The QBI deduction (line 13b) was typed, not figured: Form 8995-A or K-1 amounts'], ['/flagsQbiCarryforward', 'Form 8995 loss carryforward: keep it for next year'],
   ['/flagsAgiTyped', 'AGI was typed because of other income: only the parts from these forms were checked'],
   ['/flagsGamblingLossesLostToStandardDeduction', 'Gambling losses only count if you itemize: with the standard deduction, all of the gambling winnings are taxed'],
   ['/flagsSection1256Disclosure', 'Form 6781 amounts entered: if these are prediction-market contracts, section 1256 treatment is not settled; consider disclosing on Form 8275'],
@@ -650,7 +677,7 @@ const STOPS = Object.keys(FACT_META).filter(p => p.startsWith('/stops') && p !==
 
 /** Evaluate. Returns lines, worksheet, open questions, stops and flags, each with citations. */
 export function evaluate(input) {
-  const { facts, intIds, divIds, saleIds, w2Ids, rIds, ssIds, vlIds, necIds, bizIds, depIds, miscIds, kIds, saIds, hsaIds } = toFactGraphJson(input)
+  const { facts, intIds, divIds, saleIds, w2Ids, rIds, ssIds, vlIds, necIds, bizIds, depIds, miscIds, kIds, saIds, hsaIds, isoIds } = toFactGraphJson(input)
   const graph = fg.GraphFactory.fromJSON(dictionary, JSON.stringify(facts))
   const lines = OUTPUT_LINES.map(([p, label]) => {
     const v = value(graph, p)
@@ -666,6 +693,7 @@ export function evaluate(input) {
   // Open questions: a judgment fact is open when its "asked" fact is incomplete.
   const ask = (where, key, factPath, writablePath) => {
     if (value(graph, factPath) !== null) return null
+    if (factPath !== writablePath && FACT_META[writablePath.replace(/#[0-9a-f-]{36}/, '*')] && value(graph, writablePath) !== null) return null   // already answered
     const m = FACT_META[writablePath.replace(/#[0-9a-f-]{36}/, '*')]
     if (!m) return null   // not a question in this year's graph
     return { where, answerKey: Y25 ? key.replace(/^prior2025/, 'priorYear').replace(/^form1040Line13b$/, 'qbiDeduction').replace(/BornBefore1962$/, 'BornBefore1961') : key, question: m.description, rules: m.rules }
@@ -717,8 +745,9 @@ export function evaluate(input) {
     }),
     ...FAMILY_ANSWERS.filter(k => FACT_META[`/${k}`]).map(k => ask('answers', k, `/${k}`, FILER_ANSWERS[k][0])),
     ...QBI_ANSWERS.map(k => ask('answers', k, `/${k}`, FILER_ANSWERS[k][0])),
+    ...NIIT_AMT_ANSWERS.map(k => ask('answers', k, `/${k}`, FILER_ANSWERS[k][0])),
     ...[['misc', '/form1099Miscs', miscIds, ['isSpouse', 'box3Business', 'box3PrizeOrAward']], ['k1099', '/form1099Ks', kIds, ['isSpouse', 'allBusiness', 'gainSalesEntered']],
-        ['sa1099', '/form1099Sas', saIds, ['isSpouse']], ['hsa', '/hsas', hsaIds, HSA_QUESTIONS]].flatMap(([key, root, ids, ks]) =>
+        ['sa1099', '/form1099Sas', saIds, ['isSpouse']], ['hsa', '/hsas', hsaIds, HSA_QUESTIONS], ['iso', '/isoExercises', isoIds, ISO_QUESTIONS]].flatMap(([key, root, ids, ks]) =>
       ids.flatMap((id, i) => ks.map(k => ask(`${key}[${i}]`, k, `${root}/#${id}/${k}`, `${root}/#${id}/writable${cap(k)}`)))),
     value(graph, '/filingStatus') === null ? { where: 'filingStatus', answerKey: 'filingStatus', question: 'Filing status (single, mfj, mfs, hoh, qss)', rules: [] } : null,
   ].filter(Boolean)
@@ -801,6 +830,15 @@ export function evaluate(input) {
         'line14a', 'line14b', 'line14c', 'qualifiedMedicalExpenses:line15', 'line16', 'line17a', 'line17b'].map(x => { const [f, l] = x.includes(':') ? x.split(':') : [x, x]; return [l, value(graph, `/hsas/#${id}/${f}`)] })),
       excessContribution: value(graph, `/hsas/#${id}/excess`) })) : undefined,
     form8995: value(graph, '/form8995Needed') ? form8995Out(graph, bizIds, input) : undefined,
+    form8960: value(graph, '/form8960Needed') ? Object.fromEntries(['1', '2', '5a', '5d', '8', '9b', '11', '12', '13', '14', '15', '16', '17'].map(l => [l, value(graph, `/form8960Line${l}`)])) : undefined,
+    form6251: value(graph, '/form6251Figured') && (value(graph, '/form6251Line6') > 0 || isoIds.length || value(graph, '/form6251Line2g') > 0) ? {
+      needed: value(graph, '/form6251Needed'), partIII: value(graph, '/form6251PartIIIApplies'),
+      lines: Object.fromEntries(['1a', '1b', '2a', '2g', '2i', '4', '5', '6', '7', '8', '9', '10', '11'].map(l => [l, value(graph, `/form6251Line${l}`)])),
+      partIIILines: value(graph, '/form6251PartIIIApplies') && value(graph, '/form6251Line6') > 0
+        ? Object.fromEntries(['12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31', '32', '33', '34', '38', '39', '40'].map(l => [l, value(graph, `/form6251Line${l}`)])) : undefined,
+      iso: isoIds.length ? isoIds.map((id, i) => ({ iso: i, spread: value(graph, `/isoExercises/#${id}/bargainElement`), line2i: value(graph, `/isoExercises/#${id}/line2iAmount`),
+        amtBasis: value(graph, `/isoExercises/#${id}/amtBasis`), note: 'AMT basis = price paid + the line 2i amount. Keep it with Form 3921: it sets the AMT gain when you sell.' })) : undefined,
+    } : undefined,
     form1099K: kIds.length ? kIds.map((id, i) => ({ k1099: i, box1a: value(graph, `/form1099Ks/#${id}/box1a`), business: value(graph, `/form1099Ks/#${id}/businessAmount`),
       schedule1Entry: value(graph, `/form1099Ks/#${id}/schedule1Entry`), personalGain: value(graph, `/form1099Ks/#${id}/personalGainPart`) })) : undefined,
     family: depIds.length || value(graph, '/form1040Line27a') > 0 || value(graph, '/form2441Line12') > 0 ? {

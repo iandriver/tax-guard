@@ -96,7 +96,7 @@ disagree for that reason alone. Amending (Form 1040-X) is the filer's decision.
    `questions` is empty.
 5. Report:
    - each line with its value and one-line reason with the quoted source;
-   - any `flags` (AMT, net investment income tax, Form 8995) as "check this";
+   - any `flags` (AMT credit, NIIT line 9b, Form 8995) as "check this";
    - any `stops`, as in rule 3;
    - lines that are still `null`, as unknown.
 6. Line 15 (taxable income) and line 16 (tax) are figured once AGI and the
@@ -358,6 +358,27 @@ QBI deduction (Form 8995):
 - Above the threshold, or with K-1, PTP or cooperative amounts, the deduction
   needs Form 8995-A: the tools ask for it typed and say so. Don't figure it yourself.
 
+Net investment income tax and AMT (Forms 8960 and 6251):
+
+- The tools figure both. NIIT is 3.8% of the smaller of investment income or
+  modified AGI over $200,000 ($250,000 joint, $125,000 separate). Wages, retirement
+  payouts, Social Security and Schedule C profit are not investment income. A
+  capital loss counts (line 5a can be negative).
+- Above the threshold the tool asks about rentals, K-1s, passive businesses and
+  the like (`niitOtherItems`); yes stops. Line 9b is 0: allocating state tax to
+  investment income can only lower the NIIT, and a flag says so.
+- For incentive stock options, enter each Form 3921 in `iso` (boxes 3, 4, 5) and
+  ask whether the shares were sold the same year and whether they were vested at
+  exercise. Shares kept past year end add box 5 x (box 4 - box 3) to AMT income.
+- The AMT adds back the standard deduction (or Schedule A taxes) and, in 2026, the
+  senior deduction. Qualified dividends and long-term gains keep their 0/15/20%
+  rates (Part III). 2026 phases the exemption out at 50% from $500,000 ($1,000,000
+  joint); 2025 at 25% from $626,350 ($1,252,700 joint).
+- `amtOtherItems` asks about everything else (selling ISO shares from an earlier
+  year, NOLs, depreciation, a taxable state refund...); yes stops. AMT from ISOs
+  can come back later as a Form 8801 credit: tell the filer to keep Form 6251 and
+  the AMT basis the tool reports for each exercise.
+
 Interest and dividends:
 
 - Box 1b (qualified dividends) is part of box 1a, not extra income.
@@ -379,4 +400,4 @@ Interest and dividends:
 
 End any answer that includes return numbers with one line: these numbers come
 from a rules engine checked against 2026 and 2025 IRS documents for W-2, 1099-R, SSA-1099, RRB-1099, Schedule 1-A, 1099-INT, 1099-DIV,
-1099-B, 1099-DA, 1099-MISC, 1099-K, 1099-SA, Forms 8889 and 8995, Form 1098, Schedule A, Schedule 8812, the EIC and Form 2441 only, and the filer should review them before signing.
+1099-B, 1099-DA, 1099-MISC, 1099-K, 1099-SA, Form 3921, Forms 6251, 8889, 8960 and 8995, Form 1098, Schedule A, Schedule 8812, the EIC and Form 2441 only, and the filer should review them before signing.

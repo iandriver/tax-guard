@@ -27,6 +27,8 @@ Federal returns for tax years 2025 and 2026:
 - W-2s and 1099-INT, -DIV, -B, -DA, -R, -NEC, -MISC, -K and -SA; SSA-1099 and RRB-1099
 - Schedules B, C, D, SE, A and 1-A, and Forms 8949, 8606, 8889 (HSAs), 8959, 6781 and 8995
   (the QBI deduction, when taxable income is under the Form 8995 threshold)
+- Net investment income tax (Form 8960) and alternative minimum tax (Form 6251), including
+  incentive stock options from Form 3921
 - Dependents and family credits: child tax credit and credit for other dependents
   (Schedule 8812), earned income credit, and the child and dependent care credit
   (Form 2441)
@@ -36,7 +38,7 @@ Federal returns for tax years 2025 and 2026:
 - Reading last year's fillable 2025 PDFs, and filling the 2025 forms as drafts
 
 When a case falls outside this list, the tools stop and say so rather than guess.
-State returns, other credits (education, energy, saver's), AMT and Form 8960 are not covered.
+State returns, other credits (education, energy, saver's), rentals and K-1s are not covered.
 
 Some 2026 rules come from IRS draft forms, which can still change. Treat 2026 results
 as provisional until the final forms come out in January 2027.

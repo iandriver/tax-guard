@@ -29364,7 +29364,7 @@ function trace(input, sources = []) {
 var TOOL, KEY, SESSION, canonical, sha256, mac, GROUPS, at, changedAfterImport;
 var init_provenance = __esm({
   "mcp/provenance.mjs"() {
-    TOOL = { name: "tax-guard", version: "0.17.0" };
+    TOOL = { name: "tax-guard", version: "0.18.0" };
     KEY = crypto.randomBytes(32);
     SESSION = crypto.createHash("sha256").update(KEY).digest("hex").slice(0, 12);
     canonical = (v) => Array.isArray(v) ? `[${v.map(canonical).join(",")}]` : v && typeof v === "object" ? `{${Object.keys(v).sort().filter((k) => v[k] !== void 0).map((k) => `${JSON.stringify(k)}:${canonical(v[k])}`).join(",")}}` : JSON.stringify(v);
@@ -29428,8 +29428,8 @@ function f1040(F, input) {
       ["21", fact("/form1040Line21")],
       ["22", fact("/form1040Line22")]
     ] : [
-      ["17", blank("Schedule 2 line 3 (alternative minimum tax, excess premium tax credit) is not figured: see Form 6251")],
-      ["18", blank("Needs line 17")],
+      ["17", fact("/form1040Line17", "Schedule 2 line 3: the alternative minimum tax (Form 6251 line 11)")],
+      ["18", fact("/form1040Line18")],
       ["19", blank(CREDITS)],
       ["20", blank(CREDITS)],
       ["21", blank(CREDITS)],
@@ -29488,7 +29488,7 @@ async function fillForms(input, { taxYear: taxYear2 = 2025 } = {}) {
   if (["3", "8b", "8f", "8i", "8z", "13", "15", "18", "Form1099KEntry"].map((l) => F("/schedule1" + (l.startsWith("F") ? "" : "Line") + l)).some(nz2) || F("/hasOtherIncomeOrAdjustments"))
     plan.push({ doc: "f1040s1-2025", name: "Schedule 1", lines: sch1(F), extra: sch1Entry });
   if (nz2(F("/form1040Line13a"))) plan.push({ doc: "f1040s1a-2025", name: "Schedule 1-A", lines: sch1a() });
-  if ([F("/schedule2Line4"), F("/schedule2Line5"), F("/schedule2Line11"), F("/schedule2Line13c")].some(nz2)) plan.push({ doc: "f1040s2-2025", name: "Schedule 2", lines: sch2() });
+  if ([F("/schedule2Line2"), F("/schedule2Line4"), F("/schedule2Line5"), F("/schedule2Line6"), F("/schedule2Line11"), F("/schedule2Line13c")].some(nz2)) plan.push({ doc: "f1040s2-2025", name: "Schedule 2", lines: sch2() });
   if ([F("/schedule3Line1"), F("/schedule3Line2"), F("/schedule3Line11")].some(nz2)) plan.push({ doc: "f1040s3-2025", name: "Schedule 3", lines: sch3(F) });
   if ([F("/schedule8812Line8"), F("/schedule8812Line27")].some(nz2)) plan.push({ doc: "f1040s8812-2025", name: "Schedule 8812", lines: s8812(F) });
   if (F("/careAny") || nz2(F("/form2441Line12")) || nz2(F("/form2441Line11"))) plan.push({ doc: "f2441-2025", name: "Form 2441", lines: f2441(F), extra: f2441Line8 });
@@ -29509,6 +29509,8 @@ async function fillForms(input, { taxYear: taxYear2 = 2025 } = {}) {
     const who = h.whose === "spouse" ? "spouse" : "you";
     plan.push({ doc: "f8889-2025", name: `Form 8889 (${who})`, lines: f8889(h), suffix: who + (out.form8889.filter((x) => x.whose === h.whose).length > 1 ? h.hsa : ""), extra: f8889Boxes(h) });
   }
+  if (F("/form8960Needed")) plan.push({ doc: "f8960-2025", name: "Form 8960", lines: f8960() });
+  if (F("/form6251Needed")) plan.push({ doc: "f6251-2025", name: "Form 6251", lines: f6251(F) });
   if (F("/form8995Needed")) plan.push({ doc: "f8995-2025", name: "Form 8995", lines: f8995(), extra: f8995Rows });
   if ([F("/form8959Line7"), F("/form8959Line18"), F("/form8959Line24")].some(nz2)) plan.push({ doc: "f8959-2025", name: "Form 8959", lines: f8959(F) });
   const forms = [];
@@ -29723,7 +29725,7 @@ async function verifyFilled(dir) {
     limits: "A match means nothing changed since filling. It does not mean the inputs were true: someone could have typed wrong numbers before filling, or rewritten the receipt. Different engine versions can also differ."
   };
 }
-var import_pdf_lib3, ROOT, MAP2, PRIOR, MANIFEST, E, dollars, fmt, fact, calc, blank, sum, OTHER_SCH1, OTHER_WH, CREDITS, hasCredits, sch1, f8889, f8889Boxes, S1A_INTERNAL, sch1a, sch2, sch3, s8812, f2441, schA, schSE, f8606, f8959, SD_ROWS, schD, f8995, nz2, RECEIPT, EXPLAIN;
+var import_pdf_lib3, ROOT, MAP2, PRIOR, MANIFEST, E, dollars, fmt, fact, calc, blank, sum, OTHER_SCH1, OTHER_WH, CREDITS, hasCredits, sch1, f8889, f8889Boxes, S1A_INTERNAL, sch1a, sch2, sch3, s8812, f2441, schA, schSE, f8606, f8959, SD_ROWS, schD, f8995, f8960, f6251, nz2, RECEIPT, EXPLAIN;
 var init_fill_forms = __esm({
   async "mcp/fill_forms.mjs"() {
     import_pdf_lib3 = __toESM(require_cjs(), 1);
@@ -29787,8 +29789,10 @@ var init_fill_forms = __esm({
       ["17c", fact("/schedule2Line13c")],
       ["8", fact("/schedule2Line5")],
       ["11", fact("/schedule2Line11")],
-      ["12", blank("Net investment income tax (Form 8960) is not figured")],
-      ["21", blank("Not every other tax is figured (Form 8960 and others): add the lines yourself")]
+      ["2", fact("/schedule2Line2", "Form 6251 line 11")],
+      ["3", calc((F) => F("/schedule2Line2"), "line 2 (line 1z premium tax credit repayment and others are not figured: they stop the checker)")],
+      ["12", fact("/schedule2Line6", "Form 8960 line 17")],
+      ["21", blank("Not every other tax is figured: add the lines yourself")]
     ];
     sch3 = (F) => [
       ["1", fact("/schedule3Line1")],
@@ -29904,6 +29908,41 @@ var init_fill_forms = __esm({
       ["7", calc((F) => F("/form8995Line7") === null ? null : -F("/form8995Line7"), "last year's REIT/PTP loss carryforward (you answered qbiReitLossCarryforward)")],
       ["16", calc((F) => F("/form8995Line18") === null ? null : -F("/form8995Line18"), "lines 2 + 3 if negative: carry to 2026 line 3")],
       ["17", calc((F) => F("/form8995Line19") === null ? null : -F("/form8995Line19"), "lines 6 + 7 if negative: carry to 2026 line 7")]
+    ];
+    f8960 = () => [
+      ...["1", "2", "5a", "5d", "8", "11", "12", "13", "14", "15", "16", "17"].map((l) => [l, fact(`/form8960Line${l}`)]),
+      ["9b", blank("State and local income tax allocable to investment income: 0 here. You may allocate part of it (for example by line 8 / AGI); it can only lower the tax")]
+    ];
+    f6251 = (F) => [
+      ...["1a", "1b", "2a", "2g", "2i", "4", "5", "6", "7", "8", "9", "10", "11"].map((l) => [l, fact(`/form6251Line${l}`)]),
+      ...F("/form6251PartIIIApplies") && nz2(F("/form6251Line6")) ? [
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "38",
+        "39",
+        "40"
+      ].map((l) => [l, fact(`/form6251Line${l}`)]) : []
     ];
     nz2 = (v) => v !== null && v !== void 0 && v !== 0 && v !== false;
     RECEIPT = "filing_receipt.json";
@@ -45082,6 +45121,13 @@ var Input = {
     qualifiedMedicalExpenses: money3.optional().describe("Line 15: HSA payouts used for unreimbursed qualified medical expenses. These can't also go on Schedule A."),
     exceptedAmount: money3.optional().describe("Part of the taxable payouts made after age 65, disability or death (no 20% tax)")
   })).default([]).describe("One entry per person with an HSA (Form 8889), combining all of that person's HSAs. Needed when there are contributions, W-2 code W, or a 1099-SA."),
+  iso: external_exports.array(external_exports.object({
+    shares: external_exports.number().int().positive().describe("Form 3921 box 5: shares transferred"),
+    exercisePrice: money3.describe("Form 3921 box 3: exercise price per share"),
+    fmvAtExercise: money3.describe("Form 3921 box 4: fair market value per share on the exercise date"),
+    soldSameYear: external_exports.boolean().optional().describe("All of these shares were sold in the same calendar year as the exercise (no AMT adjustment). Ask."),
+    vestedAtExercise: external_exports.boolean().optional().describe("The shares were vested and transferable at exercise (false = early exercise of unvested shares: stops). Ask.")
+  })).default([]).describe("Layer 14: one entry per incentive stock option exercise (Form 3921) this year. Feeds Form 6251 line 2i; the AMT is figured from it."),
   businesses: external_exports.array(external_exports.object({
     name: external_exports.string().optional(),
     isSpouse: external_exports.boolean().optional().describe("Joint return: true if it is the spouse's business (Schedule SE is per person)"),
@@ -45234,9 +45280,8 @@ var Input = {
     tipsQualify: external_exports.boolean().optional().describe("All W-2 box 12 TP tips were earned in an IRS-listed tipped occupation and paid voluntarily (not service charges)"),
     schedule1AOtherItems: external_exports.boolean().optional().describe("With other income: tips or overtime on 1099-NEC/MISC/K or Form 4137, or excluded Puerto Rico income, Form 2555 or 4563"),
     taxableIncome: money3.optional().describe("Form 1040 line 15. Optional: the tool figures it; a typed value that disagrees is flagged."),
-    modifiedAgi: money3.optional().describe("Needed only for the net investment income tax check."),
     otherIncomeIncludesEarnedIncome: external_exports.boolean().optional().describe("With other income: does it include earned income (tips not on a W-2, household wages without a W-2, Medicaid waiver payments, disability pension before minimum retirement age)? true stops the family credits."),
-    owesScheduleTwoPartOne: external_exports.boolean().optional().describe("Owes AMT (Form 6251) or must repay excess advance premium tax credit (Form 8962). Asked when credits apply; true stops."),
+    owesScheduleTwoPartOne: external_exports.boolean().optional().describe("Must repay excess advance premium tax credit (Form 8962) or owes another Schedule 2 line 1 amount. AMT is figured, not asked. Asked when credits apply; true stops."),
     hasOtherNonrefundableCredits: external_exports.boolean().optional().describe("Claims another nonrefundable credit (education, saver's, energy, adoption, mortgage interest certificate, elderly or disabled). true stops."),
     ctcFilerSsn: external_exports.boolean().optional().describe("The filer (or one spouse on a joint return) has an SSN valid for work issued by the due date; the other has an SSN or ITIN"),
     eicFilerConditions: external_exports.boolean().optional().describe("EIC: filer (and spouse) have SSNs valid for work, were U.S. citizens or resident aliens all year, and are not filing Form 2555"),
@@ -45250,7 +45295,9 @@ var Input = {
     qbiOtherSources: external_exports.boolean().optional().describe("QBI: any K-1 (partnership, S corp, estate, trust), PTP income, rental or farm run as a business, 1099-PATR cooperative payments, aggregated businesses, or a released prior-year business loss? true means line 13b is typed (Form 8995-A)."),
     qbiHasCarryforward: external_exports.boolean().optional().describe("QBI: did last year's Form 8995 show a loss carryforward (line 16 or 17; Form 8995-A lines 39-40)?"),
     qbiLossCarryforward: money3.optional().describe("Last year's Form 8995 line 16 (or 8995-A line 39) as a positive number"),
-    qbiReitLossCarryforward: money3.optional().describe("Last year's Form 8995 line 17 (or 8995-A line 40) as a positive number")
+    qbiReitLossCarryforward: money3.optional().describe("Last year's Form 8995 line 17 (or 8995-A line 40) as a positive number"),
+    niitOtherItems: external_exports.boolean().optional().describe("Asked when AGI is over the NIIT threshold: rental/royalty/K-1 income, a trading or passive business, sale of business property or a partnership interest, NUA, business interest, ESOP or Alaska PFD dividends, CFC/PFIC, nonresident spouse. true stops."),
+    amtOtherItems: external_exports.boolean().optional().describe("Asked when Form 6251 line 6 is over zero and the filer has other income, sales, a business, itemized deductions or ISOs: any Form 6251 item beyond taxes, the standard deduction, private activity bond interest and ISO exercises (for example selling ISO shares exercised in an earlier year). true stops.")
   }).default({}).describe("The filer's own answers. Only pass what the filer actually told you; leave the rest out and the tool will ask."),
   sources: external_exports.array(external_exports.object({ where: external_exports.string(), how: external_exports.string(), file: external_exports.string().optional(), session: external_exports.string().optional(), seal: external_exports.string().optional() })).optional().describe("Pass back exactly the `sources` list tax_import_forms returned (renumber `where` only if you reorder items). It records which items came from an issuer's file and lets the filler detect numbers changed after import. Leave out for typed-in items; never invent entries."),
   confirmedUnusual: external_exports.array(external_exports.string()).optional().describe("Ids from input_checks.unusual that the FILER confirmed against their paper form. Never confirm on their behalf.")
@@ -45284,7 +45331,7 @@ var Y2025_TESTS = [
 var server = new McpServer({ name: "tax-1099-fact-graph", version: TOOL.version }, { instructions: `NOT TAX ADVICE. These tools check arithmetic and cite IRS sources; they do not replace a tax professional, and the IRS does not endorse them. The filer is responsible for the return they sign. Tell the filer this once, near the start, along with the fact that the numbers they share go into this chat. Tax year 2026 rules (and the same rules for 2025: pass taxYear: 2025) for Form W-2 (wages, excess social security, Additional Medicare Tax, AGI), Schedule 1-A (tips, overtime, new-car loan interest, the senior deduction), Form 1099-R (IRAs, pensions, rollovers, QCDs, early-payout tax), Form 8606 (IRA basis, the pro-rata rule, Roth conversions and backdoor Roths), Form 1099-NEC with Schedule C, Schedule SE and Form 8959 Part IV (self-employment income and tax), Forms SSA-1099 and RRB-1099 (taxable Social Security benefits), Forms 1099-INT, 1099-DIV, 1099-B and 1099-DA (with Form 8949 and Schedule D), Form 1098, the standard vs. itemized deduction (Schedule A), Form 1099-MISC, Form 1099-K (split into business, personal and mistaken amounts), HSAs (Form 8889 and Form 1099-SA), dependents and the family credits (Schedule 8812 child tax credit, credit for other dependents and additional child tax credit; the earned income credit from the EIC Table; Form 2441 child and dependent care credit and W-2 box 10 benefits), gambling winnings and losses, Form 6781 section 1256 contracts, and prediction-market event contracts (tax_prediction_markets: the IRS hasn't decided, so it shows three readings and never picks), computed with the IRS's open-source Fact Graph engine (public domain; the IRS does not maintain or endorse this use). It can also start from a filed 2025 return (tax_import_prior_return). ${HOW_TO_USE}` });
 server.tool(
   "tax1099_prepare",
-  'Turn Forms 1099-INT, 1099-DIV, 1099-B and 1099-DA into Form 1040 lines (2a, 2b, 3a, 3b, 7a/7b, 16, 25b, digital asset question), Form 8949 rows, Schedule D, Schedule A and Form 1040 lines 12e/12f (standard or itemized), Schedule B, Schedule 1 line 18, Schedule 3 line 1 and Form 6251 line 2g for tax year 2026. Returns open questions for the filer, situations outside scope ("stops"), flags (AMT, NIIT, QBI), and the IRS passage behind each line. Call this instead of computing anything yourself.',
+  'Turn Forms 1099-INT, 1099-DIV, 1099-B and 1099-DA into Form 1040 lines (2a, 2b, 3a, 3b, 7a/7b, 16, 25b, digital asset question), Form 8949 rows, Schedule D, Schedule A and Form 1040 lines 12e/12f (standard or itemized), Schedule B, Schedule 1 line 18, Schedule 3 line 1, Form 8960 (net investment income tax) and Form 6251 (AMT, including ISO exercises from Form 3921) for tax year 2026. Returns open questions for the filer, situations outside scope ("stops"), flags (AMT credit, NIIT, QBI), and the IRS passage behind each line. Call this instead of computing anything yourself.',
   Input,
   guard(async ({ taxYear: taxYear2, ...args }) => text({ how_to_use: HOW_TO_USE, input_checks: { ...checkInputs(args, taxYear2 ?? 2026), how_to_use: INPUT_CHECKS_HOW_TO_USE }, where_numbers_came_from: trace(args, args.sources), ...eng2(taxYear2).evaluate(args) }))
 );
@@ -45434,7 +45481,7 @@ server.tool(
       covers: ["Gambling winnings (Schedule 1 line 8b, in full) and losses (Schedule A: only when itemizing; from 2026 the lesser of 90% of losses or winnings), Form 6781 section 1256 net gain split 40/60 onto Schedule D lines 4 and 11, and prediction-market event contracts figured three ways side by side (tax_prediction_markets; the IRS has not decided which applies), with a CSV statement reader (tax_import_pm_statement)", "Start from the 2025 return: fillable 2025 Form 1040, Schedules 1, 2, B, C, D, SE and Form 8606 PDFs give the capital loss carryover, IRA basis, a 2026 forms checklist and a 2025 baseline (tax_import_prior_return)", "Form W-2: line 1a (box 1), line 25a, excess social security credit per person (Schedule 3 line 11), Additional Medicare Tax and its withholding (Form 8959 Parts I and V, Schedule 2 line 17b, line 25c), state tax withheld into Schedule A line 5a, the $24,500 deferral limit check, box 12 codes routed to stops or flags", "Self-employment: Form 1099-NEC (box 1a, backup withholding), Schedule C per business (lines 1-31, standard mileage at 72.5/76 cents, 50% meals, simplified home office), Schedule SE per person (92.35%, $184,500 wage base less W-2 boxes 3 and 7, 12.4% and 2.9%), Schedule 2 lines 4 and 11 (Form 8959 Part IV), Schedule 1 lines 3 and 15, QBI and estimated-tax flags", "Form 8606 Parts I and II per person: nondeductible contributions and basis, the pro-rata share across all traditional, SEP and SIMPLE IRAs (line 10), taxable conversions (line 18), taxable payouts (line 15c), basis carried to 2027 (line 14), contribution over $8,600 flagged", "Form 1099-R: IRA vs. pension lines 4a/4b and 5a/5b, traditional IRA taxable from box 1, 60-day rollovers, direct rollovers (G, H), qualified charitable distributions up to $111,000, qualified Roth payouts (Q, T), the 10% additional tax on code 1 payouts (Schedule 2 line 5), withholding", "Forms SSA-1099 and RRB-1099: line 6a (box 5 total, negative forms offsetting), line 6b by the Social Security Benefits Worksheet with the $25,000/$32,000/$0 base amounts and the 85% ceiling, line 6d, withholding (SSA box 6, RRB box 10)", "Schedule 1-A (line 13a): W-2 code TP tips up to $25,000 and code TT overtime up to $12,500/$25,000 with the $100-per-$1,000 phase-down, new U.S.-assembled vehicle loan interest up to $10,000 with the $200-per-$1,000 phase-down, the $6,000 senior deduction per person with the 6% phase-down; joint filing and SSN rules", "AGI (lines 1z, 9, 10, 11a) when the filer has no other income; taxable income (line 15)", "Form 1099-INT boxes " + INT_BOXES.join(", "), "Form 1099-DIV boxes " + DIV_BOXES.join(", "), "Form 1099-B and 1099-DA sales: Form 8949 boxes A-L, Schedule D lines 1a-21, wash sales reported by the broker, employer stock (RSU/ESPP/option) basis correction, missing basis, 2025 capital loss carryover, $3,000/$1,500 loss limit", "Standard deduction (including age 65/blind) and Schedule A: medical over 7.5% of AGI, state and local taxes with the 2026 $40,400 cap and phase-down, Form 1098 mortgage interest and points, mortgage insurance premiums with the AGI phase-out, charity above the 0.5% floor, the 5.4% top-bracket trim, and line 12f for non-itemizers", "Schedule B", "Schedule 1 line 18", "Schedule 3 line 1 (no-Form-1116 case)", "Qualified Dividends and Capital Gain Tax Worksheet", "2026 Tax Table and rate schedules"],
       stops: RULES.filter((r) => r.kind === "stop").map((r) => ({ rule: r.id, statement: r.statement })),
       judgment_questions: RULES.filter((r) => r.kind === "judgment").map((r) => ({ rule: r.id, statement: r.statement })),
-      not_covered: ["Form 8606 Part III (Roth IRA payouts), recharacterizations, returned contributions, a 2026 contribution together with an unconverted payout (Pub. 590-B worksheet), early payouts with basis, Form 5329 exceptions, the Simplified Method for annuities, plan loans and other special 1099-R codes", "Pub. 590-A and Pub. 915 worksheets (IRA contribution with a workplace plan, foreign or savings-bond exclusions), the lump-sum election (line 6c), repayments over $3,000 (section 1341), Schedule F farms, partnerships and K-1s, Form 8829 home office, Form 4562 depreciation (typed only), hobby income, Schedule SE optional methods and church income, SE health insurance and SEP/solo 401(k) deductions (asked per business for QBI only), 1040-ES estimated payments, 1099-G, other Schedule 1 income and adjustments (AGI is typed and labeled unchecked then)", "Lines 1b-1h (allocated or unreported tips, dependent care, adoption benefits, excess deferrals), railroad (RRTA) pay, statutory employees", "Credits other than the foreign tax credit, child, dependent, earned income and child care credits; Form 8995-A (QBI above the threshold or with K-1s: typed as line 13b); Schedule 1-A tips or overtime reported on 1099s or Form 4137", "Form 6251 AMT, Form 8960 NIIT (flagged only)", "State returns"],
+      not_covered: ["Form 8606 Part III (Roth IRA payouts), recharacterizations, returned contributions, a 2026 contribution together with an unconverted payout (Pub. 590-B worksheet), early payouts with basis, Form 5329 exceptions, the Simplified Method for annuities, plan loans and other special 1099-R codes", "Pub. 590-A and Pub. 915 worksheets (IRA contribution with a workplace plan, foreign or savings-bond exclusions), the lump-sum election (line 6c), repayments over $3,000 (section 1341), Schedule F farms, partnerships and K-1s, Form 8829 home office, Form 4562 depreciation (typed only), hobby income, Schedule SE optional methods and church income, SE health insurance and SEP/solo 401(k) deductions (asked per business for QBI only), 1040-ES estimated payments, 1099-G, other Schedule 1 income and adjustments (AGI is typed and labeled unchecked then)", "Lines 1b-1h (allocated or unreported tips, dependent care, adoption benefits, excess deferrals), railroad (RRTA) pay, statutory employees", "Credits other than the foreign tax credit, child, dependent, earned income and child care credits; Form 8995-A (QBI above the threshold or with K-1s: typed as line 13b); Schedule 1-A tips or overtime reported on 1099s or Form 4137", "Form 6251 lines 2b-2f, 2h, 2j-3 (asked as one question; yes stops), Form 8801 minimum tax credit, Form 8960 lines 3-7, 9a and 10 (rentals, K-1s, passive income: one question; yes stops)", "State returns"],
       caution: y === 2025 ? "Pinned to the final 2025 forms and instructions." : "Sources include IRS DRAFT 2026 instructions; drafts can change before final release. Re-run fetch_irs_sources.py and the checks before filing season.",
       tests: y === 2025 ? Y2025_TESTS : ["315 of 315 quotes verified verbatim", "Prediction markets: every tax in the three-way comparison worked by hand (tests/prediction_markets.test.mjs)", "283 two-source amount checks", "16,496 of 16,496 Tax Table lookups", "Random households vs. independent references: 3,000 (tax), 1,691 (sales and Schedule D), 2,000 (deductions), 2,000 (W-2s through tax), 2,000 (1099-R), 2,000 (Social Security, against Pub. 915 Worksheet 1), 2,000 (Schedule 1-A), 2,000 (Form 8606 Roth conversions and basis), 2,000 (self-employment: Schedule C, Schedule SE, Form 8959 Part IV)", "180 worked scenarios (mistakes an assistant is likely to make, plus IRS ATS scenario 3 Schedule D inputs)", "53 of 53 planted mistakes caught", "FDX importer: 56 of 56 published sample forms accounted for; embedded PDF data matches JSON", "Prior-year importer: filled 2025 IRS forms read back line by line; carryovers feed the 2026 engine; names and SSNs never echoed; flattened, wrong-year and broken PDFs refused"],
       engine: { name: "IRS Fact Graph (github.com/IRS-Public/fact-graph)", commit: DICTIONARY_INFO.engineCommit, facts: DICTIONARY_INFO.facts },

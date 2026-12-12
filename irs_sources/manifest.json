@@ -1612,7 +1612,7 @@
         "bytes": 111659,
         "file": "f5329-2025__2ad77023ae.pdf",
         "first_seen": "2026-12-10T18:22:42+00:00",
-        "last_checked": "2026-12-12T03:15:16+00:00",
+        "last_checked": "2026-12-12T17:02:45+00:00",
         "server_last_modified": "Mon, 01 Dec 2025 19:10:08 GMT",
         "server_etag": null
       }
@@ -2426,6 +2426,524 @@
         "first_seen": "2026-12-12T03:09:16+00:00",
         "last_checked": "2026-12-12T03:13:17+00:00",
         "server_last_modified": "Fri, 21 Mar 2025 02:10:44 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "f5329-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/f5329--2026.pdf",
+    "versions": [
+      {
+        "sha256": "ebc438f7a940285815d43980a59c6cd5fed3ac76c4aab0e85ce0895df53fca2e",
+        "bytes": 113310,
+        "file": "f5329-2026__ebc438f7a9.pdf",
+        "first_seen": "2026-12-12T17:02:42+00:00",
+        "last_checked": "2026-12-12T17:02:42+00:00",
+        "server_last_modified": "Tue, 17 Nov 2026 18:11:19 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "i5329-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/i5329--2026.pdf",
+    "versions": [
+      {
+        "sha256": "09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9",
+        "bytes": 257181,
+        "file": "i5329-2026__09905a3e22.pdf",
+        "first_seen": "2026-12-12T17:02:43+00:00",
+        "last_checked": "2026-12-12T17:02:43+00:00",
+        "server_last_modified": "Tue, 08 Dec 2026 21:11:59 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "f2210-draft": {
+    "url": "https://www.irs.gov/pub/irs-dft/f2210--dft.pdf",
+    "versions": [
+      {
+        "sha256": "d195d1eb96f53224cf37cd19c542d85365cf9d76be9e6479b404cbb66445aad2",
+        "bytes": 260669,
+        "file": "f2210-draft__d195d1eb96.pdf",
+        "first_seen": "2026-12-12T17:02:46+00:00",
+        "last_checked": "2026-12-12T17:02:46+00:00",
+        "server_last_modified": "Thu, 04 Jun 2026 19:10:47 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "f2210-2025": {
+    "url": "https://www.irs.gov/pub/irs-prior/f2210--2025.pdf",
+    "versions": [
+      {
+        "sha256": "6899ce672648b280bf00ab47200f1b0fbf40368cfbf137df507b945b8577159a",
+        "bytes": 163566,
+        "file": "f2210-2025__6899ce6726.pdf",
+        "first_seen": "2026-12-12T17:02:48+00:00",
+        "last_checked": "2026-12-12T17:02:48+00:00",
+        "server_last_modified": "Wed, 14 Jan 2026 15:10:41 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "i2210-2025": {
+    "url": "https://www.irs.gov/pub/irs-prior/i2210--2025.pdf",
+    "versions": [
+      {
+        "sha256": "7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d",
+        "bytes": 270086,
+        "file": "i2210-2025__7bd6a47494.pdf",
+        "first_seen": "2026-12-12T17:02:49+00:00",
+        "last_checked": "2026-12-12T17:02:49+00:00",
+        "server_last_modified": "Thu, 26 Feb 2026 21:10:47 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "f1040es-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/f1040es--2026.pdf",
+    "versions": [
+      {
+        "sha256": "396ffad25baa737b33a67d27624f7444be3ac4e7245d287aebe5f89864f90b54",
+        "bytes": 331490,
+        "file": "f1040es-2026__396ffad25b.pdf",
+        "first_seen": "2026-12-12T17:02:51+00:00",
+        "last_checked": "2026-12-12T17:02:51+00:00",
+        "server_last_modified": "Fri, 13 Feb 2026 15:10:54 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "p505-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/p505--2026.pdf",
+    "versions": [
+      {
+        "sha256": "c69e87caa93cdefa4493f0ec1d8478b1ff9ec1329ee18c7b9d442f2dcb79c621",
+        "bytes": 1776844,
+        "file": "p505-2026__c69e87caa9.pdf",
+        "first_seen": "2026-12-12T17:02:52+00:00",
+        "last_checked": "2026-12-12T17:02:52+00:00",
+        "server_last_modified": "Fri, 03 Apr 2026 19:11:02 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "irb26-08": {
+    "url": "https://www.irs.gov/pub/irs-irbs/irb26-08.pdf",
+    "versions": [
+      {
+        "sha256": "ac3604bf1e9fdc5714a6201e6afa287a5b83b7b0553902033f7a163d73cfc0bc",
+        "bytes": 1030289,
+        "file": "irb26-08__ac3604bf1e.pdf",
+        "first_seen": "2026-12-12T17:02:54+00:00",
+        "last_checked": "2026-12-12T17:02:54+00:00",
+        "server_last_modified": "Fri, 13 Feb 2026 17:10:35 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "irb26-22": {
+    "url": "https://www.irs.gov/pub/irs-irbs/irb26-22.pdf",
+    "versions": [
+      {
+        "sha256": "ee364d94f3b589274e36cdc7ce6bd9cb3c7a6c3d13599ccce297e2aef62c55ae",
+        "bytes": 1799441,
+        "file": "irb26-22__ee364d94f3.pdf",
+        "first_seen": "2026-12-12T17:02:56+00:00",
+        "last_checked": "2026-12-12T17:02:56+00:00",
+        "server_last_modified": "Fri, 29 May 2026 15:10:49 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "irb26-36": {
+    "url": "https://www.irs.gov/pub/irs-irbs/irb26-36.pdf",
+    "versions": [
+      {
+        "sha256": "cf281b729b65f45607f06d89a3056e21187193f82879c9e0fc3143c401a502e3",
+        "bytes": 1173327,
+        "file": "irb26-36__cf281b729b.pdf",
+        "first_seen": "2026-12-12T17:02:57+00:00",
+        "last_checked": "2026-12-12T17:02:57+00:00",
+        "server_last_modified": "Fri, 28 Aug 2026 12:11:05 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "rr-26-25": {
+    "url": "https://www.irs.gov/pub/irs-drop/rr-26-25.pdf",
+    "versions": [
+      {
+        "sha256": "6047c4d17424532cf32ac6c731d77f7e1815923df2da2145d201e20f74a17329",
+        "bytes": 419277,
+        "file": "rr-26-25__6047c4d174.pdf",
+        "first_seen": "2026-12-12T17:02:59+00:00",
+        "last_checked": "2026-12-12T17:02:59+00:00",
+        "server_last_modified": "Tue, 24 Nov 2026 17:51:01 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "f1040-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/f1040--2026.pdf",
+    "versions": [
+      {
+        "sha256": "b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef",
+        "bytes": 279773,
+        "file": "f1040-2026__b9c7d6f602.pdf",
+        "first_seen": "2026-12-12T19:56:00+00:00",
+        "last_checked": "2026-12-12T19:56:00+00:00",
+        "server_last_modified": "Tue, 01 Dec 2026 21:11:25 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "f1040s1-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/f1040s1--2026.pdf",
+    "versions": [
+      {
+        "sha256": "975a0829bf951d2fd8e9120a7e24b795eed4d7651b0fd5969cca2c7188cb62c7",
+        "bytes": 98682,
+        "file": "f1040s1-2026__975a0829bf.pdf",
+        "first_seen": "2026-12-12T19:56:01+00:00",
+        "last_checked": "2026-12-12T19:56:01+00:00",
+        "server_last_modified": "Tue, 01 Dec 2026 21:11:17 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "f1040s1a-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/f1040s1a--2026.pdf",
+    "versions": [
+      {
+        "sha256": "d9fa8bcd087b92d10cad7be644b7369e18ecd719d9524f5b0849d2a9a2840b54",
+        "bytes": 133777,
+        "file": "f1040s1a-2026__d9fa8bcd08.pdf",
+        "first_seen": "2026-12-12T19:56:02+00:00",
+        "last_checked": "2026-12-12T19:56:02+00:00",
+        "server_last_modified": "Tue, 01 Dec 2026 21:11:23 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "f1040s2-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/f1040s2--2026.pdf",
+    "versions": [
+      {
+        "sha256": "f77ecdf5d4cd5096e544e4f93c3263bbb0bd444f4dc20b08c627b6d01190ae88",
+        "bytes": 102770,
+        "file": "f1040s2-2026__f77ecdf5d4.pdf",
+        "first_seen": "2026-12-12T19:56:04+00:00",
+        "last_checked": "2026-12-12T19:56:04+00:00",
+        "server_last_modified": "Tue, 01 Dec 2026 21:11:18 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "f1040s3-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/f1040s3--2026.pdf",
+    "versions": [
+      {
+        "sha256": "86c6d0c15c80a287c61cbc01fa9c15690aaa4bec6f4d5a918eef2c3b1703f92c",
+        "bytes": 68311,
+        "file": "f1040s3-2026__86c6d0c15c.pdf",
+        "first_seen": "2026-12-12T19:56:05+00:00",
+        "last_checked": "2026-12-12T19:56:05+00:00",
+        "server_last_modified": "Tue, 01 Dec 2026 21:11:24 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "f1040sb-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/f1040sb--2026.pdf",
+    "versions": [
+      {
+        "sha256": "f4b1827b12113dcdc2b5e14181b3c658fa5553a277dea02e5106000b592815af",
+        "bytes": 72863,
+        "file": "f1040sb-2026__f4b1827b12.pdf",
+        "first_seen": "2026-12-12T19:56:06+00:00",
+        "last_checked": "2026-12-12T19:56:06+00:00",
+        "server_last_modified": "Tue, 24 Nov 2026 20:14:01 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "f1040sc-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/f1040sc--2026.pdf",
+    "versions": [
+      {
+        "sha256": "cc44e7d1150e54d991835814c1191f60a32617730ca9e50e6f532b51293a86b4",
+        "bytes": 119172,
+        "file": "f1040sc-2026__cc44e7d115.pdf",
+        "first_seen": "2026-12-12T19:56:08+00:00",
+        "last_checked": "2026-12-12T19:56:08+00:00",
+        "server_last_modified": "Thu, 29 Oct 2026 18:13:13 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "f1040sei-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/f1040sei--2026.pdf",
+    "versions": [
+      {
+        "sha256": "c46a19f4dc50bfaa6d676579a529602653a4035dabdfeb6112a2a32ce4de631c",
+        "bytes": 107429,
+        "file": "f1040sei-2026__c46a19f4dc.pdf",
+        "first_seen": "2026-12-12T19:56:09+00:00",
+        "last_checked": "2026-12-12T19:56:09+00:00",
+        "server_last_modified": "Fri, 20 Nov 2026 02:13:58 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "f1040sse-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/f1040sse--2026.pdf",
+    "versions": [
+      {
+        "sha256": "a42f5a19c0e84a966a49b5f4ca021d3f49c4fda2e087da0b00bf2003525f8655",
+        "bytes": 77739,
+        "file": "f1040sse-2026__a42f5a19c0.pdf",
+        "first_seen": "2026-12-12T19:56:10+00:00",
+        "last_checked": "2026-12-12T19:56:10+00:00",
+        "server_last_modified": "Tue, 03 Nov 2026 21:13:17 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "f6781-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/f6781--2026.pdf",
+    "versions": [
+      {
+        "sha256": "40cf032ef46535e8695ffe22d6c76e0524f5be0eb9bc97ddd5a72207010c73c4",
+        "bytes": 121700,
+        "file": "f6781-2026__40cf032ef4.pdf",
+        "first_seen": "2026-12-12T19:56:12+00:00",
+        "last_checked": "2026-12-12T19:56:12+00:00",
+        "server_last_modified": "Tue, 24 Nov 2026 16:12:30 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "f8606-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/f8606--2026.pdf",
+    "versions": [
+      {
+        "sha256": "eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56",
+        "bytes": 92889,
+        "file": "f8606-2026__eeb2c5a11d.pdf",
+        "first_seen": "2026-12-12T19:56:13+00:00",
+        "last_checked": "2026-12-12T19:56:13+00:00",
+        "server_last_modified": "Tue, 10 Nov 2026 18:12:13 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "f8889-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/f8889--2026.pdf",
+    "versions": [
+      {
+        "sha256": "e206d84f0ce3b2a4add7a97e5de8f873b11bd0a16e34e7cd98f9c4dcc87a178d",
+        "bytes": 70785,
+        "file": "f8889-2026__e206d84f0c.pdf",
+        "first_seen": "2026-12-12T19:56:14+00:00",
+        "last_checked": "2026-12-12T19:56:14+00:00",
+        "server_last_modified": "Thu, 19 Nov 2026 02:10:54 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "f8960-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/f8960--2026.pdf",
+    "versions": [
+      {
+        "sha256": "1f830ecfc27b7500bb3057fd9a8836f521f27532d9d5d2e3a0360cc801b2c42b",
+        "bytes": 197426,
+        "file": "f8960-2026__1f830ecfc2.pdf",
+        "first_seen": "2026-12-12T19:56:16+00:00",
+        "last_checked": "2026-12-12T19:56:16+00:00",
+        "server_last_modified": "Tue, 08 Dec 2026 23:12:01 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "i1040sb-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/i1040sb--2026.pdf",
+    "versions": [
+      {
+        "sha256": "cb1efb3dd0da7c6ec7eaab7a8f59730c323a692ff96dba679fe94515facc73c0",
+        "bytes": 149145,
+        "file": "i1040sb-2026__cb1efb3dd0.pdf",
+        "first_seen": "2026-12-12T19:56:17+00:00",
+        "last_checked": "2026-12-12T19:56:17+00:00",
+        "server_last_modified": "Fri, 20 Nov 2026 22:11:06 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "i1040sc-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/i1040sc--2026.pdf",
+    "versions": [
+      {
+        "sha256": "e466cc94c38ba20edb570fefa9b30c1b4a8faadd3c5fb98d8f6f45183ff11327",
+        "bytes": 433725,
+        "file": "i1040sc-2026__e466cc94c3.pdf",
+        "first_seen": "2026-12-12T19:56:18+00:00",
+        "last_checked": "2026-12-12T19:56:18+00:00",
+        "server_last_modified": "Thu, 03 Dec 2026 02:11:13 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "i1040sse-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/i1040sse--2026.pdf",
+    "versions": [
+      {
+        "sha256": "7054fa6c86d893018f69d15f461430a58a1ee3759e817de660ef6cdfe84dc2c0",
+        "bytes": 202900,
+        "file": "i1040sse-2026__7054fa6c86.pdf",
+        "first_seen": "2026-12-12T19:56:20+00:00",
+        "last_checked": "2026-12-12T19:56:20+00:00",
+        "server_last_modified": "Tue, 03 Nov 2026 20:11:20 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "i1099k-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/i1099k--2026.pdf",
+    "versions": [
+      {
+        "sha256": "d7f48a804e26d83b5419aa51bb76fee7b129a388960c01d82e83e255337ea699",
+        "bytes": 177311,
+        "file": "i1099k-2026__d7f48a804e.pdf",
+        "first_seen": "2026-12-12T19:56:21+00:00",
+        "last_checked": "2026-12-12T19:56:21+00:00",
+        "server_last_modified": "Thu, 28 May 2026 15:10:40 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "i1099mec-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/i1099mec--2026.pdf",
+    "versions": [
+      {
+        "sha256": "883fb800e5100ff74a37fb0427d0c16c14031a2421a058254f71c66f8c03087e",
+        "bytes": 312867,
+        "file": "i1099mec-2026__883fb800e5.pdf",
+        "first_seen": "2026-12-12T19:56:22+00:00",
+        "last_checked": "2026-12-12T19:56:22+00:00",
+        "server_last_modified": "Wed, 01 Jul 2026 17:10:51 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "i1099r-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/i1099r--2026.pdf",
+    "versions": [
+      {
+        "sha256": "0bb009120b7793c15445c0e4be2cd525bc37b19c215f2478b6df627dcf23db14",
+        "bytes": 696395,
+        "file": "i1099r-2026__0bb009120b.pdf",
+        "first_seen": "2026-12-12T19:56:24+00:00",
+        "last_checked": "2026-12-12T19:56:24+00:00",
+        "server_last_modified": "Wed, 24 Jun 2026 00:11:30 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "i1099sa-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/i1099sa--2026.pdf",
+    "versions": [
+      {
+        "sha256": "68cca68a937532ba900c4f1d091ed9ebd56317923b3b9620a04cf5287b56e215",
+        "bytes": 157004,
+        "file": "i1099sa-2026__68cca68a93.pdf",
+        "first_seen": "2026-12-12T19:56:25+00:00",
+        "last_checked": "2026-12-12T19:56:25+00:00",
+        "server_last_modified": "Tue, 23 Dec 2025 16:10:44 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "i8606-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/i8606--2026.pdf",
+    "versions": [
+      {
+        "sha256": "05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483",
+        "bytes": 382251,
+        "file": "i8606-2026__05859147fb.pdf",
+        "first_seen": "2026-12-12T19:56:26+00:00",
+        "last_checked": "2026-12-12T19:56:26+00:00",
+        "server_last_modified": "Fri, 11 Dec 2026 18:11:38 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "i8959-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/i8959--2026.pdf",
+    "versions": [
+      {
+        "sha256": "552f796206d50dde3b974753a9ed53c010c211b1a705f38005371eeaac4f301c",
+        "bytes": 151698,
+        "file": "i8959-2026__552f796206.pdf",
+        "first_seen": "2026-12-12T19:56:28+00:00",
+        "last_checked": "2026-12-12T19:56:28+00:00",
+        "server_last_modified": "Fri, 11 Dec 2026 19:12:52 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "iw2w3-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/iw2w3--2026.pdf",
+    "versions": [
+      {
+        "sha256": "d16b9f506f039f5af24f01fad699b0b60d392ac7920fcff528c7d97740c792b6",
+        "bytes": 527838,
+        "file": "iw2w3-2026__d16b9f506f.pdf",
+        "first_seen": "2026-12-12T19:56:29+00:00",
+        "last_checked": "2026-12-12T19:56:29+00:00",
+        "server_last_modified": "Fri, 30 Jan 2026 21:10:41 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "p596-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/p596--2026.pdf",
+    "versions": [
+      {
+        "sha256": "e3834ba44254b49098e7d42a21b4df464aa4091e077274e0c03b35bff1cdb262",
+        "bytes": 2627222,
+        "file": "p596-2026__e3834ba442.pdf",
+        "first_seen": "2026-12-12T19:56:30+00:00",
+        "last_checked": "2026-12-12T19:56:30+00:00",
+        "server_last_modified": "Thu, 03 Dec 2026 18:12:07 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "p915-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/p915--2026.pdf",
+    "versions": [
+      {
+        "sha256": "96379c9698f185cced2107ce22bb7ed27da5a974e3ef7bca5df2d75e62f6d65a",
+        "bytes": 1740107,
+        "file": "p915-2026__96379c9698.pdf",
+        "first_seen": "2026-12-12T19:56:32+00:00",
+        "last_checked": "2026-12-12T19:56:32+00:00",
+        "server_last_modified": "Thu, 19 Nov 2026 13:11:10 GMT",
+        "server_etag": null
+      }
+    ]
+  },
+  "f8959-2026": {
+    "url": "https://www.irs.gov/pub/irs-prior/f8959--2026.pdf",
+    "versions": [
+      {
+        "sha256": "ee48624dcd7a58e11f907e6c9ff832df605a536d6f286724683467f9bc6717fe",
+        "bytes": 69095,
+        "file": "f8959-2026__ee48624dcd.pdf",
+        "first_seen": "2026-12-12T19:58:59+00:00",
+        "last_checked": "2026-12-12T19:58:59+00:00",
+        "server_last_modified": "Fri, 11 Dec 2026 19:12:52 GMT",
         "server_etag": null
       }
     ]

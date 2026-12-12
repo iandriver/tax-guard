@@ -1,0 +1,99 @@
+{
+ "taxYear": 2025,
+ "min_owed": {
+  "value": 1000,
+  "sources": [
+   "f2210-2025",
+   "i2210-2025"
+  ]
+ },
+ "current_year_rate": {
+  "rate": 0.9,
+  "sources": [
+   "f2210-2025",
+   "i2210-2025"
+  ]
+ },
+ "high_income_agi": {
+  "other": 150000,
+  "mfs": 75000,
+  "sources": [
+   "i2210-2025",
+   "p505-2026"
+  ]
+ },
+ "high_income_rate": {
+  "rate": 1.1,
+  "sources": [
+   "i2210-2025",
+   "p505-2026"
+  ]
+ },
+ "installment_share": {
+  "rate": 0.25,
+  "sources": [
+   "f2210-2025",
+   "i2210-2025"
+  ]
+ },
+ "due_dates": {
+  "dates": [
+   "2025-04-15",
+   "2025-06-15",
+   "2025-09-15",
+   "2026-01-15"
+  ],
+  "sources": [
+   "f2210-2025",
+   "i2210-2025"
+  ]
+ },
+ "return_due": {
+  "date": "2026-04-15"
+ },
+ "january_rule_date": {
+  "date": "2026-01-31"
+ },
+ "rate_periods": [
+  {
+   "start": "2025-04-16",
+   "end": "2025-06-30",
+   "rate": 0.07,
+   "source": "i2210-2025",
+   "quarter": "April 16, 2025-June 30, 2025"
+  },
+  {
+   "start": "2025-07-01",
+   "end": "2025-09-30",
+   "rate": 0.07,
+   "source": "i2210-2025",
+   "quarter": "July 1, 2025-September 30, 2025"
+  },
+  {
+   "start": "2025-10-01",
+   "end": "2025-12-31",
+   "rate": 0.07,
+   "source": "i2210-2025",
+   "quarter": "October 1, 2025-December 31, 2025"
+  },
+  {
+   "start": "2026-01-01",
+   "end": "2026-04-15",
+   "rate": 0.07,
+   "source": "i2210-2025",
+   "quarter": "January 1, 2026-April 15, 2026"
+  }
+ ],
+ "next_year_due_dates": {
+  "dates": [
+   "2026-04-15",
+   "2026-06-15",
+   "2026-09-15",
+   "2027-01-15"
+  ],
+  "sources": [
+   "f1040es-2026",
+   "p505-2026"
+  ]
+ }
+}

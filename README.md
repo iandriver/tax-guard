@@ -24,31 +24,31 @@ It does not work in claude.ai web or mobile chat, because the engine runs on you
 
 Federal returns for tax years 2025 and 2026:
 
-- W-2s and 1099-INT, -DIV, -B, -DA, -R, -NEC, -MISC, -K and -SA; SSA-1099 and RRB-1099
-- Schedules B, C, D, SE, A and 1-A, and Forms 8949, 8606, 8889 (HSAs), 8959, 6781 and 8995
-  (the QBI deduction, when taxable income is under the Form 8995 threshold)
-- Net investment income tax (Form 8960) and alternative minimum tax (Form 6251), including
-  incentive stock options from Form 3921
-- Dependents and family credits: child tax credit and credit for other dependents
-  (Schedule 8812), earned income credit, and the child and dependent care credit
-  (Form 2441)
-- Education credits (Form 8863: American opportunity and lifetime learning credits) from
-  Forms 1098-T, and the student loan interest deduction from Form 1098-E
+- W-2s and 1099-INT, -DIV, -B, -DA, -R, -NEC, -MISC and -K; SSA-1099 and RRB-1099; HSAs
+- Schedules B, C, D, SE, A and 1-A, and Forms 8949, 8606, 8959, 6781, 8889, 8995 (QBI),
+  8960 (net investment income tax), 6251 (AMT, including incentive stock options) and 8863
+  (education credits), plus the student loan interest deduction
+- Dependents and the child tax, earned income and child care credits
+- Roth IRA payouts, and a year-to-year record of IRA basis and Roth conversions
+- The underpayment penalty (Form 2210) and next year's quarterly estimated payments
 - Gambling winnings and losses, plus prediction-market contracts. The IRS hasn't
   said how to treat these contracts, so the plugin shows all three possible
   treatments next to each other.
 - Reading last year's fillable 2025 PDFs, and filling the 2025 forms as drafts
 
 When a case falls outside this list, the tools stop and say so rather than guess.
-State returns, other credits (education, energy, saver's), rentals and K-1s are not covered.
+State returns are not covered.
 
 Some 2026 rules come from IRS draft forms, which can still change. Treat 2026 results
 as provisional until the final forms come out in January 2027.
 
 ## Your data
 
+Read [PRIVACY.md](PRIVACY.md) before you start. It lists the training and retention settings to check in Claude and
+ChatGPT, and it explains why a work account puts your taxes under your employer's rules.
+
 - **The engine runs on your computer.** The server opens no network connections and
-  saves nothing between calls. Everything stays in memory except filled forms, which
+  saves nothing between calls. A test runs every tool with the network blocked. Everything stays in memory except filled forms, which
   it writes only to a folder you name, along with a receipt. Files with the same
   names in that folder get overwritten.
 - **Your chat is not local.** Any number you type, and anything the assistant reads
@@ -57,8 +57,12 @@ as provisional until the final forms come out in January 2027.
   the tools never need them.
 - **Imports keep only dollar amounts.** They skip recipient names, SSNs and addresses.
   Issuer names are kept because Schedule B needs them, and issuer tax IDs are masked.
-- **Filled forms carry no identity details.** Name, SSN, address, bank and
-  signature fields are always left blank for you to complete.
+- **Draft forms carry no identity details.** To add names, SSNs, address and
+  refund bank numbers, `tax_add_identity` opens a one-time page on your own
+  computer (127.0.0.1). You type them there; they go straight into finished
+  copies of the forms in a separate private folder, and Claude is told only which
+  boxes were filled. Signatures are always yours. PRIVACY.md shows how to block
+  Claude Code from that folder.
 
 ## What it won't do
 

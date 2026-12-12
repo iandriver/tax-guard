@@ -1,6 +1,6 @@
 ---
 name: tax-1099-guard
-description: Use when someone asks for help with Form W-2 wages, AGI, Form 1099-R (IRA, 401(k), pension payouts, rollovers, QCDs), Roth conversions and backdoor Roths (Form 8606, IRA basis, pro-rata rule), self-employment and gig income (1099-NEC, Schedule C, Schedule SE, self-employment tax, mileage, home office), Social Security or railroad benefits (SSA-1099, RRB-1099, how much is taxable), the 2026 deductions for tips, overtime, new-car loan interest and seniors (Schedule 1-A), Forms 1099-INT, 1099-DIV, 1099-B or 1099-DA, stock or crypto sales, Form 8949, Schedule D, RSU/ESPP sales, wash sales, capital loss carryovers, Schedule B, Form 1098 mortgage interest, the standard deduction or itemized deductions (Schedule A, SALT, charity, medical) on a 2026 or 2025 federal return, starting 2026 from last year's (2025) return, or checking a filed 2025 return for mistakes worth amending, filling the 2025 IRS PDF forms as drafts to review and sign, gambling winnings and losses, futures (Form 6781), prediction-market contracts (Kalshi, Polymarket, Robinhood event contracts, sports betting on exchanges), or dependents and family credits (who counts as a dependent, child tax credit and credit for other dependents on Schedule 8812, additional child tax credit, earned income credit, child and dependent care credit on Form 2441, W-2 box 10 dependent care benefits). Routes every number through the tax-1099-fact-graph MCP tools.
+description: Use when someone asks for help with Form W-2 wages, AGI, Form 1099-R (IRA, 401(k), pension payouts, rollovers, QCDs), Roth conversions and backdoor Roths (Form 8606, IRA basis, pro-rata rule, Roth payouts and the five-year recapture, keeping the IRA basis record year to year), the underpayment penalty and next year's quarterly estimated payments (Forms 2210 and 1040-ES), self-employment and gig income (1099-NEC, Schedule C, Schedule SE, self-employment tax, mileage, home office), Social Security or railroad benefits (SSA-1099, RRB-1099, how much is taxable), the 2026 deductions for tips, overtime, new-car loan interest and seniors (Schedule 1-A), Forms 1099-INT, 1099-DIV, 1099-B or 1099-DA, stock or crypto sales, Form 8949, Schedule D, RSU/ESPP sales, wash sales, capital loss carryovers, Schedule B, Form 1098 mortgage interest, the standard deduction or itemized deductions (Schedule A, SALT, charity, medical) on a 2026 or 2025 federal return, starting 2026 from last year's (2025) return, or checking a filed 2025 return for mistakes worth amending, filling the 2025 IRS PDF forms as drafts to review and sign, gambling winnings and losses, futures (Form 6781), prediction-market contracts (Kalshi, Polymarket, Robinhood event contracts, sports betting on exchanges), or dependents and family credits (who counts as a dependent, child tax credit and credit for other dependents on Schedule 8812, additional child tax credit, earned income credit, child and dependent care credit on Form 2441, W-2 box 10 dependent care benefits). Routes every number through the tax-1099-fact-graph MCP tools.
 ---
 
 # Guarded help with W-2 and 1099 income and deductions (tax years 2026 and 2025)
@@ -17,9 +17,27 @@ If those tools are not available, say so and do not compute the lines yourself.
 
 0. **Say once, near the start, that this is not tax advice.** The tools check
    arithmetic and cite IRS sources; they are not a tax professional and the IRS
-   does not endorse them. The filer is responsible for what they sign. Also say
-   that the numbers they share go into this chat, and suggest leaving out names,
-   SSNs and account numbers, which the tools never need.
+   does not endorse them. The filer is responsible for what they sign.
+0a. **Privacy before any numbers.** Your first tool result carries
+   `privacy_notice`. Tell the filer, in plain words: the engine runs on their
+   computer, but whatever they type or let you read goes to the AI company and
+   is kept under their account's settings. Name the setting for the app they
+   are using (for example, Claude: Settings > Privacy, "Help improve Claude";
+   ChatGPT: Settings > Data Controls; a work account puts their taxes under
+   their employer's retention rules). Never say the chat is private.
+   - Never ask for, repeat or write down SSNs, names, addresses, bank or
+     account numbers, IRS PINs or passwords. If the filer pastes one, don't
+     repeat it, and tell them they can delete that message. For the forms,
+     use `tax_add_identity` (step 7): the filer types them on a local page.
+   - Don't open tax PDFs or spreadsheets yourself. Use the import tools: they
+     read files locally and return amounts only.
+   - Filled forms go to a folder that isn't synced to the cloud. The filler
+     refuses iCloud, Desktop and Documents on a Mac, Dropbox, OneDrive and
+     Google Drive. Set `allowSyncedFolder` only if the filer, told why, says to.
+0b. **Out-of-date rules.** If a result carries `rules_out_of_date`, tell the
+   filer its warning in plain words before any numbers: the rules were checked
+   on that date, the IRS has likely published newer documents, and they should
+   look for an updated version of this tool.
 1. **Never do the tax arithmetic yourself.** Not line totals, not the tax, not
    "roughly". Every number you state comes from `tax1099_prepare` or
    `tax1099_check_answer`.
@@ -118,6 +136,15 @@ disagree for that reason alone. Amending (Form 1040-X) is the filer's decision.
    `filing_receipt.json` (inputs, where each came from, a fingerprint of each
    file). Before the filer signs, or when someone asks whether a folder of forms
    was altered, call `tax_verify_filled_forms` on the folder.
+   Names, SSNs, address, dependents and refund bank numbers: call
+   `tax_add_identity` with the drafts folder and a NEW `finalDir` (not inside
+   the drafts, not synced). The filer types those details on a private page on
+   their own computer; you get back only which boxes were filled. Never ask for
+   them in the chat, never open the finished folder or its PDFs, and pass on
+   `block_this_folder` so the filer can block AI tools from it. If the tool
+   returns `link`, give it to the filer as is (it only opens an empty form on
+   their computer). When they say they submitted, call
+   `tax_add_identity_status`, then `tax_verify_filled_forms` on `finalDir`.
 
 8. Prediction markets (Kalshi, Polymarket, Robinhood event contracts, sports or election
    contracts). The IRS has not said how these are taxed. Never tell the filer they are
@@ -258,12 +285,40 @@ Roth conversions and IRA basis (Form 8606):
 - Each spouse has a separate Form 8606 and a separate ratio. Ask whose IRA each
   1099-R is.
 - Basis left over (line 14) carries to next year's Form 8606. Tell the filer to
-  keep it, or it gets taxed twice later.
+  keep it, or it gets taxed twice later. Use tax_ira_basis: mode "start" turns
+  last year's record into this year's form8606 answers, and "roll_forward"
+  writes next year's record from the checked return. Give the filer that record
+  to keep. If they have none, build it with them from past Forms 8606; never
+  invent basis.
 - The 2026 IRA limit is $7,500 ($8,600 at 50 or older), Roth and traditional
   combined. The tool flags line 1 over $8,600.
-- The tool stops on: recharacterizations, returned contributions, Roth IRA
-  payouts (Part III), early (code 1) payouts with basis, and a 2026
-  contribution plus a payout that wasn't converted (Pub. 590-B worksheet).
+- Roth IRA payouts (Part III): money comes out in a fixed order: regular
+  contributions (tax-free), then conversions oldest first, then earnings. An
+  early payout (code J) that lands on the taxed part of a conversion from the
+  last five years owes the 10% even though it isn't income (the recapture
+  amount, Form 5329). The tool needs the record above to see this.
+- The tool stops on: recharacterizations, returned contributions, first-home
+  or disaster Roth payouts, an exception claimed on a Roth payout, early
+  (code 1) payouts with basis, and a 2026 contribution plus a payout that
+  wasn't converted (Pub. 590-B worksheet).
+
+Underpayment penalty and next year's estimates (Forms 2210 and 1040-ES):
+
+- Call tax_estimated_tax with the same input, last year's tax and AGI, and
+  every estimated payment with its date. Never figure the penalty yourself: it
+  is interest, day by day, per quarter, at a rate that changes each quarter.
+- Safe harbors: no penalty if tax less withholding is under $1,000, or if
+  withholding plus on-time payments reach the smaller of 90% of this year's
+  tax or 100% of last year's (110% if last year's AGI was over $150,000,
+  $75,000 married filing separately).
+- Withholding counts as paid evenly through the year, whenever it happened.
+  That is why raising W-4 withholding in December can fix an underpayment and
+  a late estimated payment can't.
+- The IRS usually figures and bills the penalty itself. If income came late in
+  the year, the annualized method (Schedule AI) may cut it; the tool flags this
+  but doesn't figure it: suggest a preparer.
+- For next year, paying the prior-year amount (line 12b) on time is the safe
+  choice when income is uncertain.
 
 Wages (W-2):
 

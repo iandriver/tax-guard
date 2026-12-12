@@ -1,0 +1,96 @@
+{
+ "taxYear": 2026,
+ "min_owed": {
+  "value": 1000,
+  "sources": [
+   "f2210-draft",
+   "p505-2026"
+  ]
+ },
+ "current_year_rate": {
+  "rate": 0.9,
+  "sources": [
+   "f2210-draft",
+   "p505-2026"
+  ]
+ },
+ "high_income_agi": {
+  "other": 150000,
+  "mfs": 75000,
+  "sources": [
+   "i2210-2025",
+   "p505-2026"
+  ]
+ },
+ "high_income_rate": {
+  "rate": 1.1,
+  "sources": [
+   "i2210-2025",
+   "p505-2026"
+  ]
+ },
+ "installment_share": {
+  "rate": 0.25,
+  "sources": [
+   "f2210-draft",
+   "i2210-2025"
+  ]
+ },
+ "due_dates": {
+  "dates": [
+   "2026-04-15",
+   "2026-06-15",
+   "2026-09-15",
+   "2027-01-15"
+  ],
+  "sources": [
+   "f2210-draft",
+   "p505-2026"
+  ]
+ },
+ "return_due": {
+  "date": "2027-04-15"
+ },
+ "january_rule_date": {
+  "date": "2027-01-31"
+ },
+ "rate_periods": [
+  {
+   "start": "2026-04-16",
+   "end": "2026-06-30",
+   "rate": 0.06,
+   "source": "irb26-08",
+   "quarter": "April 1, 2026"
+  },
+  {
+   "start": "2026-07-01",
+   "end": "2026-09-30",
+   "rate": 0.07,
+   "source": "irb26-22",
+   "quarter": "July 1, 2026"
+  },
+  {
+   "start": "2026-10-01",
+   "end": "2026-12-31",
+   "rate": 0.07,
+   "source": "irb26-36",
+   "quarter": "October 1, 2026"
+  },
+  {
+   "start": "2027-01-01",
+   "end": "2027-04-15",
+   "rate": 0.08,
+   "source": "rr-26-25",
+   "quarter": "January 1, 2027"
+  }
+ ],
+ "next_year_due_dates": {
+  "dates": [
+   "2027-04-15",
+   "2027-06-15",
+   "2027-09-15",
+   "2028-01-18"
+  ],
+  "sources": []
+ }
+}

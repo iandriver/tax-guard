@@ -281,8 +281,12 @@ export const STUDENT_QUESTIONS = ['isDependent', 'received1098T', 'idOk', 'aotcC
 const STUDENT_FIELDS = { name: ['name', v => ({ $type: W('String'), item: String(v) })], ...boxMap(STUDENT_MONEY),
   ...Object.fromEntries(STUDENT_QUESTIONS.map(k => [k, [`writable${cap(k)}`, bool]])) }
 export const STUDENT_FIELD_NAMES = Object.keys(STUDENT_FIELDS)
-const F8606_FIELDS = { nondeductibleContributions: 'Line1', priorBasis: 'Line2', contributionsMadeNextYear: 'Line4', yearEndValue: 'Line6' }
-export const F8606_FIELD_NAMES = Object.keys(F8606_FIELDS)
+const F8606_FIELDS = { nondeductibleContributions: 'Line1', priorBasis: 'Line2', contributionsMadeNextYear: 'Line4', yearEndValue: 'Line6',
+  // Part III (Roth IRA payouts): basis carried by the IRA basis record (mcp/ira_ledger.mjs)
+  rothContributionBasis: 'Line22', rothConversionBasisPrior: 'Line24Prior' }
+// Part III extras: plan rollovers into a Roth IRA this year (optional numbers), and the recapture questions
+const F8606_EXTRA = ['planRothTaxable', 'planRothNontaxable', 'hadRecentConversions', 'recentConversions']
+export const F8606_FIELD_NAMES = [...Object.keys(F8606_FIELDS), ...F8606_EXTRA]
 export const MORTGAGE_BOXES = ['1', '2', '4', '5', '6']
 export const INT_BOXES = ['1', '2', '3', '4', '6', '8', '9', '10', '11', '12', '13']
 export const DIV_BOXES = ['1a', '1b', '2a', '2b', '2c', '2d', '2e', '2f', '3', '4', '5', '6', '7', '12', '13']
@@ -482,6 +486,20 @@ export function toFactGraphJson(input) {
     if (!W8606) throw new Error(`form8606 has a person this graph does not know: ${who}. Known: you, spouse`)
     for (const [k, v] of Object.entries(nums || {})) {
       if (v === undefined || v === null || v === '') continue
+      if (k === 'planRothTaxable' || k === 'planRothNontaxable') { facts[`/writableForm8606${W8606}${k[0].toUpperCase() + k.slice(1)}`] = money(v); continue }
+      if (k === 'hadRecentConversions') { facts[`/form8606${W8606}WritableHadRecentConversions`] = bool(v); continue }
+      if (k === 'recentConversions') {   // { "2022": { taxable, nontaxable }, ... }: the four years before this one; years or parts left out are 0
+        for (const slot of [1, 2, 3, 4]) for (const part of ['Taxable', 'Nontaxable']) facts[`/form8606${W8606}WritableConv${slot}${part}`] = money(0)
+        for (const [yr, c] of Object.entries(v || {})) {
+          const slot = Number(yr) - (YEAR - 5)
+          if (!(slot >= 1 && slot <= 4)) throw new Error(`form8606.${who}.recentConversions: ${yr} is outside ${YEAR - 4}-${YEAR - 1} (this year's conversion comes from the 1099-Rs)`)
+          for (const [part, amt] of Object.entries(c || {})) {
+            if (!['taxable', 'nontaxable'].includes(part)) throw new Error(`form8606.${who}.recentConversions.${yr} has ${part}. Known: taxable, nontaxable`)
+            facts[`/form8606${W8606}WritableConv${slot}${part === 'taxable' ? 'Taxable' : 'Nontaxable'}`] = money(amt)
+          }
+        }
+        continue
+      }
       if (!F8606_FIELDS[k]) throw new Error(`form8606.${who} has a field this graph does not know: ${k}. Known: ${F8606_FIELD_NAMES.join(', ')}`)
       facts[`/form8606${W8606}Writable${F8606_FIELDS[k]}`] = money(v)
     }
@@ -561,6 +579,10 @@ const OUTPUT_LINES_ALL = [
   ['/form8606SpouseLine15c', 'Form 8606 (spouse) line 15c, taxable part of traditional IRA payouts not converted'],
   ['/form8606SpouseLine18', 'Form 8606 (spouse) line 18, taxable part of conversions to a Roth IRA'],
   ['/form8606SpouseLine14', 'Form 8606 (spouse) line 14, basis carried to 2027 (keep this number)'],
+  ['/form8606YouLine25c', 'Form 8606 (you) line 25c, taxable part of nonqualified Roth IRA payouts'],
+  ['/form8606SpouseLine25c', 'Form 8606 (spouse) line 25c, taxable part of nonqualified Roth IRA payouts'],
+  ['/form5329YouLine1', 'Form 5329 (you) line 1, early Roth IRA payouts subject to the 10% tax (line 25c plus recapture)'],
+  ['/form5329SpouseLine1', 'Form 5329 (spouse) line 1, early Roth IRA payouts subject to the 10% tax (line 25c plus recapture)'],
   ['/form1040Line5a', 'Form 1040 line 5a, pensions and annuities (only when part is not taxable)'],
   ['/form1040Line5b', 'Form 1040 line 5b, taxable pensions and annuities'],
   ['/form1040Line6a', 'Form 1040 line 6a, social security benefits (total of box 5)'],
@@ -747,6 +769,11 @@ export function evaluate(input) {
     ask('answers', 'iraSpecialCases', '/iraSpecialCases', '/writableIraSpecialCases'),
     ...['You', 'Spouse'].flatMap(W8606 => Object.entries(F8606_FIELDS).map(([k, l]) => k === 'contributionsMadeNextYear' && !(value(graph, `/form8606${W8606}Line1`) > 0) ? null :
       ask(`form8606.${W8606.toLowerCase()}`, k, `/form8606${W8606}${l}`, `/form8606${W8606}Writable${l}`))),
+    ...['You', 'Spouse'].flatMap(W8606 => [ask(`form8606.${W8606.toLowerCase()}`, 'hadRecentConversions', `/form8606${W8606}HadRecentConversions`, `/form8606${W8606}WritableHadRecentConversions`),
+      ...[1, 2, 3, 4].flatMap(k => ['Taxable', 'Nontaxable'].map(part => {
+        const q = ask(`form8606.${W8606.toLowerCase()}`, `recentConversions.${YEAR - 5 + k}.${part.toLowerCase()}`, `/form8606${W8606}Conv${k}${part}`, `/form8606${W8606}WritableConv${k}${part}`)
+        return q
+      }))]),
     ...necIds.flatMap((id, i) => ['isSpouse', 'selfEmploymentIncome'].map(k =>
       ask(`nec[${i}]`, k, `/form1099Necs/#${id}/${k}`, `/form1099Necs/#${id}/writable${k[0].toUpperCase() + k.slice(1)}`))),
     ...bizIds.flatMap((id, i) => ['isSpouse', 'forProfit', 'specialCases', 'materiallyParticipated', 'allAtRisk', 'qbiOtherAdjustments'].map(k =>

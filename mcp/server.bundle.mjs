@@ -6,11 +6,20 @@ var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __esm = (fn, res) => function __init() {
-  return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+var __esm = (fn, res, err) => function __init() {
+  if (err) throw err[0];
+  try {
+    return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+  } catch (e) {
+    throw err = [e], e;
+  }
 };
 var __commonJS = (cb, mod) => function __require() {
-  return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  try {
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  } catch (e) {
+    throw mod = 0, e;
+  }
 };
 var __export = (target, all) => {
   for (var name in all)
@@ -34,9 +43,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/compile/codegen/code.js
+// node_modules/ajv/dist/compile/codegen/code.js
 var require_code = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/compile/codegen/code.js"(exports) {
+  "node_modules/ajv/dist/compile/codegen/code.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.regexpCode = exports.getEsmExportName = exports.getProperty = exports.safeStringify = exports.stringify = exports.strConcat = exports.addCodeArg = exports.str = exports._ = exports.nil = exports._Code = exports.Name = exports.IDENTIFIER = exports._CodeOrName = void 0;
@@ -155,8 +164,8 @@ var require_code = __commonJS({
         return `"${a}${b.slice(1)}`;
       return;
     }
-    function strConcat(c1, c2) {
-      return c2.emptyStr() ? c1 : c1.emptyStr() ? c2 : str`${c1}${c2}`;
+    function strConcat(c1, c23) {
+      return c23.emptyStr() ? c1 : c1.emptyStr() ? c23 : str`${c1}${c23}`;
     }
     exports.strConcat = strConcat;
     function interpolate(x) {
@@ -188,9 +197,9 @@ var require_code = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/compile/codegen/scope.js
+// node_modules/ajv/dist/compile/codegen/scope.js
 var require_scope = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/compile/codegen/scope.js"(exports) {
+  "node_modules/ajv/dist/compile/codegen/scope.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.ValueScope = exports.ValueScopeName = exports.Scope = exports.varKinds = exports.UsedValueState = void 0;
@@ -333,9 +342,9 @@ var require_scope = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/compile/codegen/index.js
+// node_modules/ajv/dist/compile/codegen/index.js
 var require_codegen = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/compile/codegen/index.js"(exports) {
+  "node_modules/ajv/dist/compile/codegen/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.or = exports.and = exports.not = exports.CodeGen = exports.operators = exports.varKinds = exports.ValueScopeName = exports.ValueScope = exports.Scope = exports.Name = exports.regexpCode = exports.stringify = exports.getProperty = exports.nil = exports.strConcat = exports.str = exports._ = void 0;
@@ -1053,9 +1062,9 @@ var require_codegen = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/compile/util.js
+// node_modules/ajv/dist/compile/util.js
 var require_util = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/compile/util.js"(exports) {
+  "node_modules/ajv/dist/compile/util.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.checkStrictMode = exports.getErrorPath = exports.Type = exports.useFunc = exports.setEvaluated = exports.evaluatedPropsToName = exports.mergeEvaluated = exports.eachItem = exports.unescapeJsonPointer = exports.escapeJsonPointer = exports.escapeFragment = exports.unescapeFragment = exports.schemaRefOrVal = exports.schemaHasRulesButRef = exports.schemaHasRules = exports.checkUnknownRules = exports.alwaysValidSchema = exports.toHash = void 0;
@@ -1220,9 +1229,9 @@ var require_util = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/compile/names.js
+// node_modules/ajv/dist/compile/names.js
 var require_names = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/compile/names.js"(exports) {
+  "node_modules/ajv/dist/compile/names.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -1259,9 +1268,9 @@ var require_names = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/compile/errors.js
+// node_modules/ajv/dist/compile/errors.js
 var require_errors = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/compile/errors.js"(exports) {
+  "node_modules/ajv/dist/compile/errors.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.extendErrors = exports.resetErrorsCount = exports.reportExtraError = exports.reportError = exports.keyword$DataError = exports.keywordError = void 0;
@@ -1365,10 +1374,10 @@ var require_errors = __commonJS({
       }
       return [E2.schemaPath, schPath];
     }
-    function extraErrorProps(cxt, { params, message }, keyValues) {
+    function extraErrorProps(cxt, { params: params2, message }, keyValues) {
       const { keyword, data, schemaValue, it } = cxt;
       const { opts, propertyName, topSchemaRef, schemaPath } = it;
-      keyValues.push([E2.keyword, keyword], [E2.params, typeof params == "function" ? params(cxt) : params || (0, codegen_1._)`{}`]);
+      keyValues.push([E2.keyword, keyword], [E2.params, typeof params2 == "function" ? params2(cxt) : params2 || (0, codegen_1._)`{}`]);
       if (opts.messages) {
         keyValues.push([E2.message, typeof message == "function" ? message(cxt) : message]);
       }
@@ -1381,9 +1390,9 @@ var require_errors = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/compile/validate/boolSchema.js
+// node_modules/ajv/dist/compile/validate/boolSchema.js
 var require_boolSchema = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/compile/validate/boolSchema.js"(exports) {
+  "node_modules/ajv/dist/compile/validate/boolSchema.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.boolOrEmptySchema = exports.topBoolOrEmptySchema = void 0;
@@ -1432,9 +1441,9 @@ var require_boolSchema = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/compile/rules.js
+// node_modules/ajv/dist/compile/rules.js
 var require_rules = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/compile/rules.js"(exports) {
+  "node_modules/ajv/dist/compile/rules.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getRules = exports.isJSONType = void 0;
@@ -1463,9 +1472,9 @@ var require_rules = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/compile/validate/applicability.js
+// node_modules/ajv/dist/compile/validate/applicability.js
 var require_applicability = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/compile/validate/applicability.js"(exports) {
+  "node_modules/ajv/dist/compile/validate/applicability.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.shouldUseRule = exports.shouldUseGroup = exports.schemaHasRulesForType = void 0;
@@ -1486,9 +1495,9 @@ var require_applicability = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/compile/validate/dataType.js
+// node_modules/ajv/dist/compile/validate/dataType.js
 var require_dataType = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/compile/validate/dataType.js"(exports) {
+  "node_modules/ajv/dist/compile/validate/dataType.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.reportTypeError = exports.checkDataTypes = exports.checkDataType = exports.coerceAndCheckDataType = exports.getJSONTypes = exports.getSchemaTypes = exports.DataType = void 0;
@@ -1670,9 +1679,9 @@ var require_dataType = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/compile/validate/defaults.js
+// node_modules/ajv/dist/compile/validate/defaults.js
 var require_defaults = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/compile/validate/defaults.js"(exports) {
+  "node_modules/ajv/dist/compile/validate/defaults.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.assignDefaults = void 0;
@@ -1707,9 +1716,9 @@ var require_defaults = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/code.js
+// node_modules/ajv/dist/vocabularies/code.js
 var require_code2 = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/code.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/code.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.validateUnion = exports.validateArray = exports.usePattern = exports.callValidateCode = exports.schemaProperties = exports.allSchemaProperties = exports.noPropertyInData = exports.propertyInData = exports.isOwnProperty = exports.hasPropFunc = exports.reportMissingProp = exports.checkMissingProp = exports.checkReportMissingProp = void 0;
@@ -1840,9 +1849,9 @@ var require_code2 = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/compile/validate/keyword.js
+// node_modules/ajv/dist/compile/validate/keyword.js
 var require_keyword = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/compile/validate/keyword.js"(exports) {
+  "node_modules/ajv/dist/compile/validate/keyword.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.validateKeywordUsage = exports.validSchemaType = exports.funcKeywordCode = exports.macroKeywordCode = void 0;
@@ -1958,9 +1967,9 @@ var require_keyword = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/compile/validate/subschema.js
+// node_modules/ajv/dist/compile/validate/subschema.js
 var require_subschema = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/compile/validate/subschema.js"(exports) {
+  "node_modules/ajv/dist/compile/validate/subschema.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.extendSubschemaMode = exports.extendSubschemaData = exports.getSubschema = void 0;
@@ -2041,9 +2050,9 @@ var require_subschema = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/fast-deep-equal/index.js
+// node_modules/fast-deep-equal/index.js
 var require_fast_deep_equal = __commonJS({
-  "../tax_file_mcp_tools/node_modules/fast-deep-equal/index.js"(exports, module) {
+  "node_modules/fast-deep-equal/index.js"(exports, module) {
     "use strict";
     module.exports = function equal(a, b) {
       if (a === b) return true;
@@ -2076,9 +2085,9 @@ var require_fast_deep_equal = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/json-schema-traverse/index.js
+// node_modules/json-schema-traverse/index.js
 var require_json_schema_traverse = __commonJS({
-  "../tax_file_mcp_tools/node_modules/json-schema-traverse/index.js"(exports, module) {
+  "node_modules/json-schema-traverse/index.js"(exports, module) {
     "use strict";
     var traverse = module.exports = function(schema, opts, cb) {
       if (typeof opts == "function") {
@@ -2164,9 +2173,9 @@ var require_json_schema_traverse = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/compile/resolve.js
+// node_modules/ajv/dist/compile/resolve.js
 var require_resolve = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/compile/resolve.js"(exports) {
+  "node_modules/ajv/dist/compile/resolve.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getSchemaRefs = exports.resolveUrl = exports.normalizeId = exports._getFullPath = exports.getFullPath = exports.inlineRef = void 0;
@@ -2320,9 +2329,9 @@ var require_resolve = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/compile/validate/index.js
+// node_modules/ajv/dist/compile/validate/index.js
 var require_validate = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/compile/validate/index.js"(exports) {
+  "node_modules/ajv/dist/compile/validate/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getData = exports.KeywordCxt = exports.validateFunctionCode = void 0;
@@ -2828,9 +2837,9 @@ var require_validate = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/runtime/validation_error.js
+// node_modules/ajv/dist/runtime/validation_error.js
 var require_validation_error = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/runtime/validation_error.js"(exports) {
+  "node_modules/ajv/dist/runtime/validation_error.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var ValidationError = class extends Error {
@@ -2844,9 +2853,9 @@ var require_validation_error = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/compile/ref_error.js
+// node_modules/ajv/dist/compile/ref_error.js
 var require_ref_error = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/compile/ref_error.js"(exports) {
+  "node_modules/ajv/dist/compile/ref_error.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var resolve_1 = require_resolve();
@@ -2861,9 +2870,9 @@ var require_ref_error = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/compile/index.js
+// node_modules/ajv/dist/compile/index.js
 var require_compile = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/compile/index.js"(exports) {
+  "node_modules/ajv/dist/compile/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.resolveSchema = exports.getCompilingSchema = exports.resolveRef = exports.compileSchema = exports.SchemaEnv = void 0;
@@ -3085,9 +3094,9 @@ var require_compile = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/refs/data.json
+// node_modules/ajv/dist/refs/data.json
 var require_data = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/refs/data.json"(exports, module) {
+  "node_modules/ajv/dist/refs/data.json"(exports, module) {
     module.exports = {
       $id: "https://raw.githubusercontent.com/ajv-validator/ajv/master/lib/refs/data.json#",
       description: "Meta-schema for $data reference (JSON AnySchema extension proposal)",
@@ -3104,9 +3113,9 @@ var require_data = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/fast-uri/lib/utils.js
+// node_modules/fast-uri/lib/utils.js
 var require_utils = __commonJS({
-  "../tax_file_mcp_tools/node_modules/fast-uri/lib/utils.js"(exports, module) {
+  "node_modules/fast-uri/lib/utils.js"(exports, module) {
     "use strict";
     var isUUID = RegExp.prototype.test.bind(/^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/iu);
     var isIPv4 = RegExp.prototype.test.bind(/^(?:(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)$/u);
@@ -3263,8 +3272,8 @@ var require_utils = __commonJS({
       }
       return ind;
     }
-    function removeDotSegments(path5) {
-      let input = path5;
+    function removeDotSegments(path8) {
+      let input = path8;
       const output = [];
       let nextSlash = -1;
       let len = 0;
@@ -3338,11 +3347,11 @@ var require_utils = __commonJS({
       }
       return output.join("");
     }
-    function removeDotSegmentsRelative(path5) {
-      if (path5 === "" || path5[0] === "/") {
-        return removeDotSegments(path5);
+    function removeDotSegmentsRelative(path8) {
+      if (path8 === "" || path8[0] === "/") {
+        return removeDotSegments(path8);
       }
-      const segments = path5.split("/");
+      const segments = path8.split("/");
       const last = segments.length - 1;
       const output = [];
       let trailingDirectory = false;
@@ -3638,9 +3647,9 @@ var require_utils = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/fast-uri/lib/schemes.js
+// node_modules/fast-uri/lib/schemes.js
 var require_schemes = __commonJS({
-  "../tax_file_mcp_tools/node_modules/fast-uri/lib/schemes.js"(exports, module) {
+  "node_modules/fast-uri/lib/schemes.js"(exports, module) {
     "use strict";
     var { isUUID } = require_utils();
     var URN_REG = /^([\da-z][\d\-a-z]{0,31}):((?:[\w!$'()*+,\-./:;=@]|%[\da-f]{2})+)$/iu;
@@ -3705,8 +3714,8 @@ var require_schemes = __commonJS({
       }
       if (wsComponent.resourceName) {
         const queryIndex = wsComponent.resourceName.indexOf("?");
-        const path5 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
-        wsComponent.path = path5 && path5 !== "/" ? path5 : void 0;
+        const path8 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
+        wsComponent.path = path8 && path8 !== "/" ? path8 : void 0;
         wsComponent.query = queryIndex === -1 ? void 0 : wsComponent.resourceName.slice(queryIndex + 1);
         wsComponent.resourceName = void 0;
       }
@@ -3765,7 +3774,7 @@ var require_schemes = __commonJS({
       urnComponent.nss = (uuidComponent.uuid || "").toLowerCase();
       return urnComponent;
     }
-    var http = (
+    var http2 = (
       /** @type {SchemeHandler} */
       {
         scheme: "http",
@@ -3778,7 +3787,7 @@ var require_schemes = __commonJS({
       /** @type {SchemeHandler} */
       {
         scheme: "https",
-        domainHost: http.domainHost,
+        domainHost: http2.domainHost,
         parse: httpParse,
         serialize: httpSerialize
       }
@@ -3822,7 +3831,7 @@ var require_schemes = __commonJS({
     var SCHEMES = (
       /** @type {Record<SchemeName, SchemeHandler>} */
       {
-        http,
+        http: http2,
         https,
         ws,
         wss,
@@ -3849,9 +3858,9 @@ var require_schemes = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/fast-uri/index.js
+// node_modules/fast-uri/index.js
 var require_fast_uri = __commonJS({
-  "../tax_file_mcp_tools/node_modules/fast-uri/index.js"(exports, module) {
+  "node_modules/fast-uri/index.js"(exports, module) {
     "use strict";
     var { normalizeIPv6, removeDotSegments, removeDotSegmentsRelative, recomposeAuthority, normalizePercentEncoding, normalizePathEncoding, serializePathEncoding, normalizeQueryFragmentEncoding, encodeQuery, encodeFragment, reescapeHostDelimiters, isIPv4, nonSimpleDomain } = require_utils();
     var { SCHEMES, getSchemeHandler } = require_schemes();
@@ -4279,9 +4288,9 @@ var require_fast_uri = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/runtime/uri.js
+// node_modules/ajv/dist/runtime/uri.js
 var require_uri = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/runtime/uri.js"(exports) {
+  "node_modules/ajv/dist/runtime/uri.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var uri = require_fast_uri();
@@ -4290,9 +4299,9 @@ var require_uri = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/core.js
+// node_modules/ajv/dist/core.js
 var require_core = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/core.js"(exports) {
+  "node_modules/ajv/dist/core.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.CodeGen = exports.Name = exports.nil = exports.stringify = exports.str = exports._ = exports.KeywordCxt = void 0;
@@ -4901,9 +4910,9 @@ var require_core = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/core/id.js
+// node_modules/ajv/dist/vocabularies/core/id.js
 var require_id = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/core/id.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/core/id.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var def = {
@@ -4916,9 +4925,9 @@ var require_id = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/core/ref.js
+// node_modules/ajv/dist/vocabularies/core/ref.js
 var require_ref = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/core/ref.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/core/ref.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.callRef = exports.getValidate = void 0;
@@ -5038,9 +5047,9 @@ var require_ref = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/core/index.js
+// node_modules/ajv/dist/vocabularies/core/index.js
 var require_core2 = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/core/index.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/core/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var id_1 = require_id();
@@ -5059,9 +5068,9 @@ var require_core2 = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/validation/limitNumber.js
+// node_modules/ajv/dist/vocabularies/validation/limitNumber.js
 var require_limitNumber = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/validation/limitNumber.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/validation/limitNumber.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5091,9 +5100,9 @@ var require_limitNumber = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/validation/multipleOf.js
+// node_modules/ajv/dist/vocabularies/validation/multipleOf.js
 var require_multipleOf = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/validation/multipleOf.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/validation/multipleOf.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5119,9 +5128,9 @@ var require_multipleOf = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/runtime/ucs2length.js
+// node_modules/ajv/dist/runtime/ucs2length.js
 var require_ucs2length = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/runtime/ucs2length.js"(exports) {
+  "node_modules/ajv/dist/runtime/ucs2length.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     function ucs2length(str) {
@@ -5145,9 +5154,9 @@ var require_ucs2length = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/validation/limitLength.js
+// node_modules/ajv/dist/vocabularies/validation/limitLength.js
 var require_limitLength = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/validation/limitLength.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/validation/limitLength.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5177,9 +5186,9 @@ var require_limitLength = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/validation/pattern.js
+// node_modules/ajv/dist/vocabularies/validation/pattern.js
 var require_pattern = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/validation/pattern.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/validation/pattern.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -5214,9 +5223,9 @@ var require_pattern = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/validation/limitProperties.js
+// node_modules/ajv/dist/vocabularies/validation/limitProperties.js
 var require_limitProperties = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/validation/limitProperties.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/validation/limitProperties.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5243,9 +5252,9 @@ var require_limitProperties = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/validation/required.js
+// node_modules/ajv/dist/vocabularies/validation/required.js
 var require_required = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/validation/required.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/validation/required.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -5325,9 +5334,9 @@ var require_required = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/validation/limitItems.js
+// node_modules/ajv/dist/vocabularies/validation/limitItems.js
 var require_limitItems = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/validation/limitItems.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/validation/limitItems.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5354,9 +5363,9 @@ var require_limitItems = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/runtime/equal.js
+// node_modules/ajv/dist/runtime/equal.js
 var require_equal = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/runtime/equal.js"(exports) {
+  "node_modules/ajv/dist/runtime/equal.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var equal = require_fast_deep_equal();
@@ -5365,9 +5374,9 @@ var require_equal = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/validation/uniqueItems.js
+// node_modules/ajv/dist/vocabularies/validation/uniqueItems.js
 var require_uniqueItems = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/validation/uniqueItems.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/validation/uniqueItems.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var dataType_1 = require_dataType();
@@ -5432,9 +5441,9 @@ var require_uniqueItems = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/validation/const.js
+// node_modules/ajv/dist/vocabularies/validation/const.js
 var require_const = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/validation/const.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/validation/const.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5461,9 +5470,9 @@ var require_const = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/validation/enum.js
+// node_modules/ajv/dist/vocabularies/validation/enum.js
 var require_enum = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/validation/enum.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/validation/enum.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5510,9 +5519,9 @@ var require_enum = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/validation/index.js
+// node_modules/ajv/dist/vocabularies/validation/index.js
 var require_validation = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/validation/index.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/validation/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var limitNumber_1 = require_limitNumber();
@@ -5548,9 +5557,9 @@ var require_validation = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/additionalItems.js
+// node_modules/ajv/dist/vocabularies/applicator/additionalItems.js
 var require_additionalItems = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/additionalItems.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/applicator/additionalItems.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.validateAdditionalItems = void 0;
@@ -5601,9 +5610,9 @@ var require_additionalItems = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/items.js
+// node_modules/ajv/dist/vocabularies/applicator/items.js
 var require_items = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/items.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/applicator/items.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.validateTuple = void 0;
@@ -5658,9 +5667,9 @@ var require_items = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/prefixItems.js
+// node_modules/ajv/dist/vocabularies/applicator/prefixItems.js
 var require_prefixItems = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/prefixItems.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/applicator/prefixItems.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var items_1 = require_items();
@@ -5675,9 +5684,9 @@ var require_prefixItems = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/items2020.js
+// node_modules/ajv/dist/vocabularies/applicator/items2020.js
 var require_items2020 = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/items2020.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/applicator/items2020.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5710,9 +5719,9 @@ var require_items2020 = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/contains.js
+// node_modules/ajv/dist/vocabularies/applicator/contains.js
 var require_contains = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/contains.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/applicator/contains.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5804,9 +5813,9 @@ var require_contains = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/dependencies.js
+// node_modules/ajv/dist/vocabularies/applicator/dependencies.js
 var require_dependencies = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/dependencies.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/applicator/dependencies.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.validateSchemaDeps = exports.validatePropertyDeps = exports.error = void 0;
@@ -5898,16 +5907,16 @@ var require_dependencies = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/propertyNames.js
+// node_modules/ajv/dist/vocabularies/applicator/propertyNames.js
 var require_propertyNames = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/propertyNames.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/applicator/propertyNames.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
     var util_1 = require_util();
     var error2 = {
       message: "property name must be valid",
-      params: ({ params }) => (0, codegen_1._)`{propertyName: ${params.propertyName}}`
+      params: ({ params: params2 }) => (0, codegen_1._)`{propertyName: ${params2.propertyName}}`
     };
     var def = {
       keyword: "propertyNames",
@@ -5941,9 +5950,9 @@ var require_propertyNames = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js
+// node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js
 var require_additionalProperties = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -5952,7 +5961,7 @@ var require_additionalProperties = __commonJS({
     var util_1 = require_util();
     var error2 = {
       message: "must NOT have additional properties",
-      params: ({ params }) => (0, codegen_1._)`{additionalProperty: ${params.additionalProperty}}`
+      params: ({ params: params2 }) => (0, codegen_1._)`{additionalProperty: ${params2.additionalProperty}}`
     };
     var def = {
       keyword: "additionalProperties",
@@ -6047,9 +6056,9 @@ var require_additionalProperties = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/properties.js
+// node_modules/ajv/dist/vocabularies/applicator/properties.js
 var require_properties = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/properties.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/applicator/properties.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var validate_1 = require_validate();
@@ -6105,9 +6114,9 @@ var require_properties = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/patternProperties.js
+// node_modules/ajv/dist/vocabularies/applicator/patternProperties.js
 var require_patternProperties = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/patternProperties.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/applicator/patternProperties.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -6179,9 +6188,9 @@ var require_patternProperties = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/not.js
+// node_modules/ajv/dist/vocabularies/applicator/not.js
 var require_not = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/not.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/applicator/not.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var util_1 = require_util();
@@ -6210,9 +6219,9 @@ var require_not = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/anyOf.js
+// node_modules/ajv/dist/vocabularies/applicator/anyOf.js
 var require_anyOf = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/anyOf.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/applicator/anyOf.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -6227,16 +6236,16 @@ var require_anyOf = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/oneOf.js
+// node_modules/ajv/dist/vocabularies/applicator/oneOf.js
 var require_oneOf = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/oneOf.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/applicator/oneOf.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
     var util_1 = require_util();
     var error2 = {
       message: "must match exactly one schema in oneOf",
-      params: ({ params }) => (0, codegen_1._)`{passingSchemas: ${params.passing}}`
+      params: ({ params: params2 }) => (0, codegen_1._)`{passingSchemas: ${params2.passing}}`
     };
     var def = {
       keyword: "oneOf",
@@ -6285,9 +6294,9 @@ var require_oneOf = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/allOf.js
+// node_modules/ajv/dist/vocabularies/applicator/allOf.js
 var require_allOf = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/allOf.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/applicator/allOf.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var util_1 = require_util();
@@ -6312,16 +6321,16 @@ var require_allOf = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/if.js
+// node_modules/ajv/dist/vocabularies/applicator/if.js
 var require_if = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/if.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/applicator/if.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
     var util_1 = require_util();
     var error2 = {
-      message: ({ params }) => (0, codegen_1.str)`must match "${params.ifClause}" schema`,
-      params: ({ params }) => (0, codegen_1._)`{failingKeyword: ${params.ifClause}}`
+      message: ({ params: params2 }) => (0, codegen_1.str)`must match "${params2.ifClause}" schema`,
+      params: ({ params: params2 }) => (0, codegen_1._)`{failingKeyword: ${params2.ifClause}}`
     };
     var def = {
       keyword: "if",
@@ -6381,9 +6390,9 @@ var require_if = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/thenElse.js
+// node_modules/ajv/dist/vocabularies/applicator/thenElse.js
 var require_thenElse = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/thenElse.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/applicator/thenElse.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var util_1 = require_util();
@@ -6399,9 +6408,9 @@ var require_thenElse = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/index.js
+// node_modules/ajv/dist/vocabularies/applicator/index.js
 var require_applicator = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/applicator/index.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/applicator/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var additionalItems_1 = require_additionalItems();
@@ -6447,9 +6456,9 @@ var require_applicator = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/format/format.js
+// node_modules/ajv/dist/vocabularies/format/format.js
 var require_format = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/format/format.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/format/format.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -6537,9 +6546,9 @@ var require_format = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/format/index.js
+// node_modules/ajv/dist/vocabularies/format/index.js
 var require_format2 = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/format/index.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/format/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var format_1 = require_format();
@@ -6548,9 +6557,9 @@ var require_format2 = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/metadata.js
+// node_modules/ajv/dist/vocabularies/metadata.js
 var require_metadata = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/metadata.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/metadata.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.contentVocabulary = exports.metadataVocabulary = void 0;
@@ -6571,9 +6580,9 @@ var require_metadata = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/draft7.js
+// node_modules/ajv/dist/vocabularies/draft7.js
 var require_draft7 = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/draft7.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/draft7.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var core_1 = require_core2();
@@ -6593,9 +6602,9 @@ var require_draft7 = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/discriminator/types.js
+// node_modules/ajv/dist/vocabularies/discriminator/types.js
 var require_types = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/discriminator/types.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/discriminator/types.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.DiscrError = void 0;
@@ -6607,9 +6616,9 @@ var require_types = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/discriminator/index.js
+// node_modules/ajv/dist/vocabularies/discriminator/index.js
 var require_discriminator = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/vocabularies/discriminator/index.js"(exports) {
+  "node_modules/ajv/dist/vocabularies/discriminator/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -6712,9 +6721,9 @@ var require_discriminator = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/refs/json-schema-draft-07.json
+// node_modules/ajv/dist/refs/json-schema-draft-07.json
 var require_json_schema_draft_07 = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/refs/json-schema-draft-07.json"(exports, module) {
+  "node_modules/ajv/dist/refs/json-schema-draft-07.json"(exports, module) {
     module.exports = {
       $schema: "http://json-schema.org/draft-07/schema#",
       $id: "http://json-schema.org/draft-07/schema#",
@@ -6869,9 +6878,9 @@ var require_json_schema_draft_07 = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv/dist/ajv.js
+// node_modules/ajv/dist/ajv.js
 var require_ajv = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv/dist/ajv.js"(exports, module) {
+  "node_modules/ajv/dist/ajv.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.MissingRefError = exports.ValidationError = exports.CodeGen = exports.Name = exports.nil = exports.stringify = exports.str = exports._ = exports.KeywordCxt = exports.Ajv = void 0;
@@ -6939,9 +6948,9 @@ var require_ajv = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv-formats/dist/formats.js
+// node_modules/ajv-formats/dist/formats.js
 var require_formats = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv-formats/dist/formats.js"(exports) {
+  "node_modules/ajv-formats/dist/formats.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.formatNames = exports.fastFormats = exports.fullFormats = void 0;
@@ -7022,8 +7031,8 @@ var require_formats = __commonJS({
         return false;
       const year = +matches[1];
       const month = +matches[2];
-      const day = +matches[3];
-      return month >= 1 && month <= 12 && day >= 1 && day <= (month === 2 && isLeapYear(year) ? 29 : DAYS[month]);
+      const day3 = +matches[3];
+      return month >= 1 && month <= 12 && day3 >= 1 && day3 <= (month === 2 && isLeapYear(year) ? 29 : DAYS[month]);
     }
     function compareDate(d1, d2) {
       if (!(d1 && d2))
@@ -7142,9 +7151,9 @@ var require_formats = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv-formats/dist/limit.js
+// node_modules/ajv-formats/dist/limit.js
 var require_limit = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv-formats/dist/limit.js"(exports) {
+  "node_modules/ajv-formats/dist/limit.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.formatLimitDefinition = void 0;
@@ -7214,9 +7223,9 @@ var require_limit = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/ajv-formats/dist/index.js
+// node_modules/ajv-formats/dist/index.js
 var require_dist = __commonJS({
-  "../tax_file_mcp_tools/node_modules/ajv-formats/dist/index.js"(exports, module) {
+  "node_modules/ajv-formats/dist/index.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var formats_1 = require_formats();
@@ -7243,12 +7252,12 @@ var require_dist = __commonJS({
         throw new Error(`Unknown format "${name}"`);
       return f;
     };
-    function addFormats(ajv, list, fs6, exportName) {
+    function addFormats(ajv, list, fs9, exportName) {
       var _a;
       var _b;
       (_a = (_b = ajv.opts.code).formats) !== null && _a !== void 0 ? _a : _b.formats = (0, codegen_1._)`require("ajv-formats/dist/formats").${exportName}`;
       for (const f of list)
-        ajv.addFormat(f, fs6[f]);
+        ajv.addFormat(f, fs9[f]);
     }
     module.exports = exports = formatsPlugin;
     Object.defineProperty(exports, "__esModule", { value: true });
@@ -7256,7 +7265,7 @@ var require_dist = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/tslib/tslib.es6.js
+// node_modules/tslib/tslib.es6.js
 var tslib_es6_exports = {};
 __export(tslib_es6_exports, {
   __assign: () => __assign,
@@ -7561,7 +7570,7 @@ function __classPrivateFieldSet(receiver, privateMap, value) {
 }
 var extendStatics, __assign;
 var init_tslib_es6 = __esm({
-  "../tax_file_mcp_tools/node_modules/tslib/tslib.es6.js"() {
+  "node_modules/tslib/tslib.es6.js"() {
     extendStatics = function(d, b) {
       extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
         d2.__proto__ = b2;
@@ -7583,9 +7592,9 @@ var init_tslib_es6 = __esm({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/base64.js
+// node_modules/pdf-lib/cjs/utils/base64.js
 var require_base64 = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/base64.js"(exports) {
+  "node_modules/pdf-lib/cjs/utils/base64.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.decodeFromBase64DataUri = exports.decodeFromBase64 = exports.encodeToBase64 = void 0;
@@ -7652,9 +7661,9 @@ var require_base64 = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/strings.js
+// node_modules/pdf-lib/cjs/utils/strings.js
 var require_strings = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/strings.js"(exports) {
+  "node_modules/pdf-lib/cjs/utils/strings.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.findLastMatch = exports.parseDate = exports.breakTextIntoLines = exports.charSplit = exports.charAtIndex = exports.mergeLines = exports.lineSplit = exports.isNewlineChar = exports.newlineChars = exports.escapedNewlineChars = exports.cleanText = exports.escapeRegExp = exports.addRandomSuffix = exports.copyStringIntoBuffer = exports.padStart = exports.charFromHexCode = exports.charFromCode = exports.toHexString = exports.toHexStringOfMinLength = exports.toCodePoint = exports.toCharCode = void 0;
@@ -7664,11 +7673,11 @@ var require_strings = __commonJS({
     exports.toCodePoint = function(character) {
       return character.codePointAt(0);
     };
-    exports.toHexStringOfMinLength = function(num4, minLength) {
-      return exports.padStart(num4.toString(16), minLength, "0").toUpperCase();
+    exports.toHexStringOfMinLength = function(num6, minLength) {
+      return exports.padStart(num6.toString(16), minLength, "0").toUpperCase();
     };
-    exports.toHexString = function(num4) {
-      return exports.toHexStringOfMinLength(num4, 2);
+    exports.toHexString = function(num6) {
+      return exports.toHexStringOfMinLength(num6, 2);
     };
     exports.charFromCode = function(code) {
       return String.fromCharCode(code);
@@ -7783,9 +7792,9 @@ var require_strings = __commonJS({
       var match = dateStr.match(dateRegex2);
       if (!match)
         return void 0;
-      var year = match[1], _a = match[2], month = _a === void 0 ? "01" : _a, _b = match[3], day = _b === void 0 ? "01" : _b, _c = match[4], hours = _c === void 0 ? "00" : _c, _d = match[5], mins = _d === void 0 ? "00" : _d, _e = match[6], secs = _e === void 0 ? "00" : _e, _f = match[7], offsetSign = _f === void 0 ? "Z" : _f, _g = match[8], offsetHours = _g === void 0 ? "00" : _g, _h = match[9], offsetMins = _h === void 0 ? "00" : _h;
+      var year = match[1], _a = match[2], month = _a === void 0 ? "01" : _a, _b = match[3], day3 = _b === void 0 ? "01" : _b, _c = match[4], hours = _c === void 0 ? "00" : _c, _d = match[5], mins = _d === void 0 ? "00" : _d, _e = match[6], secs = _e === void 0 ? "00" : _e, _f = match[7], offsetSign = _f === void 0 ? "Z" : _f, _g = match[8], offsetHours = _g === void 0 ? "00" : _g, _h = match[9], offsetMins = _h === void 0 ? "00" : _h;
       var tzOffset = offsetSign === "Z" ? "Z" : "" + offsetSign + offsetHours + ":" + offsetMins;
-      var date3 = /* @__PURE__ */ new Date(year + "-" + month + "-" + day + "T" + hours + ":" + mins + ":" + secs + tzOffset);
+      var date3 = /* @__PURE__ */ new Date(year + "-" + month + "-" + day3 + "T" + hours + ":" + mins + ":" + secs + tzOffset);
       return date3;
     };
     exports.findLastMatch = function(value, regex) {
@@ -7804,9 +7813,9 @@ var require_strings = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/arrays.js
+// node_modules/pdf-lib/cjs/utils/arrays.js
 var require_arrays = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/arrays.js"(exports) {
+  "node_modules/pdf-lib/cjs/utils/arrays.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.toUint8Array = exports.canBeConvertedToUint8Array = exports.pluckIndices = exports.range = exports.sum = exports.reverseArray = exports.sortedUniq = exports.byAscendingId = exports.arrayAsString = exports.mergeUint8Arrays = exports.mergeIntoTypedArray = exports.typedArrayFor = exports.last = void 0;
@@ -7934,9 +7943,9 @@ var require_arrays = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/async.js
+// node_modules/pdf-lib/cjs/utils/async.js
 var require_async = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/async.js"(exports) {
+  "node_modules/pdf-lib/cjs/utils/async.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.waitForTick = void 0;
@@ -7950,9 +7959,9 @@ var require_async = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/unicode.js
+// node_modules/pdf-lib/cjs/utils/unicode.js
 var require_unicode = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/unicode.js"(exports) {
+  "node_modules/pdf-lib/cjs/utils/unicode.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.hasUtf16BOM = exports.utf16Decode = exports.lowSurrogate = exports.highSurrogate = exports.hasSurrogates = exports.isWithinBMP = exports.utf16Encode = exports.utf8Encode = void 0;
@@ -8092,31 +8101,31 @@ var require_unicode = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/numbers.js
+// node_modules/pdf-lib/cjs/utils/numbers.js
 var require_numbers = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/numbers.js"(exports) {
+  "node_modules/pdf-lib/cjs/utils/numbers.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.bytesFor = exports.sizeInBytes = exports.numberToString = void 0;
-    exports.numberToString = function(num4) {
-      var numStr = String(num4);
-      if (Math.abs(num4) < 1) {
-        var e = parseInt(num4.toString().split("e-")[1]);
+    exports.numberToString = function(num6) {
+      var numStr = String(num6);
+      if (Math.abs(num6) < 1) {
+        var e = parseInt(num6.toString().split("e-")[1]);
         if (e) {
-          var negative = num4 < 0;
+          var negative = num6 < 0;
           if (negative)
-            num4 *= -1;
-          num4 *= Math.pow(10, e - 1);
-          numStr = "0." + new Array(e).join("0") + num4.toString().substring(2);
+            num6 *= -1;
+          num6 *= Math.pow(10, e - 1);
+          numStr = "0." + new Array(e).join("0") + num6.toString().substring(2);
           if (negative)
             numStr = "-" + numStr;
         }
       } else {
-        var e = parseInt(num4.toString().split("+")[1]);
+        var e = parseInt(num6.toString().split("+")[1]);
         if (e > 20) {
           e -= 20;
-          num4 /= Math.pow(10, e);
-          numStr = num4.toString() + new Array(e + 1).join("0");
+          num6 /= Math.pow(10, e);
+          numStr = num6.toString() + new Array(e + 1).join("0");
         }
       }
       return numStr;
@@ -8134,9 +8143,9 @@ var require_numbers = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/errors.js
+// node_modules/pdf-lib/cjs/utils/errors.js
 var require_errors2 = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/errors.js"(exports) {
+  "node_modules/pdf-lib/cjs/utils/errors.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.error = void 0;
@@ -8146,9 +8155,9 @@ var require_errors2 = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pako/lib/utils/common.js
+// node_modules/pako/lib/utils/common.js
 var require_common = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pako/lib/utils/common.js"(exports) {
+  "node_modules/pako/lib/utils/common.js"(exports) {
     "use strict";
     var TYPED_OK = typeof Uint8Array !== "undefined" && typeof Uint16Array !== "undefined" && typeof Int32Array !== "undefined";
     function _has(obj, key2) {
@@ -8237,9 +8246,9 @@ var require_common = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pako/lib/zlib/trees.js
+// node_modules/pako/lib/zlib/trees.js
 var require_trees = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pako/lib/zlib/trees.js"(exports) {
+  "node_modules/pako/lib/zlib/trees.js"(exports) {
     "use strict";
     var utils = require_common();
     var Z_FIXED = 4;
@@ -8879,9 +8888,9 @@ var require_trees = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pako/lib/zlib/adler32.js
+// node_modules/pako/lib/zlib/adler32.js
 var require_adler32 = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pako/lib/zlib/adler32.js"(exports, module) {
+  "node_modules/pako/lib/zlib/adler32.js"(exports, module) {
     "use strict";
     function adler32(adler, buf, len, pos) {
       var s1 = adler & 65535 | 0, s2 = adler >>> 16 & 65535 | 0, n = 0;
@@ -8901,9 +8910,9 @@ var require_adler32 = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pako/lib/zlib/crc32.js
+// node_modules/pako/lib/zlib/crc32.js
 var require_crc32 = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pako/lib/zlib/crc32.js"(exports, module) {
+  "node_modules/pako/lib/zlib/crc32.js"(exports, module) {
     "use strict";
     function makeTable() {
       var c, table = [];
@@ -8929,9 +8938,9 @@ var require_crc32 = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pako/lib/zlib/messages.js
+// node_modules/pako/lib/zlib/messages.js
 var require_messages = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pako/lib/zlib/messages.js"(exports, module) {
+  "node_modules/pako/lib/zlib/messages.js"(exports, module) {
     "use strict";
     module.exports = {
       2: "need dictionary",
@@ -8956,9 +8965,9 @@ var require_messages = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pako/lib/zlib/deflate.js
+// node_modules/pako/lib/zlib/deflate.js
 var require_deflate = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pako/lib/zlib/deflate.js"(exports) {
+  "node_modules/pako/lib/zlib/deflate.js"(exports) {
     "use strict";
     var utils = require_common();
     var trees = require_trees();
@@ -10005,9 +10014,9 @@ var require_deflate = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pako/lib/utils/strings.js
+// node_modules/pako/lib/utils/strings.js
 var require_strings2 = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pako/lib/utils/strings.js"(exports) {
+  "node_modules/pako/lib/utils/strings.js"(exports) {
     "use strict";
     var utils = require_common();
     var STR_APPLY_OK = true;
@@ -10029,13 +10038,13 @@ var require_strings2 = __commonJS({
     var q;
     _utf8len[254] = _utf8len[254] = 1;
     exports.string2buf = function(str) {
-      var buf, c, c2, m_pos, i, str_len = str.length, buf_len = 0;
+      var buf, c, c23, m_pos, i, str_len = str.length, buf_len = 0;
       for (m_pos = 0; m_pos < str_len; m_pos++) {
         c = str.charCodeAt(m_pos);
         if ((c & 64512) === 55296 && m_pos + 1 < str_len) {
-          c2 = str.charCodeAt(m_pos + 1);
-          if ((c2 & 64512) === 56320) {
-            c = 65536 + (c - 55296 << 10) + (c2 - 56320);
+          c23 = str.charCodeAt(m_pos + 1);
+          if ((c23 & 64512) === 56320) {
+            c = 65536 + (c - 55296 << 10) + (c23 - 56320);
             m_pos++;
           }
         }
@@ -10045,9 +10054,9 @@ var require_strings2 = __commonJS({
       for (i = 0, m_pos = 0; i < buf_len; m_pos++) {
         c = str.charCodeAt(m_pos);
         if ((c & 64512) === 55296 && m_pos + 1 < str_len) {
-          c2 = str.charCodeAt(m_pos + 1);
-          if ((c2 & 64512) === 56320) {
-            c = 65536 + (c - 55296 << 10) + (c2 - 56320);
+          c23 = str.charCodeAt(m_pos + 1);
+          if ((c23 & 64512) === 56320) {
+            c = 65536 + (c - 55296 << 10) + (c23 - 56320);
             m_pos++;
           }
         }
@@ -10147,9 +10156,9 @@ var require_strings2 = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pako/lib/zlib/zstream.js
+// node_modules/pako/lib/zlib/zstream.js
 var require_zstream = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pako/lib/zlib/zstream.js"(exports, module) {
+  "node_modules/pako/lib/zlib/zstream.js"(exports, module) {
     "use strict";
     function ZStream() {
       this.input = null;
@@ -10169,9 +10178,9 @@ var require_zstream = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pako/lib/deflate.js
+// node_modules/pako/lib/deflate.js
 var require_deflate2 = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pako/lib/deflate.js"(exports) {
+  "node_modules/pako/lib/deflate.js"(exports) {
     "use strict";
     var zlib_deflate = require_deflate();
     var utils = require_common();
@@ -10330,9 +10339,9 @@ var require_deflate2 = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pako/lib/zlib/inffast.js
+// node_modules/pako/lib/zlib/inffast.js
 var require_inffast = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pako/lib/zlib/inffast.js"(exports, module) {
+  "node_modules/pako/lib/zlib/inffast.js"(exports, module) {
     "use strict";
     var BAD = 30;
     var TYPE = 12;
@@ -10559,9 +10568,9 @@ var require_inffast = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pako/lib/zlib/inftrees.js
+// node_modules/pako/lib/zlib/inftrees.js
 var require_inftrees = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pako/lib/zlib/inftrees.js"(exports, module) {
+  "node_modules/pako/lib/zlib/inftrees.js"(exports, module) {
     "use strict";
     var utils = require_common();
     var MAXBITS = 15;
@@ -10875,9 +10884,9 @@ var require_inftrees = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pako/lib/zlib/inflate.js
+// node_modules/pako/lib/zlib/inflate.js
 var require_inflate = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pako/lib/zlib/inflate.js"(exports) {
+  "node_modules/pako/lib/zlib/inflate.js"(exports) {
     "use strict";
     var utils = require_common();
     var adler32 = require_adler32();
@@ -10904,7 +10913,7 @@ var require_inflate = __commonJS({
     var OS = 4;
     var EXLEN = 5;
     var EXTRA = 6;
-    var NAME = 7;
+    var NAME2 = 7;
     var COMMENT = 8;
     var HCRC = 9;
     var DICTID = 10;
@@ -11360,9 +11369,9 @@ var require_inflate = __commonJS({
                 }
               }
               state.length = 0;
-              state.mode = NAME;
+              state.mode = NAME2;
             /* falls through */
-            case NAME:
+            case NAME2:
               if (state.flags & 2048) {
                 if (have === 0) {
                   break inf_leave;
@@ -12114,9 +12123,9 @@ var require_inflate = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pako/lib/zlib/constants.js
+// node_modules/pako/lib/zlib/constants.js
 var require_constants = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pako/lib/zlib/constants.js"(exports, module) {
+  "node_modules/pako/lib/zlib/constants.js"(exports, module) {
     "use strict";
     module.exports = {
       /* Allowed flush values; see deflate() and inflate() below for details */
@@ -12161,9 +12170,9 @@ var require_constants = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pako/lib/zlib/gzheader.js
+// node_modules/pako/lib/zlib/gzheader.js
 var require_gzheader = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pako/lib/zlib/gzheader.js"(exports, module) {
+  "node_modules/pako/lib/zlib/gzheader.js"(exports, module) {
     "use strict";
     function GZheader() {
       this.text = 0;
@@ -12181,9 +12190,9 @@ var require_gzheader = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pako/lib/inflate.js
+// node_modules/pako/lib/inflate.js
 var require_inflate2 = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pako/lib/inflate.js"(exports) {
+  "node_modules/pako/lib/inflate.js"(exports) {
     "use strict";
     var zlib_inflate = require_inflate();
     var utils = require_common();
@@ -12355,9 +12364,9 @@ var require_inflate2 = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pako/index.js
+// node_modules/pako/index.js
 var require_pako = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pako/index.js"(exports, module) {
+  "node_modules/pako/index.js"(exports, module) {
     "use strict";
     var assign = require_common().assign;
     var deflate = require_deflate2();
@@ -12369,9 +12378,9 @@ var require_pako = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/utils.js
+// node_modules/@pdf-lib/standard-fonts/lib/utils.js
 var require_utils2 = __commonJS({
-  "../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/utils.js"(exports) {
+  "node_modules/@pdf-lib/standard-fonts/lib/utils.js"(exports) {
     "use strict";
     var __importDefault2 = exports && exports.__importDefault || function(mod) {
       return mod && mod.__esModule ? mod : { "default": mod };
@@ -12431,107 +12440,107 @@ var require_utils2 = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Courier-Bold.compressed.json
+// node_modules/@pdf-lib/standard-fonts/lib/Courier-Bold.compressed.json
 var require_Courier_Bold_compressed = __commonJS({
-  "../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Courier-Bold.compressed.json"(exports, module) {
+  "node_modules/@pdf-lib/standard-fonts/lib/Courier-Bold.compressed.json"(exports, module) {
     module.exports = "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";
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Courier-BoldOblique.compressed.json
+// node_modules/@pdf-lib/standard-fonts/lib/Courier-BoldOblique.compressed.json
 var require_Courier_BoldOblique_compressed = __commonJS({
-  "../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Courier-BoldOblique.compressed.json"(exports, module) {
+  "node_modules/@pdf-lib/standard-fonts/lib/Courier-BoldOblique.compressed.json"(exports, module) {
     module.exports = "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";
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Courier-Oblique.compressed.json
+// node_modules/@pdf-lib/standard-fonts/lib/Courier-Oblique.compressed.json
 var require_Courier_Oblique_compressed = __commonJS({
-  "../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Courier-Oblique.compressed.json"(exports, module) {
+  "node_modules/@pdf-lib/standard-fonts/lib/Courier-Oblique.compressed.json"(exports, module) {
     module.exports = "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";
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Courier.compressed.json
+// node_modules/@pdf-lib/standard-fonts/lib/Courier.compressed.json
 var require_Courier_compressed = __commonJS({
-  "../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Courier.compressed.json"(exports, module) {
+  "node_modules/@pdf-lib/standard-fonts/lib/Courier.compressed.json"(exports, module) {
     module.exports = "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";
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Helvetica-Bold.compressed.json
+// node_modules/@pdf-lib/standard-fonts/lib/Helvetica-Bold.compressed.json
 var require_Helvetica_Bold_compressed = __commonJS({
-  "../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Helvetica-Bold.compressed.json"(exports, module) {
+  "node_modules/@pdf-lib/standard-fonts/lib/Helvetica-Bold.compressed.json"(exports, module) {
     module.exports = "eJyNnVtzG0eyrf8KA0/7RMhzJJK6+U2+zMX2mJYsEuJMzANEtihsgYQMEITaO/Z/P41CV+bKlaug86JQf6uArsrKXNVX8H8m3y9vb7u7+8m3k4t/btazm+7o5PmTZy+PTl88eXk6eTT56/Lu/tfZbTc0+Hu3eOju51ezb75bLq532maxYO2oarPb+aJndRCm3fzm425/Y8N/3M8W86tXdzeLoeXjYXv91/mX7vq3+f3Vx8m396tN92jy/cfZanZ1361+73af/PHLfXd33V2/Wd7O7sY+fvfd8svk239/8+T540ffHB+/ePTk8eOTRy+fHf/n0eR8aLxazO+635br+f18eTf59ptBBuHtx/nVp7tuvZ58+3TgF91qXZpNHj8+/svjx4+Hnfy6HAawG8z3y8/9ajeGo/+6+j9HT16+ePpo9+/z8u/L3b8vH5d/nx+9ul6+745+79f33e366B93V8vV5+Vqdt9d/+Xo6NVicfRm9z3rozfduls9DNTDOF8fzY7uV7Pr7na2+nS0/HD0y/xued9/7r4ZGi2OXv3taHZ3/X+Xq6P58AXrzfv1/Ho+W8279V+Gzv447Op6fnfz+9XHrsxA6cnv98NHZqvrqg4Nv599/vs4Ic+fvHg0eVe3np4cP5q8Wl/tAr0axR862/7m+PHzR5Pf76//Pp18+2QnDv+/2P3/9PF+vv7Z3a/mV0NA//0/k+m7ybfHz4dGvw5dWX+eDXH830d7fHJyssfdl6vF7Nb46fPTPf9jsxzi9X5hytOnz/bK3eb2/W6ibu6ydr1cLGYr4y+GiSn8c7e62qV7FZ4fH++F2e0grYf4mGQdLj0oM557/Xm26u4W3YeWRB+r3Zitd9+4/uQdfzEO9/Nis85duBqqdJZ38bH//LG7y82HocyXYiTrxWz9MQfrz261zHR512V4vxUt7z+uOtH2w3KzEnT+INqu518E7B46MbddiKmnw/xOpNXVcrG8y3jd3c6jZDOw2NlAot0fm9ki45tVN5SzD/PZkyc1abp1sZqqvHz+dJx7kX2vMvouo+8z+sH3/Oz5Hv2YO/NX/2BNhb/l7/p7Tph/5DD/lD/4c97jL156NeT/zB/8NffrLA/ot9zqdf6uN/mDv+d+vc0fPM8fvPBZOx0neppbvcvoMu/xXzn53g+L2afuPtiGhfz9oMU65c9FT7FUnK2v5vOr+epqc5tnbbOz7fWw/nR5j8XfQmfsY7M8nve51VVudZ1bieL8kD94k9HH3OV5Rv+d9/gpt/IStiXhNu/xLqNlRp9F1WerFxa4zpG4z9+1yR98yJWwza2Ek/aOdsc9xfRzV3f5FRPh+MXjmpWrRvtD2Xg/X1w3l/rr5VaYe1idPWL35TjNk+NJrbgPuwND9Fkfs1o7PiyWq7ng667xLVeb1bCMX3kAj0+wbNbzcuCaoluPWnRZ3Wzmg3K7vNdHDju5fPFX5Bh6S5wPc8HE8dNwKCcPB65nNzedSNs9x0MxOuDYzV236kTtD8dCs5vV7DOY2tOaWcNJRCd80MP7frY+EOHD6kofK9gERH04KRg/Pxxizz+v52shDWO9/7jchGPFtOyH5PaZW80eRD3Mrjb36tClePmHRfcla43Kup1drdThzvtVp3Z8vbyfXYWKc2k+zCQGwJQV1qF3trseQqqOUTd3N7PV5nYx24jdLG+Gw8xP4utmOA6Yl9uQsy688sOek+cjW66uPwzHeeHA0I9Q4iLrByCR+x7OYA/Pntoebgen2yxwF7ayzMRie70r+vVaLGCLuGNfeSK3I5KlGNRQn8Mp8ZD34hziH2lK3QliBvryH/PGlyY5qf51cfb86Cj3oC4X1/OHOSS0fyT2zA+YRXF4txsfOj/0ob4Rg3U596IygaHmr/T9hVJx3J6IGdWDfyb2zmeCPuBnAWknfs4weASchBxXJ1YDfX7yvIrjVQ+xK3IdXztjHvgodVx+VR3w8mjlaDRVP9KXw7FTqda3RWOFcCarhAzRw1yzJ/rha9z76ct66rn8s7u7EZn7Ju7Cz+LUID05DhbJocx9xQuJHc02xnrFY/Xznxw5i+rbj8uVGNUZ7d3DQFVgJ3pU8Kd1EaOwWTXRDjxienErFzjWm3KUsxL9jSnoUWzxaKtmgrebxf3886IX/WqU/9s4QEuk4Xjrfj5bXM8/fMhz1bet4de4H09YkSxeGwfT7MCq05auGuO9a9lgK2N+jQHyxZDqHy+/DUcMeA3OToFWy0/dHZ4ImTmuupv5Oh76eonGyYblONdFPdRYb4aqDucjHmw6hrTCbERm2Ur1fzU+8C+q8NOX9di1XOmK18Eszj/ef8zw+6YBLpRv2VjuGybTNVfHlvCqdfhwICtjgP18uVUavG9zhdaMtJae1jK6bu0517Ht++BhCa+Y9bigW9wLA78PJu2euF0ecMTUNfu6240YSWMNX8rjTK8FPvixq0/xCOfFySn4+JDAqyGR1/n7fud8Pa2Tv2gsJD8fXH9/iRPnpxJ2X0eZYrIFt4wYJuetGv8ldtviMETt42wBS0Mt8t2pSaxwnwu1BJgvx8MmT7WvTGCjFLrWgG6imeKAxmlVs6rPRn6XB4iWwbLnlhDXg010KmMbS/731AlbuMhtTs3Or+dXymh/iF8EB2aHDnd/pcNa625j3t4czuuD+3rV+M5XTZOOpwM2A/F73IgPHFD+2Fruad9+iVie3dkBWTwSsG87WAo0QeaXB/e0WN7s5vtuKcK9bJvpJq9jNYOGr2pU8s3Bye1gJfeYN9L3Tq7jdnHnLh80u+e3lrsfN7u7kf95NPm5W939NpuvdveQ/z15tbtbPXn0zenj/zwat/buEdC+nxGNpo7wb8PWU9/au0pAODAUzsL3nOUu4NIbuE1VoPv6Dyg4T1DGkAW2vzoU0L5wEL0OW2+HrZe+VWOGKIzehfMQi/M6ekBh9MBh9EDr6AHR6EGx0QMb6zqwYidILoatF7Y1Hbae2dblsPXkiW/WISGDvgPeDJsnvlU/CCjEAjh8H9AaC0AUC1AsFsAsFsDGWDh5CJmwDVoft/KI+tzzsRGWpiEqDuNUpM65UqsC5WqIata4LNyqnuXv5hI2rurYxFzMJlFFG9dlbTLXtglU4Mapyit/nRHUuyEqeueq8qt6niPKHmBcGYGJ2Q1MIkswrn3BZDYHE9ghTIg2UTF4RUVgGBWhaxhj6zBB+EfVwEQMUd0ZV3ZiYrsy2ViMa3cxmS3GBPYZE6LZVPyQE3KbW/UCNQIhXGg0A3QhQ1TfxsmFnLMLVQVcyBC5kHHpQlU9y9/NLmRcuZCJ2YVMIhcyrl3IZHYhE8iFjJMLVf46I3AhQ+RCzpULVfU8R5RdyLhyIROzC5lELmRcu5DJ7EImsAuZEF2oYnChisCFKkIXMsYuZIJwoaqBCxmi4jOuXMjEdmWyCxnXLmQyu5AJ7EImRBeq+CEn5Da36gVqBEK4EIYGrShyqvQokimRyM4UZLCnyMmjoiiNKjQ5a+yPLSuKyrdii2xeUScHi6K2sdiGvSyqZGhRJFcL4usGB3+LnEyOROV0ocl5Y17Y86KojC+2yO4XdbLAKGofjG3YDKPKjhjVaItBA28MHAwycHTJKLBVRlX4ZWgAphk5GUYUlX3GFl/xFTbSKGo3jW3YUqPKvhrVaK5Be2jUxbbRvm/xQ/ETrusEPRcpGRVK5LdBYrcFEbwWKTktStJnocGZ3A97LErKYVHP/ooquStK2luxBTsrauSrKJGrgvRaUnBUpOSnQVJuCg3OZezZSVFSPop6dlFUyUNR0g6KLdg/UWP3RC16JyjgnEDBN4GiayJmz0RNOCbI4JdIqdpRUl6J+kEvYJ9ESbsktmCPRI0dErXoj6A8yAzfyra9pu1ICVccR4+WaIhMxTiZoXN2wqqADRoiDzQuDbCqZ/m72fqMK98zMZueSeR4xrXdmcxeZwIZnXFyucpfZwT+ZojMzblytqqe54iypxlXhmZidjOTyMqMax8zmU3MBHYwE6J9VQzeVREYV0XoWsbYskwQflU1MCtDVH/GlU2Z2K5MNijj2p1MZmsygX3JhGhKFT/khNzmVr1AjUAIF6p9RRtyRhXuAhkRCOxEJoEVOSMvckGakcln4vvZjlxQfuRqNiTXyJFc0JbkOnuSK2RKLpArmfBaMPAlZ2RMIChnMvlcxJe9yQVlTq5md3KN7MkF7U+us0G5wg7lSrQo4+BRxsCkjKFLOWSbckX4lIlgVM6oQF1QVuXqgfpls3JBu5XrbFeusF+5Eg3L+IPI1a1o1yvWiolwrdoxdC1nZAQukGuBwK5lEriWM3ItF6RrmXwmvp9dywXlWq5m13KNXMsF7Vqus2u5Qq7lArmWCa8FA9dyRq4FgnItk89FfNm1XFCu5Wp2LdfItVzQruU6u5Yr7FquRNcyDq5lDFzLGLqWQ3YtV4RrmQiu5Ywq1AXlWq4eqF92LRe0a7nOruUKu5Yr0bWMP4hc3Yp2vWKtmAjXWo2/6OG7q4RMoGLyK8PsVqMAXlUJOVXF0qdG8Sx9L3tUxcqhqpb9qSrkThVrb6oqO1Pl5EsVkyuN+HUi4EiVkB8ZVm40iucphuxEFSsfqlp2oaqQB1WsHaiq7D+Vs/tUHr1npOA8IwHfGQm6TkXsOZULxxkl8JtKqLIqVl5TtWbNsc9UrF2mquwxlbPDVB79ZaQPKeu2qU2fiR69cJUx19FWDFHhGidjcc7OUhWwFkPkLcaluVT1LH8324tx5S8mZoMxiRzGuLYYk9ljTCCTMU4uU/nrjMBnDJHROFdOU9XzHFH2GuPKbEzMbmMS2Y1x7Tcms+GYwI5jQrScisFzKgLTqQhdxxjbjgnCd6oGxmOIas+4sh4T25XJ5mNcu4/JbD8msP+YEA2o4oeckNvcqheoEYjsQt8N9FXcip8tqDoGIBHSwvUeYiALoiAVRvEpLISmkFq+jnbV9cS3LJ0che4CxwRzWrsLiKYcFBsIMBsIsHEge/LDGPdT34pu+gPGHZDw1h8o7kCjo/4Q4g7Mugts7C6QaJs/jCXvW9OwtSv0575VRwcIuux0/3tsdXJ3ZPzJNUOj/2L4DFEMjVMgjatomphDahLF1TgH1wSOsAkxzIYp1pVfZDTNCEJviOJvPE9ClWgmKk7TUV4IjNNREU9H5TwdlcvpqKKYjirxdFSepqMKaTqqQNNRMU/HyC8ymmaE01ERT0flYjpGiadjxDQdfx1n4oVv1V0BqvEHFEIPHDoEtAYckMUamIUZ2BhhIDW4jnbjPPatOgJAdQSAwgiAwwiA1hEAshEAsxEAG0cApI7AUZ2tJ48N2UyN7Kdxqo59Kw70J5wqQGKgP9FUAY0D/SlMFTAa6E8wVUDiQH+CgTqxcTraxK08zE1jTBs5pk0eEx+SgSJGuxGj3YTR/jzZn/Kc+FY8LipIHAQVng6CCo0HQQXJA8mi0OFRYfV8BlA8Ftqhctzy1LbsWMhRPYFBFA6PnOPhEVB7TTRgO2py5MdGzvzYyNhyNwLfskg7ipF2jpF2apF2xJF2xSPtzCLtyCJtaBPivsn5oc47fp6oU46fJ+ls42eR1aCI/ODTi58nfGaxI70tUGUrLtEFpYU2vIsf6oIECgGpKhrUJAeGGlCMSNXhokYcOZKpyEileosqJD8JVIWkUkGyKmqTmuQy5Qa5YqkFFS+pXMckc0lHGaqbBCp0UlXNU5Nc/tSAnIBUbQrUiP2BZLIKUsk1orppJRJ7CalfLyThMNTgYCE1fIcaHS6k5EYkR2OKIngUCWRXpCbn+mWC1/DKVrx8t0fiyt1O2B3ej5eddptTO0bdbZULWce+aSUODOvScfwFzUE6jZLgfo3nl0m6vPPLRF3Z+SW/o+qIgnDwHVVTMRz4BueLiDAw+Q1OFkSIqtaKU9BbYp8DwWFrv/X4S8wriCAJFEdWVTRjG4xpVCCyUcD4ksJRJlnEOrZoRVy0Otykb4WS56BdwGOD0V5xDgxR9J2ruFcVI14ZxLoijLIxjq8JIrJVa8U06C2xz4HgCBpPsRuO08oJ5lPfirccCop3gwoSNyAKT/ceCo23HQqiWwqF0d2EwsKNhELqeunorZn5Gc45ojDdLlyE75mGrXdhy6/QnE3SxZmzibous6P13Nd3aee+I6oWA9NgiObCOE2IcTUrJuapMYnmxzhPkgk8UybE6TJMc4brDoWBZ6+x7pB6kb97mtG7jGBa00LEPE9wlWiWK+apDi9TwXxHTpMeRZr5KKrpjy1yDkSdEiGKnA1R5ZSIasyLqFFypPc6VfQ4TQ6916maXDT2N23wdw0O+aNfb5RizqSgUzoFjXMKXkSBjEJK+YQSZRNKKpdQz5mEKuURSpxFqHEOoRYzCBXKH3qHLceJc6f9DltucCH3M5X0naSQMerVLiHlbAGVcgUUzpT6pgCkiSHKEeOUIMZVdpiYU8MkygvjnBQmcEaYENPBMOUCvuxDYeAsaLzsQ+pF/u5pRu8ygmlP78YwzxNeJZrtinmq47k5zjgrNPEs0/yzrNKA2+Rs4BaUFCxzbrDOKcJ6zBRWKWFIftuMKadPklUWUaOL5n6nTeVdU4EMY4USjeWcb9SC0o5Uzj57uh/yzhllnAuUay6oLHM155drlFkucE65wtnkSswj55RB4UUejghnTetFHpYvxPdPBXsnGORFft8lCTkXTKMsMM7zX083YfoN0ewbp8k3rubexDz1JtHMG+eJN4Hn3YQ47YZp1vEaBIWB57xxDYLUi/zd04zeZQTTnS5KMM+TXSWa64p5qutTYzDVhmiqjdNUG1dTbWKeapNoqo3zVJvAU21CnGrDNNX44CeFgae68eAnqRf5u6cZvcsIpjo9J8k8T3WVaKorpqn+bZzl8cmE33CGkdXZRUZP1rkQHq1z7M/WOYNH6BzCM3QO7SE6R3UGgflzMmUrXjErKD7RWJC4q1J4uq5WaLx/UhDdDymMboIUFu58FBLvKv4G8zZeTdyh2KDLg7L7iIj0oDo5qHCbEHAeayfG2omxLkOK2f0+QOKRr8LTrZxC44NeBcmHw4tCT38VFh8JLyg+2/UbVscY/dcTfMS0bMVHTAsSj5gWnh4xLTQ+YlqQfMS0KPSIaWH0iGlh4RHT155GPow6tD15M9nfzYet+GxOQeLZnMLTszmFxmdzCpLP5hSFns0prE4RoPjY0ZvRn2GrZj6i4MounMetPN7zxnjP5XjP83h5IkER4z2nZ5HewEQ68WXkzQQfMnwzrhSuXcal+Q2tDyOtVzFh9g1RSIyruJiYg2MSRci4DpPJHCsTKEGMU5bgdWhGlC+N69CkngvUiJXMIRPbseJsMn44VimvTODkMiFmWL7UbghyDa+rUyvOOnVdfZTqg8SQeoYonMZVOE3M4TSJwmlch9NkDqcJlHrGKfUqfysQpZ5zlXpVPReoESuZeia2Y8WpZ/xwrFLqmcCpZ0JMPXy0nTIEUg8fbadWnHrq0fYqpefYjqXAoT3wHJtuIsKsn2PTaiPkjefYtMypqp9jk+rbpsDJe+h5B9nmvCkcjLlO6tjkazFPCR7V/5+Y52SPckr5KFPipwdBZJZiEaTnQOQnUkE0nwLZNximu5z9vfSt+g2A6hkToDApwGEPQGv4AVk4gVkMgY2BA1Lz15G/oPoWSxiQONV4S8UKNJ5qvBVlCQqdarzFAgQUTzV2aHeO98K34rsaBcV3NQoS72oUnt7VKDS+q1EQvatRGL2rUVh4V6OQ+K7GDl0tFzTyeu7qbXafeOZbdZSAqrEgwlECh1EihVNXwHXwgGzwwGzwzj72nz925Zzr2NgyjGqZZ2vZmJqlnJplnho+nQVFTJqdzgLKM2Sns45WcSsPZBW93IV1dzvPU74JpbjJ9rFpeMVGesUmewU/kgqKcJGNcJFNcpFtmPA+buUk7XPm4buILwlRENK7iMxVhNS7iCxRrPK7iCxwbPhdRMbktXj8fkqIXFcfv7OY/TcdvzPXTpyP31kgT07H78TBxQxRrRgnnzauHMHEbAsmkTcYZxswgQ3chOjihsko/LXPhQodmXrFXa4Ftnfj5PHOhdGb2K45Zfmmke8bZ/M3gVeAKqRloArLHAxeEIwfygGxNJjUyIHGImFyK0V4uTDeSAVeOCpfCdQYul5HqioWkyrBimKo4ahybTGx7Zy8yhjXS43JLWNNi44J2li3Odt6gRrlpFajcKCPa1IUOI5R5fUpqjLWsYmIeGzAcY9qCm+UU5CjTKGOIq9k6XLAqRR4VTtwOUA3ESucvhyg1cZq17gcoGVe+fTlAKmi7UeBiz6qvCJGVXpibCKcMTZgf4xqssEop/UyyrRqRpENM6jsaCTGdTS+SNeq5bSmRpVXVlLV+hqbfM1L5FobW/CKG9W07kY5rb5BzmtwfMmuFc60Hkf16xmo1ubY4GAGttbp2OhwmqY1O6oHEzGt30FdNYWDYWus6KGNWtdDA1zdo3BwbdIrfWzytdUnrfpRbaz9sdHhJSofB0T50BK1bdVA3xQOWkM+Sjif4BM953g8ACg+x3OeVn7g6XriOa7xgOiZnfOwmgMLT+qc47rtqNroiRH6IZR6PRnH2nj1xjmN+tCrNy7m8TdevXHOkWi9euNCjEnj1RvjFJ30ysrIG6+sEKdgHXplhUQVtq+8skI6BfDgKyukcigPvLJCGgVVvr2hIsjhlW9vBEqhbb+9ESQV1oNvbwSVQnrg7Y2gcTibb28EhUIpXm3IseIw5lcbHFEAG682OFeha7/a4BIFrfVqgwscLv1qg2MKFL8SQKHgEDVfCUgKBezwKwFJVuH76isBqQUF8yuvBCSdQ3vwlYCkUqAbz8LruHLYxbPwwCjUrWfhQVDhPfAsPGgU0uaz8KBwGBvPwgOn0KVHxzkqHC77iW0IlzMKlwsULhdUuFzN4XKNwuUCh8sVDpcrMVzOKVwmULiMc7jGXw6GYFVCoaqYAlWxClPVcpCqQiGqmANUOYen8hicSik0I6bAjJTCcjGG5IVvxdOVCwwFIHG2d0EhABrP6y7C0IHRNYQLGDKQeJK2Q/6zzGUrzlxB8SzLhbO4FVOhIDHfhae5LjTOc0Hy94KLQrNfWD0/BRSnd4d20/rMt+IpS0E1BIDEdYvC0ylNofH6Q0F00aEwutJQ2DhjQOoIHMXT2YtJekR7h+Kguzw5dqUGkZ6vTs5XuBADOE9jJyarozLdMbu44tm5u6Dy0rfiKXlB4jy88HTyXWg84y5InmYXhc6tC6s5Biheyr2Y5Ke2dyxfiNjRTZjZTc7GTSP1NjL1Njn1+DICKCIpNyIpNyEpp6PrwVbs9RRdD5AYyJRcD2gcyDS4HjDq7hRcD0isoekEH7iboncBEo95Tcm7gMYHuqbCu0ChR7em6F2A4oNx09G7Tn0r3gyYoncBEjcFpuRdQOPl/2nwLmD0q7VT8C4g8Vr+FLzrCRC8Cj0drWv/I2VTtC5A9nYJoPwLbVOyLqT4donj+BNt02BdwPztEmNmXT7UZUi4ZS6SZaMilrIilrki2LpAEbVi1gUoFwZdqJ2Sc/m87Zzr1MZvzgUoJp5zTDynlniO+GaTK56SzjwlndWUNNKHeupz3fepvi9Hwxt/qekSHQ+ZvZEGLL6IAwK+iQPYXsUB5m/cAPRXbgDWd24A2RtpznbW99y34ot8l8n6gKd3+y7R+gDRxIFigwFW8xJQ7bajmS2wl2h9gOLN4stkfcDTscElWh8gOgK4DNYHLFxHv0Trc1RL6CmQW/xl5svR+174VjyfuETvQ5TPJy7J+5CC9wGOpxmXwfuA0WnG5Wh0MARzOmTq1cxL8jrE9GrmpXA7lPitzUv0O2T0hublJP8Y9iVZns/XJjbaiIFuWgPd6IFuxEDZ91BSA3XnQxhfT7206/RgBukmRBLY0/RtiKQKd0s3IpKQfC7fikgKOV66GcECeF96x4y5ckH1jhlL5Ietd8xYZmdM75gxJ4+sHIzSELmlcbJM48o3TczmaRI5qHG2URPYS02IhmqYXNVvMoVS5XtPXANgc4bIaY2T3ToXnmtiNl6XsvuaRhZsnH3YBDbjKizFoJMtmyAty1ThW6axeZnQcDDTk42ZwqZtAjt3upPIgvDwKm1E8+TmJhyMj/J101rxaTm86c34ZK83hQyfbvlVJ1T3/JTGzt+866caCP9X9/2UllYBeedPibQWqHt/QoMVASktCiipdQH1vDSgSqsDSnqBwBa8RqBGywRKtFKABIsFUlovUKIlAyW1aqCeFw5Uae1AiZcP1HgFQS0uIqjQOhJuBgfHELeJRYGBaSOlNQUlWlaCJFYW1PPiEtS8vqBMSwxKvMqgxgsNaEsdkrTcoCYdFRsIU0WZfRW1hrVik+SuKPIChBqvQepRAaGJlQjUjf5QWo9Q+1oA1aqE8oEAttYmbHIogHmFQjEuUkM5TfxXQsqW/66PoXj/yYXd3yTc/5WH3dY2bPl1nrIVr/MUlK7zVNfDHhmibhmXfasqdLCibUZ97gH313ju9Ngx7LQh6rRx2emqQqcr2mbU5x5wp43nTodnlaDnkVP3oyjHEJrAQALfNnjf6B+PK4p5cJDuMDSkNDCU5LCgAQwK6FbSXvaJh4NSHkx9zAdGYoiGYVyOoaowgIq2GfW5B9xv47nT9tgH9NoZddsF2W+ToePGtoL1oh/cdxdy5+0hDOi8M+q8C7Lz4c/Tjx0Nf56eWS/6wZ2Xf55+1MYHJaDrlVDHK5bdhr96PXYQ/up1JH3aN3dX/NXrUam/QAe9NUTdNS77i38kd+we/pFcQn3uAfdZ/ZHcvfR+oAvbc9ny4wRDqpdF8IObijbhq+nv4b1PxxrAZd/o7+G9FwcUoNCN0Pfh8AFY+LWK92OkfauPW3kMOY5XA/VA7LY+Be2T+gGRqzH4sBX3dZWDD0K8xXs1dtx70MeZvKKOj7QeC3zMCIZgSPamqguBaETGD38RjQ2PbaiTPEp1bDNK9uJrRjBUQ7KHVV0IREM1fviLaKj4viR1koeq3pes0nBat1jMaLAGcbgOdT9NX0jIg3bla1/HAzelV11Og3clD39/cjRZf55d7T5yOtJywp3/bM1xlhta/MLh9GxybTstW1f7v10LyE38Ovj3dR2ob9kIHeHQ9nTcA+7YEO298of86W1GvUDUI+OpW7uKG4O03zleSj028hA+sA1bX8JWH7diR1J97yldpx87whd2jyN+yJ/fZvQlo14g6qb0or1EPz4w9pVfTz+O+CF/fpvRl4x6gaiv0kxGSbwmUjus3hI5FtpD4+u2Df6lwfsW5+G0zqpGPV+IG0ckrsEcJ+VBftFW0i+S9prSKBonU1X1a3M8CFB4FCA96O/aavxF476BeSio5bHQayHjOPitkOOIH/Lntxl9yagXiPqrzgdHiV8PGDub3g44Jv4gvmIr2BfBesWoy/I0cNT4Gf2xz+kR/WPiD+IrtoJ9EaxXjPosz/722ocJXiSvpItb8aigoHotHFH+AePC05HDnuKflHUcf9e4IPr14sLo14t3bGlHOWUrHjIVJE6KCk8nGoXGk6KC5ElRUeikqLB46FVQfDr0wyRcgq6IDp1OohDozX6unvjGOGwg40whgTgA9jAg9GkCOsYGSA0AoDpHjvykXVxeaF5aqO1gpEbicA3HMTvOAzctjd6VFAKTYhwMUzCMU0TyZeCbxmXgm4OXgSOEMOkfgdBiDNmBn4DQLVL42j8AoRvEUDZ+/kGrFNao3rTCxCEmVQW6/knNY9+KNsN/SHNPP43utHfcT+hOgKJ9Ok+W/QndCRDfA3LFHdSZXVVyZHfK9ij/SoYWaCyHfiVDN8kjbPxKhlb1uFu/kqFlikbjVzL26iKszouwBi/y6ruQ6+4inwct8knPonHSs2if9MQrAvj1+QchtEC7av8gxNig/v2XbUa9QPT16u/P7qXbCV7pLFux2goSi3rhqQoLjYt6QXJRLwot6oXRlc7CwpXO2wn+2d1bHDEg6N2e3k3qTWXbikddd2mwwNMh1t0k3DA2JP9GxN0k3h42RkdZdxO8GVzJ7uD11LbcHsU9FH335C4+4RURBaH1fFcUczjE012R68CoZ7uiwCHKT3YFDMHKt5LvUrUzz7HD37t7Qohip3/vjsUcu/R7d8x17PLv3bHAsePfuyMMscNLLhQIjp265FKl9JtCT6TAcTzwm0K6iYip/k0hrTbi2/hNIS2nWMvfFJIixj0tITKUaQ6aS8jYoN47gzkwRNE3ruJuYo64SRRr4zrKJnN8TeDImhBjivcbTyPqcyA4gu2bi8sJ3llbhnV4t+V/uGkZdrXMe1nqHaB3EYJd4UXck9iqzx/kPbcdbpmucCoOHUlXOE9E+77xPdyvrzw3Aoeu2DV5uRIpdEs++xEodengsx9LvGpHCLqCV+1OYqs+f5B70H6Kg47FsRekQGdIgT6R0je/jXvIcu5ouF7IDDoXrheeULtefJa7cuCxkXrWgX3IB9OGoAd4fE0f5P2r4+tRQksiBLuvCHafjWvZMK5l27g+T/D84DN+FlA6K6gXzFp3GKPeEuM9RvoqU1+4uug+3Ncv3f//m9NnptYPXscPGa73DIXmN3wjjnGMmrrpG1vEa49BC3ERY1jFsBiuHVJavRostdBZ0WI3t88ErjtUWvzFUtLqTWuthu6oFnnyq+SFMgRp96wHbsUJK6j2EpF1DuB4/f2ZkeugW/o4urF6KFt2KcsRXb8ywV569y9bxq08EHXlvPBU1IXGk+yC5El2Uegku7CYvQXFK+c7ZFfOPWx/hAbrMO51NJcVZhEimx+EjVje11s5ZSO0cv5QL0yu9oYHG+GC7Cra3QjtdrsPzRBNlHFKO+ece3Qvv0ay4uvcklPRnqn2uBiipDQuo2lPSFF6Vr4UqDF+ma0m5pQ1ifLWuE5ekzmDTaA0Nk65zM9O8DT8kZuuc+A4v41TkjvnTHfl0AR5bhtRiQ8nDZTJfSaxDsS5wKjY8xweEUOUDMapGJxzMfBfqngW8XVuycVQORSDISoG4zLW6Y9H0A6WAjXGL4tB/e0IlqgYWn87gmUuhvS3I5hTMaS/HUHT8Eduus6B42IwTsXgnIvBlUMT5PluRBUDXMGiTO4zicUgLl9VJVxUwZKIAidGVLk8SE1FEnUqlSBetz6Vyibfr3uqBC6hg/frVJtUTukGlxYORlAXWPMGl27AxXbwBpdulApP3+DSKhdhUFMpBvWP1sfWrWlIxRlVLlFSU6GS/vU0gLqMXJYuXwqV1de3OBVz6zroXo/Xi2qYEOUHEj0gATbuAcJLjXQKPG6Vv905vuhnyJ/1IU63yIN6YadQlUwT2f0JyvHM3JAlB3G8EBClevY+npa/yOKo7PN3mMOJO1rZigVeUDUbQKLQC0/VXWgs6YKoRAuj+4mFhfuJhcT6fADrfWFk518nvhVvOj4kpwKebkY+oCcBIiMCxX9xzVm1HEB1HI7op8u2MLRTI27N2+zH24YJb6XzbrPdbpseuxXGus1uus0WusWh7Qeyu4Ls9x3KVry1UVB8rm6P8o2OwtM9jj1Nz9UVHO96FER3NAqjmxn9WCsnvhXzqsdaASRSradaARpTrQ+1Asx/ws/ZWCtAYo71qVb6MA99noc+z0PfmIdezkOv56HP89CLeegb81CK4KltWRE4ikXgHIvAqRWBIy4CV7wInFkROLIiMET1XRdEzCpDlFrGKb+MqyQzMWeaSZRuxjnnTODEMyFmn2FKQb7MQqGAdDBEGWmc0tK5yE0Tc4K6lLPUNEpV45yvJnDShms3TyOi9G1cuyExJ3K+dkNcp7S4dkMCJXe+dhM5pzncpINMR0rJjhLlO0oq5VHPWY8qJT5KnPuocfqjFisAFSqC/C6IiBWkG1KqBpSoIIIkagL1XBZBzZWBMhUHSlwfqHGJgAZVgpQKBSVVK6jnckGVKgYlXTTYgusGNSodlKh6xGtAY1L8OYHnmP+EHAASnlj+k2ccMJ9n/UnzCzQ8hfwnziag+Lzxn+DjTGKn2cUTzt0XHp6UNBB2cMY0pOTfI68nm10mcVyG47gc53GZlsblShqXSXFchmlcxmlc+JJUp2kcX5DiGKOUxxn0NNaopvEGOY45SDTuoMHY//O//w/7Vd1G";
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Helvetica-BoldOblique.compressed.json
+// node_modules/@pdf-lib/standard-fonts/lib/Helvetica-BoldOblique.compressed.json
 var require_Helvetica_BoldOblique_compressed = __commonJS({
-  "../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Helvetica-BoldOblique.compressed.json"(exports, module) {
+  "node_modules/@pdf-lib/standard-fonts/lib/Helvetica-BoldOblique.compressed.json"(exports, module) {
     module.exports = "eJyNnVtzG0eyrf8KA0/7RMhzRIq6+U2+zMX2mJYsEuJMzANEtihsgYQMEITaO/Z/P41CV+bKlaug86JQf6uArsrKXNVX8H8m3y9vb7u7+8m3k4t/btazm+7o+PT0xcnRsxdPXzybPJr8dXl3/+vsthsa/L1bPHT386vZN98tF9dn7xfzPzbdrslmseAmR7smR9Bmdjtf9NxqEKbd/Objbve7Dwzb/7ifLeZXr+5uFkPLb45PBrL+6/xLd/3b/P7q4+Tb+9WmezT5/uNsNbu671a/d7vP/vjlvru77q7fLG9nd2Onv/tu+WXy7b+/OX5++uibk5MXj46Pj08fvXx28p9Hk/Oh8Woxv+t+W67n9/Pl3W5Xjx+D8Pbj/OrTXbdeT759OvCLbrUuzSaPH5/85fHjx8NOfl0OQ9gN5/vl5361G8XRf139n6Pjly+ePtr9+7z8+3L378vH5d/nR6+ul++7o9/79X13uz76x93VcvV5uZrdd9d/OTp6tVgcvdl9z/roTbfuVg8D9YDO10ezo/vV7Lq7na0+HS0/HP0yv1ve95+7b4ZGi6NXfzua3V3/3+XqaD58wXrzfj2/ns9W8279l6GzPw67up7f3fx+9bErc1B68vv98JHZ6rqqQ8PvZ5//Pk7J8+MXjybv6tbTJ8NcvFpf7QK9GsUfOtv+5uTx80eT3++v/z6dfHu8E4f/X+z+f/p4P1//7O5X86shoP/+n8n03eTbk+dDo1+Hrqw/z4Y4/u+jPX7y5Mked1+uFrNb46fDPBb+x2Y5xOv9wpSnT5/tlbvN7fvdRN3cZe16uVjMVsZfDBNT+OdudbXL/yo8PznZC7PbQVoP8THJOlx6UGY89/rzbNXdLboPLYk+VrsxW+++cf3JO/5iHO7nxWadu3A1lO0s7+Jj//ljd5ebD0OZL8VI1ovZ+mMO1p/dapnp8q7L8H4rWt5/XHWi7YflZiXo/EG0Xc+/CNg9dGJuuxBTT4f5nUirq+VieZfxurudR8lmYLGzgUS7PzazRcY3q24oZx/ms+PjmjTdulhNVV4+fzrOvci+Vxl9l9H3Gf3ge372fI9+zJ35q3+wpsLf8nf9PSfMP3KYf8of/Dnv8RcvvRryf+YP/pr7dZYH9Ftu9Tp/15v8wd9zv97mD57nD174rJ2OEz3Nrd5ldJn3+K+cfO+HxexTdx9sw0L+ftBinfLnoqdYKs7WV/P51Xx1tbnNs7bZ2fZ6WH+6vMfib6Ez9rFZHs/73Ooqt7rOrURxfsgfvMnoY+7yPKP/znv8lFt5CduScJv3eJfRMqPPouqz1QsLXOdI3Ofv2uQPPuRK2OZWwkl7R7vjnmL6uau7/IqJcPLicc3KVaP9oWy8ny+um0v99XIrzD2szh6x+3Kc5slxXCvuw+7AEH3Wx6zWjg+L5Wou+LprfMvVZjUs41cewJMnWDbreTl0TdGtRy26rG4280G5Xd7rI4edXL74K3IMvSXOh7lg4vhpOJSThwPXs5ubTqTtnuOhGB1w7OauW3Wi9odjodnNavYZTO1pzazhdKITPujhfT9bH4jwYXWljxVsAqI+nBSMnx8Oseef1/O1kIax3n9cbsKxYlr2Q3L7zK1mD6IeZlebe3XoUrz8w6L7krVGZd3OrlbqcOf9qlM7vl7ez65Cxbk0H2YSA2DKCuvQO9tdDyFVx6ibu5vZanO7mG3EbpY3w2HmJ/F1MxwHzMttyFkXXvlhz5PnI1uurj8Mx3nhwNCPUOIi6wcgkfsezmAPz57aHm4Hp9sscBe2sszEYnu9K/r1Wixgi7hjX3kityOSpRjUUJ/DKfGQ9+Ic4h9pSt0JYgb68h/zxpcmOan+dXH2/Ogo96AuF9fzhzkktH8k9swPmEVxeLcbHzo/9KG+EYN1OfeiMoGh5q/0/YVScdyeiBnVg38m9s5ngj7gZwFpJ37OMHgEnIScVCdWA33+5HkVx6seYlfkOr52xjzwUeq4/Ko64OXRytFoqn6kL4djp1Ktb4vGCuFMVgkZooe5Zk/0w9e499OX9dRz+Wd3dyMy903chZ/FqUF6chwskkOZ+4oXEjuabYz1isfq5z85chbVtx+XKzGqM9q7h4GqwE70qOBP6yJGYbNqoh14xPTiVi5wrDflKGcl+htT0KPY4tFWzQRvN4v7+edFL/rVKP+3cYCWSMPx1v18trief/iQ56pvW8OvcT+esCJZvDYOptmBVactXTXGe9eywVbG/BoD5Ish1T9efhuOGPAanJ0CrZafujs8ETJzXHU383U89PUSjZMNy3Gui3qosd4MVR3ORzzYdAxphdmIzLKV6v9qfOBfVOGnL+uxa7nSFa+DWZx/vP+Y4fdNA1wo37Kx3DdMpmuuji3hVevw4UBWxgD7+XKrNHjf5gqtGWktPa1ldN3ac65j2/fBwxJeMetxQbe4FwZ+H0zaPXG7POCIqWv2dbcbMZLGGr6Ux5leC3zwY1ef4hHOiyen4ONDAq+GRF7n7/ud8/W0Tv6isZD8fHD9/SVOnJ9K2H0dZYrJFtwyYpict2r8l9hti8MQtY+zBSwNtch3pyaxwn0u1BJgvhwPmzzVvjKBjVLoWgO6iWaKAxqnVc2qPhv5XR4gWgbLnltCXA820amMbSz531MnbOEitzk1O7+eXymj/SF+ERyYHTrc/ZUOa627jXl7czivD+7rVeM7XzVNOp4O2AzE73EjPnBA+WNruad9+yVieXZnB2TxSMC+7WAp0ASZXx7c02J5s5vvu6UI97Jtppu8jtUMGr6qUck3Bye3g5XcY95I3zu5jtvFnbt80Oye31ruftzs7kb+59Hk525199tsvtrdQ/735NXubvXk0Tenj//zaNzau0dA+35GNJo6wr8NW099a+8qAeHAUDgL33OWu4BLb+A2VYHu6z+g4DxBGUMW2P7qUED7wkH0Omy9HbZe+laNGaIwehfOQyzO6+gBhdEDh9EDraMHRKMHxUYPbKzrwIqdILkYtl7Y1nTYemZbl8PW8bFv1iEhg74D3gybT3yrfhBQiAVw+D6gNRaAKBagWCyAWSyAjbFw8hAyYRu0Pm7lEfW552MjLE1DVBzGqUidc6VWBcrVENWscVm4VT3L380lbFzVsYm5mE2iijauy9pkrm0TqMCNU5VX/jojqHdDVPTOVeVX9TxHlD3AuDICE7MbmESWYFz7gslsDiawQ5gQbaJi8IqKwDAqQtcwxtZhgvCPqoGJGKK6M67sxMR2ZbKxGNfuYjJbjAnsMyZEs6n4ISfkNrfqBWoEQrjQaAboQoaovo2TCzlnF6oKuJAhciHj0oWqepa/m13IuHIhE7MLmUQuZFy7kMnsQiaQCxknF6r8dUbgQobIhZwrF6rqeY4ou5Bx5UImZhcyiVzIuHYhk9mFTGAXMiG6UMXgQhWBC1WELmSMXcgE4UJVAxcyRMVnXLmQie3KZBcyrl3IZHYhE9iFTIguVPFDTshtbtUL1AiEcCEMDVpR5FTpUSRTIpGdKchgT5GTR0VRGlVoctbYH1tWFJVvxRbZvKJODhZFbWOxDXtZVMnQokiuFsTXDQ7+FjmZHInK6UKT88a8sOdFURlfbJHdL+pkgVHUPhjbsBlGlR0xqtEWgwbeGDgYZODoklFgq4yq8MvQAEwzcjKMKCr7jC2+4itspFHUbhrbsKVGlX01qtFcg/bQqItto33f4ofiJ1zXCXouUjIqlMhvg8RuCyJ4LVJyWpSkz0KDM7kf9liUlMOinv0VVXJXlLS3Ygt2VtTIV1EiVwXptaTgqEjJT4Ok3BQanMvYs5OipHwU9eyiqJKHoqQdFFuwf6LG7ola9E5QwDmBgm8CRddEzJ6JmnBMkMEvkVK1o6S8EvWDXsA+iZJ2SWzBHokaOyRq0R9BeZAZvpVte03bkRKuOI4eLdEQmYpxMkPn7IRVARs0RB5oXBpgVc/yd7P1GVe+Z2I2PZPI8YxruzOZvc4EMjrj5HKVv84I/M0QmZtz5WxVPc8RZU8zrgzNxOxmJpGVGdc+ZjKbmAnsYCZE+6oYvKsiMK6K0LWMsWWZIPyqamBWhqj+jCubMrFdmWxQxrU7mczWZAL7kgnRlCp+yAm5za16gRqBEC5U+4o25Iwq3AUyIhDYiUwCK3JGXuSCNCOTz8T3sx25oPzI1WxIrpEjuaAtyXX2JFfIlFwgVzLhtWDgS87ImEBQzmTyuYgve5MLypxcze7kGtmTC9qfXGeDcoUdypVoUcbBo4yBSRlDl3LINuWK8CkTwaicUYG6oKzK1QP1y2blgnYr19muXGG/ciUalvEHkatb0a5XrBUT4Vq1Y+hazsgIXCDXAoFdyyRwLWfkWi5I1zL5THw/u5YLyrVcza7lGrmWC9q1XGfXcoVcywVyLRNeCwau5YxcCwTlWiafi/iya7mgXMvV7FqukWu5oF3LdXYtV9i1XImuZRxcyxi4ljF0LYfsWq4I1zIRXMsZVagLyrVcPVC/7FouaNdynV3LFXYtV6JrGX8QuboV7XrFWjERrrUaf9HDd1cJmUDF5FeG2a1GAbyqEnKqiqVPjeJZ+l72qIqVQ1Ut+1NVyJ0q1t5UVXamysmXKiZXGvHrRMCRKiE/MqzcaBTPUwzZiSpWPlS17EJVIQ+qWDtQVdl/Kmf3qTx6z0jBeUYCvjMSdJ2K2HMqF44zSuA3lVBlVay8pmrNmmOfqVi7TFXZYypnh6k8+stIH1LWbVObPhM9euEqY66jrRiiwjVOxuKcnaUqYC2GyFuMS3Op6ln+brYX48pfTMwGYxI5jHFtMSazx5hAJmOcXKby1xmBzxgio3GunKaq5zmi7DXGldmYmN3GJLIb49pvTGbDMYEdx4RoORWD51QEplMRuo4xth0ThO9UDYzHENWecWU9JrYrk83HuHYfk9l+TGD/MSEaUMUPOSG3uVUvUCMQ2YW+G+iruBU/W1B1DEAipIXrPcRAFkRBKoziU1gITSG1fB3tquvYtyydHIXuAscEc1q7C4imHBQbCDAbCLBxIHvywxj3U9+KbvoDxh2Q8NYfKO5Ao6P+EOIOzLoLbOwukGibP4wl71vTsLUr9Oe+VUcHCLrsdP97bHVyd2T8yTVDo/9i+AxRDI1TII2raJqYQ2oSxdU4B9cEjrAJMcyGKdaVX2Q0zQhCb4jibzxPQpVoJipO01FeCIzTURFPR+U8HZXL6aiimI4q8XRUnqajCmk6qkDTUTFPx8gvMppmhNNREU9H5WI6RomnY8Q0HX8dZ+KFb9VdAarxBxRCDxw6BLQGHJDFGpiFGdgYYSA1uI524zzxrToCQHUEgMIIgMMIgNYRALIRALMRABtHAKSOwFGdrePHhmymRvbTOFUnvhUH+hNOFSAx0J9oqoDGgf4UpgoYDfQnmCogcaA/wUCd2DgdbeJWHuamMaaNHNMmj4kPyUARo92I0W7CaH+e7E95nvhWPC4qSBwEFZ4OggqNB0EFyQPJotDhUWH1fAZQPBbaoXLc8tS27FjIUT2BQRQOj5zj4RFQe000YDtqcuTHRs782MjYcjcC37JIO4qRdo6RdmqRdsSRdsUj7cwi7cgibWgT4r7J+aHOO36eqFOOnyfpbONnkdWgiPzg04ufJ3xmsSO9LVBlKy7RBaWFNryLH+qCBAoBqSoa1CQHhhpQjEjV4aJGHDmSqchIpXqLKiQ/CVSFpFJBsipqk5rkMuUGuWKpBRUvqVzHJHNJRxmqmwQqdFJVzVOTXP7UgJyAVG0K1Ij9gWSyClLJNaK6aSUSewmpXy8k4TDU4GAhNXyHGh0upORGJEdjiiJ4FAlkV6Qm5/plgtfwyla8fLdH4srdTtgd3o+XnXabUztG3W2VC1knvmklDgzr0nH8Bc1BOo2S4H6N55dJurzzy0Rd2fklv6PqiIJw8B1VUzEc+Abni4gwMPkNThZEiKrWilPQW2KfA8Fha7/1+EvMK4ggCRRHVlU0YxuMaVQgslHA+JLCUSZZxDq2aEVctDrcpG+FkuegXcBjg9FecQ4MUfSdq7hXFSNeGcS6IoyyMY6vCSKyVWvFNOgtsc+B4AgaT7EbjtPKCeZT34q3HAqKd4MKEjcgCk/3HgqNtx0KolsKhdHdhMLCjYRC6nrp6K2Z+RnOOaIw3S5chO+Zhq13Ycuv0JxN0sWZs4m6LrOj9dzXd2nnviOqFgPTYIjmwjhNiHE1KybmqTGJ5sc4T5IJPFMmxOkyTHOG6w6FgWevse6QepG/e5rRu4xgWtNCxDxPcJVolivmqQ4vU8F8R06THkWa+Siq6Y8tcg5EnRIhipwNUeWUiGrMi6hRcqT3OlX0OE0Ovdepmlw09jdt8HcNDvmjX2+UYs6koFM6BY1zCl5EgYxCSvmEEmUTSiqXUM+ZhCrlEUqcRahxDqEWMwgVyh96hy3HiXOn/Q5bbnAh9zOV9J2kkDHq1S4h5WwBlXIFFM6U+qYApIkhyhHjlCDGVXaYmFPDJMoL45wUJnBGmBDTwTDlAr7sQ2HgLGi87EPqRf7uaUbvMoJpT+/GMM8TXiWa7Yp5quO5Oc44KzTxLNP8s6zSgNvkbOAWlBQsc26wzinCeswUVilhSH7bjCmnT5JVFlGji+Z+p03lXVOBDGOFEo3lnG/UgtKOVM4+e7of8s4ZZZwLlGsuqCxzNeeXa5RZLnBOucLZ5ErMI+eUQeFFHo4IZ03rRR6WL8T3TwV7JxjkRX7fJQk5F0yjLDDO819PN2H6DdHsG6fJN67m3sQ89SbRzBvniTeB592EOO2GadbxGgSFgee8cQ2C1Iv83dOM3mUE050uSjDPk10lmuuKearrU2Mw1YZoqo3TVBtXU21inmqTaKqN81SbwFNtQpxqwzTV+OAnhYGnuvHgJ6kX+bunGb3LCKY6PSfJPE91lWiqK6ap/m2c5fHJhN9whpHV2UVGT9a5EB6tc+zP1jmDR+gcwjN0Du0hOkd1BoH5czJlK14xKyg+0ViQuKtSeLquVmi8f1IQ3Q8pjG6CFBbufBQS7yr+BvM2Xk3codigy4Oy+4iI9KA6OahwmxBwHmsnxtqJsS5Ditn9PkDika/C062cQuODXgXJh8OLQk9/FRYfCS8oPtv1G1bHGP3XE3zEtGzFR0wLEo+YFp4eMS00PmJakHzEtCj0iGlh9IhpYeER09eeRj6MOrQ9eTPZ382HrfhsTkHi2ZzC07M5hcZncwqSz+YUhZ7NKaxOEaD42NGb0Z9hq2Y+ouDKLpzHrTze88Z4z+V4z/N4eSJBEeM9p2eR3sBEOvFl5M0EHzJ8M64Url3GpfkNrQ8jrVcxYfYNUUiMq7iYmINjEkXIuA6TyRwrEyhBjFOW4HVoRpQvjevQpJ4L1IiVzCET27HibDJ+OFYpr0zg5DIhZli+1G4Icg2vq1Mrzjp1XX2U6oPEkHqGKJzGVThNzOE0icJpXIfTZA6nCZR6xin1Kn8rEKWec5V6VT0XqBErmXomtmPFqWf8cKxS6pnAqWdCTD18tJ0yBFIPH22nVpx66tH2KqXn2E6kwKE98BybbiLCrJ9j02oj5I3n2LTMqaqfY5Pq26bAyXvoeQfZ5rwpHIy5TurY5GsxTwke1f+fmOdkj3JK+ShT4qcHQWSWYhGk50DkJ1JBNJ8C2TcYpruc/b30rfoNgOoZE6AwKcBhD0Br+AFZOIFZDIGNgQNS89eRv6D6FksYkDjVeEvFCjSearwVZQkKnWq8xQIEFE81dmh3jvfCt+K7GgXFdzUKEu9qFJ7e1Sg0vqtREL2rURi9q1FYeFejkPiuxg5dLRc08nru6m12n3jmW3WUgKqxIMJRAodRIoVTV8B18IBs8MBs8M4+9p8/duWc68TYMoxqmWdr2ZiapZyaZZ4aPp0FRUyanc4CyjNkp7OOVnErD2QVvdyFdXc7z1O+CaW4yfaxaXjFRnrFJnsFP5IKinCRjXCRTXKRbZjwPm7lJO1z5uG7iC8JURDSu4jMVYTUu4gsUazyu4gscGz4XUTG5LV4/H5KiFxXH7+zmP03Hb8z106cj99ZIE9Ox+/EwcUMUa0YJ582rhzBxGwLJpE3GGcbMIEN3ITo4obJKPy1z4UKHZl6xV2uBbZ34+TxzoXRm9iuOWX5ppHvG2fzN4FXgCqkZaAKyxwMXhCMH8oBsTSY1MiBxiJhcitFeLkw3kgFXjgqXwnUGLpeR6oqFpMqwYpiqOGocm0xse2cvMoY10uNyS1jTYuOCdpYtznbeoEa5aRWo3Cgj2tSFDiOUeX1Kaoy1rGJiHhswHGPagpvlFOQo0yhjiKvZOlywKkUeFU7cDlANxErnL4coNXGate4HKBlXvn05QCpou1HgYs+qrwiRlV6YmwinDE2YH+MarLBKKf1Msq0akaRDTOo7GgkxnU0vkjXquW0pkaVV1ZS1foam3zNS+RaG1vwihvVtO5GOa2+Qc5rcHzJrhXOtB5H9esZqNbm2OBgBrbW6djocJqmNTuqBxMxrd9BXTWFg2FrrOihjVrXQwNc3aNwcG3SK31s8rXVJ636UW2s/bHR4SUqHwdE+dAStW3VQN8UDlpDPko4n+ATPed4PAAoPsdznlZ+4Ol64jmu8YDomZ3zsJoDC0/qnOO67aja6BMj9EMo9XoyjrXx6o1zGvWhV29czONvvHrjnCPRevXGhRiTxqs3xik66ZWVkTdeWSFOwTr0ygqJKmxfeWWFdArgwVdWSOVQHnhlhTQKqnx7Q0WQwyvf3giUQtt+eyNIKqwH394IKoX0wNsbQeNwNt/eCAqFUrzakGPFYcyvNjiiADZebXCuQtd+tcElClrr1QYXOFz61QbHFCh+JYBCwSFqvhKQFArY4VcCkqzC99VXAlILCuZXXglIOof24CsBSaVAN56F13HlsItn4YFRqFvPwoOgwnvgWXjQKKTNZ+FB4TA2noUHTqFLj45zVDhc9hPbEC5nFC4XKFwuqHC5msPlGoXLBQ6XKxwuV2K4nFO4TKBwGedwjb8cDMGqhEJVMQWqYhWmquUgVYVCVDEHqHIOT+UxOJVSaEZMgRkpheViDMkL34qnKxcYCkDibO+CQgA0ntddhKEDo2sIFzBkIPEkbYf8Z5nLVpy5guJZlgtncSumQkFivgtPc11onOeC5O8FF4Vmv7B6fgooTu8O7ab1mW/FU5aCaggAiesWhadTmkLj9YeC6KJDYXSlobBxxoDUETiKp7MXk/SI9g7FQXd5cuxKDSI9X52cr3AhBnCexk5MVkdlumN2ccWzc3dB5aVvxVPygsR5eOHp5LvQeMZdkDzNLgqdWxdWcwxQvJR7MclPbe9YvhCxo5sws5ucjZtG6m1k6m1y6vFlBFBEUm5EUm5CUk5H14Ot2Ospuh4gMZApuR7QOJBpcD1g1N0puB6QWEPTCT5wN0XvAiQe85qSdwGND3RNhXeBQo9uTdG7AMUH46ajd536VrwZMEXvAiRuCkzJu4DGy//T4F3A6Fdrp+BdQOK1/Cl41zEQvAo9Ha1r/yNlU7QuQPZ2CaD8C21Tsi6k+HaJ4/gTbdNgXcD87RJjZl0+1GVIuGUukmWjIpayIpa5Iti6QBG1YtYFKBcGXaidknP5vO2c69TGb84FKCaec0w8p5Z4jvhmkyueks48JZ3VlDTSh3rqc933qb4vR8Mbf6npEh0Pmb2RBiy+iAMCvokD2F7FAeZv3AD0V24A1nduANkbac521vfct+KLfJfJ+oCnd/su0foA0cSBYoMBVvMSUO22o5ktsJdofYDizeLLZH3A07HBJVofIDoCuAzWByxcR79E63NUS+gpkFv8ZebL0fte+FY8n7hE70OUzycuyfuQgvcBjqcZl8H7gNFpxuVodDAEczpk6tXMS/I6xPRq5qVwO5T4rc1L9Dtk9Ibm5ST/GPYlWZ7P1yY22oiBbloD3eiBbsRA2fdQUgN150MYX0+9tOv0YAbpJkQS2NP0bYikCndLNyKSkHwu34pICjleuhnBAnhfeseMuXJB9Y4ZS+SHrXfMWGZnTO+YMSePrByM0hC5pXGyTOPKN03M5mkSOahxtlET2EtNiIZqmFzVbzKFUuV7T1wDYHOGyGmNk906F55rYjZel7L7mkYWbJx92AQ24yosxaCTLZsgLctU4VumsXmZ0HAw05ONmcKmbQI7d7qTyILw8CptRPPk5iYcjI/yddNa8Wk5vOnN+GSvN4UMn275VSdU9/yUxs7fvOunGgj/V/f9lJZWAXnnT4m0Fqh7f0KDFQEpLQooqXUB9bw0oEqrA0p6gcAWvEagRssESrRSgASLBVJaL1CiJQMltWqgnhcOVGntQImXD9R4BUEtLiKo0DoSbgYHxxC3iUWBgWkjpTUFJVpWgiRWFtTz4hLUvL6gTEsMSrzKoMYLDWhLHZK03KAmHRUbCFNFmX0VtYa1YpPkrijyAoQar0HqUQGhiZUI1I3+UFqPUPtaANWqhPKBALbWJmxyKIB5hUIxLlJDOU38V0LKlv+uj6F4/8mF3d8k3P+Vh93WNmz5dZ6yFa/zFJSu81TXwx4Zom4Zl32rKnSwom1Gfe4B99d47vTYMey0Ieq0cdnpqkKnK9pm1OcecKeN506HZ5Wg55FT96MoxxCawEAC3zZ43+gfjyuKeXCQ7jA0pDQwlOSwoAEMCuhW0l72iYeDUh5MfcwHRmKIhmFcjqGqMICKthn1uQfcb+O50/bYB/TaGXXbBdlvk6HjxraC9aIf3HcXcuftIQzovDPqvAuy8+HP048dDX+enlkv+sGdl3+eftTGByWg65VQxyuW3Ya/ej12EP7qdSR92jd3V/zV61Gpv0AHvTVE3TUu+4t/JHfsHv6RXEJ97gH3Wf2R3L30fqAL23PZ8uMEQ6qXRfCDm4o24avp7+G9T8cawGXf6O/hvRcHFKDQjdD34fABWPi1ivdjpH2rj1t5DDmOVwP1QOy2PgXtk/oBkasx+LAV93WVgw9CvMV7NXbce9DHmbyijo+0Hgt8zAiGYEj2pqoLgWhExg9/EY0Nj22okzxKdWwzSvbia0YwVEOyh1VdCERDNX74i2io+L4kdZKHqt6XrNJwWrdYzGiwBnG4DnU/TV9IyIN25WtfxwM3pVddToN3JQ9/f3I0WX+eXe0+cjrScsKd/2zNSZYbWvzC4fRscm07LVtX+79dC8hN/Dr493UdqG/ZCB3h0PZ03APu2BDtvfKH/OltRr1A1CPjqVu7ihuDtN85Xko9MfIQPrANW1/CVh+3YkdSfe8pXacfO8IXdk8ifsif32b0JaNeIOqm9KK9RD8+MPaVX08/ifghf36b0ZeMeoGor9JMRkm8JlI7rN4SORHaQ+Prtg3+pcH7FufhtM6qRj1fiBtHJK7BnCTlQX7RVtIvkvaa0igaJ1NV9WtzPAhQeBQgPejv2mr8ReO+gXkoqOWx0Gsh4zj4rZCTiB/y57cZfcmoF4j6q84HR4lfDxg7m94OOCH+IL5iK9gXwXrFqMvyNHDU+Bn9sc/pEf0T4g/iK7aCfRGsV4z6LM/+9tqHCV4kr6SLW/GooKB6LRxR/gHjwtORw57in5R1HH/XuCD69eLC6NeLd2xpRzllKx4yFSROigpPJxqFxpOiguRJUVHopKiweOhVUHw69MMkXIKuiA6dnkQh0Jv9XB37xjhsIONMIYE4APYwIPRpAjrGBkgNAKA6R478pF1cXmheWqjtYKRG4nANxzE7zgM3LY3elRQCk2IcDFMwjFNE8mXgm8Zl4JuDl4EjhDDpH4HQYgzZgZ+A0C1S+No/AKEbxFA2fv5BqxTWqN60wsQhJlUFuv5JzRPfijbDf0hzTz+N7rR33E/oToCifTpPlv0J3QkQ3wNyxR3UmV1VcmR3yvYo/0qGFmgsh34lQzfJI2z8SoZW9bhbv5KhZYpG41cy9uoirM6LsAYv8uq7kOvuIp8HLfJJz6Jx0rNon/TEKwL49fkHIbRAu2r/IMTYoP79l21GvUD09ervz+6l2wle6SxbsdoKEot64akKC42LekFyUS8KLeqF0ZXOwsKVztsJ/tndWxwxIOjdnt5N6k1l24pHXXdpsMDTIdbdJNwwNiT/RsTdJN4eNkZHWXcTvBlcye7g9dS23B7FPRR99+QuPuEVEQWh9XxXFHM4xNNdkevAqGe7osAhyk92BQzByreS71K1M8+xw9+7OyZEsdO/d8dijl36vTvmOnb59+5Y4Njx790RhtjhJRcKBMdOXXKpUvpNoWMpcBwP/KaQbiJiqn9TSKuN+DZ+U0jLKdbyN4WkiHFPS4gMZZqD5hIyNqj3zmAODFH0jau4m5gjbhLF2riOsskcXxM4sibEmOL9xtOI+hwIjmD75uJygnfWlmEd3m35H25ahl0t816WegfoXYRgV3gR90ls1ecP8p7bDrdMVzgVh46kK5xPRPu+8T3cr688NwKHrtg1ebkSKXRLPvsRKHXp4LMfS7xqRwi6glftnsRWff4g96D9FAcdi2MvSIHOkAJ9IqVvfhv3kOXc0XC9kBl0LlwvfELtevFZ7sqBx0bqWQf2IR9MG4Ie4PE1fZD3r46vRwktiRDsviLYfTauZcO4lm3j+jzB84PP+FlA6aygXjBr3WGMekuM9xjpq0x94eqi+3Bfv3T//29On5laP3gdP2S43jMUmt/wjTjGMWrqpm9sEa89Bi3ERYxhFcNiuHZIafVqsNRCZ0WL3dw+E7juUGnxF0tJqzettRq6o1rkya+SF8oQpN2zHrgVJ6yg2ktE1jmA4/X3Z0aug27p4+jG6qFs2aUsR3T9ygR76d2/bBm38kDUlfPCU1EXGk+yC5In2UWhk+zCYvYWFK+c75BdOfew/REarMO419FcVphFiGx+EDZieV9v5ZSN0Mr5Q70wudobHmyEC7KraHcjtNvtPjRDNFHGKe2cc+7RvfwayYqvc0tORXum2uNiiJLSuIymPSFF6Vn5UqDG+GW2mphT1iTKW+M6eU3mDDaB0tg45TI/O8HT8Eduus6B4/w2TknunDPdlUMT5LltRCU+nDRQJveZxDoQ5wKjYs9zeEQMUTIYp2JwzsXAf6niWcTXuSUXQ+VQDIaoGIzLWKc/HkE7WArUGL8sBvW3I1iiYmj97QiWuRjS345gTsWQ/nYETcMfuek6B46LwTgVg3MuBlcOTZDnuxFVDHAFizK5zyQWg7h8VZVwUQVLIgqcGFHl8iA1FUnUqVSCeN36VCqbfL/uqRK4hA7er1NtUjmlG1xaOBhBXWDNG1y6ARfbwRtculEqPH2DS6tchEFNpRjUP1ofW7emIRVnVLlESU2FSvrX0wDqMnJZunwpVFZf3+JUzK3roHs9Xi+qYUKUH0j0gATYuAcILzXSKfC4Vf525/iinyF/1oc43SIP6oWdQlUyTWT3JyjHM3NDlhzE8UJAlOrZ+3ha/iKLo7LP32EOJ+5oZSsWeEHVbACJQi88VXehsaQLohItjO4nFhbuJxYS6/MBrPeFkZ1/PfGteNPxITkV8HQz8gE9CRAZESj+i2vOquUAquNwRD9dtoWhnRpxa95mP942THgrnXeb7Xbb9NitMNZtdtNtttAtDm0/kN0VZL/vULbirY2C4nN1e5RvdBSe7nHsaXquruB416MguqNRGN3M6MdaeeJbMa96rBVAItV6qhWgMdX6UCvA/Cf8nI21AiTmWJ9qpQ/z0Od56PM89I156OU89Hoe+jwPvZiHvjEPpQie2pYVgaNYBM6xCJxaETjiInDFi8CZFYEjKwJDVN91QcSsMkSpZZzyy7hKMhNzpplE6Wacc84ETjwTYvYZphTkyywUCkgHQ5SRxiktnYvcNDEnqEs5S02jVDXO+WoCJ224dvM0IkrfxrUbEnMi52s3xHVKi2s3JFBy52s3kXOaw006yHSklOwoUb6jpFIe9Zz1qFLio8S5jxqnP2qxAlChIsjvgohYQbohpWpAiQoiSKImUM9lEdRcGShTcaDE9YEalwhoUCVIqVBQUrWCei4XVKliUNJFgy24blCj0kGJqke8BjQmxZ8TeI75T8gBIOGJ5T95xgHzedafNL9Aw1PIf+JsAorPG/8JPs4kdppdPOHcfeHhSUkDYQdnTENK/j3yerLZZRLHZTiOy3Eel2lpXK6kcZkUx2WYxmWcxoUvSXWaxvEFKY4xSnmcQU9jjWoab5DjmINE4w4ajP0///v/AGoZ428=";
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Helvetica-Oblique.compressed.json
+// node_modules/@pdf-lib/standard-fonts/lib/Helvetica-Oblique.compressed.json
 var require_Helvetica_Oblique_compressed = __commonJS({
-  "../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Helvetica-Oblique.compressed.json"(exports, module) {
+  "node_modules/@pdf-lib/standard-fonts/lib/Helvetica-Oblique.compressed.json"(exports, module) {
     module.exports = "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";
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Helvetica.compressed.json
+// node_modules/@pdf-lib/standard-fonts/lib/Helvetica.compressed.json
 var require_Helvetica_compressed = __commonJS({
-  "../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Helvetica.compressed.json"(exports, module) {
+  "node_modules/@pdf-lib/standard-fonts/lib/Helvetica.compressed.json"(exports, module) {
     module.exports = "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";
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Times-Bold.compressed.json
+// node_modules/@pdf-lib/standard-fonts/lib/Times-Bold.compressed.json
 var require_Times_Bold_compressed = __commonJS({
-  "../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Times-Bold.compressed.json"(exports, module) {
+  "node_modules/@pdf-lib/standard-fonts/lib/Times-Bold.compressed.json"(exports, module) {
     module.exports = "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";
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Times-BoldItalic.compressed.json
+// node_modules/@pdf-lib/standard-fonts/lib/Times-BoldItalic.compressed.json
 var require_Times_BoldItalic_compressed = __commonJS({
-  "../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Times-BoldItalic.compressed.json"(exports, module) {
+  "node_modules/@pdf-lib/standard-fonts/lib/Times-BoldItalic.compressed.json"(exports, module) {
     module.exports = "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";
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Times-Italic.compressed.json
+// node_modules/@pdf-lib/standard-fonts/lib/Times-Italic.compressed.json
 var require_Times_Italic_compressed = __commonJS({
-  "../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Times-Italic.compressed.json"(exports, module) {
+  "node_modules/@pdf-lib/standard-fonts/lib/Times-Italic.compressed.json"(exports, module) {
     module.exports = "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";
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Times-Roman.compressed.json
+// node_modules/@pdf-lib/standard-fonts/lib/Times-Roman.compressed.json
 var require_Times_Roman_compressed = __commonJS({
-  "../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Times-Roman.compressed.json"(exports, module) {
+  "node_modules/@pdf-lib/standard-fonts/lib/Times-Roman.compressed.json"(exports, module) {
     module.exports = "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";
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Symbol.compressed.json
+// node_modules/@pdf-lib/standard-fonts/lib/Symbol.compressed.json
 var require_Symbol_compressed = __commonJS({
-  "../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Symbol.compressed.json"(exports, module) {
+  "node_modules/@pdf-lib/standard-fonts/lib/Symbol.compressed.json"(exports, module) {
     module.exports = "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";
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/ZapfDingbats.compressed.json
+// node_modules/@pdf-lib/standard-fonts/lib/ZapfDingbats.compressed.json
 var require_ZapfDingbats_compressed = __commonJS({
-  "../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/ZapfDingbats.compressed.json"(exports, module) {
+  "node_modules/@pdf-lib/standard-fonts/lib/ZapfDingbats.compressed.json"(exports, module) {
     module.exports = "eJxtmNtu20YQhl+F4FULyMGeD7pz3AY1ChtG7NpFA18w1NomIlECSRcxgrx7SVk7+wOdG8H5OJydf2Z2d5gf9cV+t0v9VK/r+6vXsXlOlbHe28paq229qj/t++m62aXZ4J/m8PRb1z9/baZxefK63Z6eXN5dVMvTCh83u277xr/6kLrnl2XNq7TpXnczuZyabdee98/b2VzM/x4/dd/T5qab2pd6PQ2vaVVfvDRD005puE3Lu7eH1HbN9hTjx4/77/X6y5lcnUmjVzHIVVDicVX/1W/SsO36dLMfu6nb9/X6TAoBD+5euvZbn8axXtuZ36dhPJrVQqgPQoh5hev91LWLkIv94W1Ygq9+aX+tZAx2tfz64284/sblN/rqfLP/mqrbt3FKu7G67Nv9cNgPzZQ2H6rz7bb6vLgZq89pTMO/M/xfEqturJpqSM/d7GJIm2oamk3aNcO3av80O5xh3yyKmm1193ZIT02bqovTKjP+MAf++7zsZvZ3276kYyWWXB0z99S18/PbafPHQ71W4fjn/fxnFO+ZvkrT0LVzTr78qB/+nk38bHM9exgP8zr1z9U7jt6840YW5uSJKcZOCaBBnKgm5mU8MVNYyMwWFvO7Ukagkmgg6sDWQ5yFFqjzUrLEaQ3BEmiwNsMSaZS0vgWfOkPHWQowNeTUc0kumnxZvsgPxlGai6VTGUqAVCTQ6QkWnc77DKEiLktSUBJKqHIQZ86d8gCpHYoiEzMsb1ubYy8vW50DChB5ZhGqrijD0EqUIeiaEHIfCg5Kpuu0ApiToaGPSY0uaQsyr65L2oKi1yFt1PLaQ3lzfXTgXodGoJYzglndSLDMPg1sTPJpQJHJigw0QrGERqD9YhyTOgONQDUyuF1zaxuokc/BW2ztXCMrGZ9WMW1oQZHIXWNBkSCfRZEL5BMUiZw6CzVSFCfUSGZFNjIldoKDkonTKQiJIGzWmFd3BizJJ9SINoLDriOfUCOZS+zg+KGD1qGiLNMLxtJD1/ns00ON6EzyUCM6vbxhoBKaqbG3DFQCNiL1iHccBPV0DHhQH/JW8EW90dkyFKGywCJU0WkVSvSGeiSUODWFFD0HYdPQVoiRgfPMA+/nnRgiAyNYSjpWNQcNSMrtFCUH4ZIRpSCWocFCSuhCEY6hoUClc0WC52BJlCYYLQdhN+hygRRRlo5BKRRLS6oihSqh+ZzzRGG1Mo4Iz1LoP0qsxDGFzk0JE42ji0jCPejomJKCuwil4m5CiRMEUMVSzVLDUstSx1Juc0oVWMpqY295qVltmtWmWW2a1aZZbZrVplltmtWmWW2G1WZYbYbVZlhthtVmWG2G1WZYbYbVZlhtltVmWW2W1WZZbZbVZlltltVmWW2W1QYjQCh7E2aAQHeGhCFgPoNoy8KNb2wxBhmGKBxoUZXlLGsLI6AsftEDHV0wIURVbANLcTKlGGBIKPOAxCmhePCKUwFzAmpDFRQvjA9R06Hq8TONvshgKDCuRAZTXigUxjxNFfKRo3CLhnIJBMFRvMZpqpNBMlQJzGT5WFQMVQI/AikPMIhEU1aDjqJvQwmjSHB05cC9jbYwc5UtAHNLhDw41ha+lEqF4JaH3gmB61SYcqInxTDmQK8v08vjqv4zDf1N0w3Lf4A8/vwPpfK11w==";
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Font.js
+// node_modules/@pdf-lib/standard-fonts/lib/Font.js
 var require_Font = __commonJS({
-  "../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Font.js"(exports) {
+  "node_modules/@pdf-lib/standard-fonts/lib/Font.js"(exports) {
     "use strict";
     var __importDefault2 = exports && exports.__importDefault || function(mod) {
       return mod && mod.__esModule ? mod : { "default": mod };
@@ -12588,7 +12597,7 @@ var require_Font = __commonJS({
     var fontCache = {};
     var Font = (
       /** @class */
-      function() {
+      (function() {
         function Font2() {
           var _this = this;
           this.getWidthOfGlyph = function(glyphName) {
@@ -12619,22 +12628,22 @@ var require_Font = __commonJS({
           return font;
         };
         return Font2;
-      }()
+      })()
     );
     exports.Font = Font;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/all-encodings.compressed.json
+// node_modules/@pdf-lib/standard-fonts/lib/all-encodings.compressed.json
 var require_all_encodings_compressed = __commonJS({
-  "../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/all-encodings.compressed.json"(exports, module) {
+  "node_modules/@pdf-lib/standard-fonts/lib/all-encodings.compressed.json"(exports, module) {
     module.exports = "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";
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Encoding.js
+// node_modules/@pdf-lib/standard-fonts/lib/Encoding.js
 var require_Encoding = __commonJS({
-  "../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/Encoding.js"(exports) {
+  "node_modules/@pdf-lib/standard-fonts/lib/Encoding.js"(exports) {
     "use strict";
     var __importDefault2 = exports && exports.__importDefault || function(mod) {
       return mod && mod.__esModule ? mod : { "default": mod };
@@ -12646,7 +12655,7 @@ var require_Encoding = __commonJS({
     var allUnicodeMappings = JSON.parse(decompressedEncodings);
     var Encoding = (
       /** @class */
-      /* @__PURE__ */ function() {
+      /* @__PURE__ */ (function() {
         function Encoding2(name, unicodeMappings) {
           var _this = this;
           this.canEncodeUnicodeCodePoint = function(codePoint) {
@@ -12669,7 +12678,7 @@ var require_Encoding = __commonJS({
           this.unicodeMappings = unicodeMappings;
         }
         return Encoding2;
-      }()
+      })()
     );
     exports.Encodings = {
       Symbol: new Encoding("Symbol", allUnicodeMappings.symbol),
@@ -12679,9 +12688,9 @@ var require_Encoding = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/index.js
+// node_modules/@pdf-lib/standard-fonts/lib/index.js
 var require_lib = __commonJS({
-  "../tax_file_mcp_tools/node_modules/@pdf-lib/standard-fonts/lib/index.js"(exports) {
+  "node_modules/@pdf-lib/standard-fonts/lib/index.js"(exports) {
     "use strict";
     function __export2(m) {
       for (var p in m) if (!exports.hasOwnProperty(p)) exports[p] = m[p];
@@ -12692,9 +12701,9 @@ var require_lib = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/objects.js
+// node_modules/pdf-lib/cjs/utils/objects.js
 var require_objects = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/objects.js"(exports) {
+  "node_modules/pdf-lib/cjs/utils/objects.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.rectanglesAreEqual = exports.isStandardFont = exports.StandardFontValues = exports.values = void 0;
@@ -12714,9 +12723,9 @@ var require_objects = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/validators.js
+// node_modules/pdf-lib/cjs/utils/validators.js
 var require_validators = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/validators.js"(exports) {
+  "node_modules/pdf-lib/cjs/utils/validators.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.assertPositive = exports.assertInteger = exports.assertMultiple = exports.assertRangeOrUndefined = exports.assertRange = exports.assertEachIs = exports.assertOrUndefined = exports.assertIs = exports.createTypeErrorMsg = exports.isType = exports.getType = exports.assertIsSubset = exports.assertIsOneOfOrUndefined = exports.assertIsOneOf = exports.createValueErrorMsg = exports.singleQuote = exports.backtick = void 0;
@@ -12899,9 +12908,9 @@ var require_validators = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/pdfDocEncoding.js
+// node_modules/pdf-lib/cjs/utils/pdfDocEncoding.js
 var require_pdfDocEncoding = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/pdfDocEncoding.js"(exports) {
+  "node_modules/pdf-lib/cjs/utils/pdfDocEncoding.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.pdfDocEncodingDecode = void 0;
@@ -12965,14 +12974,14 @@ var require_pdfDocEncoding = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/Cache.js
+// node_modules/pdf-lib/cjs/utils/Cache.js
 var require_Cache = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/Cache.js"(exports) {
+  "node_modules/pdf-lib/cjs/utils/Cache.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var Cache = (
       /** @class */
-      function() {
+      (function() {
         function Cache2(populate) {
           this.populate = populate;
           this.value = void 0;
@@ -12992,15 +13001,15 @@ var require_Cache = __commonJS({
           return new Cache2(populate);
         };
         return Cache2;
-      }()
+      })()
     );
     exports.default = Cache;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/index.js
+// node_modules/pdf-lib/cjs/utils/index.js
 var require_utils3 = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/index.js"(exports) {
+  "node_modules/pdf-lib/cjs/utils/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -13021,9 +13030,9 @@ var require_utils3 = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/errors.js
+// node_modules/pdf-lib/cjs/core/errors.js
 var require_errors3 = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/errors.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/errors.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.MissingKeywordError = exports.MissingPDFHeaderError = exports.StalledParserError = exports.UnbalancedParenthesisError = exports.PDFStreamParsingError = exports.PDFInvalidObjectParsingError = exports.PDFObjectParsingError = exports.NextByteAssertionError = exports.PDFParsingError = exports.NumberParsingError = exports.MissingTfOperatorError = exports.MissingDAEntryError = exports.MultiSelectValueError = exports.InvalidAcroFieldValueError = exports.IndexOutOfBoundsError = exports.CorruptPageTreeError = exports.InvalidTargetIndexError = exports.InvalidPDFDateStringError = exports.PDFArrayIsNotRectangleError = exports.PageEmbeddingMismatchedContextError = exports.UnrecognizedStreamTypeError = exports.MissingPageContentsEmbeddingError = exports.MissingCatalogError = exports.ReparseError = exports.UnsupportedEncodingError = exports.UnexpectedObjectTypeError = exports.PrivateConstructorError = exports.MethodNotImplementedError = void 0;
@@ -13031,7 +13040,7 @@ var require_errors3 = __commonJS({
     var utils_1 = require_utils3();
     var MethodNotImplementedError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(MethodNotImplementedError2, _super);
         function MethodNotImplementedError2(className, methodName) {
           var _this = this;
@@ -13040,12 +13049,12 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return MethodNotImplementedError2;
-      }(Error)
+      })(Error)
     );
     exports.MethodNotImplementedError = MethodNotImplementedError;
     var PrivateConstructorError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PrivateConstructorError2, _super);
         function PrivateConstructorError2(className) {
           var _this = this;
@@ -13054,12 +13063,12 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return PrivateConstructorError2;
-      }(Error)
+      })(Error)
     );
     exports.PrivateConstructorError = PrivateConstructorError;
     var UnexpectedObjectTypeError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(UnexpectedObjectTypeError2, _super);
         function UnexpectedObjectTypeError2(expected, actual) {
           var _this = this;
@@ -13073,12 +13082,12 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return UnexpectedObjectTypeError2;
-      }(Error)
+      })(Error)
     );
     exports.UnexpectedObjectTypeError = UnexpectedObjectTypeError;
     var UnsupportedEncodingError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(UnsupportedEncodingError2, _super);
         function UnsupportedEncodingError2(encoding) {
           var _this = this;
@@ -13087,12 +13096,12 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return UnsupportedEncodingError2;
-      }(Error)
+      })(Error)
     );
     exports.UnsupportedEncodingError = UnsupportedEncodingError;
     var ReparseError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(ReparseError2, _super);
         function ReparseError2(className, methodName) {
           var _this = this;
@@ -13101,12 +13110,12 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return ReparseError2;
-      }(Error)
+      })(Error)
     );
     exports.ReparseError = ReparseError;
     var MissingCatalogError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(MissingCatalogError2, _super);
         function MissingCatalogError2(ref) {
           var _this = this;
@@ -13115,12 +13124,12 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return MissingCatalogError2;
-      }(Error)
+      })(Error)
     );
     exports.MissingCatalogError = MissingCatalogError;
     var MissingPageContentsEmbeddingError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(MissingPageContentsEmbeddingError2, _super);
         function MissingPageContentsEmbeddingError2() {
           var _this = this;
@@ -13129,12 +13138,12 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return MissingPageContentsEmbeddingError2;
-      }(Error)
+      })(Error)
     );
     exports.MissingPageContentsEmbeddingError = MissingPageContentsEmbeddingError;
     var UnrecognizedStreamTypeError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(UnrecognizedStreamTypeError2, _super);
         function UnrecognizedStreamTypeError2(stream) {
           var _a, _b, _c;
@@ -13145,12 +13154,12 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return UnrecognizedStreamTypeError2;
-      }(Error)
+      })(Error)
     );
     exports.UnrecognizedStreamTypeError = UnrecognizedStreamTypeError;
     var PageEmbeddingMismatchedContextError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PageEmbeddingMismatchedContextError2, _super);
         function PageEmbeddingMismatchedContextError2() {
           var _this = this;
@@ -13159,12 +13168,12 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return PageEmbeddingMismatchedContextError2;
-      }(Error)
+      })(Error)
     );
     exports.PageEmbeddingMismatchedContextError = PageEmbeddingMismatchedContextError;
     var PDFArrayIsNotRectangleError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFArrayIsNotRectangleError2, _super);
         function PDFArrayIsNotRectangleError2(size) {
           var _this = this;
@@ -13173,12 +13182,12 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return PDFArrayIsNotRectangleError2;
-      }(Error)
+      })(Error)
     );
     exports.PDFArrayIsNotRectangleError = PDFArrayIsNotRectangleError;
     var InvalidPDFDateStringError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(InvalidPDFDateStringError2, _super);
         function InvalidPDFDateStringError2(value) {
           var _this = this;
@@ -13187,12 +13196,12 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return InvalidPDFDateStringError2;
-      }(Error)
+      })(Error)
     );
     exports.InvalidPDFDateStringError = InvalidPDFDateStringError;
     var InvalidTargetIndexError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(InvalidTargetIndexError2, _super);
         function InvalidTargetIndexError2(targetIndex, Count) {
           var _this = this;
@@ -13201,12 +13210,12 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return InvalidTargetIndexError2;
-      }(Error)
+      })(Error)
     );
     exports.InvalidTargetIndexError = InvalidTargetIndexError;
     var CorruptPageTreeError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(CorruptPageTreeError2, _super);
         function CorruptPageTreeError2(targetIndex, operation) {
           var _this = this;
@@ -13215,12 +13224,12 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return CorruptPageTreeError2;
-      }(Error)
+      })(Error)
     );
     exports.CorruptPageTreeError = CorruptPageTreeError;
     var IndexOutOfBoundsError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(IndexOutOfBoundsError2, _super);
         function IndexOutOfBoundsError2(index, min, max) {
           var _this = this;
@@ -13229,12 +13238,12 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return IndexOutOfBoundsError2;
-      }(Error)
+      })(Error)
     );
     exports.IndexOutOfBoundsError = IndexOutOfBoundsError;
     var InvalidAcroFieldValueError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(InvalidAcroFieldValueError2, _super);
         function InvalidAcroFieldValueError2() {
           var _this = this;
@@ -13243,12 +13252,12 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return InvalidAcroFieldValueError2;
-      }(Error)
+      })(Error)
     );
     exports.InvalidAcroFieldValueError = InvalidAcroFieldValueError;
     var MultiSelectValueError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(MultiSelectValueError2, _super);
         function MultiSelectValueError2() {
           var _this = this;
@@ -13257,12 +13266,12 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return MultiSelectValueError2;
-      }(Error)
+      })(Error)
     );
     exports.MultiSelectValueError = MultiSelectValueError;
     var MissingDAEntryError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(MissingDAEntryError2, _super);
         function MissingDAEntryError2(fieldName) {
           var _this = this;
@@ -13271,12 +13280,12 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return MissingDAEntryError2;
-      }(Error)
+      })(Error)
     );
     exports.MissingDAEntryError = MissingDAEntryError;
     var MissingTfOperatorError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(MissingTfOperatorError2, _super);
         function MissingTfOperatorError2(fieldName) {
           var _this = this;
@@ -13285,12 +13294,12 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return MissingTfOperatorError2;
-      }(Error)
+      })(Error)
     );
     exports.MissingTfOperatorError = MissingTfOperatorError;
     var NumberParsingError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(NumberParsingError2, _super);
         function NumberParsingError2(pos, value) {
           var _this = this;
@@ -13299,12 +13308,12 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return NumberParsingError2;
-      }(Error)
+      })(Error)
     );
     exports.NumberParsingError = NumberParsingError;
     var PDFParsingError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFParsingError2, _super);
         function PDFParsingError2(pos, details) {
           var _this = this;
@@ -13313,12 +13322,12 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return PDFParsingError2;
-      }(Error)
+      })(Error)
     );
     exports.PDFParsingError = PDFParsingError;
     var NextByteAssertionError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(NextByteAssertionError2, _super);
         function NextByteAssertionError2(pos, expectedByte, actualByte) {
           var _this = this;
@@ -13327,12 +13336,12 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return NextByteAssertionError2;
-      }(PDFParsingError)
+      })(PDFParsingError)
     );
     exports.NextByteAssertionError = NextByteAssertionError;
     var PDFObjectParsingError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFObjectParsingError2, _super);
         function PDFObjectParsingError2(pos, byte) {
           var _this = this;
@@ -13341,12 +13350,12 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return PDFObjectParsingError2;
-      }(PDFParsingError)
+      })(PDFParsingError)
     );
     exports.PDFObjectParsingError = PDFObjectParsingError;
     var PDFInvalidObjectParsingError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFInvalidObjectParsingError2, _super);
         function PDFInvalidObjectParsingError2(pos) {
           var _this = this;
@@ -13355,12 +13364,12 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return PDFInvalidObjectParsingError2;
-      }(PDFParsingError)
+      })(PDFParsingError)
     );
     exports.PDFInvalidObjectParsingError = PDFInvalidObjectParsingError;
     var PDFStreamParsingError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFStreamParsingError2, _super);
         function PDFStreamParsingError2(pos) {
           var _this = this;
@@ -13369,12 +13378,12 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return PDFStreamParsingError2;
-      }(PDFParsingError)
+      })(PDFParsingError)
     );
     exports.PDFStreamParsingError = PDFStreamParsingError;
     var UnbalancedParenthesisError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(UnbalancedParenthesisError2, _super);
         function UnbalancedParenthesisError2(pos) {
           var _this = this;
@@ -13383,12 +13392,12 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return UnbalancedParenthesisError2;
-      }(PDFParsingError)
+      })(PDFParsingError)
     );
     exports.UnbalancedParenthesisError = UnbalancedParenthesisError;
     var StalledParserError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(StalledParserError2, _super);
         function StalledParserError2(pos) {
           var _this = this;
@@ -13397,12 +13406,12 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return StalledParserError2;
-      }(PDFParsingError)
+      })(PDFParsingError)
     );
     exports.StalledParserError = StalledParserError;
     var MissingPDFHeaderError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(MissingPDFHeaderError2, _super);
         function MissingPDFHeaderError2(pos) {
           var _this = this;
@@ -13411,12 +13420,12 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return MissingPDFHeaderError2;
-      }(PDFParsingError)
+      })(PDFParsingError)
     );
     exports.MissingPDFHeaderError = MissingPDFHeaderError;
     var MissingKeywordError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(MissingKeywordError2, _super);
         function MissingKeywordError2(pos, keyword) {
           var _this = this;
@@ -13425,15 +13434,15 @@ var require_errors3 = __commonJS({
           return _this;
         }
         return MissingKeywordError2;
-      }(PDFParsingError)
+      })(PDFParsingError)
     );
     exports.MissingKeywordError = MissingKeywordError;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/syntax/CharCodes.js
+// node_modules/pdf-lib/cjs/core/syntax/CharCodes.js
 var require_CharCodes = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/syntax/CharCodes.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/syntax/CharCodes.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var CharCodes;
@@ -13501,9 +13510,9 @@ var require_CharCodes = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/document/PDFHeader.js
+// node_modules/pdf-lib/cjs/core/document/PDFHeader.js
 var require_PDFHeader = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/document/PDFHeader.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/document/PDFHeader.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -13511,7 +13520,7 @@ var require_PDFHeader = __commonJS({
     var utils_1 = require_utils3();
     var PDFHeader = (
       /** @class */
-      function() {
+      (function() {
         function PDFHeader2(major, minor) {
           this.major = String(major);
           this.minor = String(minor);
@@ -13545,21 +13554,21 @@ var require_PDFHeader = __commonJS({
           return new PDFHeader2(major, minor);
         };
         return PDFHeader2;
-      }()
+      })()
     );
     exports.default = PDFHeader;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/objects/PDFObject.js
+// node_modules/pdf-lib/cjs/core/objects/PDFObject.js
 var require_PDFObject = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/objects/PDFObject.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/objects/PDFObject.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var errors_1 = require_errors3();
     var PDFObject = (
       /** @class */
-      function() {
+      (function() {
         function PDFObject2() {
         }
         PDFObject2.prototype.clone = function(_context) {
@@ -13575,15 +13584,15 @@ var require_PDFObject = __commonJS({
           throw new errors_1.MethodNotImplementedError(this.constructor.name, "copyBytesInto");
         };
         return PDFObject2;
-      }()
+      })()
     );
     exports.default = PDFObject;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/objects/PDFNumber.js
+// node_modules/pdf-lib/cjs/core/objects/PDFNumber.js
 var require_PDFNumber = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/objects/PDFNumber.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/objects/PDFNumber.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -13591,7 +13600,7 @@ var require_PDFNumber = __commonJS({
     var PDFObject_1 = tslib_1.__importDefault(require_PDFObject());
     var PDFNumber = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFNumber2, _super);
         function PDFNumber2(value) {
           var _this = _super.call(this) || this;
@@ -13622,15 +13631,15 @@ var require_PDFNumber = __commonJS({
           return new PDFNumber2(value);
         };
         return PDFNumber2;
-      }(PDFObject_1.default)
+      })(PDFObject_1.default)
     );
     exports.default = PDFNumber;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/objects/PDFArray.js
+// node_modules/pdf-lib/cjs/core/objects/PDFArray.js
 var require_PDFArray = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/objects/PDFArray.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/objects/PDFArray.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -13640,7 +13649,7 @@ var require_PDFArray = __commonJS({
     var errors_1 = require_errors3();
     var PDFArray = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFArray2, _super);
         function PDFArray2(context) {
           var _this = _super.call(this) || this;
@@ -13749,15 +13758,15 @@ var require_PDFArray = __commonJS({
           return new PDFArray2(context);
         };
         return PDFArray2;
-      }(PDFObject_1.default)
+      })(PDFObject_1.default)
     );
     exports.default = PDFArray;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/objects/PDFBool.js
+// node_modules/pdf-lib/cjs/core/objects/PDFBool.js
 var require_PDFBool = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/objects/PDFBool.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/objects/PDFBool.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -13767,7 +13776,7 @@ var require_PDFBool = __commonJS({
     var ENFORCER = {};
     var PDFBool = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFBool2, _super);
         function PDFBool2(enforcer, value) {
           var _this = this;
@@ -13808,15 +13817,15 @@ var require_PDFBool = __commonJS({
         PDFBool2.True = new PDFBool2(ENFORCER, true);
         PDFBool2.False = new PDFBool2(ENFORCER, false);
         return PDFBool2;
-      }(PDFObject_1.default)
+      })(PDFObject_1.default)
     );
     exports.default = PDFBool;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/syntax/Delimiters.js
+// node_modules/pdf-lib/cjs/core/syntax/Delimiters.js
 var require_Delimiters = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/syntax/Delimiters.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/syntax/Delimiters.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.IsDelimiter = void 0;
@@ -13836,9 +13845,9 @@ var require_Delimiters = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/syntax/Whitespace.js
+// node_modules/pdf-lib/cjs/core/syntax/Whitespace.js
 var require_Whitespace = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/syntax/Whitespace.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/syntax/Whitespace.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.IsWhitespace = void 0;
@@ -13854,9 +13863,9 @@ var require_Whitespace = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/syntax/Irregular.js
+// node_modules/pdf-lib/cjs/core/syntax/Irregular.js
 var require_Irregular = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/syntax/Irregular.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/syntax/Irregular.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.IsIrregular = void 0;
@@ -13874,9 +13883,9 @@ var require_Irregular = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/objects/PDFName.js
+// node_modules/pdf-lib/cjs/core/objects/PDFName.js
 var require_PDFName = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/objects/PDFName.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/objects/PDFName.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -13897,7 +13906,7 @@ var require_PDFName = __commonJS({
     var pool = /* @__PURE__ */ new Map();
     var PDFName2 = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFName3, _super);
         function PDFName3(enforcer, name) {
           var _this = this;
@@ -14003,15 +14012,15 @@ var require_PDFName = __commonJS({
         PDFName3.CreationDate = PDFName3.of("CreationDate");
         PDFName3.ModDate = PDFName3.of("ModDate");
         return PDFName3;
-      }(PDFObject_1.default)
+      })(PDFObject_1.default)
     );
     exports.default = PDFName2;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/objects/PDFNull.js
+// node_modules/pdf-lib/cjs/core/objects/PDFNull.js
 var require_PDFNull = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/objects/PDFNull.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/objects/PDFNull.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -14019,7 +14028,7 @@ var require_PDFNull = __commonJS({
     var CharCodes_1 = tslib_1.__importDefault(require_CharCodes());
     var PDFNull = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFNull2, _super);
         function PDFNull2() {
           return _super !== null && _super.apply(this, arguments) || this;
@@ -14044,15 +14053,15 @@ var require_PDFNull = __commonJS({
           return 4;
         };
         return PDFNull2;
-      }(PDFObject_1.default)
+      })(PDFObject_1.default)
     );
     exports.default = new PDFNull();
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/objects/PDFDict.js
+// node_modules/pdf-lib/cjs/core/objects/PDFDict.js
 var require_PDFDict = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/objects/PDFDict.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/objects/PDFDict.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -14062,7 +14071,7 @@ var require_PDFDict = __commonJS({
     var CharCodes_1 = tslib_1.__importDefault(require_CharCodes());
     var PDFDict = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFDict2, _super);
         function PDFDict2(map, context) {
           var _this = _super.call(this) || this;
@@ -14188,15 +14197,15 @@ var require_PDFDict = __commonJS({
           return new PDFDict2(map, context);
         };
         return PDFDict2;
-      }(PDFObject_1.default)
+      })(PDFObject_1.default)
     );
     exports.default = PDFDict;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/objects/PDFStream.js
+// node_modules/pdf-lib/cjs/core/objects/PDFStream.js
 var require_PDFStream = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/objects/PDFStream.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/objects/PDFStream.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -14207,7 +14216,7 @@ var require_PDFStream = __commonJS({
     var CharCodes_1 = tslib_1.__importDefault(require_CharCodes());
     var PDFStream = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFStream2, _super);
         function PDFStream2(dict) {
           var _this = _super.call(this) || this;
@@ -14271,15 +14280,15 @@ var require_PDFStream = __commonJS({
           return offset - initialOffset;
         };
         return PDFStream2;
-      }(PDFObject_1.default)
+      })(PDFObject_1.default)
     );
     exports.default = PDFStream;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/objects/PDFRawStream.js
+// node_modules/pdf-lib/cjs/core/objects/PDFRawStream.js
 var require_PDFRawStream = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/objects/PDFRawStream.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/objects/PDFRawStream.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -14287,7 +14296,7 @@ var require_PDFRawStream = __commonJS({
     var utils_1 = require_utils3();
     var PDFRawStream = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFRawStream2, _super);
         function PDFRawStream2(dict, contents) {
           var _this = _super.call(this, dict) || this;
@@ -14313,15 +14322,15 @@ var require_PDFRawStream = __commonJS({
           return new PDFRawStream2(dict, contents);
         };
         return PDFRawStream2;
-      }(PDFStream_1.default)
+      })(PDFStream_1.default)
     );
     exports.default = PDFRawStream;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/objects/PDFRef.js
+// node_modules/pdf-lib/cjs/core/objects/PDFRef.js
 var require_PDFRef = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/objects/PDFRef.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/objects/PDFRef.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -14332,7 +14341,7 @@ var require_PDFRef = __commonJS({
     var pool = /* @__PURE__ */ new Map();
     var PDFRef = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFRef2, _super);
         function PDFRef2(enforcer, objectNumber, generationNumber) {
           var _this = this;
@@ -14370,15 +14379,15 @@ var require_PDFRef = __commonJS({
           return instance;
         };
         return PDFRef2;
-      }(PDFObject_1.default)
+      })(PDFObject_1.default)
     );
     exports.default = PDFRef;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/operators/PDFOperator.js
+// node_modules/pdf-lib/cjs/core/operators/PDFOperator.js
 var require_PDFOperator = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/operators/PDFOperator.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/operators/PDFOperator.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -14387,7 +14396,7 @@ var require_PDFOperator = __commonJS({
     var utils_1 = require_utils3();
     var PDFOperator = (
       /** @class */
-      function() {
+      (function() {
         function PDFOperator2(name, args) {
           this.name = name;
           this.args = args || [];
@@ -14435,15 +14444,15 @@ var require_PDFOperator = __commonJS({
           return new PDFOperator2(name, args);
         };
         return PDFOperator2;
-      }()
+      })()
     );
     exports.default = PDFOperator;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/operators/PDFOperatorNames.js
+// node_modules/pdf-lib/cjs/core/operators/PDFOperatorNames.js
 var require_PDFOperatorNames = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/operators/PDFOperatorNames.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/operators/PDFOperatorNames.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var PDFOperatorNames;
@@ -14526,9 +14535,9 @@ var require_PDFOperatorNames = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/structures/PDFFlateStream.js
+// node_modules/pdf-lib/cjs/core/structures/PDFFlateStream.js
 var require_PDFFlateStream = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/structures/PDFFlateStream.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/structures/PDFFlateStream.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -14539,7 +14548,7 @@ var require_PDFFlateStream = __commonJS({
     var utils_1 = require_utils3();
     var PDFFlateStream = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFFlateStream2, _super);
         function PDFFlateStream2(dict, encode) {
           var _this = _super.call(this, dict) || this;
@@ -14563,15 +14572,15 @@ var require_PDFFlateStream = __commonJS({
           throw new errors_1.MethodNotImplementedError(this.constructor.name, "getUnencodedContents");
         };
         return PDFFlateStream2;
-      }(PDFStream_1.default)
+      })(PDFStream_1.default)
     );
     exports.default = PDFFlateStream;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/structures/PDFContentStream.js
+// node_modules/pdf-lib/cjs/core/structures/PDFContentStream.js
 var require_PDFContentStream = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/structures/PDFContentStream.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/structures/PDFContentStream.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -14579,7 +14588,7 @@ var require_PDFContentStream = __commonJS({
     var CharCodes_1 = tslib_1.__importDefault(require_CharCodes());
     var PDFContentStream = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFContentStream2, _super);
         function PDFContentStream2(dict, operators, encode) {
           if (encode === void 0) {
@@ -14635,21 +14644,21 @@ var require_PDFContentStream = __commonJS({
           return new PDFContentStream2(dict, operators, encode);
         };
         return PDFContentStream2;
-      }(PDFFlateStream_1.default)
+      })(PDFFlateStream_1.default)
     );
     exports.default = PDFContentStream;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/rng.js
+// node_modules/pdf-lib/cjs/utils/rng.js
 var require_rng = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/rng.js"(exports) {
+  "node_modules/pdf-lib/cjs/utils/rng.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.SimpleRNG = void 0;
     var SimpleRNG = (
       /** @class */
-      function() {
+      (function() {
         function SimpleRNG2(seed) {
           this.seed = seed;
         }
@@ -14661,15 +14670,15 @@ var require_rng = __commonJS({
           return new SimpleRNG2(seed);
         };
         return SimpleRNG2;
-      }()
+      })()
     );
     exports.SimpleRNG = SimpleRNG;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/PDFContext.js
+// node_modules/pdf-lib/cjs/core/PDFContext.js
 var require_PDFContext = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/PDFContext.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/PDFContext.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -14697,7 +14706,7 @@ var require_PDFContext = __commonJS({
     };
     var PDFContext = (
       /** @class */
-      function() {
+      (function() {
         function PDFContext2() {
           this.largestObjectNumber = 0;
           this.header = PDFHeader_1.default.forVersion(1, 7);
@@ -14860,15 +14869,15 @@ var require_PDFContext = __commonJS({
           return new PDFContext2();
         };
         return PDFContext2;
-      }()
+      })()
     );
     exports.default = PDFContext;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/structures/PDFPageLeaf.js
+// node_modules/pdf-lib/cjs/core/structures/PDFPageLeaf.js
 var require_PDFPageLeaf = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/structures/PDFPageLeaf.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/structures/PDFPageLeaf.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -14879,7 +14888,7 @@ var require_PDFPageLeaf = __commonJS({
     var PDFStream_1 = tslib_1.__importDefault(require_PDFStream());
     var PDFPageLeaf = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFPageLeaf2, _super);
         function PDFPageLeaf2(map, context, autoNormalizeCTM) {
           if (autoNormalizeCTM === void 0) {
@@ -15074,15 +15083,15 @@ var require_PDFPageLeaf = __commonJS({
           return new PDFPageLeaf2(map, context, autoNormalizeCTM);
         };
         return PDFPageLeaf2;
-      }(PDFDict_1.default)
+      })(PDFDict_1.default)
     );
     exports.default = PDFPageLeaf;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/PDFObjectCopier.js
+// node_modules/pdf-lib/cjs/core/PDFObjectCopier.js
 var require_PDFObjectCopier = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/PDFObjectCopier.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/PDFObjectCopier.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -15094,7 +15103,7 @@ var require_PDFObjectCopier = __commonJS({
     var PDFPageLeaf_1 = tslib_1.__importDefault(require_PDFPageLeaf());
     var PDFObjectCopier = (
       /** @class */
-      function() {
+      (function() {
         function PDFObjectCopier2(src, dest) {
           var _this = this;
           this.traversedObjects = /* @__PURE__ */ new Map();
@@ -15171,15 +15180,15 @@ var require_PDFObjectCopier = __commonJS({
           return new PDFObjectCopier2(src, dest);
         };
         return PDFObjectCopier2;
-      }()
+      })()
     );
     exports.default = PDFObjectCopier;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/document/PDFCrossRefSection.js
+// node_modules/pdf-lib/cjs/core/document/PDFCrossRefSection.js
 var require_PDFCrossRefSection = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/document/PDFCrossRefSection.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/document/PDFCrossRefSection.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -15188,7 +15197,7 @@ var require_PDFCrossRefSection = __commonJS({
     var utils_1 = require_utils3();
     var PDFCrossRefSection = (
       /** @class */
-      function() {
+      (function() {
         function PDFCrossRefSection2(firstEntry) {
           this.subsections = firstEntry ? [[firstEntry]] : [];
           this.chunkIdx = 0;
@@ -15300,15 +15309,15 @@ var require_PDFCrossRefSection = __commonJS({
           return new PDFCrossRefSection2();
         };
         return PDFCrossRefSection2;
-      }()
+      })()
     );
     exports.default = PDFCrossRefSection;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/document/PDFTrailer.js
+// node_modules/pdf-lib/cjs/core/document/PDFTrailer.js
 var require_PDFTrailer = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/document/PDFTrailer.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/document/PDFTrailer.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -15316,7 +15325,7 @@ var require_PDFTrailer = __commonJS({
     var utils_1 = require_utils3();
     var PDFTrailer = (
       /** @class */
-      function() {
+      (function() {
         function PDFTrailer2(lastXRefOffset) {
           this.lastXRefOffset = String(lastXRefOffset);
         }
@@ -15351,22 +15360,22 @@ var require_PDFTrailer = __commonJS({
           return new PDFTrailer2(offset);
         };
         return PDFTrailer2;
-      }()
+      })()
     );
     exports.default = PDFTrailer;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/document/PDFTrailerDict.js
+// node_modules/pdf-lib/cjs/core/document/PDFTrailerDict.js
 var require_PDFTrailerDict = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/document/PDFTrailerDict.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/document/PDFTrailerDict.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
     var CharCodes_1 = tslib_1.__importDefault(require_CharCodes());
     var PDFTrailerDict = (
       /** @class */
-      function() {
+      (function() {
         function PDFTrailerDict2(dict) {
           this.dict = dict;
         }
@@ -15393,15 +15402,15 @@ var require_PDFTrailerDict = __commonJS({
           return new PDFTrailerDict2(dict);
         };
         return PDFTrailerDict2;
-      }()
+      })()
     );
     exports.default = PDFTrailerDict;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/structures/PDFObjectStream.js
+// node_modules/pdf-lib/cjs/core/structures/PDFObjectStream.js
 var require_PDFObjectStream = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/structures/PDFObjectStream.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/structures/PDFObjectStream.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -15412,7 +15421,7 @@ var require_PDFObjectStream = __commonJS({
     var utils_1 = require_utils3();
     var PDFObjectStream = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFObjectStream2, _super);
         function PDFObjectStream2(context, objects, encode) {
           if (encode === void 0) {
@@ -15479,15 +15488,15 @@ var require_PDFObjectStream = __commonJS({
           return new PDFObjectStream2(context, objects, encode);
         };
         return PDFObjectStream2;
-      }(PDFFlateStream_1.default)
+      })(PDFFlateStream_1.default)
     );
     exports.default = PDFObjectStream;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/writers/PDFWriter.js
+// node_modules/pdf-lib/cjs/core/writers/PDFWriter.js
 var require_PDFWriter = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/writers/PDFWriter.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/writers/PDFWriter.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -15500,7 +15509,7 @@ var require_PDFWriter = __commonJS({
     var utils_1 = require_utils3();
     var PDFWriter = (
       /** @class */
-      function() {
+      (function() {
         function PDFWriter2(context, objectsPerTick) {
           var _this = this;
           this.parsedObjects = 0;
@@ -15632,22 +15641,22 @@ var require_PDFWriter = __commonJS({
           return new PDFWriter2(context, objectsPerTick);
         };
         return PDFWriter2;
-      }()
+      })()
     );
     exports.default = PDFWriter;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/objects/PDFInvalidObject.js
+// node_modules/pdf-lib/cjs/core/objects/PDFInvalidObject.js
 var require_PDFInvalidObject = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/objects/PDFInvalidObject.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/objects/PDFInvalidObject.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
     var PDFObject_1 = tslib_1.__importDefault(require_PDFObject());
     var PDFInvalidObject = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFInvalidObject2, _super);
         function PDFInvalidObject2(data) {
           var _this = _super.call(this) || this;
@@ -15674,15 +15683,15 @@ var require_PDFInvalidObject = __commonJS({
           return new PDFInvalidObject2(data);
         };
         return PDFInvalidObject2;
-      }(PDFObject_1.default)
+      })(PDFObject_1.default)
     );
     exports.default = PDFInvalidObject;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/structures/PDFCrossRefStream.js
+// node_modules/pdf-lib/cjs/core/structures/PDFCrossRefStream.js
 var require_PDFCrossRefStream = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/structures/PDFCrossRefStream.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/structures/PDFCrossRefStream.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.EntryType = void 0;
@@ -15699,7 +15708,7 @@ var require_PDFCrossRefStream = __commonJS({
     })(EntryType = exports.EntryType || (exports.EntryType = {}));
     var PDFCrossRefStream = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFCrossRefStream2, _super);
         function PDFCrossRefStream2(dict, entries, encode) {
           if (encode === void 0) {
@@ -15866,15 +15875,15 @@ var require_PDFCrossRefStream = __commonJS({
           return new PDFCrossRefStream2(dict, entries, encode);
         };
         return PDFCrossRefStream2;
-      }(PDFFlateStream_1.default)
+      })(PDFFlateStream_1.default)
     );
     exports.default = PDFCrossRefStream;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/writers/PDFStreamWriter.js
+// node_modules/pdf-lib/cjs/core/writers/PDFStreamWriter.js
 var require_PDFStreamWriter = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/writers/PDFStreamWriter.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/writers/PDFStreamWriter.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -15891,7 +15900,7 @@ var require_PDFStreamWriter = __commonJS({
     var utils_1 = require_utils3();
     var PDFStreamWriter = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFStreamWriter2, _super);
         function PDFStreamWriter2(context, objectsPerTick, encodeStreams, objectsPerStream) {
           var _this = _super.call(this, context, objectsPerTick) || this;
@@ -15989,15 +15998,15 @@ var require_PDFStreamWriter = __commonJS({
           return new PDFStreamWriter2(context, objectsPerTick, encodeStreams, objectsPerStream);
         };
         return PDFStreamWriter2;
-      }(PDFWriter_1.default)
+      })(PDFWriter_1.default)
     );
     exports.default = PDFStreamWriter;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/objects/PDFHexString.js
+// node_modules/pdf-lib/cjs/core/objects/PDFHexString.js
 var require_PDFHexString = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/objects/PDFHexString.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/objects/PDFHexString.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -16007,7 +16016,7 @@ var require_PDFHexString = __commonJS({
     var errors_1 = require_errors3();
     var PDFHexString2 = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFHexString3, _super);
         function PDFHexString3(value) {
           var _this = _super.call(this) || this;
@@ -16071,15 +16080,15 @@ var require_PDFHexString = __commonJS({
           return new PDFHexString3(hex);
         };
         return PDFHexString3;
-      }(PDFObject_1.default)
+      })(PDFObject_1.default)
     );
     exports.default = PDFHexString2;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/embedders/StandardFontEmbedder.js
+// node_modules/pdf-lib/cjs/core/embedders/StandardFontEmbedder.js
 var require_StandardFontEmbedder = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/embedders/StandardFontEmbedder.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/embedders/StandardFontEmbedder.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -16088,7 +16097,7 @@ var require_StandardFontEmbedder = __commonJS({
     var utils_1 = require_utils3();
     var StandardFontEmbedder = (
       /** @class */
-      function() {
+      (function() {
         function StandardFontEmbedder2(fontName, customName) {
           this.encoding = fontName === standard_fonts_1.FontNames.ZapfDingbats ? standard_fonts_1.Encodings.ZapfDingbats : fontName === standard_fonts_1.FontNames.Symbol ? standard_fonts_1.Encodings.Symbol : standard_fonts_1.Encodings.WinAnsi;
           this.font = standard_fonts_1.Font.load(fontName);
@@ -16164,15 +16173,15 @@ var require_StandardFontEmbedder = __commonJS({
           return new StandardFontEmbedder2(fontName, customName);
         };
         return StandardFontEmbedder2;
-      }()
+      })()
     );
     exports.default = StandardFontEmbedder;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/embedders/CMap.js
+// node_modules/pdf-lib/cjs/core/embedders/CMap.js
 var require_CMap = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/embedders/CMap.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/embedders/CMap.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.createCmap = void 0;
@@ -16219,9 +16228,9 @@ var require_CMap = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/embedders/FontFlags.js
+// node_modules/pdf-lib/cjs/core/embedders/FontFlags.js
 var require_FontFlags = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/embedders/FontFlags.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/embedders/FontFlags.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.deriveFontFlags = void 0;
@@ -16264,9 +16273,9 @@ var require_FontFlags = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/objects/PDFString.js
+// node_modules/pdf-lib/cjs/core/objects/PDFString.js
 var require_PDFString = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/objects/PDFString.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/objects/PDFString.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -16276,7 +16285,7 @@ var require_PDFString = __commonJS({
     var errors_1 = require_errors3();
     var PDFString2 = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFString3, _super);
         function PDFString3(value) {
           var _this = _super.call(this) || this;
@@ -16372,22 +16381,22 @@ var require_PDFString = __commonJS({
         PDFString3.fromDate = function(date3) {
           var year = utils_1.padStart(String(date3.getUTCFullYear()), 4, "0");
           var month = utils_1.padStart(String(date3.getUTCMonth() + 1), 2, "0");
-          var day = utils_1.padStart(String(date3.getUTCDate()), 2, "0");
+          var day3 = utils_1.padStart(String(date3.getUTCDate()), 2, "0");
           var hours = utils_1.padStart(String(date3.getUTCHours()), 2, "0");
           var mins = utils_1.padStart(String(date3.getUTCMinutes()), 2, "0");
           var secs = utils_1.padStart(String(date3.getUTCSeconds()), 2, "0");
-          return new PDFString3("D:" + year + month + day + hours + mins + secs + "Z");
+          return new PDFString3("D:" + year + month + day3 + hours + mins + secs + "Z");
         };
         return PDFString3;
-      }(PDFObject_1.default)
+      })(PDFObject_1.default)
     );
     exports.default = PDFString2;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/embedders/CustomFontEmbedder.js
+// node_modules/pdf-lib/cjs/core/embedders/CustomFontEmbedder.js
 var require_CustomFontEmbedder = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/embedders/CustomFontEmbedder.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/embedders/CustomFontEmbedder.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -16398,7 +16407,7 @@ var require_CustomFontEmbedder = __commonJS({
     var utils_1 = require_utils3();
     var CustomFontEmbedder = (
       /** @class */
-      function() {
+      (function() {
         function CustomFontEmbedder2(font, fontData, customName, fontFeatures) {
           var _this = this;
           this.allGlyphsInFontSortedById = function() {
@@ -16622,15 +16631,15 @@ var require_CustomFontEmbedder = __commonJS({
           return widths;
         };
         return CustomFontEmbedder2;
-      }()
+      })()
     );
     exports.default = CustomFontEmbedder;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/embedders/CustomFontSubsetEmbedder.js
+// node_modules/pdf-lib/cjs/core/embedders/CustomFontSubsetEmbedder.js
 var require_CustomFontSubsetEmbedder = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/embedders/CustomFontSubsetEmbedder.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/embedders/CustomFontSubsetEmbedder.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -16639,7 +16648,7 @@ var require_CustomFontSubsetEmbedder = __commonJS({
     var utils_1 = require_utils3();
     var CustomFontSubsetEmbedder = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(CustomFontSubsetEmbedder2, _super);
         function CustomFontSubsetEmbedder2(font, fontData, customFontName, fontFeatures) {
           var _this = _super.call(this, font, fontData, customFontName, fontFeatures) || this;
@@ -16698,15 +16707,15 @@ var require_CustomFontSubsetEmbedder = __commonJS({
           });
         };
         return CustomFontSubsetEmbedder2;
-      }(CustomFontEmbedder_1.default)
+      })(CustomFontEmbedder_1.default)
     );
     exports.default = CustomFontSubsetEmbedder;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/embedders/FileEmbedder.js
+// node_modules/pdf-lib/cjs/core/embedders/FileEmbedder.js
 var require_FileEmbedder = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/embedders/FileEmbedder.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/embedders/FileEmbedder.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.AFRelationship = void 0;
@@ -16726,7 +16735,7 @@ var require_FileEmbedder = __commonJS({
     })(AFRelationship = exports.AFRelationship || (exports.AFRelationship = {}));
     var FileEmbedder = (
       /** @class */
-      function() {
+      (function() {
         function FileEmbedder2(fileData, fileName, options) {
           if (options === void 0) {
             options = {};
@@ -16778,15 +16787,15 @@ var require_FileEmbedder = __commonJS({
           });
         };
         return FileEmbedder2;
-      }()
+      })()
     );
     exports.default = FileEmbedder;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/embedders/JpegEmbedder.js
+// node_modules/pdf-lib/cjs/core/embedders/JpegEmbedder.js
 var require_JpegEmbedder = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/embedders/JpegEmbedder.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/embedders/JpegEmbedder.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -16820,7 +16829,7 @@ var require_JpegEmbedder = __commonJS({
     };
     var JpegEmbedder = (
       /** @class */
-      function() {
+      (function() {
         function JpegEmbedder2(imageData, bitsPerComponent, width, height, colorSpace) {
           this.imageData = imageData;
           this.bitsPerComponent = bitsPerComponent;
@@ -16897,15 +16906,15 @@ var require_JpegEmbedder = __commonJS({
           });
         };
         return JpegEmbedder2;
-      }()
+      })()
     );
     exports.default = JpegEmbedder;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/@pdf-lib/upng/cjs/UPNG.js
+// node_modules/@pdf-lib/upng/cjs/UPNG.js
 var require_UPNG = __commonJS({
-  "../tax_file_mcp_tools/node_modules/@pdf-lib/upng/cjs/UPNG.js"(exports) {
+  "node_modules/@pdf-lib/upng/cjs/UPNG.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -17184,13 +17193,13 @@ var require_UPNG = __commonJS({
       var out = UPNG["inflateRaw"](new Uint8Array(data.buffer, 2, data.length - 6), buff);
       return out;
     };
-    UPNG.inflateRaw = function() {
-      var H = {};
-      H.H = {};
-      H.H.N = function(N, W) {
+    UPNG.inflateRaw = (function() {
+      var H2 = {};
+      H2.H = {};
+      H2.H.N = function(N, W) {
         var R = Uint8Array, i = 0, m = 0, J = 0, h = 0, Q = 0, X = 0, u = 0, w = 0, d = 0, v, C;
         if (N[0] == 3 && N[1] == 0) return W ? W : new R(0);
-        var V = H.H, n = V.b, A = V.e, l = V.R, M = V.n, I = V.A, e = V.Z, b = V.m, Z = W == null;
+        var V = H2.H, n = V.b, A = V.e, l = V.R, M = V.n, I = V.A, e = V.Z, b = V.m, Z = W == null;
         if (Z) W = new R(N.length >>> 2 << 3);
         while (i == 0) {
           i = n(N, d, 1);
@@ -17199,13 +17208,13 @@ var require_UPNG = __commonJS({
           if (m == 0) {
             if ((d & 7) != 0) d += 8 - (d & 7);
             var D = (d >>> 3) + 4, q = N[D - 4] | N[D - 3] << 8;
-            if (Z) W = H.H.W(W, w + q);
+            if (Z) W = H2.H.W(W, w + q);
             W.set(new R(N.buffer, N.byteOffset + D, q), w);
             d = D + q << 3;
             w += q;
             continue;
           }
-          if (Z) W = H.H.W(W, w + (1 << 17));
+          if (Z) W = H2.H.W(W, w + (1 << 17));
           if (m == 1) {
             v = b.J;
             C = b.h;
@@ -17243,9 +17252,9 @@ var require_UPNG = __commonJS({
             I(b.D, S, C);
           }
           while (true) {
-            var T = v[e(N, d) & X];
-            d += T & 15;
-            var p = T >>> 4;
+            var T2 = v[e(N, d) & X];
+            d += T2 & 15;
+            var p = T2 >>> 4;
             if (p >>> 8 == 0) {
               W[w++] = p;
             } else if (p == 256) {
@@ -17273,15 +17282,15 @@ var require_UPNG = __commonJS({
         }
         return W.length == w ? W : W.slice(0, w);
       };
-      H.H.W = function(N, W) {
+      H2.H.W = function(N, W) {
         var R = N.length;
         if (W <= R) return N;
         var V = new Uint8Array(R << 1);
         V.set(N, 0);
         return V;
       };
-      H.H.R = function(N, W, R, V, n, A) {
-        var l = H.H.e, M = H.H.Z, I = 0;
+      H2.H.R = function(N, W, R, V, n, A) {
+        var l = H2.H.e, M = H2.H.Z, I = 0;
         while (I < R) {
           var e = N[M(V, n) & W];
           n += e & 15;
@@ -17311,7 +17320,7 @@ var require_UPNG = __commonJS({
         }
         return n;
       };
-      H.H.V = function(N, W, R, V) {
+      H2.H.V = function(N, W, R, V) {
         var n = 0, A = 0, l = V.length >>> 1;
         while (A < R) {
           var M = N[A + W];
@@ -17327,8 +17336,8 @@ var require_UPNG = __commonJS({
         }
         return n;
       };
-      H.H.n = function(N, W) {
-        var R = H.H.m, V = N.length, n, A, l, M, I, e = R.j;
+      H2.H.n = function(N, W) {
+        var R = H2.H.m, V = N.length, n, A, l, M, I, e = R.j;
         for (var M = 0; M <= W; M++) e[M] = 0;
         for (M = 1; M < V; M += 2) e[N[M]]++;
         var b = R.K;
@@ -17346,8 +17355,8 @@ var require_UPNG = __commonJS({
           }
         }
       };
-      H.H.A = function(N, W, R) {
-        var V = N.length, n = H.H.m, A = n.r;
+      H2.H.A = function(N, W, R) {
+        var V = N.length, n = H2.H.m, A = n.r;
         for (var l = 0; l < V; l += 2) if (N[l + 1] != 0) {
           var M = l >> 1, I = N[l + 1], e = M << 4 | I, b = W - I, Z = N[l] << b, m = Z + (1 << b);
           while (Z != m) {
@@ -17357,39 +17366,39 @@ var require_UPNG = __commonJS({
           }
         }
       };
-      H.H.l = function(N, W) {
-        var R = H.H.m.r, V = 15 - W;
+      H2.H.l = function(N, W) {
+        var R = H2.H.m.r, V = 15 - W;
         for (var n = 0; n < N.length; n += 2) {
           var A = N[n] << W - N[n + 1];
           N[n] = R[A] >>> V;
         }
       };
-      H.H.M = function(N, W, R) {
+      H2.H.M = function(N, W, R) {
         R = R << (W & 7);
         var V = W >>> 3;
         N[V] |= R;
         N[V + 1] |= R >>> 8;
       };
-      H.H.I = function(N, W, R) {
+      H2.H.I = function(N, W, R) {
         R = R << (W & 7);
         var V = W >>> 3;
         N[V] |= R;
         N[V + 1] |= R >>> 8;
         N[V + 2] |= R >>> 16;
       };
-      H.H.e = function(N, W, R) {
+      H2.H.e = function(N, W, R) {
         return (N[W >>> 3] | N[(W >>> 3) + 1] << 8) >>> (W & 7) & (1 << R) - 1;
       };
-      H.H.b = function(N, W, R) {
+      H2.H.b = function(N, W, R) {
         return (N[W >>> 3] | N[(W >>> 3) + 1] << 8 | N[(W >>> 3) + 2] << 16) >>> (W & 7) & (1 << R) - 1;
       };
-      H.H.Z = function(N, W) {
+      H2.H.Z = function(N, W) {
         return (N[W >>> 3] | N[(W >>> 3) + 1] << 8 | N[(W >>> 3) + 2] << 16) >>> (W & 7);
       };
-      H.H.i = function(N, W) {
+      H2.H.i = function(N, W) {
         return (N[W >>> 3] | N[(W >>> 3) + 1] << 8 | N[(W >>> 3) + 2] << 16 | N[(W >>> 3) + 3] << 24) >>> (W & 7);
       };
-      H.H.m = function() {
+      H2.H.m = (function() {
         var N = Uint16Array, W = Uint32Array;
         return {
           K: new N(16),
@@ -17420,9 +17429,9 @@ var require_UPNG = __commonJS({
           k: new N(1 << 16),
           g: new N(1 << 15)
         };
-      }();
+      })();
       (function() {
-        var N = H.H.m, W = 1 << 15;
+        var N = H2.H.m, W = 1 << 15;
         for (var R = 0; R < W; R++) {
           var V = R;
           V = (V & 2863311530) >>> 1 | (V & 1431655765) << 1;
@@ -17442,20 +17451,20 @@ var require_UPNG = __commonJS({
         n(N._, 255 - 143, 9);
         n(N._, 279 - 255, 7);
         n(N._, 287 - 279, 8);
-        H.H.n(N._, 9);
-        H.H.A(N._, 9, N.J);
-        H.H.l(N._, 9);
+        H2.H.n(N._, 9);
+        H2.H.A(N._, 9, N.J);
+        H2.H.l(N._, 9);
         n(N.$, 32, 5);
-        H.H.n(N.$, 5);
-        H.H.A(N.$, 5, N.h);
-        H.H.l(N.$, 5);
+        H2.H.n(N.$, 5);
+        H2.H.A(N.$, 5, N.h);
+        H2.H.l(N.$, 5);
         n(N.Q, 19, 0);
         n(N.C, 286, 0);
         n(N.D, 30, 0);
         n(N.v, 320, 0);
       })();
-      return H.H.N;
-    }();
+      return H2.H.N;
+    })();
     UPNG.decode._readInterlace = function(data, out) {
       var w = out.width, h = out.height;
       var bpp = UPNG.decode._getBPP(out), cbpp = bpp >> 3, bpl = Math.ceil(w * bpp / 8);
@@ -18130,7 +18139,7 @@ var require_UPNG = __commonJS({
       }
     };
     UPNG.crc = {
-      table: function() {
+      table: (function() {
         var tab = new Uint32Array(256);
         for (var n = 0; n < 256; n++) {
           var c = n;
@@ -18141,7 +18150,7 @@ var require_UPNG = __commonJS({
           tab[n] = c;
         }
         return tab;
-      }(),
+      })(),
       update: function(c, buf, off, len) {
         for (var i = 0; i < len; i++) c = UPNG.crc.table[(c ^ buf[off + i]) & 255] ^ c >>> 8;
         return c;
@@ -18373,9 +18382,9 @@ var require_UPNG = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/png.js
+// node_modules/pdf-lib/cjs/utils/png.js
 var require_png = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/utils/png.js"(exports) {
+  "node_modules/pdf-lib/cjs/utils/png.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.PNG = exports.PngType = void 0;
@@ -18419,7 +18428,7 @@ var require_png = __commonJS({
     })(PngType = exports.PngType || (exports.PngType = {}));
     var PNG = (
       /** @class */
-      function() {
+      (function() {
         function PNG2(pngData) {
           var upng = upng_1.default.decode(pngData);
           var frames = upng_1.default.toRGBA8(upng);
@@ -18442,22 +18451,22 @@ var require_png = __commonJS({
           return new PNG2(pngData);
         };
         return PNG2;
-      }()
+      })()
     );
     exports.PNG = PNG;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/embedders/PngEmbedder.js
+// node_modules/pdf-lib/cjs/core/embedders/PngEmbedder.js
 var require_PngEmbedder = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/embedders/PngEmbedder.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/embedders/PngEmbedder.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
     var png_1 = require_png();
     var PngEmbedder = (
       /** @class */
-      function() {
+      (function() {
         function PngEmbedder2(png) {
           this.image = png;
           this.bitsPerComponent = png.bitsPerComponent;
@@ -18516,20 +18525,20 @@ var require_PngEmbedder = __commonJS({
           return context.register(xObject);
         };
         return PngEmbedder2;
-      }()
+      })()
     );
     exports.default = PngEmbedder;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/streams/Stream.js
+// node_modules/pdf-lib/cjs/core/streams/Stream.js
 var require_Stream = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/streams/Stream.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/streams/Stream.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var Stream = (
       /** @class */
-      function() {
+      (function() {
         function Stream2(buffer, start, length) {
           this.bytes = buffer;
           this.start = start || 0;
@@ -18623,15 +18632,15 @@ var require_Stream = __commonJS({
           return this.bytes;
         };
         return Stream2;
-      }()
+      })()
     );
     exports.default = Stream;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/streams/DecodeStream.js
+// node_modules/pdf-lib/cjs/core/streams/DecodeStream.js
 var require_DecodeStream = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/streams/DecodeStream.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/streams/DecodeStream.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -18640,7 +18649,7 @@ var require_DecodeStream = __commonJS({
     var emptyBuffer = new Uint8Array(0);
     var DecodeStream = (
       /** @class */
-      function() {
+      (function() {
         function DecodeStream2(maybeMinBufferLength) {
           this.pos = 0;
           this.bufferLength = 0;
@@ -18770,15 +18779,15 @@ var require_DecodeStream = __commonJS({
           return this.buffer = buffer2;
         };
         return DecodeStream2;
-      }()
+      })()
     );
     exports.default = DecodeStream;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/streams/Ascii85Stream.js
+// node_modules/pdf-lib/cjs/core/streams/Ascii85Stream.js
 var require_Ascii85Stream = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/streams/Ascii85Stream.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/streams/Ascii85Stream.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -18788,7 +18797,7 @@ var require_Ascii85Stream = __commonJS({
     };
     var Ascii85Stream = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(Ascii85Stream2, _super);
         function Ascii85Stream2(stream, maybeLength) {
           var _this = _super.call(this, maybeLength) || this;
@@ -18853,22 +18862,22 @@ var require_Ascii85Stream = __commonJS({
           }
         };
         return Ascii85Stream2;
-      }(DecodeStream_1.default)
+      })(DecodeStream_1.default)
     );
     exports.default = Ascii85Stream;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/streams/AsciiHexStream.js
+// node_modules/pdf-lib/cjs/core/streams/AsciiHexStream.js
 var require_AsciiHexStream = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/streams/AsciiHexStream.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/streams/AsciiHexStream.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
     var DecodeStream_1 = tslib_1.__importDefault(require_DecodeStream());
     var AsciiHexStream = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(AsciiHexStream2, _super);
         function AsciiHexStream2(stream, maybeLength) {
           var _this = _super.call(this, maybeLength) || this;
@@ -18918,15 +18927,15 @@ var require_AsciiHexStream = __commonJS({
           this.bufferLength = bufferLength;
         };
         return AsciiHexStream2;
-      }(DecodeStream_1.default)
+      })(DecodeStream_1.default)
     );
     exports.default = AsciiHexStream;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/streams/FlateStream.js
+// node_modules/pdf-lib/cjs/core/streams/FlateStream.js
 var require_FlateStream = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/streams/FlateStream.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/streams/FlateStream.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -19567,7 +19576,7 @@ var require_FlateStream = __commonJS({
     ]), 5];
     var FlateStream = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(FlateStream2, _super);
         function FlateStream2(stream, maybeLength) {
           var _this = _super.call(this, maybeLength) || this;
@@ -19805,22 +19814,22 @@ var require_FlateStream = __commonJS({
           return [codes, maxLen];
         };
         return FlateStream2;
-      }(DecodeStream_1.default)
+      })(DecodeStream_1.default)
     );
     exports.default = FlateStream;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/streams/LZWStream.js
+// node_modules/pdf-lib/cjs/core/streams/LZWStream.js
 var require_LZWStream = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/streams/LZWStream.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/streams/LZWStream.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
     var DecodeStream_1 = tslib_1.__importDefault(require_DecodeStream());
     var LZWStream = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(LZWStream2, _super);
         function LZWStream2(stream, maybeLength, earlyChange) {
           var _this = _super.call(this, maybeLength) || this;
@@ -19936,22 +19945,22 @@ var require_LZWStream = __commonJS({
           return cachedData >>> bitsCached & (1 << n) - 1;
         };
         return LZWStream2;
-      }(DecodeStream_1.default)
+      })(DecodeStream_1.default)
     );
     exports.default = LZWStream;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/streams/RunLengthStream.js
+// node_modules/pdf-lib/cjs/core/streams/RunLengthStream.js
 var require_RunLengthStream = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/streams/RunLengthStream.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/streams/RunLengthStream.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
     var DecodeStream_1 = tslib_1.__importDefault(require_DecodeStream());
     var RunLengthStream = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(RunLengthStream2, _super);
         function RunLengthStream2(stream, maybeLength) {
           var _this = _super.call(this, maybeLength) || this;
@@ -19986,15 +19995,15 @@ var require_RunLengthStream = __commonJS({
           this.bufferLength = bufferLength;
         };
         return RunLengthStream2;
-      }(DecodeStream_1.default)
+      })(DecodeStream_1.default)
     );
     exports.default = RunLengthStream;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/streams/decode.js
+// node_modules/pdf-lib/cjs/core/streams/decode.js
 var require_decode = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/streams/decode.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/streams/decode.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.decodePDFRawStream = void 0;
@@ -20010,14 +20019,14 @@ var require_decode = __commonJS({
     var LZWStream_1 = tslib_1.__importDefault(require_LZWStream());
     var RunLengthStream_1 = tslib_1.__importDefault(require_RunLengthStream());
     var Stream_1 = tslib_1.__importDefault(require_Stream());
-    var decodeStream = function(stream, encoding, params) {
+    var decodeStream = function(stream, encoding, params2) {
       if (encoding === PDFName_1.default.of("FlateDecode")) {
         return new FlateStream_1.default(stream);
       }
       if (encoding === PDFName_1.default.of("LZWDecode")) {
         var earlyChange = 1;
-        if (params instanceof PDFDict_1.default) {
-          var EarlyChange = params.lookup(PDFName_1.default.of("EarlyChange"));
+        if (params2 instanceof PDFDict_1.default) {
+          var EarlyChange = params2.lookup(PDFName_1.default.of("EarlyChange"));
           if (EarlyChange instanceof PDFNumber_1.default) {
             earlyChange = EarlyChange.asNumber();
           }
@@ -20054,9 +20063,9 @@ var require_decode = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/embedders/PDFPageEmbedder.js
+// node_modules/pdf-lib/cjs/core/embedders/PDFPageEmbedder.js
 var require_PDFPageEmbedder = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/embedders/PDFPageEmbedder.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/embedders/PDFPageEmbedder.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -20068,8 +20077,8 @@ var require_PDFPageEmbedder = __commonJS({
     var PDFContentStream_1 = tslib_1.__importDefault(require_PDFContentStream());
     var CharCodes_1 = tslib_1.__importDefault(require_CharCodes());
     var utils_1 = require_utils3();
-    var fullPageBoundingBox = function(page) {
-      var mediaBox = page.MediaBox();
+    var fullPageBoundingBox = function(page2) {
+      var mediaBox = page2.MediaBox();
       var width = mediaBox.lookup(2, PDFNumber_1.default).asNumber() - mediaBox.lookup(0, PDFNumber_1.default).asNumber();
       var height = mediaBox.lookup(3, PDFNumber_1.default).asNumber() - mediaBox.lookup(1, PDFNumber_1.default).asNumber();
       return { left: 0, bottom: 0, right: width, top: height };
@@ -20079,19 +20088,19 @@ var require_PDFPageEmbedder = __commonJS({
     };
     var PDFPageEmbedder = (
       /** @class */
-      function() {
-        function PDFPageEmbedder2(page, boundingBox, transformationMatrix) {
-          this.page = page;
-          var bb = boundingBox !== null && boundingBox !== void 0 ? boundingBox : fullPageBoundingBox(page);
+      (function() {
+        function PDFPageEmbedder2(page2, boundingBox, transformationMatrix) {
+          this.page = page2;
+          var bb = boundingBox !== null && boundingBox !== void 0 ? boundingBox : fullPageBoundingBox(page2);
           this.width = bb.right - bb.left;
           this.height = bb.top - bb.bottom;
           this.boundingBox = bb;
           this.transformationMatrix = transformationMatrix !== null && transformationMatrix !== void 0 ? transformationMatrix : boundingBoxAdjustedMatrix(bb);
         }
-        PDFPageEmbedder2.for = function(page, boundingBox, transformationMatrix) {
+        PDFPageEmbedder2.for = function(page2, boundingBox, transformationMatrix) {
           return tslib_1.__awaiter(this, void 0, void 0, function() {
             return tslib_1.__generator(this, function(_a) {
-              return [2, new PDFPageEmbedder2(page, boundingBox, transformationMatrix)];
+              return [2, new PDFPageEmbedder2(page2, boundingBox, transformationMatrix)];
             });
           });
         };
@@ -20143,15 +20152,15 @@ var require_PDFPageEmbedder = __commonJS({
           return utils_1.mergeIntoTypedArray.apply(void 0, decodedContents);
         };
         return PDFPageEmbedder2;
-      }()
+      })()
     );
     exports.default = PDFPageEmbedder;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/interactive/ViewerPreferences.js
+// node_modules/pdf-lib/cjs/core/interactive/ViewerPreferences.js
 var require_ViewerPreferences = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/interactive/ViewerPreferences.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/interactive/ViewerPreferences.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.Duplex = exports.PrintScaling = exports.ReadingDirection = exports.NonFullScreenPageMode = void 0;
@@ -20191,7 +20200,7 @@ var require_ViewerPreferences = __commonJS({
     })(Duplex = exports.Duplex || (exports.Duplex = {}));
     var ViewerPreferences = (
       /** @class */
-      function() {
+      (function() {
         function ViewerPreferences2(dict) {
           this.dict = dict;
         }
@@ -20390,15 +20399,15 @@ var require_ViewerPreferences = __commonJS({
           return new ViewerPreferences2(dict);
         };
         return ViewerPreferences2;
-      }()
+      })()
     );
     exports.default = ViewerPreferences;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/PDFAcroField.js
+// node_modules/pdf-lib/cjs/core/acroform/PDFAcroField.js
 var require_PDFAcroField = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/PDFAcroField.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/acroform/PDFAcroField.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -20414,7 +20423,7 @@ var require_PDFAcroField = __commonJS({
     var tfRegex = /\/([^\0\t\n\f\r\ ]+)[\0\t\n\f\r\ ]*(\d*\.\d+|\d+)?[\0\t\n\f\r\ ]+Tf/;
     var PDFAcroField = (
       /** @class */
-      function() {
+      (function() {
         function PDFAcroField2(dict, ref) {
           this.dict = dict;
           this.ref = ref;
@@ -20537,15 +20546,15 @@ var require_PDFAcroField = __commonJS({
             parent.ascend(visitor);
         };
         return PDFAcroField2;
-      }()
+      })()
     );
     exports.default = PDFAcroField;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/annotation/BorderStyle.js
+// node_modules/pdf-lib/cjs/core/annotation/BorderStyle.js
 var require_BorderStyle = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/annotation/BorderStyle.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/annotation/BorderStyle.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -20553,7 +20562,7 @@ var require_BorderStyle = __commonJS({
     var PDFNumber_1 = tslib_1.__importDefault(require_PDFNumber());
     var BorderStyle = (
       /** @class */
-      function() {
+      (function() {
         function BorderStyle2(dict) {
           this.dict = dict;
         }
@@ -20575,15 +20584,15 @@ var require_BorderStyle = __commonJS({
           return new BorderStyle2(dict);
         };
         return BorderStyle2;
-      }()
+      })()
     );
     exports.default = BorderStyle;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/annotation/PDFAnnotation.js
+// node_modules/pdf-lib/cjs/core/annotation/PDFAnnotation.js
 var require_PDFAnnotation = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/annotation/PDFAnnotation.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/annotation/PDFAnnotation.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -20595,7 +20604,7 @@ var require_PDFAnnotation = __commonJS({
     var PDFNumber_1 = tslib_1.__importDefault(require_PDFNumber());
     var PDFAnnotation = (
       /** @class */
-      function() {
+      (function() {
         function PDFAnnotation2(dict) {
           this.dict = dict;
         }
@@ -20704,15 +20713,15 @@ var require_PDFAnnotation = __commonJS({
           return new PDFAnnotation2(dict);
         };
         return PDFAnnotation2;
-      }()
+      })()
     );
     exports.default = PDFAnnotation;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/annotation/AppearanceCharacteristics.js
+// node_modules/pdf-lib/cjs/core/annotation/AppearanceCharacteristics.js
 var require_AppearanceCharacteristics = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/annotation/AppearanceCharacteristics.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/annotation/AppearanceCharacteristics.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -20723,7 +20732,7 @@ var require_AppearanceCharacteristics = __commonJS({
     var PDFString_1 = tslib_1.__importDefault(require_PDFString());
     var AppearanceCharacteristics = (
       /** @class */
-      function() {
+      (function() {
         function AppearanceCharacteristics2(dict) {
           this.dict = dict;
         }
@@ -20833,15 +20842,15 @@ var require_AppearanceCharacteristics = __commonJS({
           return new AppearanceCharacteristics2(dict);
         };
         return AppearanceCharacteristics2;
-      }()
+      })()
     );
     exports.default = AppearanceCharacteristics;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/annotation/PDFWidgetAnnotation.js
+// node_modules/pdf-lib/cjs/core/annotation/PDFWidgetAnnotation.js
 var require_PDFWidgetAnnotation = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/annotation/PDFWidgetAnnotation.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/annotation/PDFWidgetAnnotation.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -20855,7 +20864,7 @@ var require_PDFWidgetAnnotation = __commonJS({
     var AppearanceCharacteristics_1 = tslib_1.__importDefault(require_AppearanceCharacteristics());
     var PDFWidgetAnnotation = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFWidgetAnnotation2, _super);
         function PDFWidgetAnnotation2() {
           return _super !== null && _super.apply(this, arguments) || this;
@@ -20884,8 +20893,8 @@ var require_PDFWidgetAnnotation = __commonJS({
             return P;
           return void 0;
         };
-        PDFWidgetAnnotation2.prototype.setP = function(page) {
-          this.dict.set(PDFName_1.default.of("P"), page);
+        PDFWidgetAnnotation2.prototype.setP = function(page2) {
+          this.dict.set(PDFName_1.default.of("P"), page2);
         };
         PDFWidgetAnnotation2.prototype.setDefaultAppearance = function(appearance) {
           this.dict.set(PDFName_1.default.of("DA"), PDFString_1.default.of(appearance));
@@ -20951,15 +20960,15 @@ var require_PDFWidgetAnnotation = __commonJS({
           return new PDFWidgetAnnotation2(dict);
         };
         return PDFWidgetAnnotation2;
-      }(PDFAnnotation_1.default)
+      })(PDFAnnotation_1.default)
     );
     exports.default = PDFWidgetAnnotation;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/PDFAcroTerminal.js
+// node_modules/pdf-lib/cjs/core/acroform/PDFAcroTerminal.js
 var require_PDFAcroTerminal = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/PDFAcroTerminal.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/acroform/PDFAcroTerminal.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -20970,7 +20979,7 @@ var require_PDFAcroTerminal = __commonJS({
     var errors_1 = require_errors3();
     var PDFAcroTerminal = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFAcroTerminal2, _super);
         function PDFAcroTerminal2() {
           return _super !== null && _super.apply(this, arguments) || this;
@@ -21019,15 +21028,15 @@ var require_PDFAcroTerminal = __commonJS({
           return new PDFAcroTerminal2(dict, ref);
         };
         return PDFAcroTerminal2;
-      }(PDFAcroField_1.default)
+      })(PDFAcroField_1.default)
     );
     exports.default = PDFAcroTerminal;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/PDFAcroButton.js
+// node_modules/pdf-lib/cjs/core/acroform/PDFAcroButton.js
 var require_PDFAcroButton = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/PDFAcroButton.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/acroform/PDFAcroButton.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -21039,7 +21048,7 @@ var require_PDFAcroButton = __commonJS({
     var errors_1 = require_errors3();
     var PDFAcroButton = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFAcroButton2, _super);
         function PDFAcroButton2() {
           return _super !== null && _super.apply(this, arguments) || this;
@@ -21117,15 +21126,15 @@ var require_PDFAcroButton = __commonJS({
           return apStateValue;
         };
         return PDFAcroButton2;
-      }(PDFAcroTerminal_1.default)
+      })(PDFAcroTerminal_1.default)
     );
     exports.default = PDFAcroButton;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/PDFAcroCheckBox.js
+// node_modules/pdf-lib/cjs/core/acroform/PDFAcroCheckBox.js
 var require_PDFAcroCheckBox = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/PDFAcroCheckBox.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/acroform/PDFAcroCheckBox.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -21134,7 +21143,7 @@ var require_PDFAcroCheckBox = __commonJS({
     var errors_1 = require_errors3();
     var PDFAcroCheckBox = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFAcroCheckBox2, _super);
         function PDFAcroCheckBox2() {
           return _super !== null && _super.apply(this, arguments) || this;
@@ -21175,15 +21184,15 @@ var require_PDFAcroCheckBox = __commonJS({
           return new PDFAcroCheckBox2(dict, ref);
         };
         return PDFAcroCheckBox2;
-      }(PDFAcroButton_1.default)
+      })(PDFAcroButton_1.default)
     );
     exports.default = PDFAcroCheckBox;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/flags.js
+// node_modules/pdf-lib/cjs/core/acroform/flags.js
 var require_flags = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/flags.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/acroform/flags.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.AcroChoiceFlags = exports.AcroTextFlags = exports.AcroButtonFlags = exports.AcroFieldFlags = void 0;
@@ -21225,9 +21234,9 @@ var require_flags = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/PDFAcroChoice.js
+// node_modules/pdf-lib/cjs/core/acroform/PDFAcroChoice.js
 var require_PDFAcroChoice = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/PDFAcroChoice.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/acroform/PDFAcroChoice.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -21240,7 +21249,7 @@ var require_PDFAcroChoice = __commonJS({
     var errors_1 = require_errors3();
     var PDFAcroChoice = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFAcroChoice2, _super);
         function PDFAcroChoice2() {
           return _super !== null && _super.apply(this, arguments) || this;
@@ -21350,15 +21359,15 @@ var require_PDFAcroChoice = __commonJS({
           return [];
         };
         return PDFAcroChoice2;
-      }(PDFAcroTerminal_1.default)
+      })(PDFAcroTerminal_1.default)
     );
     exports.default = PDFAcroChoice;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/PDFAcroComboBox.js
+// node_modules/pdf-lib/cjs/core/acroform/PDFAcroComboBox.js
 var require_PDFAcroComboBox = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/PDFAcroComboBox.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/acroform/PDFAcroComboBox.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -21366,7 +21375,7 @@ var require_PDFAcroComboBox = __commonJS({
     var flags_1 = require_flags();
     var PDFAcroComboBox = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFAcroComboBox2, _super);
         function PDFAcroComboBox2() {
           return _super !== null && _super.apply(this, arguments) || this;
@@ -21384,15 +21393,15 @@ var require_PDFAcroComboBox = __commonJS({
           return new PDFAcroComboBox2(dict, ref);
         };
         return PDFAcroComboBox2;
-      }(PDFAcroChoice_1.default)
+      })(PDFAcroChoice_1.default)
     );
     exports.default = PDFAcroComboBox;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/PDFAcroNonTerminal.js
+// node_modules/pdf-lib/cjs/core/acroform/PDFAcroNonTerminal.js
 var require_PDFAcroNonTerminal = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/PDFAcroNonTerminal.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/acroform/PDFAcroNonTerminal.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -21400,7 +21409,7 @@ var require_PDFAcroNonTerminal = __commonJS({
     var PDFAcroField_1 = tslib_1.__importDefault(require_PDFAcroField());
     var PDFAcroNonTerminal = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFAcroNonTerminal2, _super);
         function PDFAcroNonTerminal2() {
           return _super !== null && _super.apply(this, arguments) || this;
@@ -21426,22 +21435,22 @@ var require_PDFAcroNonTerminal = __commonJS({
           return new PDFAcroNonTerminal2(dict, ref);
         };
         return PDFAcroNonTerminal2;
-      }(PDFAcroField_1.default)
+      })(PDFAcroField_1.default)
     );
     exports.default = PDFAcroNonTerminal;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/PDFAcroSignature.js
+// node_modules/pdf-lib/cjs/core/acroform/PDFAcroSignature.js
 var require_PDFAcroSignature = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/PDFAcroSignature.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/acroform/PDFAcroSignature.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
     var PDFAcroTerminal_1 = tslib_1.__importDefault(require_PDFAcroTerminal());
     var PDFAcroSignature = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFAcroSignature2, _super);
         function PDFAcroSignature2() {
           return _super !== null && _super.apply(this, arguments) || this;
@@ -21450,15 +21459,15 @@ var require_PDFAcroSignature = __commonJS({
           return new PDFAcroSignature2(dict, ref);
         };
         return PDFAcroSignature2;
-      }(PDFAcroTerminal_1.default)
+      })(PDFAcroTerminal_1.default)
     );
     exports.default = PDFAcroSignature;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/PDFAcroText.js
+// node_modules/pdf-lib/cjs/core/acroform/PDFAcroText.js
 var require_PDFAcroText = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/PDFAcroText.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/acroform/PDFAcroText.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -21469,7 +21478,7 @@ var require_PDFAcroText = __commonJS({
     var PDFAcroTerminal_1 = tslib_1.__importDefault(require_PDFAcroTerminal());
     var PDFAcroText = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFAcroText2, _super);
         function PDFAcroText2() {
           return _super !== null && _super.apply(this, arguments) || this;
@@ -21527,15 +21536,15 @@ var require_PDFAcroText = __commonJS({
           return new PDFAcroText2(dict, ref);
         };
         return PDFAcroText2;
-      }(PDFAcroTerminal_1.default)
+      })(PDFAcroTerminal_1.default)
     );
     exports.default = PDFAcroText;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/PDFAcroPushButton.js
+// node_modules/pdf-lib/cjs/core/acroform/PDFAcroPushButton.js
 var require_PDFAcroPushButton = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/PDFAcroPushButton.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/acroform/PDFAcroPushButton.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -21543,7 +21552,7 @@ var require_PDFAcroPushButton = __commonJS({
     var flags_1 = require_flags();
     var PDFAcroPushButton = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFAcroPushButton2, _super);
         function PDFAcroPushButton2() {
           return _super !== null && _super.apply(this, arguments) || this;
@@ -21561,15 +21570,15 @@ var require_PDFAcroPushButton = __commonJS({
           return new PDFAcroPushButton2(dict, ref);
         };
         return PDFAcroPushButton2;
-      }(PDFAcroButton_1.default)
+      })(PDFAcroButton_1.default)
     );
     exports.default = PDFAcroPushButton;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/PDFAcroRadioButton.js
+// node_modules/pdf-lib/cjs/core/acroform/PDFAcroRadioButton.js
 var require_PDFAcroRadioButton = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/PDFAcroRadioButton.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/acroform/PDFAcroRadioButton.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -21579,7 +21588,7 @@ var require_PDFAcroRadioButton = __commonJS({
     var errors_1 = require_errors3();
     var PDFAcroRadioButton = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFAcroRadioButton2, _super);
         function PDFAcroRadioButton2() {
           return _super !== null && _super.apply(this, arguments) || this;
@@ -21626,22 +21635,22 @@ var require_PDFAcroRadioButton = __commonJS({
           return new PDFAcroRadioButton2(dict, ref);
         };
         return PDFAcroRadioButton2;
-      }(PDFAcroButton_1.default)
+      })(PDFAcroButton_1.default)
     );
     exports.default = PDFAcroRadioButton;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/PDFAcroListBox.js
+// node_modules/pdf-lib/cjs/core/acroform/PDFAcroListBox.js
 var require_PDFAcroListBox = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/PDFAcroListBox.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/acroform/PDFAcroListBox.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
     var PDFAcroChoice_1 = tslib_1.__importDefault(require_PDFAcroChoice());
     var PDFAcroListBox = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFAcroListBox2, _super);
         function PDFAcroListBox2() {
           return _super !== null && _super.apply(this, arguments) || this;
@@ -21658,15 +21667,15 @@ var require_PDFAcroListBox = __commonJS({
           return new PDFAcroListBox2(dict, ref);
         };
         return PDFAcroListBox2;
-      }(PDFAcroChoice_1.default)
+      })(PDFAcroChoice_1.default)
     );
     exports.default = PDFAcroListBox;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/utils.js
+// node_modules/pdf-lib/cjs/core/acroform/utils.js
 var require_utils4 = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/utils.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/acroform/utils.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.createPDFAcroField = exports.createPDFAcroFields = void 0;
@@ -21774,9 +21783,9 @@ var require_utils4 = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/PDFAcroForm.js
+// node_modules/pdf-lib/cjs/core/acroform/PDFAcroForm.js
 var require_PDFAcroForm = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/PDFAcroForm.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/acroform/PDFAcroForm.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -21787,7 +21796,7 @@ var require_PDFAcroForm = __commonJS({
     var utils_1 = require_utils4();
     var PDFAcroForm = (
       /** @class */
-      function() {
+      (function() {
         function PDFAcroForm2(dict) {
           this.dict = dict;
         }
@@ -21856,15 +21865,15 @@ var require_PDFAcroForm = __commonJS({
           return new PDFAcroForm2(dict);
         };
         return PDFAcroForm2;
-      }()
+      })()
     );
     exports.default = PDFAcroForm;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/index.js
+// node_modules/pdf-lib/cjs/core/acroform/index.js
 var require_acroform = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/acroform/index.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/acroform/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -21925,9 +21934,9 @@ var require_acroform = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/structures/PDFCatalog.js
+// node_modules/pdf-lib/cjs/core/structures/PDFCatalog.js
 var require_PDFCatalog = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/structures/PDFCatalog.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/structures/PDFCatalog.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -21937,7 +21946,7 @@ var require_PDFCatalog = __commonJS({
     var ViewerPreferences_1 = tslib_1.__importDefault(require_ViewerPreferences());
     var PDFCatalog = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFCatalog2, _super);
         function PDFCatalog2() {
           return _super !== null && _super.apply(this, arguments) || this;
@@ -21999,15 +22008,15 @@ var require_PDFCatalog = __commonJS({
           return new PDFCatalog2(map, context);
         };
         return PDFCatalog2;
-      }(PDFDict_1.default)
+      })(PDFDict_1.default)
     );
     exports.default = PDFCatalog;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/structures/PDFPageTree.js
+// node_modules/pdf-lib/cjs/core/structures/PDFPageTree.js
 var require_PDFPageTree = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/structures/PDFPageTree.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/structures/PDFPageTree.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -22019,7 +22028,7 @@ var require_PDFPageTree = __commonJS({
     var errors_1 = require_errors3();
     var PDFPageTree = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFPageTree2, _super);
         function PDFPageTree2() {
           return _super !== null && _super.apply(this, arguments) || this;
@@ -22154,15 +22163,15 @@ var require_PDFPageTree = __commonJS({
           return new PDFPageTree2(map, context);
         };
         return PDFPageTree2;
-      }(PDFDict_1.default)
+      })(PDFDict_1.default)
     );
     exports.default = PDFPageTree;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/syntax/Numeric.js
+// node_modules/pdf-lib/cjs/core/syntax/Numeric.js
 var require_Numeric = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/syntax/Numeric.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/syntax/Numeric.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.IsNumeric = exports.IsNumericPrefix = exports.IsDigit = void 0;
@@ -22192,9 +22201,9 @@ var require_Numeric = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/parser/BaseParser.js
+// node_modules/pdf-lib/cjs/core/parser/BaseParser.js
 var require_BaseParser = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/parser/BaseParser.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/parser/BaseParser.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -22207,7 +22216,7 @@ var require_BaseParser = __commonJS({
     var CarriageReturn = CharCodes_1.default.CarriageReturn;
     var BaseParser = (
       /** @class */
-      function() {
+      (function() {
         function BaseParser2(bytes, capNumbers) {
           if (capNumbers === void 0) {
             capNumbers = false;
@@ -22301,15 +22310,15 @@ var require_BaseParser = __commonJS({
           return true;
         };
         return BaseParser2;
-      }()
+      })()
     );
     exports.default = BaseParser;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/parser/ByteStream.js
+// node_modules/pdf-lib/cjs/core/parser/ByteStream.js
 var require_ByteStream = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/parser/ByteStream.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/parser/ByteStream.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -22318,7 +22327,7 @@ var require_ByteStream = __commonJS({
     var CharCodes_1 = tslib_1.__importDefault(require_CharCodes());
     var ByteStream = (
       /** @class */
-      function() {
+      (function() {
         function ByteStream2(bytes) {
           this.idx = 0;
           this.line = 0;
@@ -22373,15 +22382,15 @@ var require_ByteStream = __commonJS({
           return ByteStream2.of(decode_1.decodePDFRawStream(rawStream).decode());
         };
         return ByteStream2;
-      }()
+      })()
     );
     exports.default = ByteStream;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/syntax/Keywords.js
+// node_modules/pdf-lib/cjs/core/syntax/Keywords.js
 var require_Keywords = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/syntax/Keywords.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/syntax/Keywords.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.Keywords = void 0;
@@ -22470,9 +22479,9 @@ var require_Keywords = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/parser/PDFObjectParser.js
+// node_modules/pdf-lib/cjs/core/parser/PDFObjectParser.js
 var require_PDFObjectParser = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/parser/PDFObjectParser.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/parser/PDFObjectParser.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -22500,7 +22509,7 @@ var require_PDFObjectParser = __commonJS({
     var utils_1 = require_utils3();
     var PDFObjectParser = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFObjectParser2, _super);
         function PDFObjectParser2(byteStream, context, capNumbers) {
           if (capNumbers === void 0) {
@@ -22684,15 +22693,15 @@ var require_PDFObjectParser = __commonJS({
           return new PDFObjectParser2(byteStream, context, capNumbers);
         };
         return PDFObjectParser2;
-      }(BaseParser_1.default)
+      })(BaseParser_1.default)
     );
     exports.default = PDFObjectParser;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/parser/PDFObjectStreamParser.js
+// node_modules/pdf-lib/cjs/core/parser/PDFObjectStreamParser.js
 var require_PDFObjectStreamParser = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/parser/PDFObjectStreamParser.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/parser/PDFObjectStreamParser.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -22705,15 +22714,15 @@ var require_PDFObjectStreamParser = __commonJS({
     var utils_1 = require_utils3();
     var PDFObjectStreamParser = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFObjectStreamParser2, _super);
         function PDFObjectStreamParser2(rawStream, shouldWaitForTick) {
           var _this = _super.call(this, ByteStream_1.default.fromPDFRawStream(rawStream), rawStream.dict.context) || this;
           var dict = rawStream.dict;
           _this.alreadyParsed = false;
-          _this.shouldWaitForTick = shouldWaitForTick || function() {
+          _this.shouldWaitForTick = shouldWaitForTick || (function() {
             return false;
-          };
+          });
           _this.firstOffset = dict.lookup(PDFName_1.default.of("First"), PDFNumber_1.default).asNumber();
           _this.objectCount = dict.lookup(PDFName_1.default.of("N"), PDFNumber_1.default).asNumber();
           return _this;
@@ -22770,15 +22779,15 @@ var require_PDFObjectStreamParser = __commonJS({
           return new PDFObjectStreamParser2(rawStream, shouldWaitForTick);
         };
         return PDFObjectStreamParser2;
-      }(PDFObjectParser_1.default)
+      })(PDFObjectParser_1.default)
     );
     exports.default = PDFObjectStreamParser;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/parser/PDFXRefStreamParser.js
+// node_modules/pdf-lib/cjs/core/parser/PDFXRefStreamParser.js
 var require_PDFXRefStreamParser = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/parser/PDFXRefStreamParser.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/parser/PDFXRefStreamParser.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -22790,7 +22799,7 @@ var require_PDFXRefStreamParser = __commonJS({
     var ByteStream_1 = tslib_1.__importDefault(require_ByteStream());
     var PDFXRefStreamParser = (
       /** @class */
-      function() {
+      (function() {
         function PDFXRefStreamParser2(rawStream) {
           this.alreadyParsed = false;
           this.dict = rawStream.dict;
@@ -22864,15 +22873,15 @@ var require_PDFXRefStreamParser = __commonJS({
           return new PDFXRefStreamParser2(rawStream);
         };
         return PDFXRefStreamParser2;
-      }()
+      })()
     );
     exports.default = PDFXRefStreamParser;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/parser/PDFParser.js
+// node_modules/pdf-lib/cjs/core/parser/PDFParser.js
 var require_PDFParser = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/parser/PDFParser.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/parser/PDFParser.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -22896,7 +22905,7 @@ var require_PDFParser = __commonJS({
     var utils_1 = require_utils3();
     var PDFParser = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFParser2, _super);
         function PDFParser2(pdfBytes, objectsPerTick, throwOnInvalidObject, capNumbers) {
           if (objectsPerTick === void 0) {
@@ -23205,15 +23214,15 @@ var require_PDFParser = __commonJS({
           return new PDFParser2(pdfBytes, objectsPerTick, throwOnInvalidObject, capNumbers);
         };
         return PDFParser2;
-      }(PDFObjectParser_1.default)
+      })(PDFObjectParser_1.default)
     );
     exports.default = PDFParser;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/annotation/flags.js
+// node_modules/pdf-lib/cjs/core/annotation/flags.js
 var require_flags2 = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/annotation/flags.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/annotation/flags.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.AnnotationFlags = void 0;
@@ -23236,9 +23245,9 @@ var require_flags2 = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/annotation/index.js
+// node_modules/pdf-lib/cjs/core/annotation/index.js
 var require_annotation = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/annotation/index.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/annotation/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -23258,9 +23267,9 @@ var require_annotation = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/index.js
+// node_modules/pdf-lib/cjs/core/index.js
 var require_core3 = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/index.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -23461,9 +23470,9 @@ var require_core3 = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/objects.js
+// node_modules/pdf-lib/cjs/api/objects.js
 var require_objects2 = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/objects.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/objects.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.asNumber = exports.asPDFNumber = exports.asPDFName = void 0;
@@ -23471,18 +23480,18 @@ var require_objects2 = __commonJS({
     exports.asPDFName = function(name) {
       return name instanceof core_1.PDFName ? name : core_1.PDFName.of(name);
     };
-    exports.asPDFNumber = function(num4) {
-      return num4 instanceof core_1.PDFNumber ? num4 : core_1.PDFNumber.of(num4);
+    exports.asPDFNumber = function(num6) {
+      return num6 instanceof core_1.PDFNumber ? num6 : core_1.PDFNumber.of(num6);
     };
-    exports.asNumber = function(num4) {
-      return num4 instanceof core_1.PDFNumber ? num4.asNumber() : num4;
+    exports.asNumber = function(num6) {
+      return num6 instanceof core_1.PDFNumber ? num6.asNumber() : num6;
     };
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/rotations.js
+// node_modules/pdf-lib/cjs/api/rotations.js
 var require_rotations = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/rotations.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/rotations.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.rotateRectangle = exports.adjustDimsForRotation = exports.reduceRotation = exports.toDegrees = exports.toRadians = exports.radiansToDegrees = exports.degreesToRadians = exports.degrees = exports.radians = exports.RotationTypes = void 0;
@@ -23560,9 +23569,9 @@ var require_rotations = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/operators.js
+// node_modules/pdf-lib/cjs/api/operators.js
 var require_operators = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/operators.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/operators.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.endMarkedContent = exports.beginMarkedContent = exports.setStrokingCmykColor = exports.setFillingCmykColor = exports.setStrokingRgbColor = exports.setFillingRgbColor = exports.setStrokingGrayscaleColor = exports.setFillingGrayscaleColor = exports.drawObject = exports.rotateAndSkewTextDegreesAndTranslate = exports.rotateAndSkewTextRadiansAndTranslate = exports.setTextMatrix = exports.setTextRenderingMode = exports.TextRenderingMode = exports.setTextRise = exports.setLineHeight = exports.setCharacterSqueeze = exports.setWordSpacing = exports.setCharacterSpacing = exports.setFontAndSize = exports.endText = exports.beginText = exports.showText = exports.moveText = exports.nextLine = exports.endPath = exports.fillAndStroke = exports.fill = exports.stroke = exports.square = exports.rectangle = exports.lineTo = exports.moveTo = exports.closePath = exports.appendQuadraticCurve = exports.appendBezierCurve = exports.setLineWidth = exports.popGraphicsState = exports.pushGraphicsState = exports.setGraphicsState = exports.setLineJoin = exports.LineJoinStyle = exports.setLineCap = exports.LineCapStyle = exports.restoreDashPattern = exports.setDashPattern = exports.skewDegrees = exports.skewRadians = exports.rotateDegrees = exports.rotateRadians = exports.scale = exports.translate = exports.concatTransformationMatrix = exports.clipEvenOdd = exports.clip = void 0;
@@ -23806,9 +23815,9 @@ var require_operators = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/colors.js
+// node_modules/pdf-lib/cjs/api/colors.js
 var require_colors = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/colors.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/colors.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.colorToComponents = exports.componentsToColor = exports.setStrokingColor = exports.setFillingColor = exports.cmyk = exports.rgb = exports.grayscale = exports.ColorTypes = void 0;
@@ -23858,9 +23867,9 @@ var require_colors = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/svgPath.js
+// node_modules/pdf-lib/cjs/api/svgPath.js
 var require_svgPath = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/svgPath.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/svgPath.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.svgPathToOperators = void 0;
@@ -23893,17 +23902,17 @@ var require_svgPath = __commonJS({
       ["Z", 0],
       ["z", 0]
     ]);
-    var parse3 = function(path5) {
+    var parse3 = function(path8) {
       var cmd;
       var ret = [];
       var args = [];
       var curArg = "";
       var foundDecimal = false;
-      var params = 0;
-      for (var _i = 0, path_1 = path5; _i < path_1.length; _i++) {
+      var params2 = 0;
+      for (var _i = 0, path_1 = path8; _i < path_1.length; _i++) {
         var c = path_1[_i];
         if (parameters.has(c)) {
-          params = parameters.get(c);
+          params2 = parameters.get(c);
           if (cmd) {
             if (curArg.length > 0) {
               args[args.length] = +curArg;
@@ -23918,7 +23927,7 @@ var require_svgPath = __commonJS({
           if (curArg.length === 0) {
             continue;
           }
-          if (args.length === params) {
+          if (args.length === params2) {
             ret[ret.length] = { cmd, args };
             args = [+curArg];
             if (cmd === "M") {
@@ -23940,7 +23949,7 @@ var require_svgPath = __commonJS({
         }
       }
       if (curArg.length > 0) {
-        if (args.length === params) {
+        if (args.length === params2) {
           ret[ret.length] = { cmd, args };
           args = [+curArg];
           if (cmd === "M") {
@@ -24214,15 +24223,15 @@ var require_svgPath = __commonJS({
       ];
       return result;
     };
-    exports.svgPathToOperators = function(path5) {
-      return apply(parse3(path5));
+    exports.svgPathToOperators = function(path8) {
+      return apply(parse3(path8));
     };
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/operations.js
+// node_modules/pdf-lib/cjs/api/operations.js
 var require_operations = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/operations.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/operations.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.drawOptionList = exports.drawTextField = exports.drawTextLines = exports.drawButton = exports.drawRadioButton = exports.drawCheckBox = exports.rotateInPlace = exports.drawCheckMark = exports.drawSvgPath = exports.drawEllipse = exports.drawEllipsePath = exports.drawRectangle = exports.drawLine = exports.drawPage = exports.drawImage = exports.drawLinesOfText = exports.drawText = void 0;
@@ -24398,7 +24407,7 @@ var require_operations = __commonJS({
         operators_1.popGraphicsState()
       ]).filter(Boolean);
     };
-    exports.drawSvgPath = function(path5, options) {
+    exports.drawSvgPath = function(path8, options) {
       var _a, _b, _c;
       return tslib_1.__spreadArrays([
         operators_1.pushGraphicsState(),
@@ -24412,7 +24421,7 @@ var require_operations = __commonJS({
         options.borderWidth && operators_1.setLineWidth(options.borderWidth),
         options.borderLineCap && operators_1.setLineCap(options.borderLineCap),
         operators_1.setDashPattern((_b = options.borderDashArray) !== null && _b !== void 0 ? _b : [], (_c = options.borderDashPhase) !== null && _c !== void 0 ? _c : 0)
-      ], svgPath_1.svgPathToOperators(path5), [
+      ], svgPath_1.svgPathToOperators(path8), [
         // prettier-ignore
         options.color && options.borderWidth ? operators_1.fillAndStroke() : options.color ? operators_1.fill() : options.borderColor ? operators_1.stroke() : operators_1.closePath(),
         operators_1.popGraphicsState()
@@ -24672,16 +24681,16 @@ var require_operations = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/errors.js
+// node_modules/pdf-lib/cjs/api/errors.js
 var require_errors4 = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/errors.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/errors.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.InvalidMaxLengthError = exports.ExceededMaxLengthError = exports.CombedTextLayoutError = exports.RichTextFieldReadError = exports.FieldExistsAsNonTerminalError = exports.InvalidFieldNamePartError = exports.FieldAlreadyExistsError = exports.MissingOnValueCheckError = exports.UnexpectedFieldTypeError = exports.NoSuchFieldError = exports.RemovePageFromEmptyDocumentError = exports.ForeignPageError = exports.FontkitNotRegisteredError = exports.EncryptedPDFError = void 0;
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
     var EncryptedPDFError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(EncryptedPDFError2, _super);
         function EncryptedPDFError2() {
           var _this = this;
@@ -24690,12 +24699,12 @@ var require_errors4 = __commonJS({
           return _this;
         }
         return EncryptedPDFError2;
-      }(Error)
+      })(Error)
     );
     exports.EncryptedPDFError = EncryptedPDFError;
     var FontkitNotRegisteredError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(FontkitNotRegisteredError2, _super);
         function FontkitNotRegisteredError2() {
           var _this = this;
@@ -24704,12 +24713,12 @@ var require_errors4 = __commonJS({
           return _this;
         }
         return FontkitNotRegisteredError2;
-      }(Error)
+      })(Error)
     );
     exports.FontkitNotRegisteredError = FontkitNotRegisteredError;
     var ForeignPageError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(ForeignPageError2, _super);
         function ForeignPageError2() {
           var _this = this;
@@ -24718,12 +24727,12 @@ var require_errors4 = __commonJS({
           return _this;
         }
         return ForeignPageError2;
-      }(Error)
+      })(Error)
     );
     exports.ForeignPageError = ForeignPageError;
     var RemovePageFromEmptyDocumentError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(RemovePageFromEmptyDocumentError2, _super);
         function RemovePageFromEmptyDocumentError2() {
           var _this = this;
@@ -24732,12 +24741,12 @@ var require_errors4 = __commonJS({
           return _this;
         }
         return RemovePageFromEmptyDocumentError2;
-      }(Error)
+      })(Error)
     );
     exports.RemovePageFromEmptyDocumentError = RemovePageFromEmptyDocumentError;
     var NoSuchFieldError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(NoSuchFieldError2, _super);
         function NoSuchFieldError2(name) {
           var _this = this;
@@ -24746,12 +24755,12 @@ var require_errors4 = __commonJS({
           return _this;
         }
         return NoSuchFieldError2;
-      }(Error)
+      })(Error)
     );
     exports.NoSuchFieldError = NoSuchFieldError;
     var UnexpectedFieldTypeError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(UnexpectedFieldTypeError2, _super);
         function UnexpectedFieldTypeError2(name, expected, actual) {
           var _a, _b;
@@ -24763,12 +24772,12 @@ var require_errors4 = __commonJS({
           return _this;
         }
         return UnexpectedFieldTypeError2;
-      }(Error)
+      })(Error)
     );
     exports.UnexpectedFieldTypeError = UnexpectedFieldTypeError;
     var MissingOnValueCheckError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(MissingOnValueCheckError2, _super);
         function MissingOnValueCheckError2(onValue) {
           var _this = this;
@@ -24777,12 +24786,12 @@ var require_errors4 = __commonJS({
           return _this;
         }
         return MissingOnValueCheckError2;
-      }(Error)
+      })(Error)
     );
     exports.MissingOnValueCheckError = MissingOnValueCheckError;
     var FieldAlreadyExistsError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(FieldAlreadyExistsError2, _super);
         function FieldAlreadyExistsError2(name) {
           var _this = this;
@@ -24791,12 +24800,12 @@ var require_errors4 = __commonJS({
           return _this;
         }
         return FieldAlreadyExistsError2;
-      }(Error)
+      })(Error)
     );
     exports.FieldAlreadyExistsError = FieldAlreadyExistsError;
     var InvalidFieldNamePartError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(InvalidFieldNamePartError2, _super);
         function InvalidFieldNamePartError2(namePart) {
           var _this = this;
@@ -24805,12 +24814,12 @@ var require_errors4 = __commonJS({
           return _this;
         }
         return InvalidFieldNamePartError2;
-      }(Error)
+      })(Error)
     );
     exports.InvalidFieldNamePartError = InvalidFieldNamePartError;
     var FieldExistsAsNonTerminalError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(FieldExistsAsNonTerminalError2, _super);
         function FieldExistsAsNonTerminalError2(name) {
           var _this = this;
@@ -24819,12 +24828,12 @@ var require_errors4 = __commonJS({
           return _this;
         }
         return FieldExistsAsNonTerminalError2;
-      }(Error)
+      })(Error)
     );
     exports.FieldExistsAsNonTerminalError = FieldExistsAsNonTerminalError;
     var RichTextFieldReadError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(RichTextFieldReadError2, _super);
         function RichTextFieldReadError2(fieldName) {
           var _this = this;
@@ -24833,12 +24842,12 @@ var require_errors4 = __commonJS({
           return _this;
         }
         return RichTextFieldReadError2;
-      }(Error)
+      })(Error)
     );
     exports.RichTextFieldReadError = RichTextFieldReadError;
     var CombedTextLayoutError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(CombedTextLayoutError2, _super);
         function CombedTextLayoutError2(lineLength, cellCount) {
           var _this = this;
@@ -24847,12 +24856,12 @@ var require_errors4 = __commonJS({
           return _this;
         }
         return CombedTextLayoutError2;
-      }(Error)
+      })(Error)
     );
     exports.CombedTextLayoutError = CombedTextLayoutError;
     var ExceededMaxLengthError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(ExceededMaxLengthError2, _super);
         function ExceededMaxLengthError2(textLength, maxLength, name) {
           var _this = this;
@@ -24861,12 +24870,12 @@ var require_errors4 = __commonJS({
           return _this;
         }
         return ExceededMaxLengthError2;
-      }(Error)
+      })(Error)
     );
     exports.ExceededMaxLengthError = ExceededMaxLengthError;
     var InvalidMaxLengthError = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(InvalidMaxLengthError2, _super);
         function InvalidMaxLengthError2(textLength, maxLength, name) {
           var _this = this;
@@ -24875,15 +24884,15 @@ var require_errors4 = __commonJS({
           return _this;
         }
         return InvalidMaxLengthError2;
-      }(Error)
+      })(Error)
     );
     exports.InvalidMaxLengthError = InvalidMaxLengthError;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/text/alignment.js
+// node_modules/pdf-lib/cjs/api/text/alignment.js
 var require_alignment = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/text/alignment.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/text/alignment.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.TextAlignment = void 0;
@@ -24896,9 +24905,9 @@ var require_alignment = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/text/layout.js
+// node_modules/pdf-lib/cjs/api/text/layout.js
 var require_layout = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/text/layout.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/text/layout.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.layoutSinglelineText = exports.layoutCombedText = exports.layoutMultilineText = void 0;
@@ -25099,9 +25108,9 @@ var require_layout = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/form/appearances.js
+// node_modules/pdf-lib/cjs/api/form/appearances.js
 var require_appearances = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/form/appearances.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/form/appearances.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.defaultOptionListAppearanceProvider = exports.defaultDropdownAppearanceProvider = exports.defaultTextFieldAppearanceProvider = exports.defaultButtonAppearanceProvider = exports.defaultRadioGroupAppearanceProvider = exports.defaultCheckBoxAppearanceProvider = exports.normalizeAppearance = void 0;
@@ -25131,15 +25140,15 @@ var require_appearances = __commonJS({
       var _a;
       var da = (_a = field.getDefaultAppearance()) !== null && _a !== void 0 ? _a : "";
       var daMatch = utils_1.findLastMatch(da, colorRegex).match;
-      var _b = daMatch !== null && daMatch !== void 0 ? daMatch : [], c1 = _b[1], c2 = _b[2], c3 = _b[3], c4 = _b[4], colorSpace = _b[5];
+      var _b = daMatch !== null && daMatch !== void 0 ? daMatch : [], c1 = _b[1], c23 = _b[2], c3 = _b[3], c4 = _b[4], colorSpace = _b[5];
       if (colorSpace === "g" && c1) {
         return colors_1.grayscale(Number(c1));
       }
-      if (colorSpace === "rg" && c1 && c2 && c3) {
-        return colors_1.rgb(Number(c1), Number(c2), Number(c3));
+      if (colorSpace === "rg" && c1 && c23 && c3) {
+        return colors_1.rgb(Number(c1), Number(c23), Number(c3));
       }
-      if (colorSpace === "k" && c1 && c2 && c3 && c4) {
-        return colors_1.cmyk(Number(c1), Number(c2), Number(c3), Number(c4));
+      if (colorSpace === "k" && c1 && c23 && c3 && c4) {
+        return colors_1.cmyk(Number(c1), Number(c23), Number(c3), Number(c4));
       }
       return void 0;
     };
@@ -25499,9 +25508,9 @@ var require_appearances = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/PDFEmbeddedPage.js
+// node_modules/pdf-lib/cjs/api/PDFEmbeddedPage.js
 var require_PDFEmbeddedPage = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/PDFEmbeddedPage.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/PDFEmbeddedPage.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -25510,7 +25519,7 @@ var require_PDFEmbeddedPage = __commonJS({
     var utils_1 = require_utils3();
     var PDFEmbeddedPage = (
       /** @class */
-      function() {
+      (function() {
         function PDFEmbeddedPage2(ref, doc, embedder) {
           this.alreadyEmbedded = false;
           utils_1.assertIs(ref, "ref", [[core_1.PDFRef, "PDFRef"]]);
@@ -25553,15 +25562,15 @@ var require_PDFEmbeddedPage = __commonJS({
           return new PDFEmbeddedPage2(ref, doc, embedder);
         };
         return PDFEmbeddedPage2;
-      }()
+      })()
     );
     exports.default = PDFEmbeddedPage;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/PDFFont.js
+// node_modules/pdf-lib/cjs/api/PDFFont.js
 var require_PDFFont = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/PDFFont.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/PDFFont.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -25570,7 +25579,7 @@ var require_PDFFont = __commonJS({
     var utils_1 = require_utils3();
     var PDFFont = (
       /** @class */
-      function() {
+      (function() {
         function PDFFont2(ref, doc, embedder) {
           this.modified = true;
           utils_1.assertIs(ref, "ref", [[core_1.PDFRef, "PDFRef"]]);
@@ -25637,15 +25646,15 @@ var require_PDFFont = __commonJS({
           return new PDFFont2(ref, doc, embedder);
         };
         return PDFFont2;
-      }()
+      })()
     );
     exports.default = PDFFont;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/PDFImage.js
+// node_modules/pdf-lib/cjs/api/PDFImage.js
 var require_PDFImage = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/PDFImage.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/PDFImage.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -25654,7 +25663,7 @@ var require_PDFImage = __commonJS({
     var utils_1 = require_utils3();
     var PDFImage = (
       /** @class */
-      function() {
+      (function() {
         function PDFImage2(ref, doc, embedder) {
           utils_1.assertIs(ref, "ref", [[core_1.PDFRef, "PDFRef"]]);
           utils_1.assertIs(doc, "doc", [[PDFDocument_1.default, "PDFDocument"]]);
@@ -25714,15 +25723,15 @@ var require_PDFImage = __commonJS({
           return new PDFImage2(ref, doc, embedder);
         };
         return PDFImage2;
-      }()
+      })()
     );
     exports.default = PDFImage;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/image/alignment.js
+// node_modules/pdf-lib/cjs/api/image/alignment.js
 var require_alignment2 = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/image/alignment.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/image/alignment.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.ImageAlignment = void 0;
@@ -25735,9 +25744,9 @@ var require_alignment2 = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/image/index.js
+// node_modules/pdf-lib/cjs/api/image/index.js
 var require_image = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/image/index.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/image/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -25745,9 +25754,9 @@ var require_image = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/form/PDFField.js
+// node_modules/pdf-lib/cjs/api/form/PDFField.js
 var require_PDFField = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/form/PDFField.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/form/PDFField.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.assertFieldAppearanceOptions = void 0;
@@ -25778,7 +25787,7 @@ var require_PDFField = __commonJS({
     };
     var PDFField = (
       /** @class */
-      function() {
+      (function() {
         function PDFField2(acroField, ref, doc) {
           utils_1.assertIs(acroField, "acroField", [[core_1.PDFAcroTerminal, "PDFAcroTerminal"]]);
           utils_1.assertIs(ref, "ref", [[core_1.PDFRef, "PDFRef"]]);
@@ -25967,15 +25976,15 @@ var require_PDFField = __commonJS({
           return appearanceDict;
         };
         return PDFField2;
-      }()
+      })()
     );
     exports.default = PDFField;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/form/PDFCheckBox.js
+// node_modules/pdf-lib/cjs/api/form/PDFCheckBox.js
 var require_PDFCheckBox = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/form/PDFCheckBox.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/form/PDFCheckBox.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -25988,7 +25997,7 @@ var require_PDFCheckBox = __commonJS({
     var utils_1 = require_utils3();
     var PDFCheckBox = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFCheckBox2, _super);
         function PDFCheckBox2(acroCheckBox, ref, doc) {
           var _this = _super.call(this, acroCheckBox, ref, doc) || this;
@@ -26012,9 +26021,9 @@ var require_PDFCheckBox = __commonJS({
           var onValue = this.acroField.getOnValue();
           return !!onValue && onValue === this.acroField.getValue();
         };
-        PDFCheckBox2.prototype.addToPage = function(page, options) {
+        PDFCheckBox2.prototype.addToPage = function(page2, options) {
           var _a, _b, _c, _d, _e, _f;
-          utils_1.assertIs(page, "page", [[PDFPage_1.default, "PDFPage"]]);
+          utils_1.assertIs(page2, "page", [[PDFPage_1.default, "PDFPage"]]);
           PDFField_1.assertFieldAppearanceOptions(options);
           if (!options)
             options = {};
@@ -26037,13 +26046,13 @@ var require_PDFCheckBox = __commonJS({
             borderWidth: (_e = options.borderWidth) !== null && _e !== void 0 ? _e : 0,
             rotate: (_f = options.rotate) !== null && _f !== void 0 ? _f : rotations_1.degrees(0),
             hidden: options.hidden,
-            page: page.ref
+            page: page2.ref
           });
           var widgetRef = this.doc.context.register(widget.dict);
           this.acroField.addWidget(widgetRef);
           widget.setAppearanceState(core_1.PDFName.of("Off"));
           this.updateWidgetAppearance(widget, core_1.PDFName.of("Yes"));
-          page.node.addAnnot(widgetRef);
+          page2.node.addAnnot(widgetRef);
         };
         PDFCheckBox2.prototype.needsAppearancesUpdate = function() {
           var _a;
@@ -26084,15 +26093,15 @@ var require_PDFCheckBox = __commonJS({
           return new PDFCheckBox2(acroCheckBox, ref, doc);
         };
         return PDFCheckBox2;
-      }(PDFField_1.default)
+      })(PDFField_1.default)
     );
     exports.default = PDFCheckBox;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/form/PDFDropdown.js
+// node_modules/pdf-lib/cjs/api/form/PDFDropdown.js
 var require_PDFDropdown = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/form/PDFDropdown.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/form/PDFDropdown.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -26106,7 +26115,7 @@ var require_PDFDropdown = __commonJS({
     var utils_1 = require_utils3();
     var PDFDropdown = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFDropdown2, _super);
         function PDFDropdown2(acroComboBox, ref, doc) {
           var _this = _super.call(this, acroComboBox, ref, doc) || this;
@@ -26233,9 +26242,9 @@ var require_PDFDropdown = __commonJS({
         PDFDropdown2.prototype.disableSelectOnClick = function() {
           this.acroField.setFlagTo(core_1.AcroChoiceFlags.CommitOnSelChange, false);
         };
-        PDFDropdown2.prototype.addToPage = function(page, options) {
+        PDFDropdown2.prototype.addToPage = function(page2, options) {
           var _a, _b, _c, _d, _e, _f, _g;
-          utils_1.assertIs(page, "page", [[PDFPage_1.default, "PDFPage"]]);
+          utils_1.assertIs(page2, "page", [[PDFPage_1.default, "PDFPage"]]);
           PDFField_1.assertFieldAppearanceOptions(options);
           if (!options)
             options = {};
@@ -26258,13 +26267,13 @@ var require_PDFDropdown = __commonJS({
             borderWidth: (_e = options.borderWidth) !== null && _e !== void 0 ? _e : 0,
             rotate: (_f = options.rotate) !== null && _f !== void 0 ? _f : rotations_1.degrees(0),
             hidden: options.hidden,
-            page: page.ref
+            page: page2.ref
           });
           var widgetRef = this.doc.context.register(widget.dict);
           this.acroField.addWidget(widgetRef);
           var font = (_g = options.font) !== null && _g !== void 0 ? _g : this.doc.getForm().getDefaultFont();
           this.updateWidgetAppearance(widget, font);
-          page.node.addAnnot(widgetRef);
+          page2.node.addAnnot(widgetRef);
         };
         PDFDropdown2.prototype.needsAppearancesUpdate = function() {
           var _a;
@@ -26302,15 +26311,15 @@ var require_PDFDropdown = __commonJS({
           return new PDFDropdown2(acroComboBox, ref, doc);
         };
         return PDFDropdown2;
-      }(PDFField_1.default)
+      })(PDFField_1.default)
     );
     exports.default = PDFDropdown;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/form/PDFOptionList.js
+// node_modules/pdf-lib/cjs/api/form/PDFOptionList.js
 var require_PDFOptionList = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/form/PDFOptionList.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/form/PDFOptionList.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -26324,7 +26333,7 @@ var require_PDFOptionList = __commonJS({
     var utils_1 = require_utils3();
     var PDFOptionList = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFOptionList2, _super);
         function PDFOptionList2(acroListBox, ref, doc) {
           var _this = _super.call(this, acroListBox, ref, doc) || this;
@@ -26429,9 +26438,9 @@ var require_PDFOptionList = __commonJS({
         PDFOptionList2.prototype.disableSelectOnClick = function() {
           this.acroField.setFlagTo(core_1.AcroChoiceFlags.CommitOnSelChange, false);
         };
-        PDFOptionList2.prototype.addToPage = function(page, options) {
+        PDFOptionList2.prototype.addToPage = function(page2, options) {
           var _a, _b, _c, _d, _e, _f, _g;
-          utils_1.assertIs(page, "page", [[PDFPage_1.default, "PDFPage"]]);
+          utils_1.assertIs(page2, "page", [[PDFPage_1.default, "PDFPage"]]);
           PDFField_1.assertFieldAppearanceOptions(options);
           if (!options)
             options = {};
@@ -26454,13 +26463,13 @@ var require_PDFOptionList = __commonJS({
             borderWidth: (_e = options.borderWidth) !== null && _e !== void 0 ? _e : 0,
             rotate: (_f = options.rotate) !== null && _f !== void 0 ? _f : rotations_1.degrees(0),
             hidden: options.hidden,
-            page: page.ref
+            page: page2.ref
           });
           var widgetRef = this.doc.context.register(widget.dict);
           this.acroField.addWidget(widgetRef);
           var font = (_g = options.font) !== null && _g !== void 0 ? _g : this.doc.getForm().getDefaultFont();
           this.updateWidgetAppearance(widget, font);
-          page.node.addAnnot(widgetRef);
+          page2.node.addAnnot(widgetRef);
         };
         PDFOptionList2.prototype.needsAppearancesUpdate = function() {
           var _a;
@@ -26498,15 +26507,15 @@ var require_PDFOptionList = __commonJS({
           return new PDFOptionList2(acroListBox, ref, doc);
         };
         return PDFOptionList2;
-      }(PDFField_1.default)
+      })(PDFField_1.default)
     );
     exports.default = PDFOptionList;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/form/PDFRadioGroup.js
+// node_modules/pdf-lib/cjs/api/form/PDFRadioGroup.js
 var require_PDFRadioGroup = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/form/PDFRadioGroup.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/form/PDFRadioGroup.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -26519,7 +26528,7 @@ var require_PDFRadioGroup = __commonJS({
     var utils_1 = require_utils3();
     var PDFRadioGroup = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFRadioGroup2, _super);
         function PDFRadioGroup2(acroRadioButton, ref, doc) {
           var _this = _super.call(this, acroRadioButton, ref, doc) || this;
@@ -26602,10 +26611,10 @@ var require_PDFRadioGroup = __commonJS({
         PDFRadioGroup2.prototype.disableMutualExclusion = function() {
           this.acroField.setFlagTo(core_1.AcroButtonFlags.RadiosInUnison, true);
         };
-        PDFRadioGroup2.prototype.addOptionToPage = function(option, page, options) {
+        PDFRadioGroup2.prototype.addOptionToPage = function(option, page2, options) {
           var _a, _b, _c, _d, _e, _f, _g, _h, _j;
           utils_1.assertIs(option, "option", ["string"]);
-          utils_1.assertIs(page, "page", [[PDFPage_1.default, "PDFPage"]]);
+          utils_1.assertIs(page2, "page", [[PDFPage_1.default, "PDFPage"]]);
           PDFField_1.assertFieldAppearanceOptions(options);
           var widget = this.createWidget({
             x: (_a = options === null || options === void 0 ? void 0 : options.x) !== null && _a !== void 0 ? _a : 0,
@@ -26618,13 +26627,13 @@ var require_PDFRadioGroup = __commonJS({
             borderWidth: (_h = options === null || options === void 0 ? void 0 : options.borderWidth) !== null && _h !== void 0 ? _h : 1,
             rotate: (_j = options === null || options === void 0 ? void 0 : options.rotate) !== null && _j !== void 0 ? _j : rotations_1.degrees(0),
             hidden: options === null || options === void 0 ? void 0 : options.hidden,
-            page: page.ref
+            page: page2.ref
           });
           var widgetRef = this.doc.context.register(widget.dict);
           var apStateValue = this.acroField.addWidgetWithOpt(widgetRef, core_1.PDFHexString.fromText(option), !this.isMutuallyExclusive());
           widget.setAppearanceState(core_1.PDFName.of("Off"));
           this.updateWidgetAppearance(widget, apStateValue);
-          page.node.addAnnot(widgetRef);
+          page2.node.addAnnot(widgetRef);
         };
         PDFRadioGroup2.prototype.needsAppearancesUpdate = function() {
           var _a;
@@ -26663,15 +26672,15 @@ var require_PDFRadioGroup = __commonJS({
           return new PDFRadioGroup2(acroRadioButton, ref, doc);
         };
         return PDFRadioGroup2;
-      }(PDFField_1.default)
+      })(PDFField_1.default)
     );
     exports.default = PDFRadioGroup;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/form/PDFSignature.js
+// node_modules/pdf-lib/cjs/api/form/PDFSignature.js
 var require_PDFSignature = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/form/PDFSignature.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/form/PDFSignature.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -26680,7 +26689,7 @@ var require_PDFSignature = __commonJS({
     var utils_1 = require_utils3();
     var PDFSignature = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFSignature2, _super);
         function PDFSignature2(acroSignature, ref, doc) {
           var _this = _super.call(this, acroSignature, ref, doc) || this;
@@ -26697,15 +26706,15 @@ var require_PDFSignature = __commonJS({
           return new PDFSignature2(acroSignature, ref, doc);
         };
         return PDFSignature2;
-      }(PDFField_1.default)
+      })(PDFField_1.default)
     );
     exports.default = PDFSignature;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/form/PDFTextField.js
+// node_modules/pdf-lib/cjs/api/form/PDFTextField.js
 var require_PDFTextField = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/form/PDFTextField.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/form/PDFTextField.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -26722,7 +26731,7 @@ var require_PDFTextField = __commonJS({
     var utils_1 = require_utils3();
     var PDFTextField2 = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFTextField3, _super);
         function PDFTextField3(acroText, ref, doc) {
           var _this = _super.call(this, acroText, ref, doc) || this;
@@ -26870,9 +26879,9 @@ var require_PDFTextField = __commonJS({
         PDFTextField3.prototype.disableRichFormatting = function() {
           this.acroField.setFlagTo(core_1.AcroTextFlags.RichText, false);
         };
-        PDFTextField3.prototype.addToPage = function(page, options) {
+        PDFTextField3.prototype.addToPage = function(page2, options) {
           var _a, _b, _c, _d, _e, _f, _g;
-          utils_1.assertIs(page, "page", [[PDFPage_1.default, "PDFPage"]]);
+          utils_1.assertIs(page2, "page", [[PDFPage_1.default, "PDFPage"]]);
           PDFField_1.assertFieldAppearanceOptions(options);
           if (!options)
             options = {};
@@ -26895,13 +26904,13 @@ var require_PDFTextField = __commonJS({
             borderWidth: (_e = options.borderWidth) !== null && _e !== void 0 ? _e : 0,
             rotate: (_f = options.rotate) !== null && _f !== void 0 ? _f : rotations_1.degrees(0),
             hidden: options.hidden,
-            page: page.ref
+            page: page2.ref
           });
           var widgetRef = this.doc.context.register(widget.dict);
           this.acroField.addWidget(widgetRef);
           var font = (_g = options.font) !== null && _g !== void 0 ? _g : this.doc.getForm().getDefaultFont();
           this.updateWidgetAppearance(widget, font);
-          page.node.addAnnot(widgetRef);
+          page2.node.addAnnot(widgetRef);
         };
         PDFTextField3.prototype.needsAppearancesUpdate = function() {
           var _a;
@@ -26939,15 +26948,15 @@ var require_PDFTextField = __commonJS({
           return new PDFTextField3(acroText, ref, doc);
         };
         return PDFTextField3;
-      }(PDFField_1.default)
+      })(PDFField_1.default)
     );
     exports.default = PDFTextField2;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/StandardFonts.js
+// node_modules/pdf-lib/cjs/api/StandardFonts.js
 var require_StandardFonts = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/StandardFonts.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/StandardFonts.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.StandardFonts = void 0;
@@ -26971,9 +26980,9 @@ var require_StandardFonts = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/form/PDFForm.js
+// node_modules/pdf-lib/cjs/api/form/PDFForm.js
 var require_PDFForm = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/form/PDFForm.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/form/PDFForm.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -26994,7 +27003,7 @@ var require_PDFForm = __commonJS({
     var utils_1 = require_utils3();
     var PDFForm = (
       /** @class */
-      function() {
+      (function() {
         function PDFForm2(acroForm, doc) {
           var _this = this;
           this.embedDefaultFont = function() {
@@ -27157,9 +27166,9 @@ var require_PDFForm = __commonJS({
             var widgets = field.acroField.getWidgets();
             for (var j = 0, lenWidgets = widgets.length; j < lenWidgets; j++) {
               var widget = widgets[j];
-              var page = this.findWidgetPage(widget);
+              var page2 = this.findWidgetPage(widget);
               var widgetRef = this.findWidgetAppearanceRef(field, widget);
-              var xObjectKey = page.node.newXObject("FlatWidget", widgetRef);
+              var xObjectKey = page2.node.newXObject("FlatWidget", widgetRef);
               var rectangle = widget.getRectangle();
               var operators = tslib_1.__spreadArrays([
                 operators_1.pushGraphicsState(),
@@ -27168,7 +27177,7 @@ var require_PDFForm = __commonJS({
                 operators_1.drawObject(xObjectKey),
                 operators_1.popGraphicsState()
               ]).filter(Boolean);
-              page.pushOperators.apply(page, operators);
+              page2.pushOperators.apply(page2, operators);
             }
             this.removeField(field);
           }
@@ -27179,12 +27188,12 @@ var require_PDFForm = __commonJS({
           for (var i = 0, len = widgets.length; i < len; i++) {
             var widget = widgets[i];
             var widgetRef = this.findWidgetAppearanceRef(field, widget);
-            var page = this.findWidgetPage(widget);
-            pages.add(page);
-            page.node.removeAnnot(widgetRef);
+            var page2 = this.findWidgetPage(widget);
+            pages.add(page2);
+            page2.node.removeAnnot(widgetRef);
           }
-          pages.forEach(function(page2) {
-            return page2.node.removeAnnot(field.ref);
+          pages.forEach(function(page3) {
+            return page3.node.removeAnnot(field.ref);
           });
           this.acroForm.removeField(field.acroField);
           var fieldKids = field.acroField.normalizedEntries().Kids;
@@ -27225,20 +27234,20 @@ var require_PDFForm = __commonJS({
         };
         PDFForm2.prototype.findWidgetPage = function(widget) {
           var pageRef = widget.P();
-          var page = this.doc.getPages().find(function(x) {
+          var page2 = this.doc.getPages().find(function(x) {
             return x.ref === pageRef;
           });
-          if (page === void 0) {
+          if (page2 === void 0) {
             var widgetRef = this.doc.context.getObjectRef(widget.dict);
             if (widgetRef === void 0) {
               throw new Error("Could not find PDFRef for PDFObject");
             }
-            page = this.doc.findPageForAnnotationRef(widgetRef);
-            if (page === void 0) {
+            page2 = this.doc.findPageForAnnotationRef(widgetRef);
+            if (page2 === void 0) {
               throw new Error("Could not find page for PDFRef " + widgetRef);
             }
           }
-          return page;
+          return page2;
         };
         PDFForm2.prototype.findWidgetAppearanceRef = function(field, widget) {
           var _a;
@@ -27295,7 +27304,7 @@ var require_PDFForm = __commonJS({
           return new PDFForm2(acroForm, doc);
         };
         return PDFForm2;
-      }()
+      })()
     );
     exports.default = PDFForm;
     var convertToPDFField = function(field, ref, doc) {
@@ -27350,9 +27359,9 @@ var require_PDFForm = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/sizes.js
+// node_modules/pdf-lib/cjs/api/sizes.js
 var require_sizes = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/sizes.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/sizes.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.PageSizes = void 0;
@@ -27411,9 +27420,9 @@ var require_sizes = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/PDFDocumentOptions.js
+// node_modules/pdf-lib/cjs/api/PDFDocumentOptions.js
 var require_PDFDocumentOptions = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/PDFDocumentOptions.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/PDFDocumentOptions.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.ParseSpeeds = void 0;
@@ -27427,16 +27436,16 @@ var require_PDFDocumentOptions = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/PDFEmbeddedFile.js
+// node_modules/pdf-lib/cjs/api/PDFEmbeddedFile.js
 var require_PDFEmbeddedFile = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/PDFEmbeddedFile.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/PDFEmbeddedFile.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
     var core_1 = require_core3();
     var PDFEmbeddedFile = (
       /** @class */
-      function() {
+      (function() {
         function PDFEmbeddedFile2(ref, doc, embedder) {
           this.alreadyEmbedded = false;
           this.ref = ref;
@@ -27487,22 +27496,22 @@ var require_PDFEmbeddedFile = __commonJS({
           return new PDFEmbeddedFile2(ref, doc, embedder);
         };
         return PDFEmbeddedFile2;
-      }()
+      })()
     );
     exports.default = PDFEmbeddedFile;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/PDFJavaScript.js
+// node_modules/pdf-lib/cjs/api/PDFJavaScript.js
 var require_PDFJavaScript = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/PDFJavaScript.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/PDFJavaScript.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
     var core_1 = require_core3();
     var PDFJavaScript = (
       /** @class */
-      function() {
+      (function() {
         function PDFJavaScript2(ref, doc, embedder) {
           this.alreadyEmbedded = false;
           this.ref = ref;
@@ -27549,22 +27558,22 @@ var require_PDFJavaScript = __commonJS({
           return new PDFJavaScript2(ref, doc, embedder);
         };
         return PDFJavaScript2;
-      }()
+      })()
     );
     exports.default = PDFJavaScript;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/embedders/JavaScriptEmbedder.js
+// node_modules/pdf-lib/cjs/core/embedders/JavaScriptEmbedder.js
 var require_JavaScriptEmbedder = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/core/embedders/JavaScriptEmbedder.js"(exports) {
+  "node_modules/pdf-lib/cjs/core/embedders/JavaScriptEmbedder.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
     var PDFHexString_1 = tslib_1.__importDefault(require_PDFHexString());
     var JavaScriptEmbedder = (
       /** @class */
-      function() {
+      (function() {
         function JavaScriptEmbedder2(script, scriptName) {
           this.script = script;
           this.scriptName = scriptName;
@@ -27595,15 +27604,15 @@ var require_JavaScriptEmbedder = __commonJS({
           });
         };
         return JavaScriptEmbedder2;
-      }()
+      })()
     );
     exports.default = JavaScriptEmbedder;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/PDFDocument.js
+// node_modules/pdf-lib/cjs/api/PDFDocument.js
 var require_PDFDocument = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/PDFDocument.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/PDFDocument.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -27621,22 +27630,22 @@ var require_PDFDocument = __commonJS({
     var PDFEmbeddedFile_1 = tslib_1.__importDefault(require_PDFEmbeddedFile());
     var PDFJavaScript_1 = tslib_1.__importDefault(require_PDFJavaScript());
     var JavaScriptEmbedder_1 = tslib_1.__importDefault(require_JavaScriptEmbedder());
-    var PDFDocument4 = (
+    var PDFDocument5 = (
       /** @class */
-      function() {
-        function PDFDocument5(context, ignoreEncryption, updateMetadata) {
+      (function() {
+        function PDFDocument6(context, ignoreEncryption, updateMetadata) {
           var _this = this;
           this.defaultWordBreaks = [" "];
           this.computePages = function() {
             var pages = [];
             _this.catalog.Pages().traverse(function(node, ref) {
               if (node instanceof core_1.PDFPageLeaf) {
-                var page = _this.pageMap.get(node);
-                if (!page) {
-                  page = PDFPage_1.default.of(node, ref, _this);
-                  _this.pageMap.set(node, page);
+                var page2 = _this.pageMap.get(node);
+                if (!page2) {
+                  page2 = PDFPage_1.default.of(node, ref, _this);
+                  _this.pageMap.set(node, page2);
                 }
-                pages.push(page);
+                pages.push(page2);
               }
             });
             return pages;
@@ -27663,7 +27672,7 @@ var require_PDFDocument = __commonJS({
           if (updateMetadata)
             this.updateInfoDict();
         }
-        PDFDocument5.load = function(pdf, options) {
+        PDFDocument6.load = function(pdf, options) {
           if (options === void 0) {
             options = {};
           }
@@ -27681,12 +27690,12 @@ var require_PDFDocument = __commonJS({
                   return [4, core_1.PDFParser.forBytesWithOptions(bytes, parseSpeed, throwOnInvalidObject, capNumbers).parseDocument()];
                 case 1:
                   context = _f.sent();
-                  return [2, new PDFDocument5(context, ignoreEncryption, updateMetadata)];
+                  return [2, new PDFDocument6(context, ignoreEncryption, updateMetadata)];
               }
             });
           });
         };
-        PDFDocument5.create = function(options) {
+        PDFDocument6.create = function(options) {
           if (options === void 0) {
             options = {};
           }
@@ -27699,14 +27708,14 @@ var require_PDFDocument = __commonJS({
               pageTreeRef = context.register(pageTree);
               catalog = core_1.PDFCatalog.withContextAndPages(context, pageTreeRef);
               context.trailerInfo.Root = context.register(catalog);
-              return [2, new PDFDocument5(context, false, updateMetadata)];
+              return [2, new PDFDocument6(context, false, updateMetadata)];
             });
           });
         };
-        PDFDocument5.prototype.registerFontkit = function(fontkit) {
+        PDFDocument6.prototype.registerFontkit = function(fontkit) {
           this.fontkit = fontkit;
         };
-        PDFDocument5.prototype.getForm = function() {
+        PDFDocument6.prototype.getForm = function() {
           var form = this.formCache.access();
           if (form.hasXFA()) {
             console.warn("Removing XFA form data as pdf-lib does not support reading or writing XFA");
@@ -27714,63 +27723,63 @@ var require_PDFDocument = __commonJS({
           }
           return form;
         };
-        PDFDocument5.prototype.getTitle = function() {
+        PDFDocument6.prototype.getTitle = function() {
           var title = this.getInfoDict().lookup(core_1.PDFName.Title);
           if (!title)
             return void 0;
           assertIsLiteralOrHexString(title);
           return title.decodeText();
         };
-        PDFDocument5.prototype.getAuthor = function() {
+        PDFDocument6.prototype.getAuthor = function() {
           var author = this.getInfoDict().lookup(core_1.PDFName.Author);
           if (!author)
             return void 0;
           assertIsLiteralOrHexString(author);
           return author.decodeText();
         };
-        PDFDocument5.prototype.getSubject = function() {
+        PDFDocument6.prototype.getSubject = function() {
           var subject = this.getInfoDict().lookup(core_1.PDFName.Subject);
           if (!subject)
             return void 0;
           assertIsLiteralOrHexString(subject);
           return subject.decodeText();
         };
-        PDFDocument5.prototype.getKeywords = function() {
+        PDFDocument6.prototype.getKeywords = function() {
           var keywords = this.getInfoDict().lookup(core_1.PDFName.Keywords);
           if (!keywords)
             return void 0;
           assertIsLiteralOrHexString(keywords);
           return keywords.decodeText();
         };
-        PDFDocument5.prototype.getCreator = function() {
+        PDFDocument6.prototype.getCreator = function() {
           var creator = this.getInfoDict().lookup(core_1.PDFName.Creator);
           if (!creator)
             return void 0;
           assertIsLiteralOrHexString(creator);
           return creator.decodeText();
         };
-        PDFDocument5.prototype.getProducer = function() {
+        PDFDocument6.prototype.getProducer = function() {
           var producer = this.getInfoDict().lookup(core_1.PDFName.Producer);
           if (!producer)
             return void 0;
           assertIsLiteralOrHexString(producer);
           return producer.decodeText();
         };
-        PDFDocument5.prototype.getCreationDate = function() {
+        PDFDocument6.prototype.getCreationDate = function() {
           var creationDate = this.getInfoDict().lookup(core_1.PDFName.CreationDate);
           if (!creationDate)
             return void 0;
           assertIsLiteralOrHexString(creationDate);
           return creationDate.decodeDate();
         };
-        PDFDocument5.prototype.getModificationDate = function() {
+        PDFDocument6.prototype.getModificationDate = function() {
           var modificationDate = this.getInfoDict().lookup(core_1.PDFName.ModDate);
           if (!modificationDate)
             return void 0;
           assertIsLiteralOrHexString(modificationDate);
           return modificationDate.decodeDate();
         };
-        PDFDocument5.prototype.setTitle = function(title, options) {
+        PDFDocument6.prototype.setTitle = function(title, options) {
           utils_1.assertIs(title, "title", ["string"]);
           var key2 = core_1.PDFName.of("Title");
           this.getInfoDict().set(key2, core_1.PDFHexString.fromText(title));
@@ -27779,63 +27788,63 @@ var require_PDFDocument = __commonJS({
             prefs.setDisplayDocTitle(true);
           }
         };
-        PDFDocument5.prototype.setAuthor = function(author) {
+        PDFDocument6.prototype.setAuthor = function(author) {
           utils_1.assertIs(author, "author", ["string"]);
           var key2 = core_1.PDFName.of("Author");
           this.getInfoDict().set(key2, core_1.PDFHexString.fromText(author));
         };
-        PDFDocument5.prototype.setSubject = function(subject) {
+        PDFDocument6.prototype.setSubject = function(subject) {
           utils_1.assertIs(subject, "author", ["string"]);
           var key2 = core_1.PDFName.of("Subject");
           this.getInfoDict().set(key2, core_1.PDFHexString.fromText(subject));
         };
-        PDFDocument5.prototype.setKeywords = function(keywords) {
+        PDFDocument6.prototype.setKeywords = function(keywords) {
           utils_1.assertIs(keywords, "keywords", [Array]);
           var key2 = core_1.PDFName.of("Keywords");
           this.getInfoDict().set(key2, core_1.PDFHexString.fromText(keywords.join(" ")));
         };
-        PDFDocument5.prototype.setCreator = function(creator) {
+        PDFDocument6.prototype.setCreator = function(creator) {
           utils_1.assertIs(creator, "creator", ["string"]);
           var key2 = core_1.PDFName.of("Creator");
           this.getInfoDict().set(key2, core_1.PDFHexString.fromText(creator));
         };
-        PDFDocument5.prototype.setProducer = function(producer) {
+        PDFDocument6.prototype.setProducer = function(producer) {
           utils_1.assertIs(producer, "creator", ["string"]);
           var key2 = core_1.PDFName.of("Producer");
           this.getInfoDict().set(key2, core_1.PDFHexString.fromText(producer));
         };
-        PDFDocument5.prototype.setLanguage = function(language) {
+        PDFDocument6.prototype.setLanguage = function(language) {
           utils_1.assertIs(language, "language", ["string"]);
           var key2 = core_1.PDFName.of("Lang");
           this.catalog.set(key2, core_1.PDFString.of(language));
         };
-        PDFDocument5.prototype.setCreationDate = function(creationDate) {
+        PDFDocument6.prototype.setCreationDate = function(creationDate) {
           utils_1.assertIs(creationDate, "creationDate", [[Date, "Date"]]);
           var key2 = core_1.PDFName.of("CreationDate");
           this.getInfoDict().set(key2, core_1.PDFString.fromDate(creationDate));
         };
-        PDFDocument5.prototype.setModificationDate = function(modificationDate) {
+        PDFDocument6.prototype.setModificationDate = function(modificationDate) {
           utils_1.assertIs(modificationDate, "modificationDate", [[Date, "Date"]]);
           var key2 = core_1.PDFName.of("ModDate");
           this.getInfoDict().set(key2, core_1.PDFString.fromDate(modificationDate));
         };
-        PDFDocument5.prototype.getPageCount = function() {
+        PDFDocument6.prototype.getPageCount = function() {
           if (this.pageCount === void 0)
             this.pageCount = this.getPages().length;
           return this.pageCount;
         };
-        PDFDocument5.prototype.getPages = function() {
+        PDFDocument6.prototype.getPages = function() {
           return this.pageCache.access();
         };
-        PDFDocument5.prototype.getPage = function(index) {
+        PDFDocument6.prototype.getPage = function(index) {
           var pages = this.getPages();
           utils_1.assertRange(index, "index", 0, pages.length - 1);
           return pages[index];
         };
-        PDFDocument5.prototype.getPageIndices = function() {
+        PDFDocument6.prototype.getPageIndices = function() {
           return utils_1.range(0, this.getPageCount());
         };
-        PDFDocument5.prototype.removePage = function(index) {
+        PDFDocument6.prototype.removePage = function(index) {
           var pageCount = this.getPageCount();
           if (this.pageCount === 0)
             throw new errors_1.RemovePageFromEmptyDocumentError();
@@ -27843,35 +27852,35 @@ var require_PDFDocument = __commonJS({
           this.catalog.removeLeafNode(index);
           this.pageCount = pageCount - 1;
         };
-        PDFDocument5.prototype.addPage = function(page) {
-          utils_1.assertIs(page, "page", ["undefined", [PDFPage_1.default, "PDFPage"], Array]);
-          return this.insertPage(this.getPageCount(), page);
+        PDFDocument6.prototype.addPage = function(page2) {
+          utils_1.assertIs(page2, "page", ["undefined", [PDFPage_1.default, "PDFPage"], Array]);
+          return this.insertPage(this.getPageCount(), page2);
         };
-        PDFDocument5.prototype.insertPage = function(index, page) {
+        PDFDocument6.prototype.insertPage = function(index, page2) {
           var pageCount = this.getPageCount();
           utils_1.assertRange(index, "index", 0, pageCount);
-          utils_1.assertIs(page, "page", ["undefined", [PDFPage_1.default, "PDFPage"], Array]);
-          if (!page || Array.isArray(page)) {
-            var dims = Array.isArray(page) ? page : sizes_1.PageSizes.A4;
-            page = PDFPage_1.default.create(this);
-            page.setSize.apply(page, dims);
-          } else if (page.doc !== this) {
+          utils_1.assertIs(page2, "page", ["undefined", [PDFPage_1.default, "PDFPage"], Array]);
+          if (!page2 || Array.isArray(page2)) {
+            var dims = Array.isArray(page2) ? page2 : sizes_1.PageSizes.A4;
+            page2 = PDFPage_1.default.create(this);
+            page2.setSize.apply(page2, dims);
+          } else if (page2.doc !== this) {
             throw new errors_1.ForeignPageError();
           }
-          var parentRef = this.catalog.insertLeafNode(page.ref, index);
-          page.node.setParent(parentRef);
-          this.pageMap.set(page.node, page);
+          var parentRef = this.catalog.insertLeafNode(page2.ref, index);
+          page2.node.setParent(parentRef);
+          this.pageMap.set(page2.node, page2);
           this.pageCache.invalidate();
           this.pageCount = pageCount + 1;
-          return page;
+          return page2;
         };
-        PDFDocument5.prototype.copyPages = function(srcDoc, indices) {
+        PDFDocument6.prototype.copyPages = function(srcDoc, indices) {
           return tslib_1.__awaiter(this, void 0, void 0, function() {
             var copier, srcPages, copiedPages, idx, len, srcPage, copiedPage, ref;
             return tslib_1.__generator(this, function(_a) {
               switch (_a.label) {
                 case 0:
-                  utils_1.assertIs(srcDoc, "srcDoc", [[PDFDocument5, "PDFDocument"]]);
+                  utils_1.assertIs(srcDoc, "srcDoc", [[PDFDocument6, "PDFDocument"]]);
                   utils_1.assertIs(indices, "indices", [Array]);
                   return [4, srcDoc.flush()];
                 case 1:
@@ -27890,13 +27899,13 @@ var require_PDFDocument = __commonJS({
             });
           });
         };
-        PDFDocument5.prototype.copy = function() {
+        PDFDocument6.prototype.copy = function() {
           return tslib_1.__awaiter(this, void 0, void 0, function() {
             var pdfCopy, contentPages, idx, len;
             return tslib_1.__generator(this, function(_a) {
               switch (_a.label) {
                 case 0:
-                  return [4, PDFDocument5.create()];
+                  return [4, PDFDocument6.create()];
                 case 1:
                   pdfCopy = _a.sent();
                   return [4, pdfCopy.copyPages(this, this.getPageIndices())];
@@ -27932,7 +27941,7 @@ var require_PDFDocument = __commonJS({
             });
           });
         };
-        PDFDocument5.prototype.addJavaScript = function(name, script) {
+        PDFDocument6.prototype.addJavaScript = function(name, script) {
           utils_1.assertIs(name, "name", ["string"]);
           utils_1.assertIs(script, "script", ["string"]);
           var embedder = JavaScriptEmbedder_1.default.for(script, name);
@@ -27940,7 +27949,7 @@ var require_PDFDocument = __commonJS({
           var javaScript = PDFJavaScript_1.default.of(ref, this, embedder);
           this.javaScripts.push(javaScript);
         };
-        PDFDocument5.prototype.attach = function(attachment, name, options) {
+        PDFDocument6.prototype.attach = function(attachment, name, options) {
           if (options === void 0) {
             options = {};
           }
@@ -27968,7 +27977,7 @@ var require_PDFDocument = __commonJS({
             });
           });
         };
-        PDFDocument5.prototype.embedFont = function(font, options) {
+        PDFDocument6.prototype.embedFont = function(font, options) {
           if (options === void 0) {
             options = {};
           }
@@ -28011,7 +28020,7 @@ var require_PDFDocument = __commonJS({
             });
           });
         };
-        PDFDocument5.prototype.embedStandardFont = function(font, customName) {
+        PDFDocument6.prototype.embedStandardFont = function(font, customName) {
           utils_1.assertIs(font, "font", ["string"]);
           if (!utils_1.isStandardFont(font)) {
             throw new TypeError("`font` must be one of type `StandardFonts`");
@@ -28022,7 +28031,7 @@ var require_PDFDocument = __commonJS({
           this.fonts.push(pdfFont);
           return pdfFont;
         };
-        PDFDocument5.prototype.embedJpg = function(jpg) {
+        PDFDocument6.prototype.embedJpg = function(jpg) {
           return tslib_1.__awaiter(this, void 0, void 0, function() {
             var bytes, embedder, ref, pdfImage;
             return tslib_1.__generator(this, function(_a) {
@@ -28041,7 +28050,7 @@ var require_PDFDocument = __commonJS({
             });
           });
         };
-        PDFDocument5.prototype.embedPng = function(png) {
+        PDFDocument6.prototype.embedPng = function(png) {
           return tslib_1.__awaiter(this, void 0, void 0, function() {
             var bytes, embedder, ref, pdfImage;
             return tslib_1.__generator(this, function(_a) {
@@ -28060,7 +28069,7 @@ var require_PDFDocument = __commonJS({
             });
           });
         };
-        PDFDocument5.prototype.embedPdf = function(pdf, indices) {
+        PDFDocument6.prototype.embedPdf = function(pdf, indices) {
           if (indices === void 0) {
             indices = [0];
           }
@@ -28073,14 +28082,14 @@ var require_PDFDocument = __commonJS({
                     "string",
                     Uint8Array,
                     ArrayBuffer,
-                    [PDFDocument5, "PDFDocument"]
+                    [PDFDocument6, "PDFDocument"]
                   ]);
                   utils_1.assertIs(indices, "indices", [Array]);
-                  if (!(pdf instanceof PDFDocument5)) return [3, 1];
+                  if (!(pdf instanceof PDFDocument6)) return [3, 1];
                   _a = pdf;
                   return [3, 3];
                 case 1:
-                  return [4, PDFDocument5.load(pdf)];
+                  return [4, PDFDocument6.load(pdf)];
                 case 2:
                   _a = _b.sent();
                   _b.label = 3;
@@ -28092,14 +28101,14 @@ var require_PDFDocument = __commonJS({
             });
           });
         };
-        PDFDocument5.prototype.embedPage = function(page, boundingBox, transformationMatrix) {
+        PDFDocument6.prototype.embedPage = function(page2, boundingBox, transformationMatrix) {
           return tslib_1.__awaiter(this, void 0, void 0, function() {
             var embeddedPage;
             return tslib_1.__generator(this, function(_a) {
               switch (_a.label) {
                 case 0:
-                  utils_1.assertIs(page, "page", [[PDFPage_1.default, "PDFPage"]]);
-                  return [4, this.embedPages([page], [boundingBox], [transformationMatrix])];
+                  utils_1.assertIs(page2, "page", [[PDFPage_1.default, "PDFPage"]]);
+                  return [4, this.embedPages([page2], [boundingBox], [transformationMatrix])];
                 case 1:
                   embeddedPage = _a.sent()[0];
                   return [2, embeddedPage];
@@ -28107,7 +28116,7 @@ var require_PDFDocument = __commonJS({
             });
           });
         };
-        PDFDocument5.prototype.embedPages = function(pages, boundingBoxes, transformationMatrices) {
+        PDFDocument6.prototype.embedPages = function(pages, boundingBoxes, transformationMatrices) {
           if (boundingBoxes === void 0) {
             boundingBoxes = [];
           }
@@ -28115,7 +28124,7 @@ var require_PDFDocument = __commonJS({
             transformationMatrices = [];
           }
           return tslib_1.__awaiter(this, void 0, void 0, function() {
-            var idx, len, currPage, nextPage, context, maybeCopyPage, embeddedPages, idx, len, page, box, matrix, embedder, ref;
+            var idx, len, currPage, nextPage, context, maybeCopyPage, embeddedPages, idx, len, page2, box, matrix, embedder, ref;
             var _a;
             return tslib_1.__generator(this, function(_b) {
               switch (_b.label) {
@@ -28138,10 +28147,10 @@ var require_PDFDocument = __commonJS({
                   _b.label = 1;
                 case 1:
                   if (!(idx < len)) return [3, 4];
-                  page = maybeCopyPage(pages[idx].node);
+                  page2 = maybeCopyPage(pages[idx].node);
                   box = boundingBoxes[idx];
                   matrix = transformationMatrices[idx];
-                  return [4, core_1.PDFPageEmbedder.for(page, box, matrix)];
+                  return [4, core_1.PDFPageEmbedder.for(page2, box, matrix)];
                 case 2:
                   embedder = _b.sent();
                   ref = this.context.nextRef();
@@ -28157,7 +28166,7 @@ var require_PDFDocument = __commonJS({
             });
           });
         };
-        PDFDocument5.prototype.flush = function() {
+        PDFDocument6.prototype.flush = function() {
           return tslib_1.__awaiter(this, void 0, void 0, function() {
             return tslib_1.__generator(this, function(_a) {
               switch (_a.label) {
@@ -28185,7 +28194,7 @@ var require_PDFDocument = __commonJS({
             });
           });
         };
-        PDFDocument5.prototype.save = function(options) {
+        PDFDocument6.prototype.save = function(options) {
           if (options === void 0) {
             options = {};
           }
@@ -28215,7 +28224,7 @@ var require_PDFDocument = __commonJS({
             });
           });
         };
-        PDFDocument5.prototype.saveAsBase64 = function(options) {
+        PDFDocument6.prototype.saveAsBase64 = function(options) {
           if (options === void 0) {
             options = {};
           }
@@ -28235,18 +28244,18 @@ var require_PDFDocument = __commonJS({
             });
           });
         };
-        PDFDocument5.prototype.findPageForAnnotationRef = function(ref) {
+        PDFDocument6.prototype.findPageForAnnotationRef = function(ref) {
           var pages = this.getPages();
           for (var idx = 0, len = pages.length; idx < len; idx++) {
-            var page = pages[idx];
-            var annotations = page.node.Annots();
+            var page2 = pages[idx];
+            var annotations = page2.node.Annots();
             if ((annotations === null || annotations === void 0 ? void 0 : annotations.indexOf(ref)) !== void 0) {
-              return page;
+              return page2;
             }
           }
           return void 0;
         };
-        PDFDocument5.prototype.embedAll = function(embeddables) {
+        PDFDocument6.prototype.embedAll = function(embeddables) {
           return tslib_1.__awaiter(this, void 0, void 0, function() {
             var idx, len;
             return tslib_1.__generator(this, function(_a) {
@@ -28272,7 +28281,7 @@ var require_PDFDocument = __commonJS({
             });
           });
         };
-        PDFDocument5.prototype.updateInfoDict = function() {
+        PDFDocument6.prototype.updateInfoDict = function() {
           var pdfLib = "pdf-lib (https://github.com/Hopding/pdf-lib)";
           var now = /* @__PURE__ */ new Date();
           var info = this.getInfoDict();
@@ -28283,7 +28292,7 @@ var require_PDFDocument = __commonJS({
           if (!info.get(core_1.PDFName.of("CreationDate")))
             this.setCreationDate(now);
         };
-        PDFDocument5.prototype.getInfoDict = function() {
+        PDFDocument6.prototype.getInfoDict = function() {
           var existingInfo = this.context.lookup(this.context.trailerInfo.Info);
           if (existingInfo instanceof core_1.PDFDict)
             return existingInfo;
@@ -28291,15 +28300,15 @@ var require_PDFDocument = __commonJS({
           this.context.trailerInfo.Info = this.context.register(newInfo);
           return newInfo;
         };
-        PDFDocument5.prototype.assertFontkit = function() {
+        PDFDocument6.prototype.assertFontkit = function() {
           if (!this.fontkit)
             throw new errors_1.FontkitNotRegisteredError();
           return this.fontkit;
         };
-        return PDFDocument5;
-      }()
+        return PDFDocument6;
+      })()
     );
-    exports.default = PDFDocument4;
+    exports.default = PDFDocument5;
     function assertIsLiteralOrHexString(pdfObject) {
       if (!(pdfObject instanceof core_1.PDFHexString) && !(pdfObject instanceof core_1.PDFString)) {
         throw new core_1.UnexpectedObjectTypeError([core_1.PDFHexString, core_1.PDFString], pdfObject);
@@ -28308,9 +28317,9 @@ var require_PDFDocument = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/PDFPageOptions.js
+// node_modules/pdf-lib/cjs/api/PDFPageOptions.js
 var require_PDFPageOptions = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/PDFPageOptions.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/PDFPageOptions.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.BlendMode = void 0;
@@ -28332,9 +28341,9 @@ var require_PDFPageOptions = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/PDFPage.js
+// node_modules/pdf-lib/cjs/api/PDFPage.js
 var require_PDFPage = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/PDFPage.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/PDFPage.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -28352,7 +28361,7 @@ var require_PDFPage = __commonJS({
     var utils_1 = require_utils3();
     var PDFPage = (
       /** @class */
-      function() {
+      (function() {
         function PDFPage2(leafNode, ref, doc) {
           this.fontSize = 24;
           this.fontColor = colors_1.rgb(0, 0, 0);
@@ -28710,12 +28719,12 @@ var require_PDFPage = __commonJS({
             graphicsState: graphicsStateKey
           }));
         };
-        PDFPage2.prototype.drawSvgPath = function(path5, options) {
+        PDFPage2.prototype.drawSvgPath = function(path8, options) {
           var _a, _b, _c, _d, _e, _f, _g, _h, _j;
           if (options === void 0) {
             options = {};
           }
-          utils_1.assertIs(path5, "path", ["string"]);
+          utils_1.assertIs(path8, "path", ["string"]);
           utils_1.assertOrUndefined(options.x, "options.x", ["number"]);
           utils_1.assertOrUndefined(options.y, "options.y", ["number"]);
           utils_1.assertOrUndefined(options.scale, "options.scale", ["number"]);
@@ -28744,7 +28753,7 @@ var require_PDFPage = __commonJS({
             options.borderColor = colors_1.rgb(0, 0, 0);
           }
           var contentStream = this.getContentStream();
-          contentStream.push.apply(contentStream, operations_1.drawSvgPath(path5, {
+          contentStream.push.apply(contentStream, operations_1.drawSvgPath(path8, {
             x: (_a = options.x) !== null && _a !== void 0 ? _a : this.x,
             y: (_b = options.y) !== null && _b !== void 0 ? _b : this.y,
             scale: options.scale,
@@ -28997,15 +29006,15 @@ var require_PDFPage = __commonJS({
           return new PDFPage2(pageLeaf, pageRef, doc);
         };
         return PDFPage2;
-      }()
+      })()
     );
     exports.default = PDFPage;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/form/PDFButton.js
+// node_modules/pdf-lib/cjs/api/form/PDFButton.js
 var require_PDFButton = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/form/PDFButton.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/form/PDFButton.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -29020,7 +29029,7 @@ var require_PDFButton = __commonJS({
     var utils_1 = require_utils3();
     var PDFButton = (
       /** @class */
-      function(_super) {
+      (function(_super) {
         tslib_1.__extends(PDFButton2, _super);
         function PDFButton2(acroPushButton, ref, doc) {
           var _this = _super.call(this, acroPushButton, ref, doc) || this;
@@ -29047,10 +29056,10 @@ var require_PDFButton = __commonJS({
           this.acroField.setFontSize(fontSize);
           this.markAsDirty();
         };
-        PDFButton2.prototype.addToPage = function(text2, page, options) {
+        PDFButton2.prototype.addToPage = function(text2, page2, options) {
           var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l;
           utils_1.assertOrUndefined(text2, "text", ["string"]);
-          utils_1.assertOrUndefined(page, "page", [[PDFPage_1.default, "PDFPage"]]);
+          utils_1.assertOrUndefined(page2, "page", [[PDFPage_1.default, "PDFPage"]]);
           PDFField_1.assertFieldAppearanceOptions(options);
           var widget = this.createWidget({
             x: ((_a = options === null || options === void 0 ? void 0 : options.x) !== null && _a !== void 0 ? _a : 0) - ((_b = options === null || options === void 0 ? void 0 : options.borderWidth) !== null && _b !== void 0 ? _b : 0) / 2,
@@ -29064,13 +29073,13 @@ var require_PDFButton = __commonJS({
             rotate: (_k = options === null || options === void 0 ? void 0 : options.rotate) !== null && _k !== void 0 ? _k : rotations_1.degrees(0),
             caption: text2,
             hidden: options === null || options === void 0 ? void 0 : options.hidden,
-            page: page.ref
+            page: page2.ref
           });
           var widgetRef = this.doc.context.register(widget.dict);
           this.acroField.addWidget(widgetRef);
           var font = (_l = options === null || options === void 0 ? void 0 : options.font) !== null && _l !== void 0 ? _l : this.doc.getForm().getDefaultFont();
           this.updateWidgetAppearance(widget, font);
-          page.node.addAnnot(widgetRef);
+          page2.node.addAnnot(widgetRef);
         };
         PDFButton2.prototype.needsAppearancesUpdate = function() {
           var _a;
@@ -29107,15 +29116,15 @@ var require_PDFButton = __commonJS({
           return new PDFButton2(acroPushButton, ref, doc);
         };
         return PDFButton2;
-      }(PDFField_1.default)
+      })(PDFField_1.default)
     );
     exports.default = PDFButton;
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/form/index.js
+// node_modules/pdf-lib/cjs/api/form/index.js
 var require_form = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/form/index.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/form/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -29159,9 +29168,9 @@ var require_form = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/text/index.js
+// node_modules/pdf-lib/cjs/api/text/index.js
 var require_text = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/text/index.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/text/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -29170,9 +29179,9 @@ var require_text = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/index.js
+// node_modules/pdf-lib/cjs/api/index.js
 var require_api = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/api/index.js"(exports) {
+  "node_modules/pdf-lib/cjs/api/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -29216,17 +29225,17 @@ var require_api = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/types/index.js
+// node_modules/pdf-lib/cjs/types/index.js
 var require_types2 = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/types/index.js"(exports) {
+  "node_modules/pdf-lib/cjs/types/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/pdf-lib/cjs/index.js
+// node_modules/pdf-lib/cjs/index.js
 var require_cjs = __commonJS({
-  "../tax_file_mcp_tools/node_modules/pdf-lib/cjs/index.js"(exports) {
+  "node_modules/pdf-lib/cjs/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -29237,7 +29246,7 @@ var require_cjs = __commonJS({
   }
 });
 
-// ../tax_file_mcp_tools/mcp/input_checks.mjs
+// mcp/input_checks.mjs
 function checkInputs(input, taxYear2 = 2026) {
   const impossible = [], unusual = [];
   const bad = (where, problem) => impossible.push({ where, problem });
@@ -29333,7 +29342,7 @@ function checkInputs(input, taxYear2 = 2026) {
 }
 var WAGE_BASE, BACKUP_RATE, num2, usd, INPUT_CHECKS_HOW_TO_USE;
 var init_input_checks = __esm({
-  "../tax_file_mcp_tools/mcp/input_checks.mjs"() {
+  "mcp/input_checks.mjs"() {
     WAGE_BASE = { 2025: 176100, 2026: 184500 };
     BACKUP_RATE = 0.24;
     num2 = (v) => typeof v === "number" && Number.isFinite(v) ? v : 0;
@@ -29342,7 +29351,7 @@ var init_input_checks = __esm({
   }
 });
 
-// ../tax_file_mcp_tools/mcp/provenance.mjs
+// mcp/provenance.mjs
 import crypto from "node:crypto";
 function seal(input, items) {
   return items.filter((s) => at(input, s.where) !== void 0).map((s) => ({ where: s.where, how: s.how, file: s.file, session: SESSION, seal: mac(s.how, s.file, at(input, s.where)) }));
@@ -29363,8 +29372,8 @@ function trace(input, sources = []) {
 }
 var TOOL, KEY, SESSION, canonical, sha256, mac, GROUPS, at, changedAfterImport;
 var init_provenance = __esm({
-  "../tax_file_mcp_tools/mcp/provenance.mjs"() {
-    TOOL = { name: "tax-guard", version: "0.19.0" };
+  "mcp/provenance.mjs"() {
+    TOOL = { name: "tax-guard", version: "0.24.0" };
     KEY = crypto.randomBytes(32);
     SESSION = crypto.createHash("sha256").update(KEY).digest("hex").slice(0, 12);
     canonical = (v) => Array.isArray(v) ? `[${v.map(canonical).join(",")}]` : v && typeof v === "object" ? `{${Object.keys(v).sort().filter((k) => v[k] !== void 0).map((k) => `${JSON.stringify(k)}:${canonical(v[k])}`).join(",")}}` : JSON.stringify(v);
@@ -29379,7 +29388,109 @@ var init_provenance = __esm({
   }
 });
 
-// ../tax_file_mcp_tools/mcp/fill_forms.mjs
+// mcp/privacy.mjs
+import fs3 from "node:fs";
+import os from "node:os";
+import path3 from "node:path";
+function syncedFolder(dir) {
+  let real = path3.resolve(dir);
+  for (let p = real; ; p = path3.dirname(p)) {
+    if (fs3.existsSync(p)) {
+      real = path3.join(fs3.realpathSync(p), path3.relative(p, real));
+      break;
+    }
+    if (p === path3.dirname(p)) break;
+  }
+  for (const [re, what] of SYNCED) if (re.test(real)) return `${real} is inside ${what}, which copies files to the cloud.`;
+  const home = os.homedir();
+  if (process.platform === "darwin" && [path3.join(home, "Desktop"), path3.join(home, "Documents")].some((d) => real === d || real.startsWith(d + path3.sep)))
+    return `${real} is in Desktop or Documents, which iCloud copies to the cloud when "Desktop & Documents Folders" is on (System Settings > Apple Account > iCloud > Drive).`;
+  return null;
+}
+function prepareOutDir(outDir, { allowSyncedFolder = false } = {}) {
+  const why = syncedFolder(outDir);
+  if (why && !allowSyncedFolder) throw new Error(`Refusing to write tax forms here: ${why} Pick a folder that isn't synced (for example ~/tax-private), or, only if the filer says they accept that copy, pass allowSyncedFolder: true.`);
+  const existed = fs3.existsSync(outDir);
+  fs3.mkdirSync(outDir, { recursive: true, mode: 448 });
+  if (!existed) fs3.chmodSync(outDir, 448);
+  return why;
+}
+function writePrivate(file, bytes) {
+  fs3.writeFileSync(file, bytes, { mode: 384 });
+  fs3.chmodSync(file, 384);
+}
+var PRIVACY_AS_OF, PRIVACY_NOTICE, PRIVACY_SHORT, SYNCED;
+var init_privacy = __esm({
+  "mcp/privacy.mjs"() {
+    PRIVACY_AS_OF = "2026-12-12";
+    PRIVACY_NOTICE = {
+      headline: "Your tax numbers stay on this computer while the tools work on them, but anything you type or let the assistant read is sent to the AI company and kept under your account's settings. Check those settings before sharing tax details.",
+      what_stays_local: [
+        "The tax engine runs on this computer. It opens no network connections and keeps nothing between calls (tested: every tool runs with the network blocked).",
+        "Filled forms and receipts are written only to the folder you name, readable by your user account only.",
+        "Imports keep dollar amounts and skip names, SSNs, addresses and account numbers.",
+        "Names, SSNs, address and bank numbers go on the forms through a private page on this computer (tax_add_identity): you type them there, they go straight into finished copies of the forms, and the assistant is told only which boxes were filled."
+      ],
+      what_leaves_this_computer: [
+        "Every message you type and every tool result the assistant reads (your amounts, payers, employers) goes to the AI company running the chat.",
+        "If the assistant opens a file (a PDF, a CSV) it reads the whole file into the chat, including names and SSNs printed on it. Prefer the import tools, which read files locally and return only amounts."
+      ],
+      check_your_settings: [
+        {
+          app: "Claude (Free, Pro, Max, including Claude Code on those plans)",
+          where: "Settings > Privacy (claude.ai/settings/data-privacy-controls)",
+          what: 'If "Help improve Claude" is on, chats can be used for training and kept up to five years; off, they are kept about 30 days after you delete them. Turn it off before sharing tax details, and delete the chat when done.',
+          source: "https://www.anthropic.com/news/updates-to-our-consumer-terms"
+        },
+        {
+          app: "Claude for Work (Team, Enterprise), the API, cloud platforms",
+          where: "Your organization's admin settings",
+          what: "Not used for training by default, but your organization sets how long chats are kept and who can see them (admins, audit logs, exports). Using a work account puts your tax data under your employer's retention rules: use a personal account.",
+          source: "https://www.anthropic.com/news/updates-to-our-consumer-terms"
+        },
+        {
+          app: "ChatGPT and Codex (personal plans)",
+          where: 'Settings > Data Controls > "Improve the model for everyone"',
+          what: "Turn it off to keep chats out of training. A Temporary Chat is deleted from OpenAI's systems within 30 days and isn't used for training. Saved memories can hold details across chats: turn memory off or delete what it saved.",
+          source: "https://help.openai.com/en/articles/7730893-data-controls-faq"
+        },
+        {
+          app: "ChatGPT Business, Enterprise, Edu",
+          where: "Your workspace admin settings",
+          what: "Your organization controls retention and access. Use a personal account for your own taxes.",
+          source: "https://help.openai.com/en/articles/7730893-data-controls-faq"
+        },
+        {
+          app: "Any assistant",
+          where: "-",
+          what: "Deleting a chat removes it from your view first; copies can be kept longer for safety review or when a court orders data preserved. Assume anything shared may be kept."
+        }
+      ],
+      habits: [
+        "Never type or paste SSNs, names, addresses, bank or account numbers, or prior-year AGI and PINs into the chat: use the private identity page (tax_add_identity) for the forms.",
+        'Keep the finished forms (they hold your SSN) in their own folder and block AI tools from it. Claude Code: permissions.deny "Read(<folder>/**)" and "Edit(<folder>/**)" in ~/.claude/settings.json, with the sandbox on so shell commands are blocked too (PRIVACY.md).',
+        "Don't let the assistant open tax PDFs directly; use tax_import_forms / tax_import_prior_return, which read files on this computer and pass back amounts only.",
+        "Keep filled forms out of synced folders (iCloud Drive, Desktop and Documents when iCloud syncs them, Dropbox, OneDrive, Google Drive, Box).",
+        "Never give any assistant your tax software, IRS or bank passwords."
+      ],
+      as_of: PRIVACY_AS_OF,
+      note: "Settings and retention periods change; the links say what is current."
+    };
+    PRIVACY_SHORT = "Privacy: the engine is local, but what you type goes to the AI company. Check your training and retention settings (tax_privacy has the details), and never share SSNs, names or account numbers.";
+    SYNCED = [
+      [/\/Library\/Mobile Documents\//i, "iCloud Drive"],
+      [/\/iCloud Drive\b/i, "iCloud Drive"],
+      [/\/Library\/CloudStorage\//i, "a cloud storage provider (Dropbox, OneDrive, Google Drive or Box)"],
+      [/\/Dropbox\b/i, "Dropbox"],
+      [/\/OneDrive\b/i, "OneDrive"],
+      [/\/Google ?Drive\b|\/My Drive\b|\/GoogleDrive/i, "Google Drive"],
+      [/\/Box( Sync)?\b/i, "Box"],
+      [/\/pCloud|\/Sync\b|\/MEGA\b|\/Nextcloud\b|\/ownCloud\b/i, "a sync service"]
+    ];
+  }
+});
+
+// mcp/fill_forms.mjs
 var fill_forms_exports = {};
 __export(fill_forms_exports, {
   RECEIPT: () => RECEIPT,
@@ -29388,8 +29499,8 @@ __export(fill_forms_exports, {
   verifyFilled: () => verifyFilled,
   writeFilled: () => writeFilled
 });
-import fs3 from "node:fs";
-import path3 from "node:path";
+import fs4 from "node:fs";
+import path4 from "node:path";
 import { fileURLToPath } from "node:url";
 function f1040(F, input) {
   return [
@@ -29503,7 +29614,7 @@ async function fillForms(input, { taxYear: taxYear2 = 2025 } = {}) {
   if (F("/scheduleDRequired")) plan.push({ doc: "f1040sd-2025", name: "Schedule D", lines: schD(), extra: schDColumns });
   for (const who of ["You", "Spouse"]) {
     if (nz2(F(`/scheduleSE${who}Line12`))) plan.push({ doc: "f1040sse-2025", name: `Schedule SE (${who === "You" ? "you" : "spouse"})`, lines: schSE(who), suffix: who.toLowerCase() });
-    if ([F(`/form8606${who}Line1`), F(`/form8606${who}Line7`), F(`/form8606${who}Line8`)].some(nz2))
+    if ([F(`/form8606${who}Line1`), F(`/form8606${who}Line7`), F(`/form8606${who}Line8`), F(`/form8606${who}Line19`)].some(nz2))
       plan.push({ doc: "f8606-2025", name: `Form 8606 (${who === "You" ? "you" : "spouse"})`, lines: f8606(who), suffix: who.toLowerCase(), extra: f8606Line10(who) });
   }
   for (const h of out.form8889 || []) {
@@ -29523,6 +29634,8 @@ async function fillForms(input, { taxYear: taxYear2 = 2025 } = {}) {
   const filled = [];
   const blanks = [];
   const ctx = { F, out, input, filled, blanks };
+  for (const [who, W] of [["you", "You"], ["spouse", "Spouse"]]) if (nz2(F(`/form5329${W}Line1`)))
+    blanks.push({ where: `Form 5329 Part I (${who})`, reason: `Not filled by this tool: an early Roth payout needs Form 5329. Its line 1 is ${F(`/form5329${W}Line1`)} and line 4 (the 10%) is ${F(`/form5329${W}Line4`)}; that tax is already on Schedule 2 line 8.` });
   for (const form of plan) {
     const pdf = await loadBlank(form.doc);
     const fieldsMap = MAP2[form.doc].lines;
@@ -29558,7 +29671,7 @@ async function fillForms(input, { taxYear: taxYear2 = 2025 } = {}) {
     }
   }
   if (rows8949.length) blanks.push({ where: "Form 8949 columns (b) and (c)", reason: "Dates acquired and sold are not in the input: copy them from each 1099-B, or write VARIOUS for a summary row" });
-  blanks.push({ where: "Names, SSNs, address, filing status boxes, dependents, bank details, signature", reason: "This tool never fills these: you do" });
+  blanks.push({ where: "Names, SSNs, address, filing status boxes, dependents, bank details, signature", reason: "Not in these drafts. Add them on the private page (tax_add_identity), which writes finished copies to another folder, or by hand. Signatures are always yours." });
   if (nz2(F("/form1040Line27a")) && nz2(F("/eicChildren"))) blanks.push({ where: "Schedule EIC", reason: "It holds only each child's name, SSN, birth year, relationship and months lived with you: you fill it (the credit itself is on line 27a)" });
   if (F("/careAny")) blanks.push({ where: "Form 2441 lines 1 and 2", reason: "Care providers and qualifying persons are names and ID numbers: you fill them (column (d) of line 2 should add up to the expenses the checker used)" });
   if ((input.businesses || []).length) blanks.push({ where: "Schedule C", reason: "Not filled yet: the checker figures lines 1-31 (see its scheduleC output), but this tool does not write Schedule C" });
@@ -29568,7 +29681,7 @@ async function fillForms(input, { taxYear: taxYear2 = 2025 } = {}) {
 }
 async function loadBlank(doc) {
   const v = MANIFEST[doc].versions.at(-1);
-  const pdf = await import_pdf_lib3.PDFDocument.load(fs3.readFileSync(path3.join(ROOT, "irs_sources", v.file)));
+  const pdf = await import_pdf_lib3.PDFDocument.load(fs4.readFileSync(path4.join(ROOT, "irs_sources", v.file)));
   return pdf;
 }
 function describe(p) {
@@ -29677,10 +29790,10 @@ function explain(out, filled, blanks, checks, sources) {
   for (const c of out.citations || []) L.push(`- **${c.rule}**: ${c.statement} (${c.sources.map((s) => `${s.doc}${s.page ? " p." + s.page : ""}`).join("; ")})`);
   return L.join("\n") + "\n";
 }
-function writeFilled(outDir, r, input, { taxYear: taxYear2 = 2025 } = {}) {
-  fs3.mkdirSync(outDir, { recursive: true });
+function writeFilled(outDir, r, input, { taxYear: taxYear2 = 2025, allowSyncedFolder = false } = {}) {
+  prepareOutDir(outDir, { allowSyncedFolder });
   const files = [...r.forms.map((f) => [f.file, f.bytes]), [EXPLAIN, Buffer.from(r.explain)]];
-  for (const [name, bytes] of files) fs3.writeFileSync(path3.join(outDir, name), bytes);
+  for (const [name, bytes] of files) writePrivate(path4.join(outDir, name), bytes);
   const receipt = {
     what: "Receipt for draft tax forms filled by tax-guard. Not tax advice; the filer reviews, completes and signs. This file lets anyone see later whether the forms or inputs changed (tax_verify_filled_forms). Whoever controls this computer can also edit this file, so it is a record for the filer, not proof for anyone else.",
     made_by: { ...TOOL, engine_commit: E.DICTIONARY_INFO.engineCommit },
@@ -29693,19 +29806,19 @@ function writeFilled(outDir, r, input, { taxYear: taxYear2 = 2025 } = {}) {
     filled: r.filled.map((f) => ({ where: f.where, value: f.value })),
     files: files.map(([name, bytes]) => ({ file: name, sha256: sha256(bytes) }))
   };
-  fs3.writeFileSync(path3.join(outDir, RECEIPT), JSON.stringify(receipt, null, 1));
+  writePrivate(path4.join(outDir, RECEIPT), JSON.stringify(receipt, null, 1));
   return [...files.map(([n]) => n), RECEIPT];
 }
 async function verifyFilled(dir) {
-  const rp = path3.join(dir, RECEIPT);
-  if (!fs3.existsSync(rp)) throw new Error(`No ${RECEIPT} in ${dir}: these forms were not filled by this tool, or the receipt was removed`);
-  const rec = JSON.parse(fs3.readFileSync(rp, "utf8"));
+  const rp = path4.join(dir, RECEIPT);
+  if (!fs4.existsSync(rp)) throw new Error(`No ${RECEIPT} in ${dir}: these forms were not filled by this tool, or the receipt was removed`);
+  const rec = JSON.parse(fs4.readFileSync(rp, "utf8"));
   const files = rec.files.map((f) => {
-    const p = path3.join(dir, f.file);
-    if (!fs3.existsSync(p)) return { file: f.file, status: "missing" };
-    return { file: f.file, status: sha256(fs3.readFileSync(p)) === f.sha256 ? "unchanged" : "CHANGED since filling" };
+    const p = path4.join(dir, f.file);
+    if (!fs4.existsSync(p)) return { file: f.file, status: "missing" };
+    return { file: f.file, status: sha256(fs4.readFileSync(p)) === f.sha256 ? "unchanged" : "CHANGED since filling" };
   });
-  const extra = fs3.readdirSync(dir).filter((n) => n.endsWith(".pdf") && !rec.files.some((f) => f.file === n));
+  const extra = fs4.readdirSync(dir).filter((n) => n.endsWith(".pdf") && !rec.files.some((f) => f.file === n));
   const inputsIntact = sha256(canonical(rec.inputs)) === rec.inputs_sha256;
   let recompute;
   try {
@@ -29733,14 +29846,15 @@ async function verifyFilled(dir) {
 }
 var import_pdf_lib3, ROOT, MAP2, PRIOR, MANIFEST, E, dollars, fmt, fact, calc, blank, sum, OTHER_SCH1, OTHER_WH, CREDITS, hasCredits, sch1, f8889, f8889Boxes, S1A_INTERNAL, sch1a, sch2, sch3, s8812, f2441, schA, schSE, f8606, f8959, SD_ROWS, schD, f8995, f8960, f6251, f8863, f8863Student, f8863Extra, nz2, RECEIPT, EXPLAIN;
 var init_fill_forms = __esm({
-  async "../tax_file_mcp_tools/mcp/fill_forms.mjs"() {
+  async "mcp/fill_forms.mjs"() {
+    init_privacy();
     import_pdf_lib3 = __toESM(require_cjs(), 1);
     init_input_checks();
     init_provenance();
-    ROOT = path3.resolve(path3.dirname(fileURLToPath(import.meta.url)), "..");
-    MAP2 = JSON.parse(fs3.readFileSync(path3.join(ROOT, "mcp", "fill2025_fields.json"), "utf8"));
-    PRIOR = JSON.parse(fs3.readFileSync(path3.join(ROOT, "mcp", "prior2025_fields.json"), "utf8"));
-    MANIFEST = JSON.parse(fs3.readFileSync(path3.join(ROOT, "irs_sources", "manifest.json"), "utf8"));
+    ROOT = path4.resolve(path4.dirname(fileURLToPath(import.meta.url)), "..");
+    MAP2 = JSON.parse(fs4.readFileSync(path4.join(ROOT, "mcp", "fill2025_fields.json"), "utf8"));
+    PRIOR = JSON.parse(fs4.readFileSync(path4.join(ROOT, "mcp", "prior2025_fields.json"), "utf8"));
+    MANIFEST = JSON.parse(fs4.readFileSync(path4.join(ROOT, "irs_sources", "manifest.json"), "utf8"));
     E = await import("./engine.mjs?year=2025");
     dollars = (v) => Math.sign(v) * Math.floor(Math.abs(v) + 0.5);
     fmt = (v, paren = false) => {
@@ -29871,7 +29985,15 @@ var init_fill_forms = __esm({
         ["15c", fact(b + "15c")],
         ["16", calc((F) => F(b + "8"), "line 8 (Part I was completed)")],
         ["17", calc((F) => F(b + "11"), "line 11 (Part I was completed)")],
-        ["18", fact(b + "18")]
+        ["18", fact(b + "18")],
+        // Part III (Roth IRA payouts): line 20 (first-time homebuyer) and 25b (disaster) stop the checker, so they are 0
+        ["19", fact(b + "19")],
+        ["21", fact(b + "21", "line 19 (line 20 is 0: first-time homebuyer payouts stop the checker)")],
+        ["22", fact(b + "22")],
+        ["23", fact(b + "23")],
+        ["24", calc((F) => F(b + "23") > 0 ? F(b + "24") : 0, "Roth conversion basis (skipped when line 23 is 0)")],
+        ["25a", calc((F) => F(b + "23") > 0 ? F(b + "25a") : 0, "line 23 minus line 24 (skipped when line 23 is 0)")],
+        ["25c", calc((F) => F(b + "23") > 0 ? F(b + "25c") : 0, "line 25a (line 25b is 0: disaster payouts stop the checker)")]
       ];
     };
     f8959 = (F) => [
@@ -29980,13 +30102,13 @@ var init_fill_forms = __esm({
     nz2 = (v) => v !== null && v !== void 0 && v !== 0 && v !== false;
     RECEIPT = "filing_receipt.json";
     EXPLAIN = "how_each_line_was_figured.md";
-    if (process.argv[1] && path3.basename(process.argv[1]) === "fill_forms.mjs" && fileURLToPath(import.meta.url) === path3.resolve(process.argv[1])) {
+    if (process.argv[1] && path4.basename(process.argv[1]) === "fill_forms.mjs" && fileURLToPath(import.meta.url) === path4.resolve(process.argv[1])) {
       const [inFile, outDir] = process.argv.slice(2);
       if (!inFile || !outDir) {
         console.error("usage: node mcp/fill_forms.mjs input.json outdir");
         process.exit(2);
       }
-      const input = JSON.parse(fs3.readFileSync(inFile, "utf8"));
+      const input = JSON.parse(fs4.readFileSync(inFile, "utf8"));
       const r = await fillForms(input);
       writeFilled(outDir, r, input);
       console.log(`${r.forms.length} forms, ${r.filled.length} lines filled, ${r.blanks.length} left blank -> ${outDir}`);
@@ -29994,7 +30116,542 @@ var init_fill_forms = __esm({
   }
 });
 
-// ../tax_file_mcp_tools/mcp/prediction_markets.mjs
+// mcp/identity.mjs
+var identity_exports = {};
+__export(identity_exports, {
+  F1040: () => F1040,
+  HEADERS: () => HEADERS,
+  IDENTITY_RECEIPT: () => IDENTITY_RECEIPT,
+  badAccount: () => badAccount,
+  badRouting: () => badRouting,
+  badTaxId: () => badTaxId,
+  checkSubmission: () => checkSubmission,
+  draftKind: () => draftKind,
+  fillIdentity: () => fillIdentity,
+  identityFieldNames: () => identityFieldNames,
+  identityStatus: () => identityStatus,
+  startIdentity: () => startIdentity,
+  verifyFinal: () => verifyFinal
+});
+import fs5 from "node:fs";
+import path5 from "node:path";
+import http from "node:http";
+import crypto2 from "node:crypto";
+function draftKind(file) {
+  const m = /^(f[0-9a-z]+?)(?:_([a-z0-9]+))?_2025\.pdf$/.exec(file);
+  if (!m) return null;
+  const doc = `${m[1]}-2025`;
+  return { doc, person: PER_PERSON.has(doc) && m[2]?.startsWith("spouse") ? "spouse" : "you" };
+}
+function badTaxId(v) {
+  const d = digits(v);
+  if (!/^\d{9}$/.test(d)) return "needs 9 digits";
+  const area = +d.slice(0, 3), group = +d.slice(3, 5), serial = +d.slice(5);
+  if (d[0] === "9") {
+    return group >= 50 && group <= 65 || group >= 70 && group <= 88 || group >= 90 && group <= 92 || group >= 94 ? null : "starts with 9 but is not a valid ITIN";
+  }
+  if (area === 0 || area === 666 || group === 0 || serial === 0) return "is not a number the Social Security Administration issues";
+  return null;
+}
+function badRouting(v) {
+  const d = digits(v);
+  if (!/^\d{9}$/.test(d)) return "needs 9 digits";
+  const p = +d.slice(0, 2);
+  if (!(p >= 1 && p <= 12 || p >= 21 && p <= 32)) return "must start with 01 through 12 or 21 through 32";
+  const n = [...d].map(Number);
+  if ((3 * (n[0] + n[3] + n[6]) + 7 * (n[1] + n[4] + n[7]) + (n[2] + n[5] + n[8])) % 10) return "fails the routing number check digit: re-read it from a check or your bank";
+  return null;
+}
+function checkSubmission(form, need) {
+  const e = {};
+  const g = (k) => String(form[k] ?? "").trim();
+  const name = (k, req = true) => {
+    const v = g(k);
+    if (!v) {
+      if (req) e[k] = "required";
+      return "";
+    }
+    if (!NAME.test(v)) e[k] = "letters, spaces, hyphens and apostrophes only (35 at most)";
+    return v;
+  };
+  const tin = (k, req = true) => {
+    const v = g(k);
+    if (!v && !req) return "";
+    const why = badTaxId(v);
+    if (why) {
+      e[k] = why;
+      return "";
+    }
+    if (digits(v) !== digits(g(k + "_again"))) {
+      e[k + "_again"] = "does not match";
+      return "";
+    }
+    return digits(v);
+  };
+  const person = (who) => ({
+    first: name(`${who}_first`),
+    last: name(`${who}_last`),
+    ssn: tin(`${who}_ssn`),
+    occupation: ((v) => {
+      if (v && !/^[A-Za-z0-9 .,&'/-]{1,30}$/.test(v)) e[`${who}_occupation`] = "30 letters or numbers at most";
+      return v;
+    })(g(`${who}_occupation`)),
+    ipPin: ((v) => {
+      if (v && !/^\d{6}$/.test(v)) e[`${who}_ippin`] = "6 digits";
+      return v;
+    })(digits(g(`${who}_ippin`)))
+  });
+  const value = { you: person("you") };
+  if (need.spouse) value.spouse = person("spouse");
+  const foreign = !!g("country");
+  value.address = { street: g("street"), apt: g("apt"), city: g("city"), state: g("state").toUpperCase(), zip: g("zip"), country: g("country"), province: g("province"), postal: g("postal") };
+  const A = value.address;
+  if (!/^[A-Za-z0-9 .,#'/-]{1,40}$/.test(A.street)) e.street = A.street ? "40 letters or numbers at most" : "required";
+  if (A.apt && !/^[A-Za-z0-9 #-]{1,8}$/.test(A.apt)) e.apt = "8 characters at most";
+  if (!/^[A-Za-z .'-]{1,30}$/.test(A.city)) e.city = A.city ? "letters only, 30 at most" : "required";
+  if (!foreign) {
+    if (!STATES.has(A.state)) e.state = "two-letter state code (APO/FPO: AA, AE or AP)";
+    if (!/^\d{5}(-?\d{4})?$/.test(A.zip)) e.zip = "5 or 9 digits";
+  } else {
+    if (!/^[A-Za-z .'-]{2,30}$/.test(A.country)) e.country = "country name";
+    if (A.province && !/^[A-Za-z0-9 .'-]{1,30}$/.test(A.province)) e.province = "30 characters at most";
+    if (A.postal && !/^[A-Za-z0-9 -]{1,12}$/.test(A.postal)) e.postal = "12 characters at most";
+    if (A.state || A.zip) e.country = "leave state and ZIP empty for a foreign address";
+  }
+  value.dependents = need.dependents.map((d, i) => ({
+    first: name(`dep${i}_first`),
+    last: name(`dep${i}_last`),
+    ssn: tin(`dep${i}_ssn`),
+    relationship: ((v) => {
+      if (!/^[A-Za-z -]{2,20}$/.test(v)) e[`dep${i}_rel`] = v ? "letters only, 20 at most" : "required";
+      return v;
+    })(g(`dep${i}_rel`))
+  }));
+  if (need.hohChild) value.hohChildName = ((v) => {
+    if (v && !/^[A-Za-z .'-]{1,40}$/.test(v)) e.hoh_child = "letters only";
+    return v;
+  })(g("hoh_child"));
+  if (need.refund) {
+    const r = digits(g("routing")), a = g("account");
+    if (r || a || g("routing_again") || g("account_again")) {
+      const wr = badRouting(r);
+      if (wr) e.routing = wr;
+      else if (r !== digits(g("routing_again"))) e.routing_again = "does not match";
+      const wa = badAccount(a);
+      if (wa) e.account = wa;
+      else if (a !== g("account_again")) e.account_again = "does not match";
+      if (!["checking", "savings"].includes(g("acct_type"))) e.acct_type = "pick one";
+      value.bank = { routing: r, account: a, type: g("acct_type") };
+    }
+  }
+  const ph = digits(g("phone")).replace(/[()+.]/g, "");
+  if (ph && !/^\d{10,15}$/.test(ph)) e.phone = "10 to 15 digits";
+  value.phone = ph;
+  const em = g("email");
+  if (em && !/^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[A-Za-z]{2,}$/.test(em)) e.email = "not an email address";
+  value.email = em;
+  return { errors: e, value };
+}
+function namesOnReturn(v, status) {
+  if (status !== "mfj" || !v.spouse) return full(v.you);
+  return v.you.last.toLowerCase() === v.spouse.last.toLowerCase() ? `${v.you.first} & ${v.spouse.first} ${v.you.last}` : `${full(v.you)} & ${full(v.spouse)}`;
+}
+async function fillIdentity(bytes, kind, v, need) {
+  const pdf = await import_pdf_lib4.PDFDocument.load(bytes);
+  const f = pdf.getForm();
+  const done = [];
+  const put = (field, text2, label) => {
+    if (!text2) return;
+    const tf = f.getTextField(field);
+    const max = tf.getMaxLength();
+    tf.setText(max ? String(text2).slice(0, max) : String(text2));
+    if (label) done.push(label);
+  };
+  if (kind.doc === "f1040-2025") {
+    const M = F1040;
+    put(M.you.first, v.you.first, "your first name");
+    put(M.you.last, v.you.last, "your last name");
+    put(M.you.ssn, v.you.ssn, "your SSN");
+    if (v.spouse) {
+      if (need.status === "mfj") {
+        put(M.spouse.first, v.spouse.first, "spouse's first name");
+        put(M.spouse.last, v.spouse.last, "spouse's last name");
+      }
+      if (need.status === "mfs") put(M.mfsSpouseName, full(v.spouse), "spouse's name (married filing separately)");
+      put(M.spouse.ssn, v.spouse.ssn, "spouse's SSN");
+    }
+    const A = v.address;
+    put(M.address.street, A.street, "street address");
+    put(M.address.apt, A.apt, "apartment");
+    put(M.address.city, A.city, "city");
+    put(M.address.state, A.state, "state");
+    put(M.address.zip, A.zip.replace(/^(\d{5})-?(\d{4})$/, "$1-$2"), "ZIP code");
+    put(M.address.country, A.country, "foreign country");
+    put(M.address.province, A.province, "foreign province");
+    put(M.address.postal, A.postal, "foreign postal code");
+    f.getCheckBox(M.status[need.status]).check();
+    done.push("filing status box");
+    if (v.hohChildName) put(M.hohChildName, v.hohChildName, "qualifying child's name (HOH or QSS)");
+    v.dependents.slice(0, 4).forEach((d, i) => {
+      const D = M.dependent(i);
+      put(D.first, d.first, `dependent ${i + 1} first name`);
+      put(D.last, d.last, `dependent ${i + 1} last name`);
+      put(D.ssn, d.ssn, `dependent ${i + 1} SSN`);
+      put(D.relationship, d.relationship, `dependent ${i + 1} relationship`);
+    });
+    if (v.dependents.length > 4) {
+      f.getCheckBox(M.moreThanFour).check();
+      done.push("more than four dependents box");
+    }
+    if (v.bank) {
+      put(M.bank.routing, v.bank.routing, "refund routing number");
+      put(M.bank.account, v.bank.account, "refund account number");
+      f.getCheckBox(v.bank.type === "savings" ? M.bank.savings : M.bank.checking).check();
+      done.push("account type box");
+    }
+    for (const who of ["you", "spouse"]) if (v[who]) {
+      put(M.occupation[who], v[who].occupation, `${who === "you" ? "your" : "spouse's"} occupation`);
+      put(M.ipPin[who], v[who].ipPin, `${who === "you" ? "your" : "spouse's"} IP PIN`);
+    }
+    put(M.phone, v.phone, "phone");
+    put(M.email, v.email, "email");
+  } else if (HEADERS[kind.doc]) {
+    const p = kind.person === "spouse" && v.spouse ? v.spouse : v.you;
+    const name = PER_PERSON.has(kind.doc) ? full(p) : namesOnReturn(v, need.status);
+    const ssn = PER_PERSON.has(kind.doc) ? p.ssn : v.you.ssn;
+    for (const h of HEADERS[kind.doc]) {
+      put(h.name, name);
+      if (Array.isArray(h.ssn)) h.ssn.forEach((fld, i) => put(fld, [ssn.slice(0, 3), ssn.slice(3, 5), ssn.slice(5)][i]));
+      else put(h.ssn, ssnDashed(ssn));
+    }
+    done.push(PER_PERSON.has(kind.doc) ? `${kind.person === "spouse" ? "spouse's" : "your"} name and SSN at the top` : "name(s) and SSN at the top");
+  }
+  return { bytes: await pdf.save(), done };
+}
+function identityFieldNames(doc) {
+  if (doc === "f1040-2025") {
+    const M = F1040;
+    const s = /* @__PURE__ */ new Set();
+    const add = (o) => Object.values(o).forEach((x) => typeof x === "string" ? s.add(x) : typeof x === "object" && add(x));
+    add({ ...M, dependent: void 0 });
+    for (let i = 0; i < 4; i++) add(M.dependent(i));
+    return s;
+  }
+  return new Set((HEADERS[doc] || []).flatMap((h) => [h.name, ...[h.ssn].flat()]));
+}
+async function whatToAsk(receipt) {
+  const E2 = await import("./engine.mjs?year=2025");
+  const inputs = receipt.inputs;
+  const out = E2.evaluate(inputs);
+  const deps = (out.family?.dependents || []).filter((d) => d.dependent_ === true).map((d) => ({ hint: inputs.dependents?.[d.dependent]?.name || `dependent ${d.dependent + 1}`, relationship: inputs.dependents?.[d.dependent]?.relationship || "" }));
+  return { status: inputs.filingStatus, spouse: ["mfj", "mfs"].includes(inputs.filingStatus), dependents: deps, refund: true, hohChild: ["hoh", "qss"].includes(inputs.filingStatus) };
+}
+function page({ need, nonce, errors = {}, values = {}, forms }) {
+  const v = (k) => esc2(values[k] ?? "");
+  const err = (k) => errors[k] ? `<span class="err">${esc2(errors[k])}</span>` : "";
+  const inp = (k, label, { type = "text", ac = "off", hint = "", size, req = true } = {}) => `<label>${esc2(label)}${req ? "" : " <i>(optional)</i>"}${hint ? ` <small>${esc2(hint)}</small>` : ""}<input name="${k}" type="${type}" autocomplete="${ac}" spellcheck="false" ${size ? `size="${size}"` : ""} value="${type === "password" ? "" : v(k)}">${err(k)}</label>`;
+  const secret = (k, label) => inp(k, label, { type: "password", hint: "9 digits" }) + inp(k + "_again", `${label} again`, { type: "password" });
+  const person = (who, title) => `<fieldset><legend>${title}</legend>${inp(`${who}_first`, "First name and middle initial", { ac: who === "you" ? "given-name" : "off" })}${inp(`${who}_last`, "Last name", { ac: who === "you" ? "family-name" : "off" })}${secret(`${who}_ssn`, "SSN or ITIN")}${inp(`${who}_occupation`, "Occupation", { req: false })}${inp(`${who}_ippin`, "Identity Protection PIN", { req: false, hint: "only if the IRS sent one" })}</fieldset>`;
+  const errCount = Object.keys(errors).length;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="referrer" content="no-referrer"><title>Add your details to your tax forms</title>
+<style>body{font:16px/1.45 system-ui,sans-serif;max-width:44rem;margin:2rem auto;padding:0 1rem;color:#1b1b1b}fieldset{border:1px solid #ccc;border-radius:8px;margin:1rem 0;padding:.5rem 1rem 1rem}legend{font-weight:600}label{display:block;margin:.6rem 0}input[type=text],input[type=password],input[type=email],input[type=tel]{display:block;width:100%;max-width:24rem;padding:.4rem;font:inherit;border:1px solid #999;border-radius:4px}small,i{color:#555}.err{display:block;color:#b00020}.box{background:#f3f6f9;border-radius:8px;padding:.8rem 1rem}.bad{background:#fdecea}button{font:inherit;padding:.6rem 1.2rem;border-radius:6px;border:0;background:#1d4ed8;color:#fff}</style></head><body>
+<h1>Add your details to your tax forms</h1>
+<div class="box"><b>This page runs on your own computer</b> (address 127.0.0.1). What you type goes straight into your PDF forms and nowhere else: not to the assistant, not to the chat, not to the internet. It is not saved anywhere except inside the finished forms. This page works once and closes after 15 minutes.</div>
+${errCount ? `<p class="box bad">${errCount} item(s) need a fix. For safety, type the SSNs and bank numbers again.</p>` : ""}
+<form method="post" autocomplete="off"><input type="hidden" name="nonce" value="${esc2(nonce)}">
+${person("you", "You")}
+${need.spouse ? person("spouse", need.status === "mfs" ? "Your spouse (married filing separately: name and SSN)" : "Your spouse") : ""}
+<fieldset><legend>Home address</legend>${inp("street", "Number and street (or P.O. box)", { ac: "address-line1" })}${inp("apt", "Apartment number", { req: false })}${inp("city", "City, town or post office", { ac: "address-level2" })}${inp("state", "State", { ac: "address-level1", size: 2, hint: "two letters" })}${inp("zip", "ZIP code", { ac: "postal-code" })}
+<details><summary>Foreign address</summary>${inp("country", "Country", { req: false, hint: "leave state and ZIP empty" })}${inp("province", "Province, state or county", { req: false })}${inp("postal", "Postal code", { req: false })}</details></fieldset>
+${need.hohChild ? `<fieldset><legend>Qualifying person</legend>${inp("hoh_child", "Child's name, only if your qualifying person is a child who is not your dependent", { req: false })}</fieldset>` : ""}
+${need.dependents.map((d, i) => `<fieldset><legend>Dependent ${i + 1}${d.hint ? ` (${esc2(d.hint)})` : ""}</legend>${inp(`dep${i}_first`, "First name")}${inp(`dep${i}_last`, "Last name")}${secret(`dep${i}_ssn`, "SSN, ITIN or ATIN")}${inp(`dep${i}_rel`, "Relationship to you", { hint: REL[d.relationship] ? `for example "${REL[d.relationship]}"` : "" })}</fieldset>`).join("")}
+${need.refund ? `<fieldset><legend>Refund by direct deposit <i>(optional)</i></legend><p><small>Only if you expect a refund and want it deposited; leave all four empty for a paper check. Copy the numbers from a check or your bank's app. A wrong number can send your refund to someone else, so you type each one twice.</small></p>${inp("routing", "Routing number", { type: "password", hint: "9 digits" })}${inp("routing_again", "Routing number again", { type: "password" })}${inp("account", "Account number", { type: "password" })}${inp("account_again", "Account number again", { type: "password" })}
+<label><input type="radio" name="acct_type" value="checking" ${values.acct_type === "checking" ? "checked" : ""}> Checking</label><label><input type="radio" name="acct_type" value="savings" ${values.acct_type === "savings" ? "checked" : ""}> Savings</label>${err("acct_type")}</fieldset>` : ""}
+<fieldset><legend>Contact (optional)</legend>${inp("phone", "Phone", { type: "tel", req: false })}${inp("email", "Email", { type: "email", req: false })}</fieldset>
+<p><small>Goes into: ${esc2(forms.join(", "))}. Your draft forms stay as they are; the finished copies go to a separate folder.</small></p>
+<button type="submit">Add to my forms</button></form></body></html>`;
+}
+async function startIdentity({ folder, finalDir, allowSyncedFolder = false, timeoutMs = 15 * 60 * 1e3, maxBadRequests = 25 } = {}) {
+  if (!path5.isAbsolute(folder) || !path5.isAbsolute(finalDir)) throw new Error("folder and finalDir must be absolute paths");
+  const a = path5.resolve(folder), b = path5.resolve(finalDir);
+  if (a === b || b.startsWith(a + path5.sep) || a.startsWith(b + path5.sep)) throw new Error("finalDir must be a separate folder, not the drafts folder or inside it, so the drafts the assistant may read never hold your SSN");
+  if (active && active.state === "waiting") throw new Error("An identity page is already open. Finish it, or wait for it to time out (tax_add_identity_status shows which).");
+  const check2 = await verifyFilled(a);
+  if (check2.files.some((x) => x.status !== "unchanged") || !check2.inputs_intact || !check2.recompute.same_lines || check2.pdfs_not_in_receipt.length)
+    throw new Error("The draft folder does not match its receipt (run tax_verify_filled_forms for details). Fill the forms again with tax_fill_forms, then add identity.");
+  const receipt = JSON.parse(fs5.readFileSync(path5.join(a, RECEIPT), "utf8"));
+  if (receipt.tax_year !== 2025) throw new Error("Identity filling covers the 2025 forms only");
+  if (fs5.existsSync(b) && fs5.readdirSync(b).length) throw new Error(`finalDir ${b} is not empty: pick a new folder`);
+  prepareOutDir(b, { allowSyncedFolder });
+  const need = await whatToAsk(receipt);
+  const pdfs = receipt.files.filter((x) => x.file.endsWith(".pdf"));
+  const unknown2 = pdfs.filter((x) => !draftKind(x.file) || !(draftKind(x.file).doc === "f1040-2025" || HEADERS[draftKind(x.file).doc]));
+  if (unknown2.length) throw new Error(`No identity map for: ${unknown2.map((x) => x.file).join(", ")}`);
+  const token = crypto2.randomBytes(32).toString("base64url");
+  const id = crypto2.randomUUID();
+  const nonces = /* @__PURE__ */ new Set();
+  let bad = 0, resolveDone;
+  const done = new Promise((r) => {
+    resolveDone = r;
+  });
+  const st = {
+    id,
+    state: "waiting",
+    folder: a,
+    finalDir: b,
+    opened_at: (/* @__PURE__ */ new Date()).toISOString(),
+    summary: null,
+    public() {
+      return {
+        state: this.state,
+        folder: this.folder,
+        finalDir: this.finalDir,
+        opened_at: this.opened_at,
+        ...this.summary || {},
+        note: { waiting: "The page is open and waiting for the filer.", done: "Identity details were added to the finished forms.", expired: "The page timed out before the filer submitted; nothing was written. Open a new one.", closed: "The page was closed before the filer submitted; nothing was written.", failed: "Filling failed; nothing usable was written." }[this.state]
+      };
+    }
+  };
+  active = st;
+  const server2 = http.createServer();
+  const finish = (state) => {
+    if (st.state !== "waiting") return;
+    st.state = state;
+    clearTimeout(timer);
+    server2.close();
+    server2.closeAllConnections?.();
+    resolveDone(st.public());
+  };
+  st.close = () => finish("closed");
+  const timer = setTimeout(() => finish("expired"), timeoutMs);
+  timer.unref?.();
+  const headers = {
+    "Content-Type": "text/html; charset=utf-8",
+    "Cache-Control": "no-store",
+    Pragma: "no-cache",
+    "Referrer-Policy": "no-referrer",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Cross-Origin-Resource-Policy": "same-origin"
+  };
+  const send = (res, code, body) => {
+    res.writeHead(code, headers);
+    res.end(body);
+  };
+  const refuse = (res, code, msg) => {
+    if (++bad >= maxBadRequests) setImmediate(() => finish("closed"));
+    send(res, code, `<!doctype html><title>${code}</title><p>${esc2(msg)}</p>`);
+  };
+  const forms = [...new Set(pdfs.map((x) => ({ "f1040-2025": "Form 1040" })[draftKind(x.file).doc] || draftKind(x.file).doc.replace("-2025", "").replace(/^f1040s/, "Schedule ").replace(/^f/, "Form ")))];
+  const freshPage = (res, code, extra = {}) => {
+    const nonce = crypto2.randomBytes(18).toString("base64url");
+    nonces.add(nonce);
+    send(res, code, page({ need, nonce, forms, ...extra }));
+  };
+  server2.on("request", (req, res) => {
+    const port = server2.address().port;
+    const host = req.headers.host;
+    if (host !== `127.0.0.1:${port}` && host !== `localhost:${port}`) return refuse(res, 421, "Wrong address");
+    const url = new URL(req.url, `http://127.0.0.1:${port}`);
+    if (url.pathname !== `/${token}` || url.search) return refuse(res, 404, "Not found");
+    if (st.state !== "waiting") return send(res, 410, "<!doctype html><p>This page has closed.</p>");
+    if (req.method === "GET") return freshPage(res, 200);
+    if (req.method !== "POST") return refuse(res, 405, "Not allowed");
+    const origin = req.headers.origin;
+    if (origin && origin !== `http://127.0.0.1:${port}` && origin !== `http://localhost:${port}`) return refuse(res, 403, "Refused: the form must be sent from this page");
+    if (req.headers["sec-fetch-site"] && !["same-origin", "none"].includes(req.headers["sec-fetch-site"])) return refuse(res, 403, "Refused: the form must be sent from this page");
+    if (!String(req.headers["content-type"] || "").startsWith("application/x-www-form-urlencoded")) return refuse(res, 415, "Refused");
+    let body = "";
+    let size = 0;
+    req.on("data", (c) => {
+      size += c.length;
+      if (size > 32768) {
+        req.destroy();
+        return;
+      }
+      body += c;
+    });
+    req.on("end", async () => {
+      if (size > 32768) return;
+      const form = Object.fromEntries(new URLSearchParams(body));
+      body = "";
+      if (!nonces.has(form.nonce)) return refuse(res, 403, "This form has expired. Reload the page.");
+      nonces.delete(form.nonce);
+      const { errors, value } = checkSubmission(form, need);
+      if (Object.keys(errors).length) {
+        const keep = Object.fromEntries(Object.entries(form).filter(([k]) => !/ssn|routing|account|ippin|nonce/.test(k)));
+        return freshPage(res, 400, { errors, values: keep });
+      }
+      try {
+        st.state = "filling";
+        const out = [];
+        for (const x of pdfs) {
+          const bytes = fs5.readFileSync(path5.join(a, x.file));
+          if (sha256(bytes) !== x.sha256) throw new Error(`${x.file} changed after the page opened`);
+          const r = await fillIdentity(bytes, draftKind(x.file), value, need);
+          out.push({ file: x.file, bytes: r.bytes, done: r.done });
+        }
+        for (const o of out) writePrivate(path5.join(b, o.file), o.bytes);
+        const explain2 = path5.join(a, "how_each_line_was_figured.md");
+        if (fs5.existsSync(explain2)) writePrivate(path5.join(b, "how_each_line_was_figured.md"), fs5.readFileSync(explain2));
+        const added = Object.fromEntries(out.map((o) => [o.file, o.done]));
+        const still = [...new Set(pdfs.map((x) => STILL_YOURS[draftKind(x.file).doc]).filter(Boolean))];
+        if (!value.bank) still.push("Direct deposit (left empty on the page)");
+        const rec = {
+          what: "Finished forms: the drafts in drafts_folder plus names, SSNs, address and bank details typed on the private local page. This receipt records only WHICH boxes were filled, never their values or any fingerprint of them. tax_verify_filled_forms on this folder checks that every other box still matches the drafts.",
+          made_at: (/* @__PURE__ */ new Date()).toISOString(),
+          drafts_folder: a,
+          drafts_receipt_sha256: sha256(fs5.readFileSync(path5.join(a, RECEIPT))),
+          filing_status: need.status,
+          dependents_filled: value.dependents.length,
+          direct_deposit: !!value.bank,
+          forms: out.map((o) => ({ file: o.file, identity_filled: o.done })),
+          still_for_you: still
+        };
+        writePrivate(path5.join(b, IDENTITY_RECEIPT), JSON.stringify(rec, null, 1));
+        st.summary = { forms_written: out.map((o) => o.file), identity_added: added, still_for_you: still, dependents_filled: value.dependents.length, direct_deposit: !!value.bank };
+        for (const k of Object.keys(value)) value[k] = null;
+        send(res, 200, DONE_PAGE);
+        st.state = "waiting";
+        finish("done");
+      } catch (e) {
+        st.state = "waiting";
+        st.summary = { error: e.message.replace(/\d{9}|\d{3}-\d{2}-\d{4}/g, "[number]") };
+        send(res, 500, "<!doctype html><p>Filling failed. Nothing usable was written; the assistant can open a new page.</p>");
+        finish("failed");
+      }
+    });
+  });
+  await new Promise((res, rej) => {
+    server2.once("error", rej);
+    server2.listen(0, "127.0.0.1", res);
+  });
+  st.url = `http://127.0.0.1:${server2.address().port}/${token}`;
+  return { id, url: st.url, state: st.public(), done, close: () => st.close() };
+}
+async function verifyFinal(dir) {
+  const rec = JSON.parse(fs5.readFileSync(path5.join(dir, IDENTITY_RECEIPT), "utf8"));
+  const drafts = await verifyFilled(rec.drafts_folder);
+  const draftsReceiptSame = fs5.existsSync(path5.join(rec.drafts_folder, RECEIPT)) && sha256(fs5.readFileSync(path5.join(rec.drafts_folder, RECEIPT))) === rec.drafts_receipt_sha256;
+  const files = [];
+  for (const fm of rec.forms) {
+    const fp = path5.join(dir, fm.file), dp = path5.join(rec.drafts_folder, fm.file);
+    if (!fs5.existsSync(fp)) {
+      files.push({ file: fm.file, status: "missing" });
+      continue;
+    }
+    const kind = draftKind(fm.file);
+    const allowed = identityFieldNames(kind.doc);
+    const [fin, dra] = await Promise.all([import_pdf_lib4.PDFDocument.load(fs5.readFileSync(fp)), import_pdf_lib4.PDFDocument.load(fs5.readFileSync(dp))]);
+    const val = (form, name) => {
+      const fl = form.getFieldMaybe?.(name) ?? form.getFields().find((x) => x.getName() === name);
+      if (!fl) return void 0;
+      return fl.isChecked ? fl.isChecked() : fl.getText ? fl.getText() ?? "" : void 0;
+    };
+    const changed = [];
+    const ff = fin.getForm(), df = dra.getForm();
+    const names = new Set([...ff.getFields(), ...df.getFields()].map((x) => x.getName()));
+    for (const n of names) if (!allowed.has(n) && val(ff, n) !== val(df, n)) changed.push(n.replace(T, ""));
+    files.push({ file: fm.file, status: changed.length ? "OTHER BOXES CHANGED since the drafts" : "matches the drafts outside the identity boxes", ...changed.length ? { changed_boxes: changed } : {} });
+  }
+  const ok = files.every((x) => x.status.startsWith("matches")) && draftsReceiptSame && drafts.verdict.startsWith("Matches");
+  return {
+    verdict: ok ? "The finished forms match the drafts in every box except the identity boxes, and the drafts match their receipt." : "Does NOT match: see files and drafts.",
+    files,
+    drafts: { verdict: drafts.verdict, receipt_unchanged: draftsReceiptSame },
+    identity_filled: rec.forms.map((f) => ({ file: f.file, boxes: f.identity_filled })),
+    limits: "This compares form boxes only (it lists box names, never their contents). It cannot tell whether the names and numbers typed on the page are right: read them against your cards before signing."
+  };
+}
+var import_pdf_lib4, IDENTITY_RECEIPT, T, P1, P2, F1040, full_, H, HEADERS, PER_PERSON, STILL_YOURS, digits, badAccount, STATES, NAME, ssnDashed, full, esc2, REL, DONE_PAGE, active, identityStatus;
+var init_identity = __esm({
+  async "mcp/identity.mjs"() {
+    import_pdf_lib4 = __toESM(require_cjs(), 1);
+    init_privacy();
+    await init_fill_forms();
+    init_provenance();
+    IDENTITY_RECEIPT = "identity_receipt.json";
+    T = "topmostSubform[0].";
+    P1 = T + "Page1[0].";
+    P2 = T + "Page2[0].";
+    F1040 = {
+      you: { first: P1 + "f1_14[0]", last: P1 + "f1_15[0]", ssn: P1 + "f1_16[0]" },
+      spouse: { first: P1 + "f1_17[0]", last: P1 + "f1_18[0]", ssn: P1 + "f1_19[0]" },
+      address: {
+        street: P1 + "Address_ReadOrder[0].f1_20[0]",
+        apt: P1 + "Address_ReadOrder[0].f1_21[0]",
+        city: P1 + "Address_ReadOrder[0].f1_22[0]",
+        state: P1 + "Address_ReadOrder[0].f1_23[0]",
+        zip: P1 + "Address_ReadOrder[0].f1_24[0]",
+        country: P1 + "Address_ReadOrder[0].f1_25[0]",
+        province: P1 + "Address_ReadOrder[0].f1_26[0]",
+        postal: P1 + "Address_ReadOrder[0].f1_27[0]"
+      },
+      status: { single: P1 + "Checkbox_ReadOrder[0].c1_8[0]", mfj: P1 + "Checkbox_ReadOrder[0].c1_8[1]", mfs: P1 + "Checkbox_ReadOrder[0].c1_8[2]", hoh: P1 + "c1_8[0]", qss: P1 + "c1_8[1]" },
+      mfsSpouseName: P1 + "Checkbox_ReadOrder[0].f1_28[0]",
+      hohChildName: P1 + "f1_29[0]",
+      dependent: (i) => ({
+        first: `${P1}Table_Dependents[0].Row1[0].f1_${31 + i}[0]`,
+        last: `${P1}Table_Dependents[0].Row2[0].f1_${35 + i}[0]`,
+        ssn: `${P1}Table_Dependents[0].Row3[0].f1_${39 + i}[0]`,
+        relationship: `${P1}Table_Dependents[0].Row4[0].f1_${43 + i}[0]`
+      }),
+      moreThanFour: P1 + "Dependents_ReadOrder[0].c1_11[0]",
+      bank: { routing: P2 + "RoutingNo[0].f2_32[0]", checking: P2 + "c2_16[0]", savings: P2 + "c2_16[1]", account: P2 + "AccountNo[0].f2_33[0]" },
+      occupation: { you: P2 + "f2_40[0]", spouse: P2 + "f2_42[0]" },
+      ipPin: { you: P2 + "f2_41[0]", spouse: P2 + "f2_43[0]" },
+      phone: P2 + "f2_44[0]",
+      email: P2 + "f2_45[0]"
+    };
+    full_ = (n) => n.startsWith("form1[0].") ? n : T + n;
+    H = (name, ssn) => ({ name: full_(name), ssn: Array.isArray(ssn) ? ssn.map(full_) : full_(ssn) });
+    HEADERS = {
+      "f1040s1-2025": [H("Page1[0].f1_01[0]", "Page1[0].f1_02[0]")],
+      "f1040s1a-2025": [H("form1[0].Page1[0].f1_01[0]", "form1[0].Page1[0].f1_02[0]")],
+      "f1040s2-2025": [H("form1[0].Page1[0].f1_01[0]", "form1[0].Page1[0].f1_02[0]")],
+      "f1040s3-2025": [H("Page1[0].f1_01[0]", "Page1[0].f1_02[0]")],
+      "f1040sa-2025": [H("form1[0].Page1[0].f1_1[0]", "form1[0].Page1[0].f1_2[0]")],
+      "f1040sb-2025": [H("Page1[0].f1_01[0]", "Page1[0].f1_02[0]")],
+      "f1040sd-2025": [H("Page1[0].f1_1[0]", "Page1[0].f1_2[0]")],
+      "f1040s8812-2025": [H("Page1[0].f1_1[0]", "Page1[0].f1_2[0]")],
+      "f1040sse-2025": [H("Page1[0].f1_1[0]", "Page1[0].f1_2[0]")],
+      "f8606-2025": [H("Page1[0].f1_01[0]", "Page1[0].f1_02[0]")],
+      "f8889-2025": [H("Page1[0].f1_1[0]", "Page1[0].f1_2[0]")],
+      "f8959-2025": [H("Page1[0].f1_1[0]", "Page1[0].f1_2[0]")],
+      "f8960-2025": [H("Page1[0].f1_1[0]", "Page1[0].f1_2[0]")],
+      "f6251-2025": [H("Page1[0].f1_1[0]", "Page1[0].f1_2[0]")],
+      "f8995-2025": [H("Page1[0].f1_01[0]", "Page1[0].f1_02[0]")],
+      "f2441-2025": [H("Page1[0].f1_1[0]", "Page1[0].f1_2[0]")],
+      "f8949-2025": [H("Page1[0].f1_01[0]", "Page1[0].f1_02[0]"), H("Page2[0].f2_01[0]", "Page2[0].f2_02[0]")],
+      "f8863-2025": [
+        H("Page1[0].f1_1[0]", ["Page1[0].SocialSecurity[0].f1_2[0]", "Page1[0].SocialSecurity[0].f1_3[0]", "Page1[0].SocialSecurity[0].f1_4[0]"]),
+        H("Page2[0].f2_1[0]", ["Page2[0].SSN[0].f2_2[0]", "Page2[0].SSN[0].f2_3[0]", "Page2[0].SSN[0].f2_4[0]"])
+      ]
+    };
+    PER_PERSON = /* @__PURE__ */ new Set(["f1040sse-2025", "f8606-2025", "f8889-2025"]);
+    STILL_YOURS = {
+      "f1040-2025": "Signatures and dates, the dependents' check boxes (lived with you, student or disabled, which credit), the presidential campaign boxes, third-party designee and preparer sections",
+      "f2441-2025": "Line 1 (care providers: names, addresses, ID numbers) and line 2 (qualifying persons' names and SSNs)",
+      "f8863-2025": "Lines 20 and 21 (each student's name and SSN) and line 22 (school names and addresses, school EINs)",
+      "f8995-2025": "Line 1 business names and their taxpayer ID numbers"
+    };
+    digits = (s) => String(s ?? "").replace(/[\s-]/g, "");
+    badAccount = (v) => /^[A-Za-z0-9-]{1,17}$/.test(String(v ?? "").trim()) ? null : "up to 17 letters, numbers or hyphens";
+    STATES = new Set("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY AS GU MP PR VI AA AE AP".split(" "));
+    NAME = /^[A-Za-z][A-Za-z .'\-]{0,34}$/;
+    ssnDashed = (d) => `${d.slice(0, 3)}-${d.slice(3, 5)}-${d.slice(5)}`;
+    full = (p) => `${p.first} ${p.last}`;
+    esc2 = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    REL = { child: "Son or daughter", grandchild: "Grandchild", sibling: "Brother or sister", niece_nephew: "Niece or nephew", parent: "Parent", other_relative: "", household_member: "" };
+    DONE_PAGE = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Done</title></head><body style="font:16px system-ui;max-width:40rem;margin:3rem auto"><h1>Done</h1><p>Your details are in the finished forms. The assistant will only hear that they were added. You can close this tab.</p><p>Before you sign, open the forms and read the names, SSNs and bank numbers against your cards and bank records.</p></body></html>';
+    active = null;
+    identityStatus = () => active ? active.public() : { state: "none", note: "No identity page has been opened in this session." };
+  }
+});
+
+// mcp/prediction_markets.mjs
 var prediction_markets_exports = {};
 __export(prediction_markets_exports, {
   TREATMENTS: () => TREATMENTS,
@@ -30090,7 +30747,7 @@ async function compareTreatments(base, contracts, { taxYear: taxYear2 = 2026 } =
 }
 var ENG, TREATMENTS, num3, pick2;
 var init_prediction_markets = __esm({
-  "../tax_file_mcp_tools/mcp/prediction_markets.mjs"() {
+  "mcp/prediction_markets.mjs"() {
     ENG = {};
     TREATMENTS = {
       capital: { name: "Capital gain or loss", forms: "Form 8949 (box C or F) and Schedule D", rules: ["pm.no_guidance", "schedD.loss_limit"] },
@@ -30112,14 +30769,390 @@ var init_prediction_markets = __esm({
   }
 });
 
-// ../tax_file_mcp_tools/mcp/import_pm.mjs
+// mcp/ira_ledger.mjs
+var ira_ledger_exports = {};
+__export(ira_ledger_exports, {
+  RECORD_RULES: () => RECORD_RULES,
+  checkRecord: () => checkRecord,
+  describeRecord: () => describeRecord,
+  emptyPerson: () => emptyPerson,
+  inputsFromRecord: () => inputsFromRecord,
+  rollForward: () => rollForward,
+  takeFromConversions: () => takeFromConversions
+});
+function emptyPerson() {
+  return { traditionalBasis: 0, rothContributionBasis: 0, rothConversions: [], firstRothYear: null };
+}
+function checkRecord(rec) {
+  const errs = [];
+  if (!rec || typeof rec !== "object") throw new Error("record must be an object: { year, people: { you: {...}, spouse: {...} } }");
+  if (!Number.isInteger(rec.year)) errs.push("record.year (the last tax year the record covers) must be a year such as 2025");
+  for (const [who, p] of Object.entries(rec.people || {})) {
+    if (!PEOPLE.includes(who)) {
+      errs.push(`record.people.${who}: known people are you, spouse`);
+      continue;
+    }
+    for (const k of ["traditionalBasis", "rothContributionBasis"]) if (num4(p[k]) < 0) errs.push(`record.people.${who}.${k} can't be negative`);
+    let last = -Infinity;
+    for (const [i, c] of (p.rothConversions || []).entries()) {
+      if (!Number.isInteger(c.year)) errs.push(`record.people.${who}.rothConversions[${i}].year must be a year`);
+      if (c.year < last) errs.push(`record.people.${who}.rothConversions must be oldest first`);
+      if (c.year > rec.year) errs.push(`record.people.${who}.rothConversions[${i}] is from ${c.year}, after the record's year ${rec.year}`);
+      if (num4(c.taxable) < 0 || num4(c.nontaxable) < 0) errs.push(`record.people.${who}.rothConversions[${i}] can't be negative`);
+      last = c.year;
+    }
+    if (p.firstRothYear !== null && p.firstRothYear !== void 0 && !Number.isInteger(p.firstRothYear)) errs.push(`record.people.${who}.firstRothYear must be a year or null`);
+  }
+  if (errs.length) throw new Error(errs.join("; "));
+}
+function inputsFromRecord(record2, taxYear2, thisYear = {}) {
+  checkRecord(record2);
+  if (record2.year !== taxYear2 - 1) throw new Error(`The record covers ${record2.year}; tax year ${taxYear2} needs the record from ${taxYear2 - 1}. Roll it forward one year at a time.`);
+  const form8606 = {}, rothFiveYearsMet = {}, notes = [];
+  for (const who of PEOPLE) {
+    const p = record2.people?.[who];
+    if (!p) continue;
+    const conv = p.rothConversions || [];
+    const recent = Object.fromEntries(conv.filter((c) => c.year >= taxYear2 - 4).map((c) => [String(c.year), { taxable: num4(c.taxable), nontaxable: num4(c.nontaxable) }]));
+    const recentSum = {};
+    for (const c of conv.filter((c3) => c3.year >= taxYear2 - 4)) {
+      const r = recentSum[c.year] ??= { taxable: 0, nontaxable: 0 };
+      r.taxable = c2(r.taxable + num4(c.taxable));
+      r.nontaxable = c2(r.nontaxable + num4(c.nontaxable));
+    }
+    form8606[who] = {
+      priorBasis: c2(num4(p.traditionalBasis)),
+      rothContributionBasis: c2(num4(p.rothContributionBasis) + num4(thisYear[who]?.rothContributions)),
+      rothConversionBasisPrior: c2(conv.reduce((s, c) => s + num4(c.taxable) + num4(c.nontaxable), 0)),
+      hadRecentConversions: Object.keys(recent).length > 0,
+      ...Object.keys(recent).length ? { recentConversions: Object.fromEntries(Object.entries(recentSum).map(([y, v]) => [String(y), v])) } : {}
+    };
+    const first = [p.firstRothYear, num4(thisYear[who]?.rothContributions) > 0 ? taxYear2 : null].filter((x) => Number.isInteger(x));
+    rothFiveYearsMet[who] = first.length ? Math.min(...first) <= taxYear2 - 5 : false;
+    notes.push(`${who}: traditional basis ${form8606[who].priorBasis}, Roth contribution basis ${form8606[who].rothContributionBasis}, Roth conversion basis ${form8606[who].rothConversionBasisPrior}` + (Object.keys(recent).length ? ` (from ${Object.keys(recent).join(", ")} still inside the five-year window)` : ""));
+  }
+  return { form8606, rothFiveYearsMet, notes };
+}
+function takeFromConversions(conversions, amount) {
+  let left = amount;
+  const after = [], used = [];
+  for (const c of conversions) {
+    const t = Math.min(left, num4(c.taxable));
+    left = c2(left - t);
+    const n = Math.min(left, num4(c.nontaxable));
+    left = c2(left - n);
+    if (t || n) used.push({ year: c.year, taxable: c2(t), nontaxable: c2(n) });
+    const rest = { year: c.year, taxable: c2(num4(c.taxable) - t), nontaxable: c2(num4(c.nontaxable) - n) };
+    if (rest.taxable > 0 || rest.nontaxable > 0) after.push(rest);
+  }
+  return { after, used, unexplained: c2(left) };
+}
+function rollForward(record2, out, taxYear2, thisYear = {}) {
+  if (record2) checkRecord(record2);
+  if (record2 && record2.year !== taxYear2 - 1) throw new Error(`The record covers ${record2.year}; it can only be rolled into ${record2.year + 1}.`);
+  const next = { year: taxYear2, people: {} }, steps = [];
+  const f = (p) => out.fact(p);
+  for (const who of PEOPLE) {
+    const W = who === "you" ? "You" : "Spouse";
+    const prev = record2?.people?.[who] || emptyPerson();
+    const ty = thisYear[who] || {};
+    const used8606 = f(`/form8606${W}Line9`) > 0;
+    if (!record2?.people?.[who] && !used8606 && !(f(`/form8606${W}Line19`) > 0) && !num4(ty.rothContributions) && !num4(ty.nondeductibleContributions)) continue;
+    const p = emptyPerson();
+    if (used8606) {
+      p.traditionalBasis = c2(f(`/form8606${W}Line14`));
+      steps.push(`${who}: traditional basis = Form 8606 line 14 = ${p.traditionalBasis}`);
+    } else {
+      p.traditionalBasis = c2(num4(prev.traditionalBasis) + num4(ty.nondeductibleContributions));
+      steps.push(`${who}: no traditional IRA payout; basis = ${num4(prev.traditionalBasis)} + this year's nondeductible contributions ${num4(ty.nondeductibleContributions)} (Form 8606 line 3)`);
+    }
+    const conv = [...(prev.rothConversions || []).map((c) => ({ ...c }))];
+    const t = c2(num4(f(`/form8606${W}Line18`)) + num4(f(`/form8606${W}PlanRothTaxable`)));
+    const n = c2(num4(f(`/form8606${W}Line11`)) + num4(f(`/form8606${W}PlanRothNontaxable`)));
+    if (t > 0 || n > 0) {
+      conv.push({ year: taxYear2, taxable: t, nontaxable: n });
+      steps.push(`${who}: ${taxYear2} conversions and plan rollovers to a Roth IRA: ${t} taxed (line 18), ${n} not taxed (line 17)`);
+    }
+    const contribBasis = c2(num4(prev.rothContributionBasis) + num4(ty.rothContributions));
+    const l19 = num4(f(`/form8606${W}Line19`));
+    if (l19 > 0) {
+      const l22 = num4(f(`/form8606${W}Line22`)), l23 = num4(f(`/form8606${W}Line23`));
+      if (Math.abs(l22 - contribBasis) > 5e-3) steps.push(`${who}: note: line 22 on the return (${l22}) differs from the record plus this year's contributions (${contribBasis}); the return's number is used`);
+      p.rothContributionBasis = c2(Math.max(l22 - l19, 0));
+      const took = takeFromConversions(conv, l23);
+      p.rothConversions = took.after;
+      steps.push(`${who}: Roth payouts on line 19 ${l19}: ${c2(Math.min(l19, l22))} from contributions (line 22 left: ${p.rothContributionBasis})` + (took.used.length ? `, then from conversions ${took.used.map((u) => `${u.year} (${u.taxable} taxed, ${u.nontaxable} not)`).join(", ")}` : "") + (took.unexplained > 0 ? `, then ${took.unexplained} of earnings (taxable, line 25c)` : ""));
+    } else {
+      p.rothContributionBasis = contribBasis;
+      p.rothConversions = conv;
+    }
+    const startedRoth = num4(ty.rothContributions) > 0 || t > 0 || n > 0;
+    p.firstRothYear = [prev.firstRothYear, startedRoth ? taxYear2 : null].filter((x) => Number.isInteger(x)).reduce((a, b) => Math.min(a, b), Infinity);
+    if (p.firstRothYear === Infinity) p.firstRothYear = null;
+    next.people[who] = p;
+  }
+  return { record: next, steps };
+}
+function describeRecord(rec, taxYear2) {
+  const rows = [];
+  for (const [who, p] of Object.entries(rec.people || {})) {
+    const conv = p.rothConversions || [];
+    rows.push({
+      person: who,
+      traditional_ira_after_tax_basis: p.traditionalBasis,
+      roth_contributions_not_yet_withdrawn: p.rothContributionBasis,
+      roth_conversions_not_yet_withdrawn: conv.reduce((s, c) => c2(s + num4(c.taxable) + num4(c.nontaxable)), 0),
+      conversions_still_in_five_year_window: conv.filter((c) => c.year >= taxYear2 - 3).map((c) => ({ year: c.year, taxed_part: c.taxable, untaxed_part: c.nontaxable, window_ends: `December 31, ${c.year + 4}` })),
+      roth_five_year_clock_started: p.firstRothYear,
+      qualified_roth_payouts_possible_from: p.firstRothYear ? `January 1, ${p.firstRothYear + 5} (and age 59\xBD, disability or death)` : "no Roth contribution or conversion recorded"
+    });
+  }
+  return rows;
+}
+var num4, c2, PEOPLE, RECORD_RULES;
+var init_ira_ledger = __esm({
+  "mcp/ira_ledger.mjs"() {
+    num4 = (v) => v === void 0 || v === null || v === "" ? 0 : Number(v);
+    c2 = (x) => Math.round(x * 100) / 100;
+    PEOPLE = ["you", "spouse"];
+    RECORD_RULES = ["ira.record_traditional", "ira.record_roth_contributions", "ira.record_roth_conversions", "f5329.recapture", "f8606.roth_line19_excluded"];
+  }
+});
+
+// mcp/estimated_tax.mjs
+var estimated_tax_exports = {};
+__export(estimated_tax_exports, {
+  ES_RULES: () => ES_RULES,
+  PENALTY_RULES: () => PENALTY_RULES,
+  estimatedTax: () => estimatedTax,
+  form1040es: () => form1040es,
+  form2210: () => form2210,
+  params: () => params,
+  returnNumbers: () => returnNumbers
+});
+import fs6 from "node:fs";
+import path6 from "node:path";
+import { fileURLToPath as fileURLToPath2 } from "node:url";
+function params(year) {
+  return PARAMS[year] ??= JSON.parse(fs6.readFileSync(path6.join(ROOT2, "graph", year === 2025 ? "ty2025" : "", "estimated_tax.json"), "utf8"));
+}
+async function eng2(y) {
+  const spec = `./engine.mjs?year=${y}`;
+  return ENG2[y] ??= await import(spec);
+}
+function onTimeDate(paid, due) {
+  if (paid <= due || !isWeekend(due)) return paid;
+  let next = due;
+  while (isWeekend(next)) next = addDays(next, 1);
+  return paid <= next ? due : paid;
+}
+function returnNumbers(out) {
+  const f = (p) => out.fact(p);
+  const need = (p, what) => {
+    const v = f(p);
+    if (v === null || v === void 0) throw new Error(`${what} (${p}) is not figured yet: answer the checker's questions first`);
+    return v;
+  };
+  const otherTaxParts = {
+    selfEmploymentTax: "/schedule2Line4",
+    earlyPayoutTax: "/schedule2Line5",
+    netInvestmentIncomeTax: "/schedule2Line6",
+    additionalMedicareTax: "/schedule2Line11",
+    additionalMedicareTaxWages: "/schedule2Line17b",
+    hsaAdditionalTax: "/schedule2Line13c"
+  };
+  const refundableParts = { earnedIncomeCredit: "/form1040Line27a", additionalChildTaxCredit: "/form1040Line28", refundableAmericanOpportunityCredit: "/form1040Line29" };
+  const withholdingParts = { w2: "/form1040Line25a", form1099s: "/form1040Line25b", other: "/form1040Line25c", excessSocialSecurity: "/schedule3Line11" };
+  const pick3 = (m) => Object.fromEntries(Object.entries(m).map(([k, p]) => [k, f(p) ?? 0]));
+  return {
+    line22: need("/form1040Line22", "Form 1040 line 22"),
+    agi: f("/adjustedGrossIncome") ?? f("/form1040Line11a"),
+    otherTaxParts: pick3(otherTaxParts),
+    refundableParts: pick3(refundableParts),
+    withholdingParts: Object.fromEntries(Object.entries(withholdingParts).map(([k, p]) => [k, f(p)])),
+    filingStatus: out.fact("/filingStatus")
+  };
+}
+function form2210(nums, opts = {}, taxYear2 = 2026) {
+  const P = params(taxYear2);
+  const stops = [], flags = [], notes = [];
+  if (opts.farmerOrFisher) stops.push("Farmers and fishers use Form 2210-F (66 2/3% instead of 90%, and March 1 payment rules): not encoded.");
+  const line1 = num5(nums.line22);
+  const line2 = c22(Object.values(nums.otherTaxParts || {}).reduce((s, x) => s + num5(x), 0) + num5(opts.otherTaxes));
+  const line3 = c22(Object.values(nums.refundableParts || {}).reduce((s, x) => s + num5(x), 0) + num5(opts.otherRefundableCredits));
+  const line4 = c22(line1 + line2 - line3);
+  let withholding;
+  if (opts.withholding !== void 0) withholding = num5(opts.withholding);
+  else {
+    const w = Object.values(nums.withholdingParts || {});
+    if (w.some((x) => x === null || x === void 0)) throw new Error("Withholding (Form 1040 lines 25a-25c) is not figured by the checker for this return (other income). Pass withholding: the total of lines 25d and Schedule 3 line 11.");
+    withholding = w.reduce((s, x) => s + num5(x), 0);
+  }
+  const line5 = c22(line4 * P.current_year_rate.rate);
+  const line6 = c22(withholding);
+  const line7 = c22(line4 - line6);
+  const r = { taxYear: taxYear2, part1: { line1, line2, line3, line4, line5, line6, line7 }, stops, flags, notes };
+  const done = (why) => Object.assign(r, { owesPenalty: false, penalty: 0, why });
+  if (line4 < P.min_owed.value) return done(`Line 4 (this year's tax, ${line4}) is under $1,000: no penalty.`);
+  if (line7 < P.min_owed.value) return done(`Line 7 (tax less withholding, ${line7}) is under $1,000: no penalty.`);
+  let line8 = null;
+  if (opts.noPriorReturn || opts.priorYear?.fullYear === false) notes.push("No return last year, or a short year: line 8 is skipped and line 9 is line 5.");
+  else {
+    if (opts.priorYear?.tax === void 0) throw new Error("Pass priorYear: { tax, agi } (last year's tax figured like line 4, and last year's AGI), or noPriorReturn: true");
+    if (num5(opts.priorYear.tax) <= 0) return done("No tax last year (a full 12-month year, U.S. citizen or resident all year): no penalty. Confirm the citizen or resident part with the filer.");
+    const mfs = nums.filingStatus === "marriedFilingSeparately" || nums.filingStatus === "mfs";
+    const high = num5(opts.priorYear.agi) > (mfs ? P.high_income_agi.mfs : P.high_income_agi.other);
+    line8 = c22(num5(opts.priorYear.tax) * (high ? P.high_income_rate.rate : 1));
+    if (high) notes.push(`Last year's AGI was over $${(mfs ? P.high_income_agi.mfs : P.high_income_agi.other).toLocaleString()}: line 8 is 110% of last year's tax.`);
+  }
+  const line9 = line8 === null ? line5 : Math.min(line5, line8);
+  Object.assign(r.part1, { line8, line9 });
+  if (line6 >= line9) return done(`Withholding (line 6, ${line6}) covers the required annual payment (line 9, ${line9}): no penalty.`);
+  const due = P.due_dates.dates, end = P.return_due.date;
+  const inst = c22(line9 * P.installment_share.rate);
+  const pays = [];
+  due.forEach((d, k) => pays.push({ date: d, amount: c22(line6 / 4), what: `withholding, one-fourth (column ${"abcd"[k]})` }));
+  if (num5(opts.priorYearOverpaymentApplied) > 0) pays.push({ date: due[0], amount: num5(opts.priorYearOverpaymentApplied), what: "last year's overpayment applied" });
+  for (const [i, p] of (opts.estimatedPayments || []).entries()) {
+    if (!(num5(p.amount) > 0)) throw new Error(`estimatedPayments[${i}].amount must be more than 0`);
+    const k = due.findIndex((d) => p.date <= d || onTimeDate(p.date, d) === d);
+    pays.push({ date: k >= 0 ? onTimeDate(p.date, due[k]) : p.date, amount: num5(p.amount), what: `estimated payment of ${p.date}` });
+  }
+  const filing = opts.filingDate || end;
+  const paidSoFar = pays.reduce((s, p) => s + p.amount, 0);
+  const withReturn = opts.paidWithReturn !== void 0 ? num5(opts.paidWithReturn) : Math.max(c22(line4 - paidSoFar), 0);
+  if (withReturn > 0) {
+    let jan = P.january_rule_date.date;
+    while (isWeekend(jan)) jan = addDays(jan, 1);
+    if (filing <= jan) {
+      pays.push({ date: due[3], amount: withReturn, what: "paid with a return filed by January 31 (counts for January 15)" });
+      notes.push(`Filed and paid by ${jan}: the payment with the return counts toward the January 15 installment.`);
+    } else pays.push({ date: filing < end ? filing : end, amount: withReturn, what: "paid with the return" });
+  }
+  pays.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+  const columns = due.map((d, k) => ({ dueDate: d, line10: inst, line11: c22(pays.filter((p) => p.date <= d && (k === 0 || p.date > due[k - 1])).reduce((s, p) => s + p.amount, 0)) }));
+  const left = due.map(() => inst), pieces = [];
+  for (const p of pays) {
+    let amt = p.amount;
+    for (let k = 0; k < 4 && amt > 1e-6; k++) {
+      if (left[k] <= 1e-6) continue;
+      const take = Math.min(amt, left[k]);
+      if (p.date > due[k]) pieces.push({ column: "abcd"[k], amount: c22(take), from: due[k], to: p.date < end ? p.date : end, paidBy: p.what });
+      left[k] = c22(left[k] - take);
+      amt = c22(amt - take);
+    }
+  }
+  left.forEach((x, k) => {
+    if (x > 0) pieces.push({ column: "abcd"[k], amount: c22(x), from: due[k], to: end, paidBy: "not paid by the return due date" });
+  });
+  due.forEach((d, k) => {
+    columns[k].line17 = c22(pieces.filter((x) => x.column === "abcd"[k]).reduce((s, x) => s + x.amount, 0));
+  });
+  const work = [];
+  for (const pc of pieces) {
+    for (const rp of P.rate_periods) {
+      const a = pc.from > addDays(rp.start, -1) ? pc.from : addDays(rp.start, -1);
+      const b = pc.to < rp.end ? pc.to : rp.end;
+      const n = days(a, b);
+      if (n <= 0) continue;
+      work.push({ column: pc.column, period: `${rp.start} to ${rp.end}`, underpayment: pc.amount, days: n, rate: rp.rate, penalty: c22(pc.amount * n / 365 * rp.rate), paidBy: pc.paidBy });
+    }
+  }
+  const exact = c22(work.reduce((s, w) => s + w.penalty, 0));
+  if (pieces.some((pc) => pc.paidBy.startsWith("withholding") && pc.amount > 0))
+    flags.push("Some withholding paid an earlier installment that was short. This follows the law (payments go to the earliest unpaid installment, and withholding counts as paid evenly on the due dates). The worksheet in the Form 2210 instructions says not to list withholding on line 1b; software that follows that line literally may show a higher penalty than this one.");
+  flags.push("If income came unevenly (a big gain or bonus late in the year), the annualized income installment method (Schedule AI, box C) may lower or remove this penalty; it is not figured here.");
+  flags.push("If most of the tax was withheld late in the year, treating withholding as paid on its actual dates (box D) can only be chosen with the pay records; not figured here.");
+  return Object.assign(r, {
+    owesPenalty: exact > 0,
+    penalty: dollars2(exact),
+    penaltyCents: exact,
+    partIII: { installment: inst, columns, payments: pays },
+    worksheet: work,
+    why: exact > 0 ? "Some installments were paid late or not at all; the penalty is interest on each late part." : "Every installment was paid on time."
+  });
+}
+function form1040es(thisYear, opts = {}, taxYear2 = 2026) {
+  const P = params(taxYear2);
+  const notes = [], flags = [];
+  const tax = c22(thisYear.part1.line4);
+  const mfs = (opts.nextYearFilingStatus ?? thisYear.filingStatus) === "mfs" || (opts.nextYearFilingStatus ?? thisYear.filingStatus) === "marriedFilingSeparately";
+  const high = num5(thisYear.agi) > (mfs ? P.high_income_agi.mfs : P.high_income_agi.other);
+  const line12b = c22(Math.max(tax, 0) * (high ? P.high_income_rate.rate : 1));
+  const hasEst = opts.expectedTax !== void 0;
+  const line11c = hasEst ? Math.max(num5(opts.expectedTax), 0) : null;
+  const line12a = hasEst ? c22(line11c * P.current_year_rate.rate) : null;
+  const line12c = hasEst ? Math.min(line12a, line12b) : line12b;
+  const line13 = opts.expectedWithholding !== void 0 ? num5(opts.expectedWithholding) : thisYear.part1.line6;
+  if (opts.expectedWithholding === void 0) notes.push(`Line 13 assumes next year's withholding equals this year's (${line13}). Pass expectedWithholding if pay or W-4 will change.`);
+  const line14a = c22(line12c - line13);
+  const line14b = hasEst ? c22(line11c - line13) : null;
+  const dates = P.next_year_due_dates.dates;
+  if (!P.next_year_due_dates.sources.length) flags.push(`The ${taxYear2 + 1} Form 1040-ES is not out yet (the IRS posts it in January). These due dates follow the general rule and the weekend and holiday rule; check them against the form.`);
+  const r = { nextYear: taxYear2 + 1, lines: { line11c, line12a, line12b, line12c, line13, line14a, line14b }, highIncome: high, notes, flags };
+  if (high) notes.push(`This year's AGI is over $${(mfs ? P.high_income_agi.mfs : P.high_income_agi.other).toLocaleString()}: the prior-year safe harbor is 110% of this year's tax.`);
+  if (line14a <= 0) return Object.assign(r, { required: false, why: "Expected withholding covers the required annual payment (line 14a is 0 or less): no estimated payments needed.", payments: [] });
+  if (hasEst && line14b < P.min_owed.value) return Object.assign(r, { required: false, why: "Expected tax less withholding is under $1,000 (line 14b): no estimated payments needed.", payments: [] });
+  const quarter = c22(line14a * P.installment_share.rate);
+  let credit = num5(opts.overpaymentApplied);
+  const payments = dates.map((d, k) => {
+    const take = Math.min(credit, quarter);
+    credit = c22(credit - take);
+    return { dueDate: d, amount: c22(quarter - take), roundedUp: Math.ceil(quarter - take - 1e-6), overpaymentUsed: c22(take) };
+  });
+  notes.push(hasEst ? line12c === line12b ? "The prior-year amount (line 12b) is smaller than 90% of your estimate, so it is the target." : "90% of your estimate (line 12a) is smaller than the prior-year amount, so it is the target; if income turns out higher, the prior-year amount (line 12b) is the one that is safe whatever happens." : "No estimate of next year's tax was given, so the target is the prior-year amount (line 12b). Paid on time, it avoids the penalty however next year turns out; the rest is due with the return.");
+  notes.push("Withholding counts as paid evenly through the year, so raising W-4 withholding later in the year also covers earlier installments; estimated payments count only from the day they are made.");
+  return Object.assign(r, { required: true, why: `Pay ${quarter} each quarter (a quarter of line 14a).`, quarterly: quarter, payments });
+}
+async function estimatedTax(input, opts = {}, { taxYear: taxYear2 = 2026 } = {}) {
+  const E2 = await eng2(taxYear2);
+  const out = E2.evaluate(input);
+  if (out.questions.length) {
+    const e = new Error(`Answer the checker's questions first (${out.questions.length} left). First: ${out.questions[0].question}`);
+    e.questions = out.questions;
+    throw e;
+  }
+  if (out.stops.length) {
+    const e = new Error(`The return has situations the checker doesn't cover (${out.stops.map((s) => s.reason).join("; ")}), so its tax isn't final.`);
+    e.stops = out.stops;
+    throw e;
+  }
+  const nums = returnNumbers(out);
+  const f2210 = form2210(nums, opts, taxYear2);
+  const es = form1040es({ ...f2210, agi: nums.agi, filingStatus: nums.filingStatus }, opts.nextYear || {}, taxYear2);
+  return { taxYear: taxYear2, form2210: f2210, form1040es: es, from_the_return: nums, citations: { penalty: E2.cite(PENALTY_RULES), estimates: E2.cite(ES_RULES) } };
+}
+var ROOT2, PARAMS, ENG2, num5, c22, dollars2, day2, iso, days, addDays, isWeekend, PENALTY_RULES, ES_RULES;
+var init_estimated_tax = __esm({
+  "mcp/estimated_tax.mjs"() {
+    ROOT2 = path6.resolve(path6.dirname(fileURLToPath2(import.meta.url)), "..");
+    PARAMS = {};
+    ENG2 = {};
+    num5 = (v) => v === void 0 || v === null || v === "" ? 0 : Number(v);
+    c22 = (x) => Math.sign(x) * Math.round(Number((Math.abs(x) * 100).toPrecision(12))) / 100;
+    dollars2 = (x) => Math.sign(x) * Math.floor(Math.abs(x) + 0.5);
+    day2 = (s) => {
+      const d = /* @__PURE__ */ new Date(s + "T00:00:00Z");
+      if (isNaN(d)) throw new Error(`not a date (use YYYY-MM-DD): ${s}`);
+      return d;
+    };
+    iso = (d) => d.toISOString().slice(0, 10);
+    days = (a, b) => Math.round((day2(b) - day2(a)) / 864e5);
+    addDays = (s, n) => iso(new Date(day2(s).getTime() + n * 864e5));
+    isWeekend = (s) => [0, 6].includes(day2(s).getUTCDay());
+    PENALTY_RULES = ["est.who_owes", "est.current_tax", "est.withholding", "est.prior_year", "est.installments", "est.payment_order", "est.penalty", "est.rates"];
+    ES_RULES = ["es.required_payment", "es.no_payments_needed", "es.installments", "est.withholding"];
+  }
+});
+
+// mcp/import_pm.mjs
 var import_pm_exports = {};
 __export(import_pm_exports, {
   parseCsv: () => parseCsv,
   readStatement: () => readStatement,
   readStatementFiles: () => readStatementFiles
 });
-import fs4 from "node:fs";
+import fs7 from "node:fs";
 function parseCsv(text2) {
   const rows = [];
   let row = [], cell = "", q = false;
@@ -30214,7 +31247,7 @@ function readStatement(text2, { year } = {}) {
   };
 }
 function readStatementFiles(paths, opts) {
-  const parts = paths.map((p) => ({ file: p.split("/").pop(), ...readStatement(fs4.readFileSync(p, "utf8"), opts) }));
+  const parts = paths.map((p) => ({ file: p.split("/").pop(), ...readStatement(fs7.readFileSync(p, "utf8"), opts) }));
   const sum2 = { wins: 0, losses: 0, longTerm: { wins: 0, losses: 0 } };
   for (const p of parts) {
     sum2.wins += p.contracts.wins;
@@ -30230,7 +31263,7 @@ function readStatementFiles(paths, opts) {
 }
 var COLS, key, money2;
 var init_import_pm = __esm({
-  "../tax_file_mcp_tools/mcp/import_pm.mjs"() {
+  "mcp/import_pm.mjs"() {
     COLS = {
       pnl: ["realizedpnl", "realizedprofit", "pnl", "profitloss", "profitandloss", "netprofit", "gainloss", "realizedgainloss", "profit"],
       cost: ["cost", "costbasis", "basis", "totalcost", "amountpaid", "entrycost"],
@@ -30253,7 +31286,7 @@ var init_import_pm = __esm({
   }
 });
 
-// ../tax_file_mcp_tools/node_modules/zod/v3/external.js
+// node_modules/zod/v3/external.js
 var external_exports = {};
 __export(external_exports, {
   BRAND: () => BRAND,
@@ -30365,7 +31398,7 @@ __export(external_exports, {
   void: () => voidType
 });
 
-// ../tax_file_mcp_tools/node_modules/zod/v3/helpers/util.js
+// node_modules/zod/v3/helpers/util.js
 var util;
 (function(util2) {
   util2.assertEqual = (_) => {
@@ -30499,7 +31532,7 @@ var getParsedType = (data) => {
   }
 };
 
-// ../tax_file_mcp_tools/node_modules/zod/v3/ZodError.js
+// node_modules/zod/v3/ZodError.js
 var ZodIssueCode = util.arrayToEnum([
   "invalid_type",
   "invalid_literal",
@@ -30617,7 +31650,7 @@ ZodError.create = (issues) => {
   return error2;
 };
 
-// ../tax_file_mcp_tools/node_modules/zod/v3/locales/en.js
+// node_modules/zod/v3/locales/en.js
 var errorMap = (issue2, _ctx) => {
   let message;
   switch (issue2.code) {
@@ -30720,7 +31753,7 @@ var errorMap = (issue2, _ctx) => {
 };
 var en_default = errorMap;
 
-// ../tax_file_mcp_tools/node_modules/zod/v3/errors.js
+// node_modules/zod/v3/errors.js
 var overrideErrorMap = en_default;
 function setErrorMap(map) {
   overrideErrorMap = map;
@@ -30729,10 +31762,10 @@ function getErrorMap() {
   return overrideErrorMap;
 }
 
-// ../tax_file_mcp_tools/node_modules/zod/v3/helpers/parseUtil.js
-var makeIssue = (params) => {
-  const { data, path: path5, errorMaps, issueData } = params;
-  const fullPath = [...path5, ...issueData.path || []];
+// node_modules/zod/v3/helpers/parseUtil.js
+var makeIssue = (params2) => {
+  const { data, path: path8, errorMaps, issueData } = params2;
+  const fullPath = [...path8, ...issueData.path || []];
   const fullIssue = {
     ...issueData,
     path: fullPath
@@ -30839,20 +31872,20 @@ var isDirty = (x) => x.status === "dirty";
 var isValid = (x) => x.status === "valid";
 var isAsync = (x) => typeof Promise !== "undefined" && x instanceof Promise;
 
-// ../tax_file_mcp_tools/node_modules/zod/v3/helpers/errorUtil.js
+// node_modules/zod/v3/helpers/errorUtil.js
 var errorUtil;
 (function(errorUtil2) {
   errorUtil2.errToObj = (message) => typeof message === "string" ? { message } : message || {};
   errorUtil2.toString = (message) => typeof message === "string" ? message : message?.message;
 })(errorUtil || (errorUtil = {}));
 
-// ../tax_file_mcp_tools/node_modules/zod/v3/types.js
+// node_modules/zod/v3/types.js
 var ParseInputLazyPath = class {
-  constructor(parent, value, path5, key2) {
+  constructor(parent, value, path8, key2) {
     this._cachedPath = [];
     this.parent = parent;
     this.data = value;
-    this._path = path5;
+    this._path = path8;
     this._key = key2;
   }
   get path() {
@@ -30885,17 +31918,17 @@ var handleResult = (ctx, result) => {
     };
   }
 };
-function processCreateParams(params) {
-  if (!params)
+function processCreateParams(params2) {
+  if (!params2)
     return {};
-  const { errorMap: errorMap2, invalid_type_error, required_error, description } = params;
+  const { errorMap: errorMap2, invalid_type_error, required_error, description } = params2;
   if (errorMap2 && (invalid_type_error || required_error)) {
     throw new Error(`Can't use "invalid_type_error" or "required_error" in conjunction with custom error map.`);
   }
   if (errorMap2)
     return { errorMap: errorMap2, description };
   const customMap = (iss, ctx) => {
-    const { message } = params;
+    const { message } = params2;
     if (iss.code === "invalid_enum_value") {
       return { message: message ?? ctx.defaultError };
     }
@@ -30949,20 +31982,20 @@ var ZodType = class {
     const result = this._parse(input);
     return Promise.resolve(result);
   }
-  parse(data, params) {
-    const result = this.safeParse(data, params);
+  parse(data, params2) {
+    const result = this.safeParse(data, params2);
     if (result.success)
       return result.data;
     throw result.error;
   }
-  safeParse(data, params) {
+  safeParse(data, params2) {
     const ctx = {
       common: {
         issues: [],
-        async: params?.async ?? false,
-        contextualErrorMap: params?.errorMap
+        async: params2?.async ?? false,
+        contextualErrorMap: params2?.errorMap
       },
-      path: params?.path || [],
+      path: params2?.path || [],
       schemaErrorMap: this._def.errorMap,
       parent: null,
       data,
@@ -31007,20 +32040,20 @@ var ZodType = class {
       issues: ctx.common.issues
     });
   }
-  async parseAsync(data, params) {
-    const result = await this.safeParseAsync(data, params);
+  async parseAsync(data, params2) {
+    const result = await this.safeParseAsync(data, params2);
     if (result.success)
       return result.data;
     throw result.error;
   }
-  async safeParseAsync(data, params) {
+  async safeParseAsync(data, params2) {
     const ctx = {
       common: {
         issues: [],
-        contextualErrorMap: params?.errorMap,
+        contextualErrorMap: params2?.errorMap,
         async: true
       },
-      path: params?.path || [],
+      path: params2?.path || [],
       schemaErrorMap: this._def.errorMap,
       parent: null,
       data,
@@ -31809,12 +32842,12 @@ var ZodString = class _ZodString2 extends ZodType {
     return max;
   }
 };
-ZodString.create = (params) => {
+ZodString.create = (params2) => {
   return new ZodString({
     checks: [],
     typeName: ZodFirstPartyTypeKind.ZodString,
-    coerce: params?.coerce ?? false,
-    ...processCreateParams(params)
+    coerce: params2?.coerce ?? false,
+    ...processCreateParams(params2)
   });
 };
 function floatSafeRemainder(val, step) {
@@ -32049,12 +33082,12 @@ var ZodNumber = class _ZodNumber extends ZodType {
     return Number.isFinite(min) && Number.isFinite(max);
   }
 };
-ZodNumber.create = (params) => {
+ZodNumber.create = (params2) => {
   return new ZodNumber({
     checks: [],
     typeName: ZodFirstPartyTypeKind.ZodNumber,
-    coerce: params?.coerce || false,
-    ...processCreateParams(params)
+    coerce: params2?.coerce || false,
+    ...processCreateParams(params2)
   });
 };
 var ZodBigInt = class _ZodBigInt extends ZodType {
@@ -32221,12 +33254,12 @@ var ZodBigInt = class _ZodBigInt extends ZodType {
     return max;
   }
 };
-ZodBigInt.create = (params) => {
+ZodBigInt.create = (params2) => {
   return new ZodBigInt({
     checks: [],
     typeName: ZodFirstPartyTypeKind.ZodBigInt,
-    coerce: params?.coerce ?? false,
-    ...processCreateParams(params)
+    coerce: params2?.coerce ?? false,
+    ...processCreateParams(params2)
   });
 };
 var ZodBoolean = class extends ZodType {
@@ -32247,11 +33280,11 @@ var ZodBoolean = class extends ZodType {
     return OK(input.data);
   }
 };
-ZodBoolean.create = (params) => {
+ZodBoolean.create = (params2) => {
   return new ZodBoolean({
     typeName: ZodFirstPartyTypeKind.ZodBoolean,
-    coerce: params?.coerce || false,
-    ...processCreateParams(params)
+    coerce: params2?.coerce || false,
+    ...processCreateParams(params2)
   });
 };
 var ZodDate = class _ZodDate extends ZodType {
@@ -32355,12 +33388,12 @@ var ZodDate = class _ZodDate extends ZodType {
     return max != null ? new Date(max) : null;
   }
 };
-ZodDate.create = (params) => {
+ZodDate.create = (params2) => {
   return new ZodDate({
     checks: [],
-    coerce: params?.coerce || false,
+    coerce: params2?.coerce || false,
     typeName: ZodFirstPartyTypeKind.ZodDate,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 };
 var ZodSymbol = class extends ZodType {
@@ -32378,10 +33411,10 @@ var ZodSymbol = class extends ZodType {
     return OK(input.data);
   }
 };
-ZodSymbol.create = (params) => {
+ZodSymbol.create = (params2) => {
   return new ZodSymbol({
     typeName: ZodFirstPartyTypeKind.ZodSymbol,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 };
 var ZodUndefined = class extends ZodType {
@@ -32399,10 +33432,10 @@ var ZodUndefined = class extends ZodType {
     return OK(input.data);
   }
 };
-ZodUndefined.create = (params) => {
+ZodUndefined.create = (params2) => {
   return new ZodUndefined({
     typeName: ZodFirstPartyTypeKind.ZodUndefined,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 };
 var ZodNull = class extends ZodType {
@@ -32420,10 +33453,10 @@ var ZodNull = class extends ZodType {
     return OK(input.data);
   }
 };
-ZodNull.create = (params) => {
+ZodNull.create = (params2) => {
   return new ZodNull({
     typeName: ZodFirstPartyTypeKind.ZodNull,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 };
 var ZodAny = class extends ZodType {
@@ -32435,10 +33468,10 @@ var ZodAny = class extends ZodType {
     return OK(input.data);
   }
 };
-ZodAny.create = (params) => {
+ZodAny.create = (params2) => {
   return new ZodAny({
     typeName: ZodFirstPartyTypeKind.ZodAny,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 };
 var ZodUnknown = class extends ZodType {
@@ -32450,10 +33483,10 @@ var ZodUnknown = class extends ZodType {
     return OK(input.data);
   }
 };
-ZodUnknown.create = (params) => {
+ZodUnknown.create = (params2) => {
   return new ZodUnknown({
     typeName: ZodFirstPartyTypeKind.ZodUnknown,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 };
 var ZodNever = class extends ZodType {
@@ -32467,10 +33500,10 @@ var ZodNever = class extends ZodType {
     return INVALID;
   }
 };
-ZodNever.create = (params) => {
+ZodNever.create = (params2) => {
   return new ZodNever({
     typeName: ZodFirstPartyTypeKind.ZodNever,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 };
 var ZodVoid = class extends ZodType {
@@ -32488,10 +33521,10 @@ var ZodVoid = class extends ZodType {
     return OK(input.data);
   }
 };
-ZodVoid.create = (params) => {
+ZodVoid.create = (params2) => {
   return new ZodVoid({
     typeName: ZodFirstPartyTypeKind.ZodVoid,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 };
 var ZodArray = class _ZodArray extends ZodType {
@@ -32585,14 +33618,14 @@ var ZodArray = class _ZodArray extends ZodType {
     return this.min(1, message);
   }
 };
-ZodArray.create = (schema, params) => {
+ZodArray.create = (schema, params2) => {
   return new ZodArray({
     type: schema,
     minLength: null,
     maxLength: null,
     exactLength: null,
     typeName: ZodFirstPartyTypeKind.ZodArray,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 };
 function deepPartialify(schema) {
@@ -32932,31 +33965,31 @@ var ZodObject = class _ZodObject extends ZodType {
     return createZodEnum(util.objectKeys(this.shape));
   }
 };
-ZodObject.create = (shape, params) => {
+ZodObject.create = (shape, params2) => {
   return new ZodObject({
     shape: () => shape,
     unknownKeys: "strip",
     catchall: ZodNever.create(),
     typeName: ZodFirstPartyTypeKind.ZodObject,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 };
-ZodObject.strictCreate = (shape, params) => {
+ZodObject.strictCreate = (shape, params2) => {
   return new ZodObject({
     shape: () => shape,
     unknownKeys: "strict",
     catchall: ZodNever.create(),
     typeName: ZodFirstPartyTypeKind.ZodObject,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 };
-ZodObject.lazycreate = (shape, params) => {
+ZodObject.lazycreate = (shape, params2) => {
   return new ZodObject({
     shape,
     unknownKeys: "strip",
     catchall: ZodNever.create(),
     typeName: ZodFirstPartyTypeKind.ZodObject,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 };
 var ZodUnion = class extends ZodType {
@@ -33043,11 +34076,11 @@ var ZodUnion = class extends ZodType {
     return this._def.options;
   }
 };
-ZodUnion.create = (types, params) => {
+ZodUnion.create = (types, params2) => {
   return new ZodUnion({
     options: types,
     typeName: ZodFirstPartyTypeKind.ZodUnion,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 };
 var getDiscriminator = (type) => {
@@ -33134,7 +34167,7 @@ var ZodDiscriminatedUnion = class _ZodDiscriminatedUnion extends ZodType {
    * @param types an array of object schemas
    * @param params
    */
-  static create(discriminator, options, params) {
+  static create(discriminator, options, params2) {
     const optionsMap = /* @__PURE__ */ new Map();
     for (const type of options) {
       const discriminatorValues = getDiscriminator(type.shape[discriminator]);
@@ -33153,7 +34186,7 @@ var ZodDiscriminatedUnion = class _ZodDiscriminatedUnion extends ZodType {
       discriminator,
       options,
       optionsMap,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   }
 };
@@ -33240,12 +34273,12 @@ var ZodIntersection = class extends ZodType {
     }
   }
 };
-ZodIntersection.create = (left, right, params) => {
+ZodIntersection.create = (left, right, params2) => {
   return new ZodIntersection({
     left,
     right,
     typeName: ZodFirstPartyTypeKind.ZodIntersection,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 };
 var ZodTuple = class _ZodTuple extends ZodType {
@@ -33304,7 +34337,7 @@ var ZodTuple = class _ZodTuple extends ZodType {
     });
   }
 };
-ZodTuple.create = (schemas, params) => {
+ZodTuple.create = (schemas, params2) => {
   if (!Array.isArray(schemas)) {
     throw new Error("You must pass an array of schemas to z.tuple([ ... ])");
   }
@@ -33312,7 +34345,7 @@ ZodTuple.create = (schemas, params) => {
     items: schemas,
     typeName: ZodFirstPartyTypeKind.ZodTuple,
     rest: null,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 };
 var ZodRecord = class _ZodRecord extends ZodType {
@@ -33426,12 +34459,12 @@ var ZodMap = class extends ZodType {
     }
   }
 };
-ZodMap.create = (keyType, valueType, params) => {
+ZodMap.create = (keyType, valueType, params2) => {
   return new ZodMap({
     valueType,
     keyType,
     typeName: ZodFirstPartyTypeKind.ZodMap,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 };
 var ZodSet = class _ZodSet extends ZodType {
@@ -33510,13 +34543,13 @@ var ZodSet = class _ZodSet extends ZodType {
     return this.min(1, message);
   }
 };
-ZodSet.create = (valueType, params) => {
+ZodSet.create = (valueType, params2) => {
   return new ZodSet({
     valueType,
     minSize: null,
     maxSize: null,
     typeName: ZodFirstPartyTypeKind.ZodSet,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 };
 var ZodFunction = class _ZodFunction extends ZodType {
@@ -33556,18 +34589,18 @@ var ZodFunction = class _ZodFunction extends ZodType {
         }
       });
     }
-    const params = { errorMap: ctx.common.contextualErrorMap };
+    const params2 = { errorMap: ctx.common.contextualErrorMap };
     const fn = ctx.data;
     if (this._def.returns instanceof ZodPromise) {
       const me = this;
       return OK(async function(...args) {
         const error2 = new ZodError([]);
-        const parsedArgs = await me._def.args.parseAsync(args, params).catch((e) => {
+        const parsedArgs = await me._def.args.parseAsync(args, params2).catch((e) => {
           error2.addIssue(makeArgsIssue(args, e));
           throw error2;
         });
         const result = await Reflect.apply(fn, this, parsedArgs);
-        const parsedReturns = await me._def.returns._def.type.parseAsync(result, params).catch((e) => {
+        const parsedReturns = await me._def.returns._def.type.parseAsync(result, params2).catch((e) => {
           error2.addIssue(makeReturnsIssue(result, e));
           throw error2;
         });
@@ -33576,12 +34609,12 @@ var ZodFunction = class _ZodFunction extends ZodType {
     } else {
       const me = this;
       return OK(function(...args) {
-        const parsedArgs = me._def.args.safeParse(args, params);
+        const parsedArgs = me._def.args.safeParse(args, params2);
         if (!parsedArgs.success) {
           throw new ZodError([makeArgsIssue(args, parsedArgs.error)]);
         }
         const result = Reflect.apply(fn, this, parsedArgs.data);
-        const parsedReturns = me._def.returns.safeParse(result, params);
+        const parsedReturns = me._def.returns.safeParse(result, params2);
         if (!parsedReturns.success) {
           throw new ZodError([makeReturnsIssue(result, parsedReturns.error)]);
         }
@@ -33615,12 +34648,12 @@ var ZodFunction = class _ZodFunction extends ZodType {
     const validatedFunc = this.parse(func);
     return validatedFunc;
   }
-  static create(args, returns, params) {
+  static create(args, returns, params2) {
     return new _ZodFunction({
       args: args ? args : ZodTuple.create([]).rest(ZodUnknown.create()),
       returns: returns || ZodUnknown.create(),
       typeName: ZodFirstPartyTypeKind.ZodFunction,
-      ...processCreateParams(params)
+      ...processCreateParams(params2)
     });
   }
 };
@@ -33634,11 +34667,11 @@ var ZodLazy = class extends ZodType {
     return lazySchema._parse({ data: ctx.data, path: ctx.path, parent: ctx });
   }
 };
-ZodLazy.create = (getter, params) => {
+ZodLazy.create = (getter, params2) => {
   return new ZodLazy({
     getter,
     typeName: ZodFirstPartyTypeKind.ZodLazy,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 };
 var ZodLiteral = class extends ZodType {
@@ -33658,18 +34691,18 @@ var ZodLiteral = class extends ZodType {
     return this._def.value;
   }
 };
-ZodLiteral.create = (value, params) => {
+ZodLiteral.create = (value, params2) => {
   return new ZodLiteral({
     value,
     typeName: ZodFirstPartyTypeKind.ZodLiteral,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 };
-function createZodEnum(values, params) {
+function createZodEnum(values, params2) {
   return new ZodEnum({
     values,
     typeName: ZodFirstPartyTypeKind.ZodEnum,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 }
 var ZodEnum = class _ZodEnum extends ZodType {
@@ -33768,11 +34801,11 @@ var ZodNativeEnum = class extends ZodType {
     return this._def.values;
   }
 };
-ZodNativeEnum.create = (values, params) => {
+ZodNativeEnum.create = (values, params2) => {
   return new ZodNativeEnum({
     values,
     typeName: ZodFirstPartyTypeKind.ZodNativeEnum,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 };
 var ZodPromise = class extends ZodType {
@@ -33798,11 +34831,11 @@ var ZodPromise = class extends ZodType {
     }));
   }
 };
-ZodPromise.create = (schema, params) => {
+ZodPromise.create = (schema, params2) => {
   return new ZodPromise({
     type: schema,
     typeName: ZodFirstPartyTypeKind.ZodPromise,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 };
 var ZodEffects = class extends ZodType {
@@ -33928,20 +34961,20 @@ var ZodEffects = class extends ZodType {
     util.assertNever(effect);
   }
 };
-ZodEffects.create = (schema, effect, params) => {
+ZodEffects.create = (schema, effect, params2) => {
   return new ZodEffects({
     schema,
     typeName: ZodFirstPartyTypeKind.ZodEffects,
     effect,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 };
-ZodEffects.createWithPreprocess = (preprocess2, schema, params) => {
+ZodEffects.createWithPreprocess = (preprocess2, schema, params2) => {
   return new ZodEffects({
     schema,
     effect: { type: "preprocess", transform: preprocess2 },
     typeName: ZodFirstPartyTypeKind.ZodEffects,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 };
 var ZodOptional = class extends ZodType {
@@ -33956,11 +34989,11 @@ var ZodOptional = class extends ZodType {
     return this._def.innerType;
   }
 };
-ZodOptional.create = (type, params) => {
+ZodOptional.create = (type, params2) => {
   return new ZodOptional({
     innerType: type,
     typeName: ZodFirstPartyTypeKind.ZodOptional,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 };
 var ZodNullable = class extends ZodType {
@@ -33975,11 +35008,11 @@ var ZodNullable = class extends ZodType {
     return this._def.innerType;
   }
 };
-ZodNullable.create = (type, params) => {
+ZodNullable.create = (type, params2) => {
   return new ZodNullable({
     innerType: type,
     typeName: ZodFirstPartyTypeKind.ZodNullable,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 };
 var ZodDefault = class extends ZodType {
@@ -33999,12 +35032,12 @@ var ZodDefault = class extends ZodType {
     return this._def.innerType;
   }
 };
-ZodDefault.create = (type, params) => {
+ZodDefault.create = (type, params2) => {
   return new ZodDefault({
     innerType: type,
     typeName: ZodFirstPartyTypeKind.ZodDefault,
-    defaultValue: typeof params.default === "function" ? params.default : () => params.default,
-    ...processCreateParams(params)
+    defaultValue: typeof params2.default === "function" ? params2.default : () => params2.default,
+    ...processCreateParams(params2)
   });
 };
 var ZodCatch = class extends ZodType {
@@ -34052,12 +35085,12 @@ var ZodCatch = class extends ZodType {
     return this._def.innerType;
   }
 };
-ZodCatch.create = (type, params) => {
+ZodCatch.create = (type, params2) => {
   return new ZodCatch({
     innerType: type,
     typeName: ZodFirstPartyTypeKind.ZodCatch,
-    catchValue: typeof params.catch === "function" ? params.catch : () => params.catch,
-    ...processCreateParams(params)
+    catchValue: typeof params2.catch === "function" ? params2.catch : () => params2.catch,
+    ...processCreateParams(params2)
   });
 };
 var ZodNaN = class extends ZodType {
@@ -34075,13 +35108,13 @@ var ZodNaN = class extends ZodType {
     return { status: "valid", value: input.data };
   }
 };
-ZodNaN.create = (params) => {
+ZodNaN.create = (params2) => {
   return new ZodNaN({
     typeName: ZodFirstPartyTypeKind.ZodNaN,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 };
-var BRAND = Symbol("zod_brand");
+var BRAND = /* @__PURE__ */ Symbol("zod_brand");
 var ZodBranded = class extends ZodType {
   _parse(input) {
     const { ctx } = this._processInputParams(input);
@@ -34166,15 +35199,15 @@ var ZodReadonly = class extends ZodType {
     return this._def.innerType;
   }
 };
-ZodReadonly.create = (type, params) => {
+ZodReadonly.create = (type, params2) => {
   return new ZodReadonly({
     innerType: type,
     typeName: ZodFirstPartyTypeKind.ZodReadonly,
-    ...processCreateParams(params)
+    ...processCreateParams(params2)
   });
 };
-function cleanParams(params, data) {
-  const p = typeof params === "function" ? params(data) : typeof params === "string" ? { message: params } : params;
+function cleanParams(params2, data) {
+  const p = typeof params2 === "function" ? params2(data) : typeof params2 === "string" ? { message: params2 } : params2;
   const p2 = typeof p === "string" ? { message: p } : p;
   return p2;
 }
@@ -34185,16 +35218,16 @@ function custom(check2, _params = {}, fatal) {
       if (r instanceof Promise) {
         return r.then((r2) => {
           if (!r2) {
-            const params = cleanParams(_params, data);
-            const _fatal = params.fatal ?? fatal ?? true;
-            ctx.addIssue({ code: "custom", ...params, fatal: _fatal });
+            const params2 = cleanParams(_params, data);
+            const _fatal = params2.fatal ?? fatal ?? true;
+            ctx.addIssue({ code: "custom", ...params2, fatal: _fatal });
           }
         });
       }
       if (!r) {
-        const params = cleanParams(_params, data);
-        const _fatal = params.fatal ?? fatal ?? true;
-        ctx.addIssue({ code: "custom", ...params, fatal: _fatal });
+        const params2 = cleanParams(_params, data);
+        const _fatal = params2.fatal ?? fatal ?? true;
+        ctx.addIssue({ code: "custom", ...params2, fatal: _fatal });
       }
       return;
     });
@@ -34242,9 +35275,9 @@ var ZodFirstPartyTypeKind;
   ZodFirstPartyTypeKind2["ZodPipeline"] = "ZodPipeline";
   ZodFirstPartyTypeKind2["ZodReadonly"] = "ZodReadonly";
 })(ZodFirstPartyTypeKind || (ZodFirstPartyTypeKind = {}));
-var instanceOfType = (cls, params = {
+var instanceOfType = (cls, params2 = {
   message: `Input not instance of ${cls.name}`
-}) => custom((data) => data instanceof cls, params);
+}) => custom((data) => data instanceof cls, params2);
 var stringType = ZodString.create;
 var numberType = ZodNumber.create;
 var nanType = ZodNaN.create;
@@ -34283,23 +35316,23 @@ var ostring = () => stringType().optional();
 var onumber = () => numberType().optional();
 var oboolean = () => booleanType().optional();
 var coerce = {
-  string: (arg) => ZodString.create({ ...arg, coerce: true }),
-  number: (arg) => ZodNumber.create({ ...arg, coerce: true }),
-  boolean: (arg) => ZodBoolean.create({
+  string: ((arg) => ZodString.create({ ...arg, coerce: true })),
+  number: ((arg) => ZodNumber.create({ ...arg, coerce: true })),
+  boolean: ((arg) => ZodBoolean.create({
     ...arg,
     coerce: true
-  }),
-  bigint: (arg) => ZodBigInt.create({ ...arg, coerce: true }),
-  date: (arg) => ZodDate.create({ ...arg, coerce: true })
+  })),
+  bigint: ((arg) => ZodBigInt.create({ ...arg, coerce: true })),
+  date: ((arg) => ZodDate.create({ ...arg, coerce: true }))
 };
 var NEVER = INVALID;
 
-// ../tax_file_mcp_tools/node_modules/zod/v4/core/core.js
+// node_modules/zod/v4/core/core.js
 var NEVER2 = Object.freeze({
   status: "aborted"
 });
 // @__NO_SIDE_EFFECTS__
-function $constructor(name, initializer3, params) {
+function $constructor(name, initializer3, params2) {
   function init(inst, def) {
     var _a;
     Object.defineProperty(inst, "_zod", {
@@ -34316,13 +35349,13 @@ function $constructor(name, initializer3, params) {
     inst._zod.constr = _;
     inst._zod.def = def;
   }
-  const Parent = params?.Parent ?? Object;
+  const Parent = params2?.Parent ?? Object;
   class Definition extends Parent {
   }
   Object.defineProperty(Definition, "name", { value: name });
   function _(def) {
     var _a;
-    const inst = params?.Parent ? new Definition() : this;
+    const inst = params2?.Parent ? new Definition() : this;
     init(inst, def);
     (_a = inst._zod).deferred ?? (_a.deferred = []);
     for (const fn of inst._zod.deferred) {
@@ -34333,7 +35366,7 @@ function $constructor(name, initializer3, params) {
   Object.defineProperty(_, "init", { value: init });
   Object.defineProperty(_, Symbol.hasInstance, {
     value: (inst) => {
-      if (params?.Parent && inst instanceof params.Parent)
+      if (params2?.Parent && inst instanceof params2.Parent)
         return true;
       return inst?._zod?.traits?.has(name);
     }
@@ -34341,7 +35374,6 @@ function $constructor(name, initializer3, params) {
   Object.defineProperty(_, "name", { value: name });
   return _;
 }
-var $brand = Symbol("zod_brand");
 var $ZodAsyncError = class extends Error {
   constructor() {
     super(`Encountered Promise during synchronous parse. Use .parseAsync() instead.`);
@@ -34354,7 +35386,7 @@ function config(newConfig) {
   return globalConfig;
 }
 
-// ../tax_file_mcp_tools/node_modules/zod/v4/core/util.js
+// node_modules/zod/v4/core/util.js
 var util_exports = {};
 __export(util_exports, {
   BIGINT_FORMAT_RANGES: () => BIGINT_FORMAT_RANGES,
@@ -34490,10 +35522,10 @@ function assignProp(target, prop, value) {
     configurable: true
   });
 }
-function getElementAtPath(obj, path5) {
-  if (!path5)
+function getElementAtPath(obj, path8) {
+  if (!path8)
     return obj;
-  return path5.reduce((acc, key2) => acc?.[key2], obj);
+  return path8.reduce((acc, key2) => acc?.[key2], obj);
 }
 function promiseAllObject(promisesObj) {
   const keys = Object.keys(promisesObj);
@@ -34606,27 +35638,27 @@ var primitiveTypes = /* @__PURE__ */ new Set(["string", "number", "bigint", "boo
 function escapeRegex(str) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
-function clone(inst, def, params) {
+function clone(inst, def, params2) {
   const cl = new inst._zod.constr(def ?? inst._zod.def);
-  if (!def || params?.parent)
+  if (!def || params2?.parent)
     cl._zod.parent = inst;
   return cl;
 }
 function normalizeParams(_params) {
-  const params = _params;
-  if (!params)
+  const params2 = _params;
+  if (!params2)
     return {};
-  if (typeof params === "string")
-    return { error: () => params };
-  if (params?.message !== void 0) {
-    if (params?.error !== void 0)
+  if (typeof params2 === "string")
+    return { error: () => params2 };
+  if (params2?.message !== void 0) {
+    if (params2?.error !== void 0)
       throw new Error("Cannot specify both `message` and `error` params");
-    params.error = params.message;
+    params2.error = params2.message;
   }
-  delete params.message;
-  if (typeof params.error === "string")
-    return { ...params, error: () => params.error };
-  return params;
+  delete params2.message;
+  if (typeof params2.error === "string")
+    return { ...params2, error: () => params2.error };
+  return params2;
 }
 function createTransparentProxy(getter) {
   let target;
@@ -34813,11 +35845,11 @@ function aborted(x, startIndex = 0) {
   }
   return false;
 }
-function prefixIssues(path5, issues) {
+function prefixIssues(path8, issues) {
   return issues.map((iss) => {
     var _a;
     (_a = iss).path ?? (_a.path = []);
-    iss.path.unshift(path5);
+    iss.path.unshift(path8);
     return iss;
   });
 }
@@ -34825,17 +35857,17 @@ function unwrapMessage(message) {
   return typeof message === "string" ? message : message?.message;
 }
 function finalizeIssue(iss, ctx, config2) {
-  const full = { ...iss, path: iss.path ?? [] };
+  const full2 = { ...iss, path: iss.path ?? [] };
   if (!iss.message) {
     const message = unwrapMessage(iss.inst?._zod.def?.error?.(iss)) ?? unwrapMessage(ctx?.error?.(iss)) ?? unwrapMessage(config2.customError?.(iss)) ?? unwrapMessage(config2.localeError?.(iss)) ?? "Invalid input";
-    full.message = message;
+    full2.message = message;
   }
-  delete full.inst;
-  delete full.continue;
+  delete full2.inst;
+  delete full2.continue;
   if (!ctx?.reportInput) {
-    delete full.input;
+    delete full2.input;
   }
-  return full;
+  return full2;
 }
 function getSizableOrigin(input) {
   if (input instanceof Set)
@@ -34875,7 +35907,7 @@ var Class = class {
   }
 };
 
-// ../tax_file_mcp_tools/node_modules/zod/v4/core/errors.js
+// node_modules/zod/v4/core/errors.js
 var initializer = (inst, def) => {
   inst.name = "$ZodError";
   Object.defineProperty(inst, "_zod", {
@@ -34950,7 +35982,7 @@ function formatError(error2, _mapper) {
   return fieldErrors;
 }
 
-// ../tax_file_mcp_tools/node_modules/zod/v4/core/parse.js
+// node_modules/zod/v4/core/parse.js
 var _parse = (_Err) => (schema, value, _ctx, _params) => {
   const ctx = _ctx ? Object.assign(_ctx, { async: false }) : { async: false };
   const result = schema._zod.run({ value, issues: [] }, ctx);
@@ -34965,14 +35997,14 @@ var _parse = (_Err) => (schema, value, _ctx, _params) => {
   return result.value;
 };
 var parse = /* @__PURE__ */ _parse($ZodRealError);
-var _parseAsync = (_Err) => async (schema, value, _ctx, params) => {
+var _parseAsync = (_Err) => async (schema, value, _ctx, params2) => {
   const ctx = _ctx ? Object.assign(_ctx, { async: true }) : { async: true };
   let result = schema._zod.run({ value, issues: [] }, ctx);
   if (result instanceof Promise)
     result = await result;
   if (result.issues.length) {
-    const e = new (params?.Err ?? _Err)(result.issues.map((iss) => finalizeIssue(iss, ctx, config())));
-    captureStackTrace(e, params?.callee);
+    const e = new (params2?.Err ?? _Err)(result.issues.map((iss) => finalizeIssue(iss, ctx, config())));
+    captureStackTrace(e, params2?.callee);
     throw e;
   }
   return result.value;
@@ -35002,7 +36034,7 @@ var _safeParseAsync = (_Err) => async (schema, value, _ctx) => {
 };
 var safeParseAsync = /* @__PURE__ */ _safeParseAsync($ZodRealError);
 
-// ../tax_file_mcp_tools/node_modules/zod/v4/core/regexes.js
+// node_modules/zod/v4/core/regexes.js
 var cuid = /^[cC][^\s-]{8,}$/;
 var cuid2 = /^[0-9a-z]+$/;
 var ulid = /^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$/;
@@ -35049,8 +36081,8 @@ function datetime(args) {
   const timeRegex2 = `${time3}(?:${opts.join("|")})`;
   return new RegExp(`^${dateSource}T(?:${timeRegex2})$`);
 }
-var string = (params) => {
-  const regex = params ? `[\\s\\S]{${params?.minimum ?? 0},${params?.maximum ?? ""}}` : `[\\s\\S]*`;
+var string = (params2) => {
+  const regex = params2 ? `[\\s\\S]{${params2?.minimum ?? 0},${params2?.maximum ?? ""}}` : `[\\s\\S]*`;
   return new RegExp(`^${regex}$`);
 };
 var integer = /^\d+$/;
@@ -35060,7 +36092,7 @@ var _null = /null/i;
 var lowercase = /^[^A-Z]*$/;
 var uppercase = /^[^a-z]*$/;
 
-// ../tax_file_mcp_tools/node_modules/zod/v4/core/checks.js
+// node_modules/zod/v4/core/checks.js
 var $ZodCheck = /* @__PURE__ */ $constructor("$ZodCheck", (inst, def) => {
   var _a;
   inst._zod ?? (inst._zod = {});
@@ -35445,7 +36477,7 @@ var $ZodCheckOverwrite = /* @__PURE__ */ $constructor("$ZodCheckOverwrite", (ins
   };
 });
 
-// ../tax_file_mcp_tools/node_modules/zod/v4/core/doc.js
+// node_modules/zod/v4/core/doc.js
 var Doc = class {
   constructor(args = []) {
     this.content = [];
@@ -35481,14 +36513,14 @@ var Doc = class {
   }
 };
 
-// ../tax_file_mcp_tools/node_modules/zod/v4/core/versions.js
+// node_modules/zod/v4/core/versions.js
 var version = {
   major: 4,
   minor: 0,
   patch: 0
 };
 
-// ../tax_file_mcp_tools/node_modules/zod/v4/core/schemas.js
+// node_modules/zod/v4/core/schemas.js
 var $ZodType = /* @__PURE__ */ $constructor("$ZodType", (inst, def) => {
   var _a;
   inst ?? (inst = {});
@@ -36726,7 +37758,7 @@ function handleRefineResult(result, payload, input, inst) {
   }
 }
 
-// ../tax_file_mcp_tools/node_modules/zod/v4/locales/en.js
+// node_modules/zod/v4/locales/en.js
 var parsedType = (data) => {
   const t = typeof data;
   switch (t) {
@@ -36844,9 +37876,7 @@ function en_default2() {
   };
 }
 
-// ../tax_file_mcp_tools/node_modules/zod/v4/core/registries.js
-var $output = Symbol("ZodOutput");
-var $input = Symbol("ZodInput");
+// node_modules/zod/v4/core/registries.js
 var $ZodRegistry = class {
   constructor() {
     this._map = /* @__PURE__ */ new Map();
@@ -36894,215 +37924,215 @@ function registry() {
 }
 var globalRegistry = /* @__PURE__ */ registry();
 
-// ../tax_file_mcp_tools/node_modules/zod/v4/core/api.js
-function _string(Class2, params) {
+// node_modules/zod/v4/core/api.js
+function _string(Class2, params2) {
   return new Class2({
     type: "string",
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _email(Class2, params) {
+function _email(Class2, params2) {
   return new Class2({
     type: "string",
     format: "email",
     check: "string_format",
     abort: false,
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _guid(Class2, params) {
+function _guid(Class2, params2) {
   return new Class2({
     type: "string",
     format: "guid",
     check: "string_format",
     abort: false,
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _uuid(Class2, params) {
+function _uuid(Class2, params2) {
   return new Class2({
     type: "string",
     format: "uuid",
     check: "string_format",
     abort: false,
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _uuidv4(Class2, params) {
+function _uuidv4(Class2, params2) {
   return new Class2({
     type: "string",
     format: "uuid",
     check: "string_format",
     abort: false,
     version: "v4",
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _uuidv6(Class2, params) {
+function _uuidv6(Class2, params2) {
   return new Class2({
     type: "string",
     format: "uuid",
     check: "string_format",
     abort: false,
     version: "v6",
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _uuidv7(Class2, params) {
+function _uuidv7(Class2, params2) {
   return new Class2({
     type: "string",
     format: "uuid",
     check: "string_format",
     abort: false,
     version: "v7",
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _url(Class2, params) {
+function _url(Class2, params2) {
   return new Class2({
     type: "string",
     format: "url",
     check: "string_format",
     abort: false,
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _emoji2(Class2, params) {
+function _emoji2(Class2, params2) {
   return new Class2({
     type: "string",
     format: "emoji",
     check: "string_format",
     abort: false,
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _nanoid(Class2, params) {
+function _nanoid(Class2, params2) {
   return new Class2({
     type: "string",
     format: "nanoid",
     check: "string_format",
     abort: false,
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _cuid(Class2, params) {
+function _cuid(Class2, params2) {
   return new Class2({
     type: "string",
     format: "cuid",
     check: "string_format",
     abort: false,
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _cuid2(Class2, params) {
+function _cuid2(Class2, params2) {
   return new Class2({
     type: "string",
     format: "cuid2",
     check: "string_format",
     abort: false,
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _ulid(Class2, params) {
+function _ulid(Class2, params2) {
   return new Class2({
     type: "string",
     format: "ulid",
     check: "string_format",
     abort: false,
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _xid(Class2, params) {
+function _xid(Class2, params2) {
   return new Class2({
     type: "string",
     format: "xid",
     check: "string_format",
     abort: false,
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _ksuid(Class2, params) {
+function _ksuid(Class2, params2) {
   return new Class2({
     type: "string",
     format: "ksuid",
     check: "string_format",
     abort: false,
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _ipv4(Class2, params) {
+function _ipv4(Class2, params2) {
   return new Class2({
     type: "string",
     format: "ipv4",
     check: "string_format",
     abort: false,
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _ipv6(Class2, params) {
+function _ipv6(Class2, params2) {
   return new Class2({
     type: "string",
     format: "ipv6",
     check: "string_format",
     abort: false,
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _cidrv4(Class2, params) {
+function _cidrv4(Class2, params2) {
   return new Class2({
     type: "string",
     format: "cidrv4",
     check: "string_format",
     abort: false,
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _cidrv6(Class2, params) {
+function _cidrv6(Class2, params2) {
   return new Class2({
     type: "string",
     format: "cidrv6",
     check: "string_format",
     abort: false,
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _base64(Class2, params) {
+function _base64(Class2, params2) {
   return new Class2({
     type: "string",
     format: "base64",
     check: "string_format",
     abort: false,
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _base64url(Class2, params) {
+function _base64url(Class2, params2) {
   return new Class2({
     type: "string",
     format: "base64url",
     check: "string_format",
     abort: false,
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _e164(Class2, params) {
+function _e164(Class2, params2) {
   return new Class2({
     type: "string",
     format: "e164",
     check: "string_format",
     abort: false,
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _jwt(Class2, params) {
+function _jwt(Class2, params2) {
   return new Class2({
     type: "string",
     format: "jwt",
     check: "string_format",
     abort: false,
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _isoDateTime(Class2, params) {
+function _isoDateTime(Class2, params2) {
   return new Class2({
     type: "string",
     format: "datetime",
@@ -37110,60 +38140,60 @@ function _isoDateTime(Class2, params) {
     offset: false,
     local: false,
     precision: null,
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _isoDate(Class2, params) {
+function _isoDate(Class2, params2) {
   return new Class2({
     type: "string",
     format: "date",
     check: "string_format",
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _isoTime(Class2, params) {
+function _isoTime(Class2, params2) {
   return new Class2({
     type: "string",
     format: "time",
     check: "string_format",
     precision: null,
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _isoDuration(Class2, params) {
+function _isoDuration(Class2, params2) {
   return new Class2({
     type: "string",
     format: "duration",
     check: "string_format",
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _number(Class2, params) {
+function _number(Class2, params2) {
   return new Class2({
     type: "number",
     checks: [],
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _int(Class2, params) {
+function _int(Class2, params2) {
   return new Class2({
     type: "number",
     check: "number_format",
     abort: false,
     format: "safeint",
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _boolean(Class2, params) {
+function _boolean(Class2, params2) {
   return new Class2({
     type: "boolean",
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _null2(Class2, params) {
+function _null2(Class2, params2) {
   return new Class2({
     type: "null",
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
 function _unknown(Class2) {
@@ -37171,116 +38201,116 @@ function _unknown(Class2) {
     type: "unknown"
   });
 }
-function _never(Class2, params) {
+function _never(Class2, params2) {
   return new Class2({
     type: "never",
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _lt(value, params) {
+function _lt(value, params2) {
   return new $ZodCheckLessThan({
     check: "less_than",
-    ...normalizeParams(params),
+    ...normalizeParams(params2),
     value,
     inclusive: false
   });
 }
-function _lte(value, params) {
+function _lte(value, params2) {
   return new $ZodCheckLessThan({
     check: "less_than",
-    ...normalizeParams(params),
+    ...normalizeParams(params2),
     value,
     inclusive: true
   });
 }
-function _gt(value, params) {
+function _gt(value, params2) {
   return new $ZodCheckGreaterThan({
     check: "greater_than",
-    ...normalizeParams(params),
+    ...normalizeParams(params2),
     value,
     inclusive: false
   });
 }
-function _gte(value, params) {
+function _gte(value, params2) {
   return new $ZodCheckGreaterThan({
     check: "greater_than",
-    ...normalizeParams(params),
+    ...normalizeParams(params2),
     value,
     inclusive: true
   });
 }
-function _multipleOf(value, params) {
+function _multipleOf(value, params2) {
   return new $ZodCheckMultipleOf({
     check: "multiple_of",
-    ...normalizeParams(params),
+    ...normalizeParams(params2),
     value
   });
 }
-function _maxLength(maximum, params) {
+function _maxLength(maximum, params2) {
   const ch = new $ZodCheckMaxLength({
     check: "max_length",
-    ...normalizeParams(params),
+    ...normalizeParams(params2),
     maximum
   });
   return ch;
 }
-function _minLength(minimum, params) {
+function _minLength(minimum, params2) {
   return new $ZodCheckMinLength({
     check: "min_length",
-    ...normalizeParams(params),
+    ...normalizeParams(params2),
     minimum
   });
 }
-function _length(length, params) {
+function _length(length, params2) {
   return new $ZodCheckLengthEquals({
     check: "length_equals",
-    ...normalizeParams(params),
+    ...normalizeParams(params2),
     length
   });
 }
-function _regex(pattern, params) {
+function _regex(pattern, params2) {
   return new $ZodCheckRegex({
     check: "string_format",
     format: "regex",
-    ...normalizeParams(params),
+    ...normalizeParams(params2),
     pattern
   });
 }
-function _lowercase(params) {
+function _lowercase(params2) {
   return new $ZodCheckLowerCase({
     check: "string_format",
     format: "lowercase",
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _uppercase(params) {
+function _uppercase(params2) {
   return new $ZodCheckUpperCase({
     check: "string_format",
     format: "uppercase",
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
-function _includes(includes, params) {
+function _includes(includes, params2) {
   return new $ZodCheckIncludes({
     check: "string_format",
     format: "includes",
-    ...normalizeParams(params),
+    ...normalizeParams(params2),
     includes
   });
 }
-function _startsWith(prefix, params) {
+function _startsWith(prefix, params2) {
   return new $ZodCheckStartsWith({
     check: "string_format",
     format: "starts_with",
-    ...normalizeParams(params),
+    ...normalizeParams(params2),
     prefix
   });
 }
-function _endsWith(suffix, params) {
+function _endsWith(suffix, params2) {
   return new $ZodCheckEndsWith({
     check: "string_format",
     format: "ends_with",
-    ...normalizeParams(params),
+    ...normalizeParams(params2),
     suffix
   });
 }
@@ -37302,14 +38332,14 @@ function _toLowerCase() {
 function _toUpperCase() {
   return _overwrite((input) => input.toUpperCase());
 }
-function _array(Class2, element, params) {
+function _array(Class2, element, params2) {
   return new Class2({
     type: "array",
     element,
     // get element() {
     //   return element;
     // },
-    ...normalizeParams(params)
+    ...normalizeParams(params2)
   });
 }
 function _custom(Class2, fn, _params) {
@@ -37333,16 +38363,16 @@ function _refine(Class2, fn, _params) {
   return schema;
 }
 
-// ../tax_file_mcp_tools/node_modules/zod/v4/core/to-json-schema.js
+// node_modules/zod/v4/core/to-json-schema.js
 var JSONSchemaGenerator = class {
-  constructor(params) {
+  constructor(params2) {
     this.counter = 0;
-    this.metadataRegistry = params?.metadata ?? globalRegistry;
-    this.target = params?.target ?? "draft-2020-12";
-    this.unrepresentable = params?.unrepresentable ?? "throw";
-    this.override = params?.override ?? (() => {
+    this.metadataRegistry = params2?.metadata ?? globalRegistry;
+    this.target = params2?.target ?? "draft-2020-12";
+    this.unrepresentable = params2?.unrepresentable ?? "throw";
+    this.override = params2?.override ?? (() => {
     });
-    this.io = params?.io ?? "output";
+    this.io = params2?.io ?? "output";
     this.seen = /* @__PURE__ */ new Map();
   }
   process(schema, _params = { path: [], schemaPath: [] }) {
@@ -37371,7 +38401,7 @@ var JSONSchemaGenerator = class {
     if (overrideSchema) {
       result.schema = overrideSchema;
     } else {
-      const params = {
+      const params2 = {
         ..._params,
         schemaPath: [..._params.schemaPath, schema],
         path: _params.path
@@ -37379,7 +38409,7 @@ var JSONSchemaGenerator = class {
       const parent = schema._zod.parent;
       if (parent) {
         result.ref = parent;
-        this.process(parent, params);
+        this.process(parent, params2);
         this.seen.get(parent).isParent = true;
       } else {
         const _json = result.schema;
@@ -37504,7 +38534,7 @@ var JSONSchemaGenerator = class {
             if (typeof maximum === "number")
               json.maxItems = maximum;
             json.type = "array";
-            json.items = this.process(def.element, { ...params, path: [...params.path, "items"] });
+            json.items = this.process(def.element, { ...params2, path: [...params2.path, "items"] });
             break;
           }
           case "object": {
@@ -37514,8 +38544,8 @@ var JSONSchemaGenerator = class {
             const shape = def.shape;
             for (const key2 in shape) {
               json.properties[key2] = this.process(shape[key2], {
-                ...params,
-                path: [...params.path, "properties", key2]
+                ...params2,
+                path: [...params2.path, "properties", key2]
               });
             }
             const allKeys = new Set(Object.keys(shape));
@@ -37537,8 +38567,8 @@ var JSONSchemaGenerator = class {
                 json.additionalProperties = false;
             } else if (def.catchall) {
               json.additionalProperties = this.process(def.catchall, {
-                ...params,
-                path: [...params.path, "additionalProperties"]
+                ...params2,
+                path: [...params2.path, "additionalProperties"]
               });
             }
             break;
@@ -37546,20 +38576,20 @@ var JSONSchemaGenerator = class {
           case "union": {
             const json = _json;
             json.anyOf = def.options.map((x, i) => this.process(x, {
-              ...params,
-              path: [...params.path, "anyOf", i]
+              ...params2,
+              path: [...params2.path, "anyOf", i]
             }));
             break;
           }
           case "intersection": {
             const json = _json;
             const a = this.process(def.left, {
-              ...params,
-              path: [...params.path, "allOf", 0]
+              ...params2,
+              path: [...params2.path, "allOf", 0]
             });
             const b = this.process(def.right, {
-              ...params,
-              path: [...params.path, "allOf", 1]
+              ...params2,
+              path: [...params2.path, "allOf", 1]
             });
             const isSimpleIntersection = (val) => "allOf" in val && Object.keys(val).length === 1;
             const allOf = [
@@ -37572,7 +38602,7 @@ var JSONSchemaGenerator = class {
           case "tuple": {
             const json = _json;
             json.type = "array";
-            const prefixItems = def.items.map((x, i) => this.process(x, { ...params, path: [...params.path, "prefixItems", i] }));
+            const prefixItems = def.items.map((x, i) => this.process(x, { ...params2, path: [...params2.path, "prefixItems", i] }));
             if (this.target === "draft-2020-12") {
               json.prefixItems = prefixItems;
             } else {
@@ -37580,8 +38610,8 @@ var JSONSchemaGenerator = class {
             }
             if (def.rest) {
               const rest = this.process(def.rest, {
-                ...params,
-                path: [...params.path, "items"]
+                ...params2,
+                path: [...params2.path, "items"]
               });
               if (this.target === "draft-2020-12") {
                 json.items = rest;
@@ -37591,8 +38621,8 @@ var JSONSchemaGenerator = class {
             }
             if (def.rest) {
               json.items = this.process(def.rest, {
-                ...params,
-                path: [...params.path, "items"]
+                ...params2,
+                path: [...params2.path, "items"]
               });
             }
             const { minimum, maximum } = schema._zod.bag;
@@ -37605,10 +38635,10 @@ var JSONSchemaGenerator = class {
           case "record": {
             const json = _json;
             json.type = "object";
-            json.propertyNames = this.process(def.keyType, { ...params, path: [...params.path, "propertyNames"] });
+            json.propertyNames = this.process(def.keyType, { ...params2, path: [...params2.path, "propertyNames"] });
             json.additionalProperties = this.process(def.valueType, {
-              ...params,
-              path: [...params.path, "additionalProperties"]
+              ...params2,
+              path: [...params2.path, "additionalProperties"]
             });
             break;
           }
@@ -37705,12 +38735,12 @@ var JSONSchemaGenerator = class {
             break;
           }
           case "nullable": {
-            const inner = this.process(def.innerType, params);
+            const inner = this.process(def.innerType, params2);
             _json.anyOf = [inner, { type: "null" }];
             break;
           }
           case "nonoptional": {
-            this.process(def.innerType, params);
+            this.process(def.innerType, params2);
             result.ref = def.innerType;
             break;
           }
@@ -37720,20 +38750,20 @@ var JSONSchemaGenerator = class {
             break;
           }
           case "default": {
-            this.process(def.innerType, params);
+            this.process(def.innerType, params2);
             result.ref = def.innerType;
             _json.default = JSON.parse(JSON.stringify(def.defaultValue));
             break;
           }
           case "prefault": {
-            this.process(def.innerType, params);
+            this.process(def.innerType, params2);
             result.ref = def.innerType;
             if (this.io === "input")
               _json._prefault = JSON.parse(JSON.stringify(def.defaultValue));
             break;
           }
           case "catch": {
-            this.process(def.innerType, params);
+            this.process(def.innerType, params2);
             result.ref = def.innerType;
             let catchValue;
             try {
@@ -37761,30 +38791,30 @@ var JSONSchemaGenerator = class {
           }
           case "pipe": {
             const innerType = this.io === "input" ? def.in._zod.def.type === "transform" ? def.out : def.in : def.out;
-            this.process(innerType, params);
+            this.process(innerType, params2);
             result.ref = innerType;
             break;
           }
           case "readonly": {
-            this.process(def.innerType, params);
+            this.process(def.innerType, params2);
             result.ref = def.innerType;
             _json.readOnly = true;
             break;
           }
           // passthrough types
           case "promise": {
-            this.process(def.innerType, params);
+            this.process(def.innerType, params2);
             result.ref = def.innerType;
             break;
           }
           case "optional": {
-            this.process(def.innerType, params);
+            this.process(def.innerType, params2);
             result.ref = def.innerType;
             break;
           }
           case "lazy": {
             const innerType = schema._zod.innerType;
-            this.process(innerType, params);
+            this.process(innerType, params2);
             result.ref = innerType;
             break;
           }
@@ -37814,7 +38844,7 @@ var JSONSchemaGenerator = class {
     return _result.schema;
   }
   emit(schema, _params) {
-    const params = {
+    const params2 = {
       cycles: _params?.cycles ?? "ref",
       reused: _params?.reused ?? "inline",
       // unrepresentable: _params?.unrepresentable ?? "throw",
@@ -37826,9 +38856,9 @@ var JSONSchemaGenerator = class {
       throw new Error("Unprocessed schema. This is a bug in Zod.");
     const makeURI = (entry) => {
       const defsSegment = this.target === "draft-2020-12" ? "$defs" : "definitions";
-      if (params.external) {
-        const externalId = params.external.registry.get(entry[0])?.id;
-        const uriGenerator = params.external.uri ?? ((id2) => id2);
+      if (params2.external) {
+        const externalId = params2.external.registry.get(entry[0])?.id;
+        const uriGenerator = params2.external.uri ?? ((id2) => id2);
         if (externalId) {
           return { ref: uriGenerator(externalId) };
         }
@@ -37859,7 +38889,7 @@ var JSONSchemaGenerator = class {
       }
       schema2.$ref = ref;
     };
-    if (params.cycles === "throw") {
+    if (params2.cycles === "throw") {
       for (const entry of this.seen.entries()) {
         const seen = entry[1];
         if (seen.cycle) {
@@ -37875,8 +38905,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         extractToDef(entry);
         continue;
       }
-      if (params.external) {
-        const ext = params.external.registry.get(entry[0])?.id;
+      if (params2.external) {
+        const ext = params2.external.registry.get(entry[0])?.id;
         if (schema !== entry[0] && ext) {
           extractToDef(entry);
           continue;
@@ -37892,13 +38922,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         continue;
       }
       if (seen.count > 1) {
-        if (params.reused === "ref") {
+        if (params2.reused === "ref") {
           extractToDef(entry);
           continue;
         }
       }
     }
-    const flattenRef = (zodSchema, params2) => {
+    const flattenRef = (zodSchema, params3) => {
       const seen = this.seen.get(zodSchema);
       const schema2 = seen.def ?? seen.schema;
       const _cached = { ...schema2 };
@@ -37908,9 +38938,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       const ref = seen.ref;
       seen.ref = null;
       if (ref) {
-        flattenRef(ref, params2);
+        flattenRef(ref, params3);
         const refSchema = this.seen.get(ref).schema;
-        if (refSchema.$ref && params2.target === "draft-7") {
+        if (refSchema.$ref && params3.target === "draft-7") {
           schema2.allOf = schema2.allOf ?? [];
           schema2.allOf.push(refSchema);
         } else {
@@ -37936,21 +38966,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     } else {
       console.warn(`Invalid target: ${this.target}`);
     }
-    if (params.external?.uri) {
-      const id = params.external.registry.get(schema)?.id;
+    if (params2.external?.uri) {
+      const id = params2.external.registry.get(schema)?.id;
       if (!id)
         throw new Error("Schema is missing an `id` property");
-      result.$id = params.external.uri(id);
+      result.$id = params2.external.uri(id);
     }
     Object.assign(result, root.def);
-    const defs = params.external?.defs ?? {};
+    const defs = params2.external?.defs ?? {};
     for (const entry of this.seen.entries()) {
       const seen = entry[1];
       if (seen.def && seen.defId) {
         defs[seen.defId] = seen.def;
       }
     }
-    if (params.external) {
+    if (params2.external) {
     } else {
       if (Object.keys(defs).length > 0) {
         if (this.target === "draft-2020-12") {
@@ -38100,16 +39130,16 @@ function isTransforming(_schema, _ctx) {
   throw new Error(`Unknown schema type: ${def.type}`);
 }
 
-// ../tax_file_mcp_tools/node_modules/zod/v4/mini/schemas.js
+// node_modules/zod/v4/mini/schemas.js
 var ZodMiniType = /* @__PURE__ */ $constructor("ZodMiniType", (inst, def) => {
   if (!inst._zod)
     throw new Error("Uninitialized schema in ZodMiniType.");
   $ZodType.init(inst, def);
   inst.def = def;
-  inst.parse = (data, params) => parse(inst, data, params, { callee: inst.parse });
-  inst.safeParse = (data, params) => safeParse(inst, data, params);
-  inst.parseAsync = async (data, params) => parseAsync(inst, data, params, { callee: inst.parseAsync });
-  inst.safeParseAsync = async (data, params) => safeParseAsync(inst, data, params);
+  inst.parse = (data, params2) => parse(inst, data, params2, { callee: inst.parse });
+  inst.safeParse = (data, params2) => safeParse(inst, data, params2);
+  inst.parseAsync = async (data, params2) => parseAsync(inst, data, params2, { callee: inst.parseAsync });
+  inst.safeParseAsync = async (data, params2) => safeParseAsync(inst, data, params2);
   inst.check = (...checks) => {
     return inst.clone(
       {
@@ -38122,31 +39152,31 @@ var ZodMiniType = /* @__PURE__ */ $constructor("ZodMiniType", (inst, def) => {
       // { parent: true }
     );
   };
-  inst.clone = (_def, params) => clone(inst, _def, params);
+  inst.clone = (_def, params2) => clone(inst, _def, params2);
   inst.brand = () => inst;
-  inst.register = (reg, meta) => {
+  inst.register = ((reg, meta) => {
     reg.add(inst, meta);
     return inst;
-  };
+  });
 });
 var ZodMiniObject = /* @__PURE__ */ $constructor("ZodMiniObject", (inst, def) => {
   $ZodObject.init(inst, def);
   ZodMiniType.init(inst, def);
   util_exports.defineLazy(inst, "shape", () => def.shape);
 });
-function object(shape, params) {
+function object(shape, params2) {
   const def = {
     type: "object",
     get shape() {
       util_exports.assignProp(this, "shape", { ...shape });
       return this.shape;
     },
-    ...util_exports.normalizeParams(params)
+    ...util_exports.normalizeParams(params2)
   };
   return new ZodMiniObject(def);
 }
 
-// ../tax_file_mcp_tools/node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-compat.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-compat.js
 function isZ4Schema(s) {
   const schema = s;
   return !!schema._zod;
@@ -38230,11 +39260,11 @@ function normalizeObjectSchema(schema) {
   }
   return void 0;
 }
-function getDotPath(path5) {
-  if (path5.length === 0) {
+function getDotPath(path8) {
+  if (path8.length === 0) {
     return "object root";
   }
-  return path5.reduce((acc, seg, index) => {
+  return path8.reduce((acc, seg, index) => {
     if (index === 0) {
       return String(seg);
     }
@@ -38306,7 +39336,7 @@ function getLiteralValue(schema) {
   return void 0;
 }
 
-// ../tax_file_mcp_tools/node_modules/zod/v4/classic/iso.js
+// node_modules/zod/v4/classic/iso.js
 var iso_exports2 = {};
 __export(iso_exports2, {
   ZodISODate: () => ZodISODate,
@@ -38322,32 +39352,32 @@ var ZodISODateTime = /* @__PURE__ */ $constructor("ZodISODateTime", (inst, def) 
   $ZodISODateTime.init(inst, def);
   ZodStringFormat.init(inst, def);
 });
-function datetime2(params) {
-  return _isoDateTime(ZodISODateTime, params);
+function datetime2(params2) {
+  return _isoDateTime(ZodISODateTime, params2);
 }
 var ZodISODate = /* @__PURE__ */ $constructor("ZodISODate", (inst, def) => {
   $ZodISODate.init(inst, def);
   ZodStringFormat.init(inst, def);
 });
-function date2(params) {
-  return _isoDate(ZodISODate, params);
+function date2(params2) {
+  return _isoDate(ZodISODate, params2);
 }
 var ZodISOTime = /* @__PURE__ */ $constructor("ZodISOTime", (inst, def) => {
   $ZodISOTime.init(inst, def);
   ZodStringFormat.init(inst, def);
 });
-function time2(params) {
-  return _isoTime(ZodISOTime, params);
+function time2(params2) {
+  return _isoTime(ZodISOTime, params2);
 }
 var ZodISODuration = /* @__PURE__ */ $constructor("ZodISODuration", (inst, def) => {
   $ZodISODuration.init(inst, def);
   ZodStringFormat.init(inst, def);
 });
-function duration2(params) {
-  return _isoDuration(ZodISODuration, params);
+function duration2(params2) {
+  return _isoDuration(ZodISODuration, params2);
 }
 
-// ../tax_file_mcp_tools/node_modules/zod/v4/classic/errors.js
+// node_modules/zod/v4/classic/errors.js
 var initializer2 = (inst, issues) => {
   $ZodError.init(inst, issues);
   inst.name = "ZodError";
@@ -38381,13 +39411,13 @@ var ZodRealError = $constructor("ZodError", initializer2, {
   Parent: Error
 });
 
-// ../tax_file_mcp_tools/node_modules/zod/v4/classic/parse.js
+// node_modules/zod/v4/classic/parse.js
 var parse2 = /* @__PURE__ */ _parse(ZodRealError);
 var parseAsync2 = /* @__PURE__ */ _parseAsync(ZodRealError);
 var safeParse3 = /* @__PURE__ */ _safeParse(ZodRealError);
 var safeParseAsync3 = /* @__PURE__ */ _safeParseAsync(ZodRealError);
 
-// ../tax_file_mcp_tools/node_modules/zod/v4/classic/schemas.js
+// node_modules/zod/v4/classic/schemas.js
 var ZodType2 = /* @__PURE__ */ $constructor("ZodType", (inst, def) => {
   $ZodType.init(inst, def);
   inst.def = def;
@@ -38404,31 +39434,31 @@ var ZodType2 = /* @__PURE__ */ $constructor("ZodType", (inst, def) => {
       // { parent: true }
     );
   };
-  inst.clone = (def2, params) => clone(inst, def2, params);
+  inst.clone = (def2, params2) => clone(inst, def2, params2);
   inst.brand = () => inst;
-  inst.register = (reg, meta) => {
+  inst.register = ((reg, meta) => {
     reg.add(inst, meta);
     return inst;
-  };
-  inst.parse = (data, params) => parse2(inst, data, params, { callee: inst.parse });
-  inst.safeParse = (data, params) => safeParse3(inst, data, params);
-  inst.parseAsync = async (data, params) => parseAsync2(inst, data, params, { callee: inst.parseAsync });
-  inst.safeParseAsync = async (data, params) => safeParseAsync3(inst, data, params);
+  });
+  inst.parse = (data, params2) => parse2(inst, data, params2, { callee: inst.parse });
+  inst.safeParse = (data, params2) => safeParse3(inst, data, params2);
+  inst.parseAsync = async (data, params2) => parseAsync2(inst, data, params2, { callee: inst.parseAsync });
+  inst.safeParseAsync = async (data, params2) => safeParseAsync3(inst, data, params2);
   inst.spa = inst.safeParseAsync;
-  inst.refine = (check2, params) => inst.check(refine(check2, params));
+  inst.refine = (check2, params2) => inst.check(refine(check2, params2));
   inst.superRefine = (refinement) => inst.check(superRefine(refinement));
   inst.overwrite = (fn) => inst.check(_overwrite(fn));
   inst.optional = () => optional(inst);
   inst.nullable = () => nullable(inst);
   inst.nullish = () => optional(nullable(inst));
-  inst.nonoptional = (params) => nonoptional(inst, params);
+  inst.nonoptional = (params2) => nonoptional(inst, params2);
   inst.array = () => array(inst);
   inst.or = (arg) => union([inst, arg]);
   inst.and = (arg) => intersection(inst, arg);
   inst.transform = (tx) => pipe(inst, transform(tx));
   inst.default = (def2) => _default(inst, def2);
   inst.prefault = (def2) => prefault(inst, def2);
-  inst.catch = (params) => _catch(inst, params);
+  inst.catch = (params2) => _catch(inst, params2);
   inst.pipe = (target) => pipe(inst, target);
   inst.readonly = () => readonly(inst);
   inst.describe = (description) => {
@@ -38469,8 +39499,8 @@ var _ZodString = /* @__PURE__ */ $constructor("_ZodString", (inst, def) => {
   inst.max = (...args) => inst.check(_maxLength(...args));
   inst.length = (...args) => inst.check(_length(...args));
   inst.nonempty = (...args) => inst.check(_minLength(1, ...args));
-  inst.lowercase = (params) => inst.check(_lowercase(params));
-  inst.uppercase = (params) => inst.check(_uppercase(params));
+  inst.lowercase = (params2) => inst.check(_lowercase(params2));
+  inst.uppercase = (params2) => inst.check(_uppercase(params2));
   inst.trim = () => inst.check(_trim());
   inst.normalize = (...args) => inst.check(_normalize(...args));
   inst.toLowerCase = () => inst.check(_toLowerCase());
@@ -38479,36 +39509,36 @@ var _ZodString = /* @__PURE__ */ $constructor("_ZodString", (inst, def) => {
 var ZodString2 = /* @__PURE__ */ $constructor("ZodString", (inst, def) => {
   $ZodString.init(inst, def);
   _ZodString.init(inst, def);
-  inst.email = (params) => inst.check(_email(ZodEmail, params));
-  inst.url = (params) => inst.check(_url(ZodURL, params));
-  inst.jwt = (params) => inst.check(_jwt(ZodJWT, params));
-  inst.emoji = (params) => inst.check(_emoji2(ZodEmoji, params));
-  inst.guid = (params) => inst.check(_guid(ZodGUID, params));
-  inst.uuid = (params) => inst.check(_uuid(ZodUUID, params));
-  inst.uuidv4 = (params) => inst.check(_uuidv4(ZodUUID, params));
-  inst.uuidv6 = (params) => inst.check(_uuidv6(ZodUUID, params));
-  inst.uuidv7 = (params) => inst.check(_uuidv7(ZodUUID, params));
-  inst.nanoid = (params) => inst.check(_nanoid(ZodNanoID, params));
-  inst.guid = (params) => inst.check(_guid(ZodGUID, params));
-  inst.cuid = (params) => inst.check(_cuid(ZodCUID, params));
-  inst.cuid2 = (params) => inst.check(_cuid2(ZodCUID2, params));
-  inst.ulid = (params) => inst.check(_ulid(ZodULID, params));
-  inst.base64 = (params) => inst.check(_base64(ZodBase64, params));
-  inst.base64url = (params) => inst.check(_base64url(ZodBase64URL, params));
-  inst.xid = (params) => inst.check(_xid(ZodXID, params));
-  inst.ksuid = (params) => inst.check(_ksuid(ZodKSUID, params));
-  inst.ipv4 = (params) => inst.check(_ipv4(ZodIPv4, params));
-  inst.ipv6 = (params) => inst.check(_ipv6(ZodIPv6, params));
-  inst.cidrv4 = (params) => inst.check(_cidrv4(ZodCIDRv4, params));
-  inst.cidrv6 = (params) => inst.check(_cidrv6(ZodCIDRv6, params));
-  inst.e164 = (params) => inst.check(_e164(ZodE164, params));
-  inst.datetime = (params) => inst.check(datetime2(params));
-  inst.date = (params) => inst.check(date2(params));
-  inst.time = (params) => inst.check(time2(params));
-  inst.duration = (params) => inst.check(duration2(params));
+  inst.email = (params2) => inst.check(_email(ZodEmail, params2));
+  inst.url = (params2) => inst.check(_url(ZodURL, params2));
+  inst.jwt = (params2) => inst.check(_jwt(ZodJWT, params2));
+  inst.emoji = (params2) => inst.check(_emoji2(ZodEmoji, params2));
+  inst.guid = (params2) => inst.check(_guid(ZodGUID, params2));
+  inst.uuid = (params2) => inst.check(_uuid(ZodUUID, params2));
+  inst.uuidv4 = (params2) => inst.check(_uuidv4(ZodUUID, params2));
+  inst.uuidv6 = (params2) => inst.check(_uuidv6(ZodUUID, params2));
+  inst.uuidv7 = (params2) => inst.check(_uuidv7(ZodUUID, params2));
+  inst.nanoid = (params2) => inst.check(_nanoid(ZodNanoID, params2));
+  inst.guid = (params2) => inst.check(_guid(ZodGUID, params2));
+  inst.cuid = (params2) => inst.check(_cuid(ZodCUID, params2));
+  inst.cuid2 = (params2) => inst.check(_cuid2(ZodCUID2, params2));
+  inst.ulid = (params2) => inst.check(_ulid(ZodULID, params2));
+  inst.base64 = (params2) => inst.check(_base64(ZodBase64, params2));
+  inst.base64url = (params2) => inst.check(_base64url(ZodBase64URL, params2));
+  inst.xid = (params2) => inst.check(_xid(ZodXID, params2));
+  inst.ksuid = (params2) => inst.check(_ksuid(ZodKSUID, params2));
+  inst.ipv4 = (params2) => inst.check(_ipv4(ZodIPv4, params2));
+  inst.ipv6 = (params2) => inst.check(_ipv6(ZodIPv6, params2));
+  inst.cidrv4 = (params2) => inst.check(_cidrv4(ZodCIDRv4, params2));
+  inst.cidrv6 = (params2) => inst.check(_cidrv6(ZodCIDRv6, params2));
+  inst.e164 = (params2) => inst.check(_e164(ZodE164, params2));
+  inst.datetime = (params2) => inst.check(datetime2(params2));
+  inst.date = (params2) => inst.check(date2(params2));
+  inst.time = (params2) => inst.check(time2(params2));
+  inst.duration = (params2) => inst.check(duration2(params2));
 });
-function string2(params) {
-  return _string(ZodString2, params);
+function string2(params2) {
+  return _string(ZodString2, params2);
 }
 var ZodStringFormat = /* @__PURE__ */ $constructor("ZodStringFormat", (inst, def) => {
   $ZodStringFormat.init(inst, def);
@@ -38593,20 +39623,20 @@ var ZodJWT = /* @__PURE__ */ $constructor("ZodJWT", (inst, def) => {
 var ZodNumber2 = /* @__PURE__ */ $constructor("ZodNumber", (inst, def) => {
   $ZodNumber.init(inst, def);
   ZodType2.init(inst, def);
-  inst.gt = (value, params) => inst.check(_gt(value, params));
-  inst.gte = (value, params) => inst.check(_gte(value, params));
-  inst.min = (value, params) => inst.check(_gte(value, params));
-  inst.lt = (value, params) => inst.check(_lt(value, params));
-  inst.lte = (value, params) => inst.check(_lte(value, params));
-  inst.max = (value, params) => inst.check(_lte(value, params));
-  inst.int = (params) => inst.check(int(params));
-  inst.safe = (params) => inst.check(int(params));
-  inst.positive = (params) => inst.check(_gt(0, params));
-  inst.nonnegative = (params) => inst.check(_gte(0, params));
-  inst.negative = (params) => inst.check(_lt(0, params));
-  inst.nonpositive = (params) => inst.check(_lte(0, params));
-  inst.multipleOf = (value, params) => inst.check(_multipleOf(value, params));
-  inst.step = (value, params) => inst.check(_multipleOf(value, params));
+  inst.gt = (value, params2) => inst.check(_gt(value, params2));
+  inst.gte = (value, params2) => inst.check(_gte(value, params2));
+  inst.min = (value, params2) => inst.check(_gte(value, params2));
+  inst.lt = (value, params2) => inst.check(_lt(value, params2));
+  inst.lte = (value, params2) => inst.check(_lte(value, params2));
+  inst.max = (value, params2) => inst.check(_lte(value, params2));
+  inst.int = (params2) => inst.check(int(params2));
+  inst.safe = (params2) => inst.check(int(params2));
+  inst.positive = (params2) => inst.check(_gt(0, params2));
+  inst.nonnegative = (params2) => inst.check(_gte(0, params2));
+  inst.negative = (params2) => inst.check(_lt(0, params2));
+  inst.nonpositive = (params2) => inst.check(_lte(0, params2));
+  inst.multipleOf = (value, params2) => inst.check(_multipleOf(value, params2));
+  inst.step = (value, params2) => inst.check(_multipleOf(value, params2));
   inst.finite = () => inst;
   const bag = inst._zod.bag;
   inst.minValue = Math.max(bag.minimum ?? Number.NEGATIVE_INFINITY, bag.exclusiveMinimum ?? Number.NEGATIVE_INFINITY) ?? null;
@@ -38615,29 +39645,29 @@ var ZodNumber2 = /* @__PURE__ */ $constructor("ZodNumber", (inst, def) => {
   inst.isFinite = true;
   inst.format = bag.format ?? null;
 });
-function number2(params) {
-  return _number(ZodNumber2, params);
+function number2(params2) {
+  return _number(ZodNumber2, params2);
 }
 var ZodNumberFormat = /* @__PURE__ */ $constructor("ZodNumberFormat", (inst, def) => {
   $ZodNumberFormat.init(inst, def);
   ZodNumber2.init(inst, def);
 });
-function int(params) {
-  return _int(ZodNumberFormat, params);
+function int(params2) {
+  return _int(ZodNumberFormat, params2);
 }
 var ZodBoolean2 = /* @__PURE__ */ $constructor("ZodBoolean", (inst, def) => {
   $ZodBoolean.init(inst, def);
   ZodType2.init(inst, def);
 });
-function boolean2(params) {
-  return _boolean(ZodBoolean2, params);
+function boolean2(params2) {
+  return _boolean(ZodBoolean2, params2);
 }
 var ZodNull2 = /* @__PURE__ */ $constructor("ZodNull", (inst, def) => {
   $ZodNull.init(inst, def);
   ZodType2.init(inst, def);
 });
-function _null3(params) {
-  return _null2(ZodNull2, params);
+function _null3(params2) {
+  return _null2(ZodNull2, params2);
 }
 var ZodUnknown2 = /* @__PURE__ */ $constructor("ZodUnknown", (inst, def) => {
   $ZodUnknown.init(inst, def);
@@ -38650,21 +39680,21 @@ var ZodNever2 = /* @__PURE__ */ $constructor("ZodNever", (inst, def) => {
   $ZodNever.init(inst, def);
   ZodType2.init(inst, def);
 });
-function never(params) {
-  return _never(ZodNever2, params);
+function never(params2) {
+  return _never(ZodNever2, params2);
 }
 var ZodArray2 = /* @__PURE__ */ $constructor("ZodArray", (inst, def) => {
   $ZodArray.init(inst, def);
   ZodType2.init(inst, def);
   inst.element = def.element;
-  inst.min = (minLength, params) => inst.check(_minLength(minLength, params));
-  inst.nonempty = (params) => inst.check(_minLength(1, params));
-  inst.max = (maxLength, params) => inst.check(_maxLength(maxLength, params));
-  inst.length = (len, params) => inst.check(_length(len, params));
+  inst.min = (minLength, params2) => inst.check(_minLength(minLength, params2));
+  inst.nonempty = (params2) => inst.check(_minLength(1, params2));
+  inst.max = (maxLength, params2) => inst.check(_maxLength(maxLength, params2));
+  inst.length = (len, params2) => inst.check(_length(len, params2));
   inst.unwrap = () => inst.element;
 });
-function array(element, params) {
-  return _array(ZodArray2, element, params);
+function array(element, params2) {
+  return _array(ZodArray2, element, params2);
 }
 var ZodObject2 = /* @__PURE__ */ $constructor("ZodObject", (inst, def) => {
   $ZodObject.init(inst, def);
@@ -38685,18 +39715,18 @@ var ZodObject2 = /* @__PURE__ */ $constructor("ZodObject", (inst, def) => {
   inst.partial = (...args) => util_exports.partial(ZodOptional2, inst, args[0]);
   inst.required = (...args) => util_exports.required(ZodNonOptional, inst, args[0]);
 });
-function object2(shape, params) {
+function object2(shape, params2) {
   const def = {
     type: "object",
     get shape() {
       util_exports.assignProp(this, "shape", { ...shape });
       return this.shape;
     },
-    ...util_exports.normalizeParams(params)
+    ...util_exports.normalizeParams(params2)
   };
   return new ZodObject2(def);
 }
-function looseObject(shape, params) {
+function looseObject(shape, params2) {
   return new ZodObject2({
     type: "object",
     get shape() {
@@ -38704,7 +39734,7 @@ function looseObject(shape, params) {
       return this.shape;
     },
     catchall: unknown(),
-    ...util_exports.normalizeParams(params)
+    ...util_exports.normalizeParams(params2)
   });
 }
 var ZodUnion2 = /* @__PURE__ */ $constructor("ZodUnion", (inst, def) => {
@@ -38712,23 +39742,23 @@ var ZodUnion2 = /* @__PURE__ */ $constructor("ZodUnion", (inst, def) => {
   ZodType2.init(inst, def);
   inst.options = def.options;
 });
-function union(options, params) {
+function union(options, params2) {
   return new ZodUnion2({
     type: "union",
     options,
-    ...util_exports.normalizeParams(params)
+    ...util_exports.normalizeParams(params2)
   });
 }
 var ZodDiscriminatedUnion2 = /* @__PURE__ */ $constructor("ZodDiscriminatedUnion", (inst, def) => {
   ZodUnion2.init(inst, def);
   $ZodDiscriminatedUnion.init(inst, def);
 });
-function discriminatedUnion(discriminator, options, params) {
+function discriminatedUnion(discriminator, options, params2) {
   return new ZodDiscriminatedUnion2({
     type: "union",
     options,
     discriminator,
-    ...util_exports.normalizeParams(params)
+    ...util_exports.normalizeParams(params2)
   });
 }
 var ZodIntersection2 = /* @__PURE__ */ $constructor("ZodIntersection", (inst, def) => {
@@ -38748,12 +39778,12 @@ var ZodRecord2 = /* @__PURE__ */ $constructor("ZodRecord", (inst, def) => {
   inst.keyType = def.keyType;
   inst.valueType = def.valueType;
 });
-function record(keyType, valueType, params) {
+function record(keyType, valueType, params2) {
   return new ZodRecord2({
     type: "record",
     keyType,
     valueType,
-    ...util_exports.normalizeParams(params)
+    ...util_exports.normalizeParams(params2)
   });
 }
 var ZodEnum2 = /* @__PURE__ */ $constructor("ZodEnum", (inst, def) => {
@@ -38762,7 +39792,7 @@ var ZodEnum2 = /* @__PURE__ */ $constructor("ZodEnum", (inst, def) => {
   inst.enum = def.entries;
   inst.options = Object.values(def.entries);
   const keys = new Set(Object.keys(def.entries));
-  inst.extract = (values, params) => {
+  inst.extract = (values, params2) => {
     const newEntries = {};
     for (const value of values) {
       if (keys.has(value)) {
@@ -38773,11 +39803,11 @@ var ZodEnum2 = /* @__PURE__ */ $constructor("ZodEnum", (inst, def) => {
     return new ZodEnum2({
       ...def,
       checks: [],
-      ...util_exports.normalizeParams(params),
+      ...util_exports.normalizeParams(params2),
       entries: newEntries
     });
   };
-  inst.exclude = (values, params) => {
+  inst.exclude = (values, params2) => {
     const newEntries = { ...def.entries };
     for (const value of values) {
       if (keys.has(value)) {
@@ -38788,17 +39818,17 @@ var ZodEnum2 = /* @__PURE__ */ $constructor("ZodEnum", (inst, def) => {
     return new ZodEnum2({
       ...def,
       checks: [],
-      ...util_exports.normalizeParams(params),
+      ...util_exports.normalizeParams(params2),
       entries: newEntries
     });
   };
 });
-function _enum(values, params) {
+function _enum(values, params2) {
   const entries = Array.isArray(values) ? Object.fromEntries(values.map((v) => [v, v])) : values;
   return new ZodEnum2({
     type: "enum",
     entries,
-    ...util_exports.normalizeParams(params)
+    ...util_exports.normalizeParams(params2)
   });
 }
 var ZodLiteral2 = /* @__PURE__ */ $constructor("ZodLiteral", (inst, def) => {
@@ -38814,11 +39844,11 @@ var ZodLiteral2 = /* @__PURE__ */ $constructor("ZodLiteral", (inst, def) => {
     }
   });
 });
-function literal(value, params) {
+function literal(value, params2) {
   return new ZodLiteral2({
     type: "literal",
     values: Array.isArray(value) ? value : [value],
-    ...util_exports.normalizeParams(params)
+    ...util_exports.normalizeParams(params2)
   });
 }
 var ZodTransform = /* @__PURE__ */ $constructor("ZodTransform", (inst, def) => {
@@ -38912,11 +39942,11 @@ var ZodNonOptional = /* @__PURE__ */ $constructor("ZodNonOptional", (inst, def) 
   ZodType2.init(inst, def);
   inst.unwrap = () => inst._zod.def.innerType;
 });
-function nonoptional(innerType, params) {
+function nonoptional(innerType, params2) {
   return new ZodNonOptional({
     type: "nonoptional",
     innerType,
-    ...util_exports.normalizeParams(params)
+    ...util_exports.normalizeParams(params2)
   });
 }
 var ZodCatch2 = /* @__PURE__ */ $constructor("ZodCatch", (inst, def) => {
@@ -38998,10 +40028,10 @@ function preprocess(fn, schema) {
   return pipe(transform(fn), schema);
 }
 
-// ../tax_file_mcp_tools/node_modules/zod/v4/classic/external.js
+// node_modules/zod/v4/classic/external.js
 config(en_default2());
 
-// ../tax_file_mcp_tools/node_modules/@modelcontextprotocol/sdk/dist/esm/types.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/types.js
 var LATEST_PROTOCOL_VERSION = "2025-11-25";
 var SUPPORTED_PROTOCOL_VERSIONS = [LATEST_PROTOCOL_VERSION, "2025-06-18", "2025-03-26", "2024-11-05", "2024-10-07"];
 var RELATED_TASK_META_KEY = "io.modelcontextprotocol/related-task";
@@ -40379,11 +41409,13 @@ function assertCompleteRequestPrompt(request) {
   if (request.params.ref.type !== "ref/prompt") {
     throw new TypeError(`Expected CompleteRequestPrompt, but got ${request.params.ref.type}`);
   }
+  void request;
 }
 function assertCompleteRequestResourceTemplate(request) {
   if (request.params.ref.type !== "ref/resource") {
     throw new TypeError(`Expected CompleteRequestResourceTemplate, but got ${request.params.ref.type}`);
   }
+  void request;
 }
 var CompleteResultSchema = ResultSchema.extend({
   completion: looseObject({
@@ -40530,13 +41562,13 @@ var UrlElicitationRequiredError = class extends McpError {
   }
 };
 
-// ../tax_file_mcp_tools/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/interfaces.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/interfaces.js
 function isTerminal(status) {
   return status === "completed" || status === "failed" || status === "cancelled";
 }
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/Options.js
-var ignoreOverride = Symbol("Let zodToJsonSchema decide on which parser to use");
+// node_modules/zod-to-json-schema/dist/esm/Options.js
+var ignoreOverride = /* @__PURE__ */ Symbol("Let zodToJsonSchema decide on which parser to use");
 var defaultOptions = {
   name: void 0,
   $refStrategy: "root",
@@ -40569,7 +41601,7 @@ var getDefaultOptions = (options) => typeof options === "string" ? {
   ...options
 };
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/Refs.js
+// node_modules/zod-to-json-schema/dist/esm/Refs.js
 var getRefs = (options) => {
   const _options = getDefaultOptions(options);
   const currentPath = _options.name !== void 0 ? [..._options.basePath, _options.definitionPath, _options.name] : _options.basePath;
@@ -40590,7 +41622,7 @@ var getRefs = (options) => {
   };
 };
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/errorMessages.js
+// node_modules/zod-to-json-schema/dist/esm/errorMessages.js
 function addErrorMessage(res, key2, errorMessage, refs) {
   if (!refs?.errorMessages)
     return;
@@ -40606,7 +41638,7 @@ function setResponseValueAndErrors(res, key2, value, errorMessage, refs) {
   addErrorMessage(res, key2, errorMessage, refs);
 }
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/getRelativePath.js
+// node_modules/zod-to-json-schema/dist/esm/getRelativePath.js
 var getRelativePath = (pathA, pathB) => {
   let i = 0;
   for (; i < pathA.length && i < pathB.length; i++) {
@@ -40616,7 +41648,7 @@ var getRelativePath = (pathA, pathB) => {
   return [(pathA.length - i).toString(), ...pathB.slice(i)].join("/");
 };
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/any.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/any.js
 function parseAnyDef(refs) {
   if (refs.target !== "openAi") {
     return {};
@@ -40632,7 +41664,7 @@ function parseAnyDef(refs) {
   };
 }
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/array.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/array.js
 function parseArrayDef(def, refs) {
   const res = {
     type: "array"
@@ -40656,7 +41688,7 @@ function parseArrayDef(def, refs) {
   return res;
 }
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/bigint.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/bigint.js
 function parseBigintDef(def, refs) {
   const res = {
     type: "integer",
@@ -40702,24 +41734,24 @@ function parseBigintDef(def, refs) {
   return res;
 }
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/boolean.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/boolean.js
 function parseBooleanDef() {
   return {
     type: "boolean"
   };
 }
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/branded.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/branded.js
 function parseBrandedDef(_def, refs) {
   return parseDef(_def.type._def, refs);
 }
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/catch.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/catch.js
 var parseCatchDef = (def, refs) => {
   return parseDef(def.innerType._def, refs);
 };
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/date.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/date.js
 function parseDateDef(def, refs, overrideDateStrategy) {
   const strategy = overrideDateStrategy ?? refs.dateStrategy;
   if (Array.isArray(strategy)) {
@@ -40778,7 +41810,7 @@ var integerDateParser = (def, refs) => {
   return res;
 };
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/default.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/default.js
 function parseDefaultDef(_def, refs) {
   return {
     ...parseDef(_def.innerType._def, refs),
@@ -40786,12 +41818,12 @@ function parseDefaultDef(_def, refs) {
   };
 }
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/effects.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/effects.js
 function parseEffectsDef(_def, refs) {
   return refs.effectStrategy === "input" ? parseDef(_def.schema._def, refs) : parseAnyDef(refs);
 }
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/enum.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/enum.js
 function parseEnumDef(def) {
   return {
     type: "string",
@@ -40799,7 +41831,7 @@ function parseEnumDef(def) {
   };
 }
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/intersection.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/intersection.js
 var isJsonSchema7AllOfType = (type) => {
   if ("type" in type && type.type === "string")
     return false;
@@ -40841,7 +41873,7 @@ function parseIntersectionDef(def, refs) {
   } : void 0;
 }
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/literal.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/literal.js
 function parseLiteralDef(def, refs) {
   const parsedType2 = typeof def.value;
   if (parsedType2 !== "bigint" && parsedType2 !== "number" && parsedType2 !== "boolean" && parsedType2 !== "string") {
@@ -40861,7 +41893,7 @@ function parseLiteralDef(def, refs) {
   };
 }
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/string.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/string.js
 var emojiRegex2 = void 0;
 var zodPatterns = {
   /**
@@ -41186,7 +42218,7 @@ function stringifyRegExpWithFlags(regex, refs) {
   return pattern;
 }
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/record.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/record.js
 function parseRecordDef(def, refs) {
   if (refs.target === "openAi") {
     console.warn("Warning: OpenAI may not support records in schemas! Try an array of key-value pairs instead.");
@@ -41238,7 +42270,7 @@ function parseRecordDef(def, refs) {
   return schema;
 }
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/map.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/map.js
 function parseMapDef(def, refs) {
   if (refs.mapStrategy === "record") {
     return parseRecordDef(def, refs);
@@ -41263,7 +42295,7 @@ function parseMapDef(def, refs) {
   };
 }
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/nativeEnum.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/nativeEnum.js
 function parseNativeEnumDef(def) {
   const object3 = def.values;
   const actualKeys = Object.keys(def.values).filter((key2) => {
@@ -41277,7 +42309,7 @@ function parseNativeEnumDef(def) {
   };
 }
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/never.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/never.js
 function parseNeverDef(refs) {
   return refs.target === "openAi" ? void 0 : {
     not: parseAnyDef({
@@ -41287,7 +42319,7 @@ function parseNeverDef(refs) {
   };
 }
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/null.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/null.js
 function parseNullDef(refs) {
   return refs.target === "openApi3" ? {
     enum: ["null"],
@@ -41297,7 +42329,7 @@ function parseNullDef(refs) {
   };
 }
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/union.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/union.js
 var primitiveMappings = {
   ZodString: "string",
   ZodNumber: "number",
@@ -41365,7 +42397,7 @@ var asAnyOf = (def, refs) => {
   return anyOf.length ? { anyOf } : void 0;
 };
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/nullable.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/nullable.js
 function parseNullableDef(def, refs) {
   if (["ZodString", "ZodNumber", "ZodBigInt", "ZodBoolean", "ZodNull"].includes(def.innerType._def.typeName) && (!def.innerType._def.checks || !def.innerType._def.checks.length)) {
     if (refs.target === "openApi3") {
@@ -41397,7 +42429,7 @@ function parseNullableDef(def, refs) {
   return base && { anyOf: [base, { type: "null" }] };
 }
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/number.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/number.js
 function parseNumberDef(def, refs) {
   const res = {
     type: "number"
@@ -41446,7 +42478,7 @@ function parseNumberDef(def, refs) {
   return res;
 }
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/object.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/object.js
 function parseObjectDef(def, refs) {
   const forceOptionalIntoNullable = refs.target === "openAi";
   const result = {
@@ -41516,7 +42548,7 @@ function safeIsOptional(schema) {
   }
 }
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/optional.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/optional.js
 var parseOptionalDef = (def, refs) => {
   if (refs.currentPath.toString() === refs.propertyPath?.toString()) {
     return parseDef(def.innerType._def, refs);
@@ -41535,7 +42567,7 @@ var parseOptionalDef = (def, refs) => {
   } : parseAnyDef(refs);
 };
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/pipeline.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/pipeline.js
 var parsePipelineDef = (def, refs) => {
   if (refs.pipeStrategy === "input") {
     return parseDef(def.in._def, refs);
@@ -41555,12 +42587,12 @@ var parsePipelineDef = (def, refs) => {
   };
 };
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/promise.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/promise.js
 function parsePromiseDef(def, refs) {
   return parseDef(def.type._def, refs);
 }
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/set.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/set.js
 function parseSetDef(def, refs) {
   const items = parseDef(def.valueType._def, {
     ...refs,
@@ -41580,7 +42612,7 @@ function parseSetDef(def, refs) {
   return schema;
 }
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/tuple.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/tuple.js
 function parseTupleDef(def, refs) {
   if (def.rest) {
     return {
@@ -41608,24 +42640,24 @@ function parseTupleDef(def, refs) {
   }
 }
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/undefined.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/undefined.js
 function parseUndefinedDef(refs) {
   return {
     not: parseAnyDef(refs)
   };
 }
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/unknown.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/unknown.js
 function parseUnknownDef(refs) {
   return parseAnyDef(refs);
 }
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parsers/readonly.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/readonly.js
 var parseReadonlyDef = (def, refs) => {
   return parseDef(def.innerType._def, refs);
 };
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/selectParser.js
+// node_modules/zod-to-json-schema/dist/esm/selectParser.js
 var selectParser = (def, typeName, refs) => {
   switch (typeName) {
     case ZodFirstPartyTypeKind.ZodString:
@@ -41701,7 +42733,7 @@ var selectParser = (def, typeName, refs) => {
   }
 };
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/parseDef.js
+// node_modules/zod-to-json-schema/dist/esm/parseDef.js
 function parseDef(def, refs, forceResolution = false) {
   const seenItem = refs.seen.get(def);
   if (refs.override) {
@@ -41757,7 +42789,7 @@ var addMeta = (def, refs, jsonSchema) => {
   return jsonSchema;
 };
 
-// ../tax_file_mcp_tools/node_modules/zod-to-json-schema/dist/esm/zodToJsonSchema.js
+// node_modules/zod-to-json-schema/dist/esm/zodToJsonSchema.js
 var zodToJsonSchema = (schema, options) => {
   const refs = getRefs(options);
   let definitions = typeof options === "object" && options.definitions ? Object.entries(options.definitions).reduce((acc, [name2, schema2]) => ({
@@ -41819,7 +42851,7 @@ var zodToJsonSchema = (schema, options) => {
   return combined;
 };
 
-// ../tax_file_mcp_tools/node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-json-schema-compat.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-json-schema-compat.js
 function mapMiniTarget(t) {
   if (!t)
     return "draft-7";
@@ -41861,7 +42893,7 @@ function parseWithCompat(schema, data) {
   return result.data;
 }
 
-// ../tax_file_mcp_tools/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/protocol.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/shared/protocol.js
 var DEFAULT_REQUEST_TIMEOUT_MSEC = 6e4;
 var Protocol = class {
   constructor(_options) {
@@ -42235,7 +43267,7 @@ var Protocol = class {
     });
   }
   _onprogress(notification) {
-    const { progressToken, ...params } = notification.params;
+    const { progressToken, ...params2 } = notification.params;
     const messageId = Number(progressToken);
     const handler = this._progressHandlers.get(messageId);
     if (!handler) {
@@ -42255,7 +43287,7 @@ var Protocol = class {
         return;
       }
     }
-    handler(params);
+    handler(params2);
   }
   _onresponse(response) {
     const messageId = Number(response.id);
@@ -42522,32 +43554,32 @@ var Protocol = class {
    *
    * @experimental Use `client.experimental.tasks.getTask()` to access this method.
    */
-  async getTask(params, options) {
-    return this.request({ method: "tasks/get", params }, GetTaskResultSchema, options);
+  async getTask(params2, options) {
+    return this.request({ method: "tasks/get", params: params2 }, GetTaskResultSchema, options);
   }
   /**
    * Retrieves the result of a completed task.
    *
    * @experimental Use `client.experimental.tasks.getTaskResult()` to access this method.
    */
-  async getTaskResult(params, resultSchema, options) {
-    return this.request({ method: "tasks/result", params }, resultSchema, options);
+  async getTaskResult(params2, resultSchema, options) {
+    return this.request({ method: "tasks/result", params: params2 }, resultSchema, options);
   }
   /**
    * Lists tasks, optionally starting from a pagination cursor.
    *
    * @experimental Use `client.experimental.tasks.listTasks()` to access this method.
    */
-  async listTasks(params, options) {
-    return this.request({ method: "tasks/list", params }, ListTasksResultSchema, options);
+  async listTasks(params2, options) {
+    return this.request({ method: "tasks/list", params: params2 }, ListTasksResultSchema, options);
   }
   /**
    * Cancels a specific task.
    *
    * @experimental Use `client.experimental.tasks.cancelTask()` to access this method.
    */
-  async cancelTask(params, options) {
-    return this.request({ method: "tasks/cancel", params }, CancelTaskResultSchema, options);
+  async cancelTask(params2, options) {
+    return this.request({ method: "tasks/cancel", params: params2 }, CancelTaskResultSchema, options);
   }
   /**
    * Emits a notification, which is a one-way message that does not expect a response.
@@ -42838,7 +43870,7 @@ function mergeCapabilities(base, additional) {
   return result;
 }
 
-// ../tax_file_mcp_tools/node_modules/@modelcontextprotocol/sdk/dist/esm/validation/ajv-provider.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/validation/ajv-provider.js
 var import_ajv = __toESM(require_ajv(), 1);
 var import_ajv_formats = __toESM(require_dist(), 1);
 function createDefaultAjvInstance() {
@@ -42906,7 +43938,7 @@ var AjvJsonSchemaValidator = class {
   }
 };
 
-// ../tax_file_mcp_tools/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/server.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/server.js
 var ExperimentalServerTasks = class {
   constructor(_server) {
     this._server = _server;
@@ -42971,16 +44003,16 @@ var ExperimentalServerTasks = class {
    *
    * @experimental
    */
-  createMessageStream(params, options) {
+  createMessageStream(params2, options) {
     const clientCapabilities = this._server.getClientCapabilities();
-    if ((params.tools || params.toolChoice) && !clientCapabilities?.sampling?.tools) {
+    if ((params2.tools || params2.toolChoice) && !clientCapabilities?.sampling?.tools) {
       throw new Error("Client does not support sampling tools capability.");
     }
-    if (params.messages.length > 0) {
-      const lastMessage = params.messages[params.messages.length - 1];
+    if (params2.messages.length > 0) {
+      const lastMessage = params2.messages[params2.messages.length - 1];
       const lastContent = Array.isArray(lastMessage.content) ? lastMessage.content : [lastMessage.content];
       const hasToolResults = lastContent.some((c) => c.type === "tool_result");
-      const previousMessage = params.messages.length > 1 ? params.messages[params.messages.length - 2] : void 0;
+      const previousMessage = params2.messages.length > 1 ? params2.messages[params2.messages.length - 2] : void 0;
       const previousContent = previousMessage ? Array.isArray(previousMessage.content) ? previousMessage.content : [previousMessage.content] : [];
       const hasPreviousToolUse = previousContent.some((c) => c.type === "tool_use");
       if (hasToolResults) {
@@ -43001,7 +44033,7 @@ var ExperimentalServerTasks = class {
     }
     return this.requestStream({
       method: "sampling/createMessage",
-      params
+      params: params2
     }, CreateMessageResultSchema, options);
   }
   /**
@@ -43046,9 +44078,9 @@ var ExperimentalServerTasks = class {
    *
    * @experimental
    */
-  elicitInputStream(params, options) {
+  elicitInputStream(params2, options) {
     const clientCapabilities = this._server.getClientCapabilities();
-    const mode = params.mode ?? "form";
+    const mode = params2.mode ?? "form";
     switch (mode) {
       case "url": {
         if (!clientCapabilities?.elicitation?.url) {
@@ -43063,7 +44095,7 @@ var ExperimentalServerTasks = class {
         break;
       }
     }
-    const normalizedParams = mode === "form" && params.mode === void 0 ? { ...params, mode: "form" } : params;
+    const normalizedParams = mode === "form" && params2.mode === void 0 ? { ...params2, mode: "form" } : params2;
     return this.requestStream({
       method: "elicitation/create",
       params: normalizedParams
@@ -43119,7 +44151,7 @@ var ExperimentalServerTasks = class {
   }
 };
 
-// ../tax_file_mcp_tools/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/helpers.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/helpers.js
 function assertToolsCallTaskCapability(requests, method, entityName) {
   if (!requests) {
     throw new Error(`${entityName} does not support task creation (required for ${method})`);
@@ -43154,7 +44186,7 @@ function assertClientRequestTaskCapability(requests, method, entityName) {
   }
 }
 
-// ../tax_file_mcp_tools/node_modules/@modelcontextprotocol/sdk/dist/esm/server/index.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/index.js
 var Server = class extends Protocol {
   /**
    * Initializes this server with the given name and version information.
@@ -43232,9 +44264,9 @@ var Server = class extends Protocol {
           const errorMessage = validatedRequest.error instanceof Error ? validatedRequest.error.message : String(validatedRequest.error);
           throw new McpError(ErrorCode.InvalidParams, `Invalid tools/call request: ${errorMessage}`);
         }
-        const { params } = validatedRequest.data;
+        const { params: params2 } = validatedRequest.data;
         const result = await Promise.resolve(handler(request, extra));
-        if (params.task) {
+        if (params2.task) {
           const taskValidationResult = safeParse2(CreateTaskResultSchema, result);
           if (!taskValidationResult.success) {
             const errorMessage = taskValidationResult.error instanceof Error ? taskValidationResult.error.message : String(taskValidationResult.error);
@@ -43395,17 +44427,17 @@ var Server = class extends Protocol {
     return this.request({ method: "ping" }, EmptyResultSchema);
   }
   // Implementation
-  async createMessage(params, options) {
-    if (params.tools || params.toolChoice) {
+  async createMessage(params2, options) {
+    if (params2.tools || params2.toolChoice) {
       if (!this._clientCapabilities?.sampling?.tools) {
         throw new Error("Client does not support sampling tools capability.");
       }
     }
-    if (params.messages.length > 0) {
-      const lastMessage = params.messages[params.messages.length - 1];
+    if (params2.messages.length > 0) {
+      const lastMessage = params2.messages[params2.messages.length - 1];
       const lastContent = Array.isArray(lastMessage.content) ? lastMessage.content : [lastMessage.content];
       const hasToolResults = lastContent.some((c) => c.type === "tool_result");
-      const previousMessage = params.messages.length > 1 ? params.messages[params.messages.length - 2] : void 0;
+      const previousMessage = params2.messages.length > 1 ? params2.messages[params2.messages.length - 2] : void 0;
       const previousContent = previousMessage ? Array.isArray(previousMessage.content) ? previousMessage.content : [previousMessage.content] : [];
       const hasPreviousToolUse = previousContent.some((c) => c.type === "tool_use");
       if (hasToolResults) {
@@ -43424,10 +44456,10 @@ var Server = class extends Protocol {
         }
       }
     }
-    if (params.tools) {
-      return this.request({ method: "sampling/createMessage", params }, CreateMessageResultWithToolsSchema, options);
+    if (params2.tools) {
+      return this.request({ method: "sampling/createMessage", params: params2 }, CreateMessageResultWithToolsSchema, options);
     }
-    return this.request({ method: "sampling/createMessage", params }, CreateMessageResultSchema, options);
+    return this.request({ method: "sampling/createMessage", params: params2 }, CreateMessageResultSchema, options);
   }
   /**
    * Creates an elicitation request for the given parameters.
@@ -43436,21 +44468,21 @@ var Server = class extends Protocol {
    * @param options Optional request options.
    * @returns The result of the elicitation request.
    */
-  async elicitInput(params, options) {
-    const mode = params.mode ?? "form";
+  async elicitInput(params2, options) {
+    const mode = params2.mode ?? "form";
     switch (mode) {
       case "url": {
         if (!this._clientCapabilities?.elicitation?.url) {
           throw new Error("Client does not support url elicitation.");
         }
-        const urlParams = params;
+        const urlParams = params2;
         return this.request({ method: "elicitation/create", params: urlParams }, ElicitResultSchema, options);
       }
       case "form": {
         if (!this._clientCapabilities?.elicitation?.form) {
           throw new Error("Client does not support form elicitation.");
         }
-        const formParams = params.mode === "form" ? params : { ...params, mode: "form" };
+        const formParams = params2.mode === "form" ? params2 : { ...params2, mode: "form" };
         const result = await this.request({ method: "elicitation/create", params: formParams }, ElicitResultSchema, options);
         if (result.action === "accept" && result.content && formParams.requestedSchema) {
           try {
@@ -43489,8 +44521,8 @@ var Server = class extends Protocol {
       }
     }, options);
   }
-  async listRoots(params, options) {
-    return this.request({ method: "roots/list", params }, ListRootsResultSchema, options);
+  async listRoots(params2, options) {
+    return this.request({ method: "roots/list", params: params2 }, ListRootsResultSchema, options);
   }
   /**
    * Sends a logging message to the client, if connected.
@@ -43499,17 +44531,17 @@ var Server = class extends Protocol {
    * @param params
    * @param sessionId optional for stateless and backward compatibility
    */
-  async sendLoggingMessage(params, sessionId) {
+  async sendLoggingMessage(params2, sessionId) {
     if (this._capabilities.logging) {
-      if (!this.isMessageIgnored(params.level, sessionId)) {
-        return this.notification({ method: "notifications/message", params });
+      if (!this.isMessageIgnored(params2.level, sessionId)) {
+        return this.notification({ method: "notifications/message", params: params2 });
       }
     }
   }
-  async sendResourceUpdated(params) {
+  async sendResourceUpdated(params2) {
     return this.notification({
       method: "notifications/resources/updated",
-      params
+      params: params2
     });
   }
   async sendResourceListChanged() {
@@ -43525,8 +44557,8 @@ var Server = class extends Protocol {
   }
 };
 
-// ../tax_file_mcp_tools/node_modules/@modelcontextprotocol/sdk/dist/esm/server/completable.js
-var COMPLETABLE_SYMBOL = Symbol.for("mcp.completable");
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/completable.js
+var COMPLETABLE_SYMBOL = /* @__PURE__ */ Symbol.for("mcp.completable");
 function isCompletable(schema) {
   return !!schema && typeof schema === "object" && COMPLETABLE_SYMBOL in schema;
 }
@@ -43539,7 +44571,7 @@ var McpZodTypeKind;
   McpZodTypeKind2["Completable"] = "McpCompletable";
 })(McpZodTypeKind || (McpZodTypeKind = {}));
 
-// ../tax_file_mcp_tools/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/toolNameValidation.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/shared/toolNameValidation.js
 var TOOL_NAME_REGEX = /^[A-Za-z0-9._-]{1,128}$/;
 function validateToolName(name) {
   const warnings = [];
@@ -43597,7 +44629,7 @@ function validateAndWarnToolName(name) {
   return result.isValid;
 }
 
-// ../tax_file_mcp_tools/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/mcp-server.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/mcp-server.js
 var ExperimentalMcpServerTasks = class {
   constructor(_mcpServer) {
     this._mcpServer = _mcpServer;
@@ -43612,7 +44644,7 @@ var ExperimentalMcpServerTasks = class {
   }
 };
 
-// ../tax_file_mcp_tools/node_modules/@modelcontextprotocol/sdk/dist/esm/server/mcp.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/mcp.js
 function toolInputElementCount(value, max) {
   let count = 0;
   const stack = [value];
@@ -44349,8 +45381,8 @@ var McpServer = class {
    * @param params
    * @param sessionId optional for stateless and backward compatibility
    */
-  async sendLoggingMessage(params, sessionId) {
-    return this.server.sendLoggingMessage(params, sessionId);
+  async sendLoggingMessage(params2, sessionId) {
+    return this.server.sendLoggingMessage(params2, sessionId);
   }
   /**
    * Sends a resource list changed event to the client, if connected.
@@ -44453,10 +45485,10 @@ var EMPTY_COMPLETION_RESULT = {
   }
 };
 
-// ../tax_file_mcp_tools/node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
 import process2 from "node:process";
 
-// ../tax_file_mcp_tools/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/stdio.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/shared/stdio.js
 var STDIO_DEFAULT_MAX_BUFFER_SIZE = 10 * 1024 * 1024;
 var ReadBuffer = class {
   constructor(options) {
@@ -44493,7 +45525,7 @@ function serializeMessage(message) {
   return JSON.stringify(message) + "\n";
 }
 
-// ../tax_file_mcp_tools/node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
 var StdioServerTransport = class {
   constructor(_stdin = process2.stdin, _stdout = process2.stdout, options) {
     this._stdin = _stdin;
@@ -44560,10 +45592,10 @@ var StdioServerTransport = class {
   }
 };
 
-// ../tax_file_mcp_tools/mcp/server.mjs
-import fs5 from "node:fs";
+// mcp/server.mjs
+import fs8 from "node:fs";
 
-// ../tax_file_mcp_tools/mcp/import_fdx.mjs
+// mcp/import_fdx.mjs
 var import_pdf_lib = __toESM(require_cjs(), 1);
 import fs from "node:fs";
 import path from "node:path";
@@ -44860,7 +45892,7 @@ async function importFiles(paths) {
   return tidy(out);
 }
 
-// ../tax_file_mcp_tools/mcp/import_prior.mjs
+// mcp/import_prior.mjs
 var import_pdf_lib2 = __toESM(require_cjs(), 1);
 import fs2 from "node:fs";
 import path2 from "node:path";
@@ -45020,15 +46052,40 @@ async function importPriorReturn(paths) {
   };
 }
 
-// ../tax_file_mcp_tools/mcp/server.mjs
+// mcp/server.mjs
 init_input_checks();
 init_provenance();
-import path4 from "node:path";
+init_privacy();
+
+// mcp/freshness.mjs
+var RULES_CHECKED = "2026-12-12";
+var STALE_AFTER_DAYS = 60;
+var PENDING_IRS = [
+  { after: "2027-01-20", what: "Final 2026 Form 1040 instructions and the forms still in draft on 2026-12-12 (Schedules A, D, 8812; Forms 2210, 2441, 6251, 8949, 8995 and their instructions; Pubs. 525, 550, 590-B, 936, 969)" },
+  { after: "2027-02-15", what: "2026 Form 2210 instructions and 2027 Form 1040-ES (the underpayment and estimated-tax figures for 2026 use drafts and prior-year forms)" }
+];
+var day = 864e5;
+function freshness(now = /* @__PURE__ */ new Date()) {
+  const age = Math.floor((now - /* @__PURE__ */ new Date(RULES_CHECKED + "T00:00:00Z")) / day);
+  const passed = PENDING_IRS.filter((p) => now >= /* @__PURE__ */ new Date(p.after + "T00:00:00Z"));
+  if (age <= STALE_AFTER_DAYS && !passed.length) return null;
+  return {
+    warning: `These rules were checked against IRS documents on ${RULES_CHECKED} (${age} days ago)${passed.length ? ", and the IRS has probably released newer documents since: " + passed.map((p) => p.what).join("; ") : ""}. Look for an updated version of this tool before relying on the numbers, and tell the filer.`,
+    rules_checked: RULES_CHECKED,
+    days_old: age,
+    likely_newer_irs_documents: passed.map((p) => p.what)
+  };
+}
+
+// mcp/server.mjs
+import path7 from "node:path";
+import { createRequire } from "node:module";
 import { evaluate, INT_BOXES, DIV_BOXES, OUTPUT_LINES, SALE_BOX_LIST, W2_CODES, W2_INFO_CODES, R_CODES, R_OTHER_CODES, SC_EXPENSES } from "./engine.mjs";
 import * as E2026 from "./engine.mjs";
+var require_ = createRequire(import.meta.url);
 var E2025 = await import("./engine.mjs?year=2025");
 var ENGINES = { 2025: E2025, 2026: E2026 };
-var eng2 = (y) => ENGINES[y ?? 2026];
+var eng3 = (y) => ENGINES[y ?? 2026];
 var taxYear = external_exports.union([external_exports.literal(2025), external_exports.literal(2026)]).optional().describe("Tax year of the forms: 2026 (default; filed in 2027) or 2025 (filed in 2026, or an amendment). 2025 uses the final 2025 forms and amounts.");
 var money3 = external_exports.number().describe("Dollar amount exactly as printed on the form");
 var intBox = Object.fromEntries(INT_BOXES.map((b) => [`box${b}`, money3.optional()]));
@@ -45071,7 +46128,7 @@ var Input = {
     rolledOver: money3.optional().describe("Amount the filer redeposited into an IRA or plan within 60 days. Ask; never assume."),
     qcd: money3.optional().describe("Traditional IRA only: amount paid directly to charity at age 70\xBD or older"),
     rothFiveYearsMet: external_exports.boolean().optional().describe("Code T only: first Roth IRA contribution or conversion was for 2021 or earlier"),
-    earlyExceptionClaimed: external_exports.boolean().optional().describe("Code 1 only: filer qualifies for an exception to the 10% additional tax"),
+    earlyExceptionClaimed: external_exports.boolean().optional().describe("Code 1 or J: filer qualifies for an exception to the 10% additional tax (on a Roth payout this stops the tool)"),
     convertedToRoth: money3.optional().describe("Traditional IRA with Form 8606: part of box 1 moved into a Roth IRA (a conversion). Ask; box 2a does not show this."),
     isSpouse8606: external_exports.boolean().optional().describe("Joint return with Form 8606: true if this is the spouse's IRA (Form 8606 is per person)")
   })).default([]).describe("One entry per Form 1099-R. Leave blank boxes out."),
@@ -45200,8 +46257,14 @@ var Input = {
     nondeductibleContributions: money3.optional().describe("Line 1: after-tax traditional IRA contributions for 2026 (a backdoor Roth starts here)"),
     priorBasis: money3.optional().describe("Line 2: basis from earlier years, usually line 14 of the last Form 8606 filed"),
     contributionsMadeNextYear: money3.optional().describe("Line 4: part of line 1 contributed Jan 1 to Apr 15, 2027"),
-    yearEndValue: money3.optional().describe("Line 6: Dec 31, 2026 value of ALL traditional, SEP and SIMPLE IRAs of this person, plus outstanding rollovers. The pro-rata rule uses it.")
-  }).optional()]))).optional().describe("Form 8606 Part I numbers that no 1099-R shows, per person. Needed when answers.iraBasisOrConversion is true."),
+    yearEndValue: money3.optional().describe("Line 6: Dec 31, 2026 value of ALL traditional, SEP and SIMPLE IRAs of this person, plus outstanding rollovers. The pro-rata rule uses it."),
+    rothContributionBasis: money3.optional().describe(`Line 22 (Roth payouts): regular Roth IRA contributions not yet taken out, including this year's. tax_ira_basis mode "start" gives it`),
+    rothConversionBasisPrior: money3.optional().describe("Roth payouts: conversions and plan rollovers to Roth IRAs from earlier years not yet taken out (line 24 adds this year's). tax_ira_basis gives it"),
+    planRothTaxable: money3.optional().describe("This year's rollover from a 401(k) or other plan to a Roth IRA: the taxed part"),
+    planRothNontaxable: money3.optional().describe("This year's rollover from a plan to a Roth IRA: the part that was not taxed"),
+    hadRecentConversions: external_exports.boolean().optional().describe("Early Roth payout (code J): any conversion or plan rollover to a Roth IRA in the last four years? tax_ira_basis gives it"),
+    recentConversions: external_exports.record(external_exports.object({ taxable: money3, nontaxable: money3 })).optional().describe(`Early Roth payout: each of the last four years' conversions and plan rollovers to Roth IRAs, keyed by year ("2022": {taxable, nontaxable}); taxed part = Form 8606 line 18, untaxed = line 17. tax_ira_basis gives it`)
+  }).optional()]))).optional().describe("Form 8606 numbers that no 1099-R shows, per person: Part I when answers.iraBasisOrConversion is true, Part III (the Roth basis) for any Roth IRA payout. Build these with tax_ira_basis from last year's record."),
   socialSecurity: external_exports.array(external_exports.object({
     form: external_exports.enum(["ssa", "rrb"]).optional().describe("ssa = Form SSA-1099; rrb = Form RRB-1099 (railroad tier 1, social security equivalent)"),
     box3: money3.optional().describe("Box 3 benefits paid"),
@@ -45315,7 +46378,7 @@ var Input = {
     foreignTaxOtherConditionsConfirmed: external_exports.boolean().optional(),
     hasOtherIncomeOrAdjustments: external_exports.boolean().optional().describe("Any income or adjustments besides the W-2s, 1099s and SSA-1099s given here (unemployment, business, rental, K-1, IRA/HSA/student-loan deductions...). Ask; never assume false."),
     iraBasisOrConversion: external_exports.boolean().optional().describe("Ever made nondeductible traditional IRA contributions, or converted to a Roth in 2026? Ask; never assume."),
-    iraSpecialCases: external_exports.boolean().optional().describe("Recharacterized or returned IRA contribution, Roth IRA payout, or disaster/birth/adoption repayment in or for 2026? These stop the tool."),
+    iraSpecialCases: external_exports.boolean().optional().describe("Recharacterized or returned IRA contribution, a Roth payout used for a first home or as a qualified disaster payout, or a disaster/birth/adoption repayment in or for 2026? These stop the tool."),
     deferralsOverLimitAreCatchUp: external_exports.boolean().optional().describe("Only when asked: is every dollar of 401(k)/403(b) deferrals over $24,500 an allowed age-50 catch-up?"),
     ssLivedApartAllYear: external_exports.boolean().optional().describe("Married filing separately with benefits: lived apart from the spouse all year?"),
     ssWorksheetExceptions: external_exports.boolean().optional().describe("With benefits: traditional IRA contribution while covered by a workplace plan, Form 2555/4563/8815, adoption or Puerto Rico exclusion, or terrorist-attack disability pay? Ask; never assume."),
@@ -45361,7 +46424,23 @@ var HOW_TO_USE = `Use this result as the source of truth. Do not do tax arithmet
 - If "stops" is not empty, tell the filer this situation is outside what this tool has encoded and tested, give the reason, and suggest IRS Free File, VITA, or a paid preparer for that part.
 - A line with value null is not known yet. Say so; never fill it in.
 - When you state a line, cite the rule id and quote shown in "citations".`;
-var text = (obj) => ({ content: [{ type: "text", text: typeof obj === "string" ? obj : JSON.stringify(obj, null, 1) }] });
+var privacyShown = false;
+var withPrivacy = (obj) => {
+  const first = !privacyShown;
+  privacyShown = true;
+  const p = first ? { privacy_notice: PRIVACY_NOTICE, privacy_how_to_use: "Tell the filer the headline and the settings for the app they are using, in plain words, before going further. Do this once." } : { privacy: PRIVACY_SHORT };
+  return typeof obj === "string" ? `${obj}
+
+${first ? JSON.stringify(p, null, 1) : PRIVACY_SHORT}` : { ...p, ...obj };
+};
+var withFreshness = (obj) => {
+  const f = freshness();
+  if (!f) return obj;
+  return typeof obj === "string" ? `${obj}
+
+RULES MAY BE OUT OF DATE: ${f.warning}` : { rules_out_of_date: f, ...obj };
+};
+var text = (obj) => ({ content: [{ type: "text", text: ((o) => typeof o === "string" ? o : JSON.stringify(o, null, 1))(withFreshness(withPrivacy(obj))) }] });
 var guard = (fn) => async (args) => {
   try {
     return await fn(args);
@@ -45382,19 +46461,19 @@ var Y2025_TESTS = [
   "24 worked 2025 scenarios aimed at 2025-vs-2026 mix-ups, gambling and section 1256",
   "Planted-mistake test not yet run on the 2025 build"
 ];
-var server = new McpServer({ name: "tax-1099-fact-graph", version: TOOL.version }, { instructions: `NOT TAX ADVICE. These tools check arithmetic and cite IRS sources; they do not replace a tax professional, and the IRS does not endorse them. The filer is responsible for the return they sign. Tell the filer this once, near the start, along with the fact that the numbers they share go into this chat. Tax year 2026 rules (and the same rules for 2025: pass taxYear: 2025) for Form W-2 (wages, excess social security, Additional Medicare Tax, AGI), Schedule 1-A (tips, overtime, new-car loan interest, the senior deduction), Form 1099-R (IRAs, pensions, rollovers, QCDs, early-payout tax), Form 8606 (IRA basis, the pro-rata rule, Roth conversions and backdoor Roths), Form 1099-NEC with Schedule C, Schedule SE and Form 8959 Part IV (self-employment income and tax), Forms SSA-1099 and RRB-1099 (taxable Social Security benefits), Forms 1099-INT, 1099-DIV, 1099-B and 1099-DA (with Form 8949 and Schedule D), Form 1098, the standard vs. itemized deduction (Schedule A), Form 1099-MISC, Form 1099-K (split into business, personal and mistaken amounts), HSAs (Form 8889 and Form 1099-SA), dependents and the family credits (Schedule 8812 child tax credit, credit for other dependents and additional child tax credit; the earned income credit from the EIC Table; Form 2441 child and dependent care credit and W-2 box 10 benefits), gambling winnings and losses, Form 6781 section 1256 contracts, and prediction-market event contracts (tax_prediction_markets: the IRS hasn't decided, so it shows three readings and never picks), computed with the IRS's open-source Fact Graph engine (public domain; the IRS does not maintain or endorse this use). It can also start from a filed 2025 return (tax_import_prior_return). ${HOW_TO_USE}` });
+var server = new McpServer({ name: "tax-1099-fact-graph", version: TOOL.version }, { instructions: `NOT TAX ADVICE. These tools check arithmetic and cite IRS sources; they do not replace a tax professional, and the IRS does not endorse them. The filer is responsible for the return they sign. Tell the filer this once, near the start, along with the privacy notice in your first tool result: the engine is local, but what they type goes to the AI company under their account's training and retention settings (tax_privacy has the details). Never ask for or repeat SSNs, names, addresses or account numbers, and don't open tax PDFs yourself: use the import tools, which read files locally and return amounts only. For names, SSNs, address and bank details on the forms, use tax_add_identity: the filer types them on a private page on their own computer and you never see them. Tax year 2026 rules (and the same rules for 2025: pass taxYear: 2025) for Form W-2 (wages, excess social security, Additional Medicare Tax, AGI), Schedule 1-A (tips, overtime, new-car loan interest, the senior deduction), Form 1099-R (IRAs, pensions, rollovers, QCDs, early-payout tax), Form 8606 (IRA basis, the pro-rata rule, Roth conversions and backdoor Roths, Roth IRA payouts with the Form 5329 recapture amount; tax_ira_basis keeps the basis record year to year), the underpayment penalty and next year's estimated payments (tax_estimated_tax: Forms 2210 and 1040-ES), Form 1099-NEC with Schedule C, Schedule SE and Form 8959 Part IV (self-employment income and tax), Forms SSA-1099 and RRB-1099 (taxable Social Security benefits), Forms 1099-INT, 1099-DIV, 1099-B and 1099-DA (with Form 8949 and Schedule D), Form 1098, the standard vs. itemized deduction (Schedule A), Form 1099-MISC, Form 1099-K (split into business, personal and mistaken amounts), HSAs (Form 8889 and Form 1099-SA), dependents and the family credits (Schedule 8812 child tax credit, credit for other dependents and additional child tax credit; the earned income credit from the EIC Table; Form 2441 child and dependent care credit and W-2 box 10 benefits), gambling winnings and losses, Form 6781 section 1256 contracts, and prediction-market event contracts (tax_prediction_markets: the IRS hasn't decided, so it shows three readings and never picks), computed with the IRS's open-source Fact Graph engine (public domain; the IRS does not maintain or endorse this use). It can also start from a filed 2025 return (tax_import_prior_return). ${HOW_TO_USE}` });
 server.tool(
   "tax1099_prepare",
   'Turn Forms 1099-INT, 1099-DIV, 1099-B and 1099-DA into Form 1040 lines (2a, 2b, 3a, 3b, 7a/7b, 16, 25b, digital asset question), Form 8949 rows, Schedule D, Schedule A and Form 1040 lines 12e/12f (standard or itemized), Schedule B, Schedule 1 line 18, Schedule 3 line 1, Form 8960 (net investment income tax), Form 6251 (AMT, including ISO exercises from Form 3921), Form 8863 (education credits, Schedule 3 line 3 and line 29) and the student loan interest deduction (Schedule 1 line 21) for tax year 2026. Returns open questions for the filer, situations outside scope ("stops"), flags (AMT credit, NIIT, QBI), and the IRS passage behind each line. Call this instead of computing anything yourself.',
   Input,
-  guard(async ({ taxYear: taxYear2, ...args }) => text({ how_to_use: HOW_TO_USE, input_checks: { ...checkInputs(args, taxYear2 ?? 2026), how_to_use: INPUT_CHECKS_HOW_TO_USE }, where_numbers_came_from: trace(args, args.sources), ...eng2(taxYear2).evaluate(args) }))
+  guard(async ({ taxYear: taxYear2, ...args }) => text({ how_to_use: HOW_TO_USE, input_checks: { ...checkInputs(args, taxYear2 ?? 2026), how_to_use: INPUT_CHECKS_HOW_TO_USE }, where_numbers_came_from: trace(args, args.sources), ...eng3(taxYear2).evaluate(args) }))
 );
 server.tool(
   "tax1099_check_answer",
   "Check numbers that someone (you, another assistant, or the filer) already proposed for 1099-related lines against the rules. Pass the same forms and answers as tax1099_prepare plus the proposed values. Returns agree / disagree / cannot-tell for each line, with the rule and IRS quote that decides it.",
   { ...Input, proposed: external_exports.record(external_exports.union([external_exports.number(), external_exports.boolean()])).describe(`Proposed values keyed by fact name: ${OUTPUT_LINES.map(([p]) => p.slice(1)).join(", ")}`) },
   guard(async ({ proposed, taxYear: taxYear2, ...args }) => {
-    const E2 = eng2(taxYear2), OUTPUT_LINES2 = E2.OUTPUT_LINES, cite = E2.cite;
+    const E2 = eng3(taxYear2), OUTPUT_LINES2 = E2.OUTPUT_LINES, cite = E2.cite;
     const out = E2.evaluate(args);
     const verdicts = Object.entries(proposed).map(([k, v]) => {
       const line = out.lines.find((l) => l.fact === "/" + k.replace(/^\//, ""));
@@ -45449,13 +46528,17 @@ server.tool(
 );
 server.tool(
   "tax_fill_forms",
-  'Fill the 2025 IRS PDF forms (Form 1040 and Schedules 1, 1-A, 2, 3, A, B, D, SE, Forms 8949, 8606, 8959) from the same input tax1099_prepare takes, and write them to outDir with a "how each line was figured" page. Fills only lines the checker figured; every other line stays blank and the page says why. Never fills names, SSNs, addresses, bank numbers or signatures. Refuses while tax1099_prepare still has questions. The filer must review, complete and sign: this does not e-file. taxYear must be 2025 for now.',
-  { ...Input, outDir: external_exports.string().describe("Absolute path of a folder to write the filled PDFs into (created if missing). Keep it out of shared or synced folders: the forms hold the filer's numbers.") },
-  guard(async ({ taxYear: taxYear2 = 2025, outDir, ...args }) => {
-    if (!path4.isAbsolute(outDir)) throw new Error("outDir must be an absolute path");
+  'Fill the 2025 IRS PDF forms (Form 1040 and Schedules 1, 1-A, 2, 3, A, B, D, SE, Forms 8949, 8606, 8959) from the same input tax1099_prepare takes, and write them to outDir with a "how each line was figured" page. Fills only lines the checker figured; every other line stays blank and the page says why. Never fills names, SSNs, addresses, bank numbers or signatures: afterwards, tax_add_identity lets the filer add those on a private local page you never see. Refuses while tax1099_prepare still has questions. The filer must review, complete and sign: this does not e-file. taxYear must be 2025 for now.',
+  {
+    ...Input,
+    outDir: external_exports.string().describe("Absolute path of a folder to write the filled PDFs into (created if missing, owner-only). Synced folders (iCloud Drive, Desktop/Documents on a Mac, Dropbox, OneDrive, Google Drive, Box) are refused."),
+    allowSyncedFolder: external_exports.boolean().optional().describe("Only when the FILER, told that the folder copies their forms to a cloud service, says to write there anyway. Never set it on your own.")
+  },
+  guard(async ({ taxYear: taxYear2 = 2025, outDir, allowSyncedFolder, ...args }) => {
+    if (!path7.isAbsolute(outDir)) throw new Error("outDir must be an absolute path");
     const { fillForms: fillForms2, writeFilled: writeFilled2 } = await init_fill_forms().then(() => fill_forms_exports);
     const r = await fillForms2(args, { taxYear: taxYear2 });
-    const wrote = writeFilled2(outDir, r, args, { taxYear: taxYear2 });
+    const wrote = writeFilled2(outDir, r, args, { taxYear: taxYear2, allowSyncedFolder });
     return text({
       wrote,
       folder: outDir,
@@ -45468,6 +46551,82 @@ server.tool(
     });
   })
 );
+function openInBrowser(url) {
+  if (process.env.TAX_GUARD_NO_BROWSER) return false;
+  try {
+    const { spawn } = require_("node:child_process");
+    const [cmd, args] = process.platform === "darwin" ? ["open", [url]] : process.platform === "win32" ? ["rundll32", ["url.dll,FileProtocolHandler", url]] : ["xdg-open", [url]];
+    const c = spawn(cmd, args, { stdio: "ignore", detached: true });
+    c.on("error", () => {
+    });
+    c.unref();
+    return true;
+  } catch {
+    return false;
+  }
+}
+var IDENTITY_TELL = "Tell the filer, in plain words: the page runs on their own computer; what they type there goes into the finished forms and is never sent to you or the chat. Do not ask them to tell you any of it, and do not open the finished folder or its PDFs yourself.";
+server.tool(
+  "tax_add_identity",
+  "After tax_fill_forms: open a private one-time page on the filer's own computer where THEY type names, SSNs or ITINs, home address, dependents' names and SSNs, and refund bank numbers. Those go straight into finished copies of the forms in finalDir; the drafts stay as they are. You (the assistant) never see the values: this tool answers only which boxes were filled. Never ask the filer for these details in the chat. The page binds to 127.0.0.1, works once, and closes after 15 minutes.",
+  {
+    folder: external_exports.string().describe("Absolute path of the drafts folder tax_fill_forms wrote (must still match its receipt)"),
+    finalDir: external_exports.string().describe("Absolute path of a NEW, empty folder for the finished forms, outside the drafts folder and not synced (for example ~/tax-private/2025-final). Suggest the filer block it from AI tools (tax_privacy shows how)."),
+    allowSyncedFolder: external_exports.boolean().optional().describe("Only when the FILER, told that the folder copies their forms to a cloud service, says to write there anyway. Never set it on your own.")
+  },
+  guard(async ({ folder, finalDir, allowSyncedFolder }, extra) => {
+    const { startIdentity: startIdentity2 } = await init_identity().then(() => identity_exports);
+    const pg = await startIdentity2({ folder, finalDir, allowSyncedFolder });
+    const home = (await import("node:os")).homedir();
+    const rel = pg.state.finalDir.startsWith(home + path7.sep) ? "~/" + path7.relative(home, pg.state.finalDir) : "/" + pg.state.finalDir;
+    const block = {
+      why: "The finished forms hold SSNs. Suggest the filer block AI tools from that folder. For Claude Code, add to ~/.claude/settings.json (the sandbox setting makes the Read rule cover shell commands too):",
+      claude_code_settings: { permissions: { deny: [`Read(${rel}/**)`, `Edit(${rel}/**)`] }, sandbox: { enabled: true, allowUnsandboxedCommands: false } }
+    };
+    const caps = server.server.getClientCapabilities?.() || {};
+    if (caps.elicitation?.url) {
+      const res = await server.server.elicitInput({
+        mode: "url",
+        elicitationId: pg.id,
+        url: pg.url,
+        message: "Open a private page on this computer to type names, SSNs, address and bank details. They go straight into your tax forms and are not shared with the assistant."
+      });
+      if (res.action !== "accept") {
+        pg.close();
+        return text({ state: res.action === "decline" ? "declined" : "cancelled", how_to_use: "The filer did not open the page. Nothing was written. They can fill names, SSNs and bank details by hand in the drafts, or ask to try again." });
+      }
+      const waited = await Promise.race([pg.done, new Promise((r) => setTimeout(() => r(null), 10 * 60 * 1e3).unref())]);
+      if (waited) {
+        try {
+          await server.server.createElicitationCompletionNotifier(pg.id)();
+        } catch {
+        }
+        ;
+        return text({ ...waited, block_this_folder: block, how_to_use: IDENTITY_TELL + " Then ask them to open the finished forms, read every name and number against their cards and bank records, finish the items in still_for_you, and sign. Run tax_verify_filled_forms on finalDir before they sign." });
+      }
+      return text({ state: "waiting", how_to_use: "The page is still open. When the filer says they are done, call tax_add_identity_status." });
+    }
+    const opened = openInBrowser(pg.url);
+    return text({
+      state: "waiting",
+      finalDir: pg.state.finalDir,
+      opened_in_browser: opened,
+      block_this_folder: block,
+      ...opened ? {} : { link: pg.url, link_note: "Give this link to the filer to open in a browser on THIS computer. It works once, for 15 minutes, and only shows an empty form: what they type never comes back to the chat." },
+      how_to_use: (opened ? "A page opened in the filer's web browser (if they do not see it, call tax_add_identity_status). " : "") + IDENTITY_TELL + " When they say they submitted it, call tax_add_identity_status."
+    });
+  })
+);
+server.tool(
+  "tax_add_identity_status",
+  "Whether the private identity page from tax_add_identity is waiting, done, expired or closed, and which boxes it filled (labels only, never values).",
+  {},
+  guard(async () => {
+    const { identityStatus: identityStatus2 } = await init_identity().then(() => identity_exports);
+    const s = identityStatus2();
+    return text({ ...s, how_to_use: s.state === "done" ? IDENTITY_TELL + " Ask them to open the finished forms, read every name and number against their cards and bank records, finish still_for_you, and sign. Run tax_verify_filled_forms on finalDir first." : s.state === "waiting" ? "Still waiting for the filer to submit the page." : "Nothing was written. Call tax_add_identity again if the filer wants to." });
+  })
+);
 var Contracts = external_exports.object({
   wins: external_exports.number().describe("Total profit on contracts that made money this year (positive), after fees"),
   losses: external_exports.number().describe("Total loss on contracts that lost money this year (positive number), after fees"),
@@ -45477,9 +46636,13 @@ var Contracts = external_exports.object({
 server.tool(
   "tax_verify_filled_forms",
   "Check a folder of forms filled by tax_fill_forms against its filing_receipt.json: which files changed or went missing since filling, whether the inputs were edited, and whether those inputs still give the same lines. Use it before the filer signs, or when someone shares a folder and asks whether it was altered. A match shows nothing changed since filling; it does not show the inputs were true.",
-  { folder: external_exports.string().describe("Absolute path of the folder tax_fill_forms wrote") },
+  { folder: external_exports.string().describe("Absolute path of the folder tax_fill_forms wrote, or of the finished folder tax_add_identity wrote") },
   guard(async ({ folder }) => {
-    if (!path4.isAbsolute(folder)) throw new Error("folder must be an absolute path");
+    if (!path7.isAbsolute(folder)) throw new Error("folder must be an absolute path");
+    if (fs8.existsSync(path7.join(folder, "identity_receipt.json"))) {
+      const { verifyFinal: verifyFinal2 } = await init_identity().then(() => identity_exports);
+      return text(await verifyFinal2(folder));
+    }
     const { verifyFilled: verifyFilled2 } = await init_fill_forms().then(() => fill_forms_exports);
     return text(await verifyFilled2(folder));
   })
@@ -45492,6 +46655,84 @@ server.tool(
     const { compareTreatments: compareTreatments2 } = await Promise.resolve().then(() => (init_prediction_markets(), prediction_markets_exports));
     return text(await compareTreatments2(args, contracts, { taxYear: taxYear2 }));
   })
+);
+var PersonRecord = external_exports.object({
+  traditionalBasis: external_exports.number().describe("After-tax money (basis) left in traditional, SEP and SIMPLE IRAs: last Form 8606 line 14"),
+  rothContributionBasis: external_exports.number().describe("Regular Roth IRA contributions not yet taken out"),
+  rothConversions: external_exports.array(external_exports.object({ year: external_exports.number(), taxable: external_exports.number(), nontaxable: external_exports.number() })).describe("Conversions and plan rollovers to a Roth IRA not yet taken out, by year: the part that was taxed (Form 8606 line 18) and the part that was not (line 17)"),
+  firstRothYear: external_exports.number().nullable().describe("First year of any Roth IRA contribution or conversion (starts the five-year clock)")
+}).partial();
+var IraRecord = external_exports.object({ year: external_exports.number().describe("The tax year this record is the end of"), people: external_exports.object({ you: PersonRecord.optional(), spouse: PersonRecord.optional() }) });
+var ThisYearIra = external_exports.object({
+  you: external_exports.object({ rothContributions: external_exports.number().optional(), nondeductibleContributions: external_exports.number().optional() }).optional(),
+  spouse: external_exports.object({ rothContributions: external_exports.number().optional(), nondeductibleContributions: external_exports.number().optional() }).optional()
+}).optional().describe("Contributions made FOR this tax year (including ones made by the April deadline): regular Roth contributions, and nondeductible traditional contributions (Form 8606 line 1)");
+server.tool(
+  "tax_ira_basis",
+  `Keep the IRA record that Form 8606 needs year to year: after-tax basis in traditional IRAs, Roth contributions and each Roth conversion by year (taxed and untaxed parts), and the Roth five-year clock. mode "start": turn last year's record into this year's form8606 answers for tax1099_prepare (and whether a code T payout has met five years). mode "roll_forward": after this year's return checks out, figure next year's record from it (Form 8606 line 14, conversions added, Roth payouts taken out contributions first, then oldest conversions). Early Roth payouts within five years of a conversion owe the 10% tax on the taxed part (the recapture amount): the record is what lets the checker find it.`,
+  {
+    mode: external_exports.enum(["start", "roll_forward"]),
+    record: IraRecord.optional().describe("Last year's record (from this tool's roll_forward, or built from past Forms 8606 with the filer). Leave out if the filer has never had IRA basis, a Roth IRA or a conversion."),
+    thisYear: ThisYearIra,
+    taxYear,
+    return_input: external_exports.object(Input).partial().optional().describe("roll_forward only: the same input tax1099_prepare took for this year, once it has no questions or stops")
+  },
+  guard(async ({ mode, record: record2, thisYear = {}, taxYear: taxYear2 = 2026, return_input }) => {
+    const L = await Promise.resolve().then(() => (init_ira_ledger(), ira_ledger_exports));
+    if (mode === "start") {
+      if (!record2) return text({ form8606: {}, notes: ["No record: start with zero basis and no conversions. Ask the filer whether they ever made nondeductible IRA contributions, Roth contributions or conversions; if so, build the record from their past Forms 8606 first."] });
+      const r2 = L.inputsFromRecord(record2, taxYear2, thisYear);
+      return text({
+        ...r2,
+        record_summary: L.describeRecord(record2, taxYear2 - 1),
+        citations: eng3(taxYear2).cite(L.RECORD_RULES),
+        how_to_use: "Merge form8606 into the tax1099_prepare input (form8606.you / form8606.spouse) and use rothFiveYearsMet to answer the five-year question on any code T 1099-R. Read the record summary back to the filer first: it is only as good as the past Forms 8606 behind it."
+      });
+    }
+    if (!return_input) throw new Error("roll_forward needs return_input: the same input tax1099_prepare took for this year");
+    const out = eng3(taxYear2).evaluate(return_input);
+    if (out.questions.length) throw new Error(`The return still has ${out.questions.length} open questions; answer them in tax1099_prepare first`);
+    if (out.stops.length) throw new Error(`The return has situations the checker doesn't cover (${out.stops.map((s) => s.reason).join("; ")}); the record can't be rolled forward from it`);
+    const r = L.rollForward(record2 || null, out, taxYear2, thisYear);
+    return text({
+      next_record: r.record,
+      steps: r.steps,
+      summary: L.describeRecord(r.record, taxYear2),
+      citations: eng3(taxYear2).cite(L.RECORD_RULES),
+      how_to_use: "Give the filer next_record to keep with this year's return (they will need it next year, and for any Roth payout in the next five years). Walk them through steps. It holds no names or account numbers."
+    });
+  })
+);
+server.tool(
+  "tax_estimated_tax",
+  "Underpayment penalty for this year (Form 2210, regular method, IRS rates per quarter) and next year's quarterly estimated payments (Form 1040-ES worksheet lines 12-15). Pass the same input tax1099_prepare took (once it has no questions or stops), last year's tax and AGI, and the dated estimated payments. Shows the safe harbors (90% of this year, 100% or 110% of last year), each installment, which payment paid it and how many days late, and the penalty. Does not figure the annualized income method (Schedule AI) or actual withholding dates: it flags when those might help.",
+  {
+    ...Input,
+    priorYear: external_exports.object({ tax: external_exports.number().describe("Last year's tax figured like Form 2210 line 4: Form 1040 line 22 plus the same Schedule 2 taxes, minus refundable credits"), agi: external_exports.number().describe("Last year's AGI (Form 1040 line 11)") }).optional(),
+    noPriorReturn: external_exports.boolean().optional().describe("No return last year, or last year was shorter than 12 months"),
+    estimatedPayments: external_exports.array(external_exports.object({ date: external_exports.string().describe("YYYY-MM-DD, the day paid (postmark if mailed)"), amount: external_exports.number() })).optional(),
+    priorYearOverpaymentApplied: external_exports.number().optional().describe("Last year's refund applied to this year's estimated tax"),
+    filingDate: external_exports.string().optional().describe("YYYY-MM-DD the return is (or will be) filed and the balance paid; default April 15"),
+    paidWithReturn: external_exports.number().optional(),
+    withholding: external_exports.number().optional().describe("Only when the checker can't figure withholding (it says so): Form 1040 line 25d plus Schedule 3 line 11"),
+    otherTaxes: external_exports.number().optional(),
+    otherRefundableCredits: external_exports.number().optional(),
+    nextYear: external_exports.object({ expectedTax: external_exports.number().optional().describe("Next year's expected total tax (1040-ES line 11c), if the filer has an estimate"), expectedWithholding: external_exports.number().optional(), overpaymentApplied: external_exports.number().optional() }).optional()
+  },
+  guard(async ({ taxYear: taxYear2 = 2026, priorYear, noPriorReturn, estimatedPayments, priorYearOverpaymentApplied, filingDate, paidWithReturn, withholding, otherTaxes, otherRefundableCredits, nextYear, ...args }) => {
+    const { estimatedTax: estimatedTax2 } = await Promise.resolve().then(() => (init_estimated_tax(), estimated_tax_exports));
+    const opts = Object.fromEntries(Object.entries({ priorYear, noPriorReturn, estimatedPayments, priorYearOverpaymentApplied, filingDate, paidWithReturn, withholding, otherTaxes, otherRefundableCredits, nextYear }).filter(([, v]) => v !== void 0));
+    return text({
+      ...await estimatedTax2(args, opts, { taxYear: taxYear2 }),
+      how_to_use: "State the penalty and the next-year payments from this result only. Explain the safe harbor the filer met or missed (Part I lines 5, 8, 9) and show the worksheet rows for any penalty. The IRS figures and bills the penalty itself; filing Form 2210 is needed only to claim a waiver or use the annualized method (see flags). Next year's payments assume the filer pays each one on time."
+    });
+  })
+);
+server.tool(
+  "tax_privacy",
+  "Where the filer's tax data goes and how to protect it: what stays on this computer, what goes to the AI company, the training and retention settings to check in Claude and ChatGPT (personal and work accounts), and safe habits. Call it when the filer asks about privacy or before they share any documents.",
+  {},
+  guard(async () => text({ ...PRIVACY_NOTICE, how_to_use: "Walk the filer through the settings for the app they are using now. Do not claim the chat itself is private." }))
 );
 server.tool(
   "tax_import_pm_statement",
@@ -45507,7 +46748,7 @@ server.tool(
   'Look up what a single box on Form W-2, 1099-R, 1099-INT, 1099-DIV, 1099-B or 1099-DA means and where it goes on the 2026 return, with the exact IRS wording. Use this to answer "where does box X go?" questions.',
   { form: external_exports.enum(["W-2", "1099-R", "SSA-1099", "RRB-1099", "1099-INT", "1099-DIV", "1099-B", "1099-DA"]), box: external_exports.string().describe('Box label as printed, e.g. "1b", "9", or for W-2 box 12 "12 D"'), taxYear },
   guard(async ({ form, box, taxYear: taxYear2 }) => {
-    const r = eng2(taxYear2).rulesForBox(form, box);
+    const r = eng3(taxYear2).rulesForBox(form, box);
     return r ? text(r) : text(`No encoded rule for ${form} box ${box}. Encoded boxes: 1099-INT ${INT_BOXES.join(", ")}; 1099-DIV ${DIV_BOXES.join(", ")}; 1099-B ${SALE_BOX_LIST.B.join(", ")}; 1099-DA ${SALE_BOX_LIST.DA.join(", ")}; W-2 1-8, 10, 11, 12 (codes ${W2_CODES.join(", ")}), 13, 17/19. Do not guess; see the form's own "Instructions for Recipient".`);
   })
 );
@@ -45516,7 +46757,7 @@ server.tool(
   "Get one rule record by id (as cited in other results): plain-language statement, kind (exact / judgment / stop), and its IRS sources with page, quote, file hash and download URL.",
   { id: external_exports.string(), taxYear },
   guard(async ({ id, taxYear: taxYear2 }) => {
-    const { RULE_BY_ID, RULES, cite } = eng2(taxYear2);
+    const { RULE_BY_ID, RULES, cite } = eng3(taxYear2);
     const r = RULE_BY_ID[id];
     return r ? text(cite([id])[0]) : text(`No rule "${id}". Known ids: ${RULES.map((r2) => r2.id).join(", ")}`);
   })
@@ -45526,8 +46767,8 @@ server.tool(
   "What this tool covers, what it refuses (stops), which IRS document versions it is pinned to, and how it was tested. Call this before relying on it for anything beyond 1099-INT, 1099-DIV, 1099-B and 1099-DA.",
   { taxYear },
   guard(async ({ taxYear: y = 2026 }) => {
-    const { RULES, DICTIONARY_INFO } = eng2(y);
-    const manifest = JSON.parse(fs5.readFileSync(new URL("../irs_sources/manifest.json", import.meta.url)));
+    const { RULES, DICTIONARY_INFO } = eng3(y);
+    const manifest = JSON.parse(fs8.readFileSync(new URL("../irs_sources/manifest.json", import.meta.url)));
     const docs = [...new Set(RULES.flatMap((r) => r.sources.map((s) => s.doc)))].map((d) => ({ doc: d, url: manifest[d].url, sha256: manifest[d].versions.at(-1).sha256.slice(0, 12), fetched: manifest[d].versions.at(-1).first_seen }));
     return text({
       tax_year: y,
@@ -45536,6 +46777,7 @@ server.tool(
       stops: RULES.filter((r) => r.kind === "stop").map((r) => ({ rule: r.id, statement: r.statement })),
       judgment_questions: RULES.filter((r) => r.kind === "judgment").map((r) => ({ rule: r.id, statement: r.statement })),
       not_covered: ["Form 8606 Part III (Roth IRA payouts), recharacterizations, returned contributions, a 2026 contribution together with an unconverted payout (Pub. 590-B worksheet), early payouts with basis, Form 5329 exceptions, the Simplified Method for annuities, plan loans and other special 1099-R codes", "Pub. 590-A and Pub. 915 worksheets (IRA contribution with a workplace plan, foreign or savings-bond exclusions), the lump-sum election (line 6c), repayments over $3,000 (section 1341), Schedule F farms, partnerships and K-1s, Form 8829 home office, Form 4562 depreciation (typed only), hobby income, Schedule SE optional methods and church income, SE health insurance and SEP/solo 401(k) deductions (asked per business for QBI only), 1040-ES estimated payments, 1099-G, other Schedule 1 income and adjustments (AGI is typed and labeled unchecked then)", "Lines 1b-1h (allocated or unreported tips, dependent care, adoption benefits, excess deferrals), railroad (RRTA) pay, statutory employees", "Education credit special cases: recapture, prior-year 1098-T adjustments (boxes 4 and 6), Form 8862, excluded foreign income (one question; yes stops); the student loan deduction when AGI is typed (flagged)", "Credits other than the foreign tax credit, child, dependent, earned income, child care and education credits; Form 8995-A (QBI above the threshold or with K-1s: typed as line 13b); Schedule 1-A tips or overtime reported on 1099s or Form 4137", "Form 6251 lines 2b-2f, 2h, 2j-3 (asked as one question; yes stops), Form 8801 minimum tax credit, Form 8960 lines 3-7, 9a and 10 (rentals, K-1s, passive income: one question; yes stops)", "State returns"],
+      rules_checked: RULES_CHECKED,
       caution: y === 2025 ? "Pinned to the final 2025 forms and instructions." : "Sources include IRS DRAFT 2026 instructions; drafts can change before final release. Re-run fetch_irs_sources.py and the checks before filing season.",
       tests: y === 2025 ? Y2025_TESTS : ["315 of 315 quotes verified verbatim", "Prediction markets: every tax in the three-way comparison worked by hand (tests/prediction_markets.test.mjs)", "283 two-source amount checks", "16,496 of 16,496 Tax Table lookups", "Random households vs. independent references: 3,000 (tax), 1,691 (sales and Schedule D), 2,000 (deductions), 2,000 (W-2s through tax), 2,000 (1099-R), 2,000 (Social Security, against Pub. 915 Worksheet 1), 2,000 (Schedule 1-A), 2,000 (Form 8606 Roth conversions and basis), 2,000 (self-employment: Schedule C, Schedule SE, Form 8959 Part IV)", "180 worked scenarios (mistakes an assistant is likely to make, plus IRS ATS scenario 3 Schedule D inputs)", "53 of 53 planted mistakes caught", "FDX importer: 56 of 56 published sample forms accounted for; embedded PDF data matches JSON", "Prior-year importer: filled 2025 IRS forms read back line by line; carryovers feed the 2026 engine; names and SSNs never echoed; flattened, wrong-year and broken PDFs refused"],
       engine: { name: "IRS Fact Graph (github.com/IRS-Public/fact-graph)", commit: DICTIONARY_INFO.engineCommit, facts: DICTIONARY_INFO.facts },

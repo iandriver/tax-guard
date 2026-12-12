@@ -284,13 +284,13 @@
   ],
   "sources": [
    {
-    "doc": "i1040sb-draft",
+    "doc": "i1040sb-2026",
     "quote": "Also include on line 2a of your Form 1040 or 1040-SR any exempt-interest dividends from a mutual fund or other regulated investment company. This amount should be shown in box 12 of Form 1099-DIV.",
-    "page": 3,
-    "sha256": "94d34f2eae6ff134bb31b8ba9d5f52961b44e029b1dec2b39db6b62ca5a6a57b",
-    "_file": "i1040sb-draft__94d34f2eae.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sb--dft.pdf"
+    "page": 2,
+    "sha256": "cb1efb3dd0da7c6ec7eaab7a8f59730c323a692ff96dba679fe94515facc73c0",
+    "_file": "i1040sb-2026__cb1efb3dd0.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sb--2026.pdf"
    }
   ],
   "_rulefile": "1099div.yaml"
@@ -417,13 +417,13 @@
   ],
   "sources": [
    {
-    "doc": "i1040sb-draft",
+    "doc": "i1040sb-2026",
     "quote": "You are claiming the exclusion of interest from series EE or I U.S. savings bonds issued after 1989.",
-    "page": 2,
-    "sha256": "94d34f2eae6ff134bb31b8ba9d5f52961b44e029b1dec2b39db6b62ca5a6a57b",
-    "_file": "i1040sb-draft__94d34f2eae.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sb--dft.pdf"
+    "page": 1,
+    "sha256": "cb1efb3dd0da7c6ec7eaab7a8f59730c323a692ff96dba679fe94515facc73c0",
+    "_file": "i1040sb-2026__cb1efb3dd0.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sb--2026.pdf"
    }
   ],
   "_rulefile": "1099int.yaml"
@@ -479,13 +479,13 @@
     "_url": "https://www.irs.gov/pub/irs-pdf/f1099int.pdf"
    },
    {
-    "doc": "i1040sb-draft",
+    "doc": "i1040sb-2026",
     "quote": "Enter the total on line 2a of your Form 1040 or 1040-SR. However, if you acquired a tax-exempt bond at a premium, only report the net amount of tax-exempt interest on line 2a of your Form 1040 or 1040-SR (that is, the excess of the tax-exempt interest received during the year over the amortized bond premium for the year).",
-    "page": 3,
-    "sha256": "94d34f2eae6ff134bb31b8ba9d5f52961b44e029b1dec2b39db6b62ca5a6a57b",
-    "_file": "i1040sb-draft__94d34f2eae.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sb--dft.pdf"
+    "page": 2,
+    "sha256": "cb1efb3dd0da7c6ec7eaab7a8f59730c323a692ff96dba679fe94515facc73c0",
+    "_file": "i1040sb-2026__cb1efb3dd0.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sb--2026.pdf"
    }
   ],
   "_rulefile": "1099int.yaml"
@@ -510,13 +510,13 @@
     "_url": "https://www.irs.gov/pub/irs-pdf/f1099int.pdf"
    },
    {
-    "doc": "i1040sb-draft",
+    "doc": "i1040sb-2026",
     "quote": "If an amount is shown in box 9 of Form 1099-INT, you must generally report it on line 2g of Form 6251.",
-    "page": 3,
-    "sha256": "94d34f2eae6ff134bb31b8ba9d5f52961b44e029b1dec2b39db6b62ca5a6a57b",
-    "_file": "i1040sb-draft__94d34f2eae.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sb--dft.pdf"
+    "page": 2,
+    "sha256": "cb1efb3dd0da7c6ec7eaab7a8f59730c323a692ff96dba679fe94515facc73c0",
+    "_file": "i1040sb-2026__cb1efb3dd0.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sb--2026.pdf"
    }
   ],
   "_rulefile": "1099int.yaml"
@@ -540,13 +540,13 @@
     "_url": "https://www.irs.gov/pub/irs-pdf/f1099int.pdf"
    },
    {
-    "doc": "i1040sb-draft",
+    "doc": "i1040sb-2026",
     "quote": "Also include any accrued market discount that is includible in income",
-    "page": 2,
-    "sha256": "94d34f2eae6ff134bb31b8ba9d5f52961b44e029b1dec2b39db6b62ca5a6a57b",
-    "_file": "i1040sb-draft__94d34f2eae.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sb--dft.pdf"
+    "page": 1,
+    "sha256": "cb1efb3dd0da7c6ec7eaab7a8f59730c323a692ff96dba679fe94515facc73c0",
+    "_file": "i1040sb-2026__cb1efb3dd0.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sb--2026.pdf"
    }
   ],
   "_rulefile": "1099int.yaml"
@@ -571,22 +571,22 @@
     "_url": "https://www.irs.gov/pub/irs-pdf/f1099int.pdf"
    },
    {
-    "doc": "i1040sb-draft",
+    "doc": "i1040sb-2026",
     "quote": "But identify the amount to be subtracted as “ABP Adjustment.” However, if the payer reported to you a net amount of interest income on the bond reflecting the offset of the gross amount of interest income by the amortizable bond premium, no reduction of the amount of interest income reported to you by the payer is permitted on Schedule B for the bond.",
-    "page": 3,
-    "sha256": "94d34f2eae6ff134bb31b8ba9d5f52961b44e029b1dec2b39db6b62ca5a6a57b",
-    "_file": "i1040sb-draft__94d34f2eae.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sb--dft.pdf"
+    "page": 2,
+    "sha256": "cb1efb3dd0da7c6ec7eaab7a8f59730c323a692ff96dba679fe94515facc73c0",
+    "_file": "i1040sb-2026__cb1efb3dd0.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sb--2026.pdf"
    },
    {
-    "doc": "i1040sb-draft",
+    "doc": "i1040sb-2026",
     "quote": "You are reporting interest income of less than the amount shown on a Form 1099 due to amortizable bond premium.",
-    "page": 2,
-    "sha256": "94d34f2eae6ff134bb31b8ba9d5f52961b44e029b1dec2b39db6b62ca5a6a57b",
-    "_file": "i1040sb-draft__94d34f2eae.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sb--dft.pdf"
+    "page": 1,
+    "sha256": "cb1efb3dd0da7c6ec7eaab7a8f59730c323a692ff96dba679fe94515facc73c0",
+    "_file": "i1040sb-2026__cb1efb3dd0.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sb--2026.pdf"
    }
   ],
   "_rulefile": "1099int.yaml"
@@ -961,13 +961,13 @@
     "_url": "https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf"
    },
    {
-    "doc": "i5329-draft",
+    "doc": "i5329-2026",
     "quote": "you must multiply that amount by 25% instead of 10%.",
-    "page": 6,
-    "sha256": "ab42258bd93b9be6ef504e0c33db8c3d919830d9a0fe9262f5ac0aa1c1244c9c",
-    "_file": "i5329-draft__ab42258bd9.pdf",
-    "_page": 6,
-    "_url": "https://www.irs.gov/pub/irs-dft/i5329--dft.pdf"
+    "page": 5,
+    "sha256": "09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9",
+    "_file": "i5329-2026__09905a3e22.pdf",
+    "_page": 5,
+    "_url": "https://www.irs.gov/pub/irs-prior/i5329--2026.pdf"
    }
   ],
   "_rulefile": "1099r.yaml"
@@ -1019,13 +1019,13 @@
   ],
   "sources": [
    {
-    "doc": "f8606-draft",
+    "doc": "f8606-2026",
     "quote": "If married, file a separate form for each spouse required to file 2026 Form 8606.",
-    "page": 2,
-    "sha256": "4d7e8fe466cf0534817d78bc5e6e84d78971b59cbbed0523eaa6448a20c2f2a6",
-    "_file": "f8606-draft__4d7e8fe466.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8606--dft.pdf"
+    "page": 1,
+    "sha256": "eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56",
+    "_file": "f8606-2026__eeb2c5a11d.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8606--2026.pdf"
    }
   ],
   "_rulefile": "8606.yaml"
@@ -1071,22 +1071,22 @@
   ],
   "sources": [
    {
-    "doc": "i8606-draft",
+    "doc": "i8606-2026",
     "quote": "Generally, if this is the first year you are required to file Form 8606, enter -0-. Otherwise, use the Total Basis Chart to find the amount to enter on line 2.",
-    "page": 10,
-    "sha256": "d2717dedf7b5f7025fbbec73f1be0093adbe306cdb6e97b2e32f8a54b8e51878",
-    "_file": "i8606-draft__d2717dedf7.pdf",
-    "_page": 10,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8606--dft.pdf"
+    "page": 9,
+    "sha256": "05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483",
+    "_file": "i8606-2026__05859147fb.pdf",
+    "_page": 9,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8606--2026.pdf"
    },
    {
-    "doc": "f8606-draft",
+    "doc": "f8606-2026",
     "quote": "Enter your nondeductible contributions to traditional IRAs for 2026, including those made for 2026 from January 1, 2027, through April 15, 2027.",
-    "page": 2,
-    "sha256": "4d7e8fe466cf0534817d78bc5e6e84d78971b59cbbed0523eaa6448a20c2f2a6",
-    "_file": "f8606-draft__4d7e8fe466.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8606--dft.pdf"
+    "page": 1,
+    "sha256": "eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56",
+    "_file": "f8606-2026__eeb2c5a11d.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8606--2026.pdf"
    }
   ],
   "_rulefile": "8606.yaml"
@@ -1100,22 +1100,22 @@
   ],
   "sources": [
    {
-    "doc": "f8606-draft",
+    "doc": "f8606-2026",
     "quote": "Enter the value of all your traditional IRAs as of December 31, 2026, plus any outstanding rollovers.",
-    "page": 2,
-    "sha256": "4d7e8fe466cf0534817d78bc5e6e84d78971b59cbbed0523eaa6448a20c2f2a6",
-    "_file": "f8606-draft__4d7e8fe466.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8606--dft.pdf"
+    "page": 1,
+    "sha256": "eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56",
+    "_file": "f8606-2026__eeb2c5a11d.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8606--2026.pdf"
    },
    {
-    "doc": "f8606-draft",
+    "doc": "f8606-2026",
     "quote": "\"traditional IRA\" includes traditional SEP IRAs and traditional SIMPLE IRAs",
-    "page": 2,
-    "sha256": "4d7e8fe466cf0534817d78bc5e6e84d78971b59cbbed0523eaa6448a20c2f2a6",
-    "_file": "f8606-draft__4d7e8fe466.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8606--dft.pdf"
+    "page": 1,
+    "sha256": "eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56",
+    "_file": "f8606-2026__eeb2c5a11d.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8606--2026.pdf"
    }
   ],
   "_rulefile": "8606.yaml"
@@ -1131,22 +1131,22 @@
   ],
   "sources": [
    {
-    "doc": "f8606-draft",
+    "doc": "f8606-2026",
     "quote": "Enter the net amount you converted from traditional IRAs to Roth IRAs in 2026.",
-    "page": 2,
-    "sha256": "4d7e8fe466cf0534817d78bc5e6e84d78971b59cbbed0523eaa6448a20c2f2a6",
-    "_file": "f8606-draft__4d7e8fe466.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8606--dft.pdf"
+    "page": 1,
+    "sha256": "eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56",
+    "_file": "f8606-2026__eeb2c5a11d.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8606--2026.pdf"
    },
    {
-    "doc": "i8606-draft",
+    "doc": "i8606-2026",
     "quote": "Don't include any of the following on line 7. ... Distributions that you converted to a Roth IRA.",
-    "page": 11,
-    "sha256": "d2717dedf7b5f7025fbbec73f1be0093adbe306cdb6e97b2e32f8a54b8e51878",
-    "_file": "i8606-draft__d2717dedf7.pdf",
-    "_page": 11,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8606--dft.pdf"
+    "page": 10,
+    "sha256": "05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483",
+    "_file": "i8606-2026__05859147fb.pdf",
+    "_page": 10,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8606--2026.pdf"
    }
   ],
   "_rulefile": "8606.yaml"
@@ -1162,31 +1162,31 @@
   ],
   "sources": [
    {
-    "doc": "f8606-draft",
+    "doc": "f8606-2026",
     "quote": "Divide line 5 by line 9. Enter the result as a decimal rounded to at least 3 ... places. If the result is 1.000 or more, enter \"1.000\"",
-    "page": 2,
-    "sha256": "4d7e8fe466cf0534817d78bc5e6e84d78971b59cbbed0523eaa6448a20c2f2a6",
-    "_file": "f8606-draft__4d7e8fe466.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8606--dft.pdf"
+    "page": 1,
+    "sha256": "eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56",
+    "_file": "f8606-2026__eeb2c5a11d.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8606--2026.pdf"
    },
    {
-    "doc": "f8606-draft",
+    "doc": "f8606-2026",
     "quote": "Multiply line 8 by line 10. This is the nontaxable portion of the amount you converted to Roth IRAs.",
-    "page": 2,
-    "sha256": "4d7e8fe466cf0534817d78bc5e6e84d78971b59cbbed0523eaa6448a20c2f2a6",
-    "_file": "f8606-draft__4d7e8fe466.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8606--dft.pdf"
+    "page": 1,
+    "sha256": "eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56",
+    "_file": "f8606-2026__eeb2c5a11d.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8606--2026.pdf"
    },
    {
-    "doc": "f8606-draft",
+    "doc": "f8606-2026",
     "quote": "Multiply line 7 by line 10. This is the nontaxable portion of your distributions that you did not convert to a Roth IRA",
-    "page": 2,
-    "sha256": "4d7e8fe466cf0534817d78bc5e6e84d78971b59cbbed0523eaa6448a20c2f2a6",
-    "_file": "f8606-draft__4d7e8fe466.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8606--dft.pdf"
+    "page": 1,
+    "sha256": "eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56",
+    "_file": "f8606-2026__eeb2c5a11d.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8606--2026.pdf"
    }
   ],
   "_rulefile": "8606.yaml"
@@ -1202,22 +1202,22 @@
   ],
   "sources": [
    {
-    "doc": "f8606-draft",
+    "doc": "f8606-2026",
     "quote": "Taxable amount. Subtract line 17 from line 16. If more than zero, also include this amount on 2026 Form 1040, 1040-SR, or 1040-NR, line 4b",
-    "page": 3,
-    "sha256": "4d7e8fe466cf0534817d78bc5e6e84d78971b59cbbed0523eaa6448a20c2f2a6",
-    "_file": "f8606-draft__4d7e8fe466.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8606--dft.pdf"
+    "page": 2,
+    "sha256": "eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56",
+    "_file": "f8606-2026__eeb2c5a11d.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8606--2026.pdf"
    },
    {
-    "doc": "f8606-draft",
+    "doc": "f8606-2026",
     "quote": "Subtract line 13 from line 3. This is your total basis in traditional IRAs for 2026 and earlier years",
-    "page": 2,
-    "sha256": "4d7e8fe466cf0534817d78bc5e6e84d78971b59cbbed0523eaa6448a20c2f2a6",
-    "_file": "f8606-draft__4d7e8fe466.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8606--dft.pdf"
+    "page": 1,
+    "sha256": "eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56",
+    "_file": "f8606-2026__eeb2c5a11d.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8606--2026.pdf"
    }
   ],
   "_rulefile": "8606.yaml"
@@ -1231,20 +1231,20 @@
   ],
   "sources": [
    {
-    "doc": "i8606-draft",
+    "doc": "i8606-2026",
     "quote": "you must make a special computation before completing the rest of this form.",
-    "page": 11,
-    "sha256": "d2717dedf7b5f7025fbbec73f1be0093adbe306cdb6e97b2e32f8a54b8e51878",
-    "_file": "i8606-draft__d2717dedf7.pdf",
-    "_page": 11,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8606--dft.pdf"
+    "page": 10,
+    "sha256": "05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483",
+    "_file": "i8606-2026__05859147fb.pdf",
+    "_page": 10,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8606--2026.pdf"
    }
   ],
   "_rulefile": "8606.yaml"
  },
  {
   "id": "f8606.special_cases",
-  "statement": "Recharacterizations, returned or excess contributions, Roth IRA payouts (Part III) and repayments of disaster or birth/adoption payouts are not encoded. Stops.",
+  "statement": "Recharacterizations, returned or excess contributions, Roth payouts used for a first home or as a qualified disaster payout (Form 8606 lines 20 and 25b), and repayments of disaster or birth/adoption payouts are not encoded. Stops.",
   "kind": "stop",
   "facts": [
    "/iraSpecialCases",
@@ -1281,13 +1281,13 @@
   ],
   "sources": [
    {
-    "doc": "f8606-draft",
+    "doc": "f8606-2026",
     "quote": "You may be subject to an additional 10% tax on the amount on line 15c",
-    "page": 3,
-    "sha256": "4d7e8fe466cf0534817d78bc5e6e84d78971b59cbbed0523eaa6448a20c2f2a6",
-    "_file": "f8606-draft__4d7e8fe466.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8606--dft.pdf"
+    "page": 2,
+    "sha256": "eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56",
+    "_file": "f8606-2026__eeb2c5a11d.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8606--2026.pdf"
    }
   ],
   "_rulefile": "8606.yaml"
@@ -1301,13 +1301,317 @@
   ],
   "sources": [
    {
-    "doc": "i8606-draft",
+    "doc": "i8606-2026",
     "quote": "$7,500 ($8,600 if age 50 or older at the end of 2026)",
-    "page": 5,
-    "sha256": "d2717dedf7b5f7025fbbec73f1be0093adbe306cdb6e97b2e32f8a54b8e51878",
-    "_file": "i8606-draft__d2717dedf7.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8606--dft.pdf"
+    "page": 4,
+    "sha256": "05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483",
+    "_file": "i8606-2026__05859147fb.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8606--2026.pdf"
+   }
+  ],
+  "_rulefile": "8606.yaml"
+ },
+ {
+  "id": "f8606.roth_part3",
+  "statement": "Form 8606 Part III figures the taxable part of Roth IRA payouts that are not qualified. Line 19 is the nonqualified Roth payouts not rolled over; line 22 (basis in regular Roth contributions) comes out first, then line 24 (basis in conversions and plan rollovers); what is left, line 25c, is taxable and goes on Form 1040 line 4b. Line 4a gets the whole payout.",
+  "kind": "exact",
+  "facts": [
+   "/form8606You/line19",
+   "/form8606You/line23",
+   "/form8606You/line25c",
+   "/form1040Line4b"
+  ],
+  "sources": [
+   {
+    "doc": "f8606-2026",
+    "quote": "Enter your total nonqualified distributions from Roth IRAs in 2026",
+    "page": 2,
+    "sha256": "eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56",
+    "_file": "f8606-2026__eeb2c5a11d.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8606--2026.pdf"
+   },
+   {
+    "doc": "f8606-2026",
+    "quote": "Subtract line 22 from line 21. If zero or less, enter -0- and skip lines 24 and 25.",
+    "page": 2,
+    "sha256": "eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56",
+    "_file": "f8606-2026__eeb2c5a11d.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8606--2026.pdf"
+   },
+   {
+    "doc": "f8606-2026",
+    "quote": "Subtract line 24 from line 23. If zero or less, enter -0- and skip lines 25b and 25c",
+    "page": 2,
+    "sha256": "eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56",
+    "_file": "f8606-2026__eeb2c5a11d.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8606--2026.pdf"
+   },
+   {
+    "doc": "i8606-2026",
+    "quote": "Don't include on line 19 any of the following. 1. Distributions that you rolled over",
+    "page": 14,
+    "sha256": "05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483",
+    "_file": "i8606-2026__05859147fb.pdf",
+    "_page": 14,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8606--2026.pdf"
+   }
+  ],
+  "_rulefile": "8606.yaml"
+ },
+ {
+  "id": "f8606.roth_line19_excluded",
+  "statement": "A Roth payout made on or after age 59 1/2 (code T), or because of death or disability, is not on line 19 when the filer made a Roth contribution or conversion for 2021 or earlier; it is a qualified payout and not taxable. Code Q payouts are qualified too.",
+  "kind": "exact",
+  "facts": [
+   "/form1099Rs/*/rothPart3"
+  ],
+  "sources": [
+   {
+    "doc": "i8606-2026",
+    "quote": "4. Distributions made on or after age 591/2 if you made a contribution (including a conversion or a rollover from a qualified retirement plan) for any year from 1998 through 2021.",
+    "page": 14,
+    "sha256": "05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483",
+    "_file": "i8606-2026__05859147fb.pdf",
+    "_page": 14,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8606--2026.pdf"
+   }
+  ],
+  "_rulefile": "8606.yaml"
+ },
+ {
+  "id": "f8606.roth_basis_contributions",
+  "statement": "Line 22 is the basis in regular Roth contributions. With no earlier Roth payouts it is every regular Roth contribution made for 1998 through 2026 (not rollovers between Roth IRAs or returned contributions); after earlier payouts it is what the Basis in Regular Roth IRA Contributions Worksheet leaves. The IRA basis record (tax_ira_basis) carries it from year to year.",
+  "kind": "exact",
+  "facts": [
+   "/form8606You/line22"
+  ],
+  "sources": [
+   {
+    "doc": "i8606-2026",
+    "quote": "enter on line 22 the total of all your regular contributions to Roth IRAs for 1998 through 2026 (excluding rollovers from other Roth IRAs and any contributions that you had returned to you)",
+    "page": 14,
+    "sha256": "05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483",
+    "_file": "i8606-2026__05859147fb.pdf",
+    "_page": 14,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8606--2026.pdf"
+   },
+   {
+    "doc": "i8606-2026",
+    "quote": "If you did take such a distribution before 2026, see the Basis in Regular Roth IRA Contributions Worksheet to figure the amount to enter.",
+    "page": 14,
+    "sha256": "05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483",
+    "_file": "i8606-2026__05859147fb.pdf",
+    "_page": 14,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8606--2026.pdf"
+   }
+  ],
+  "_rulefile": "8606.yaml"
+ },
+ {
+  "id": "f8606.roth_basis_conversions",
+  "statement": "Line 24 is the basis in conversions and in rollovers from workplace plans to a Roth IRA, including this year's conversion (line 16). With no earlier Roth payouts beyond the contribution basis it is every conversion and plan rollover to date; otherwise what is left after earlier payouts.",
+  "kind": "exact",
+  "facts": [
+   "/form8606You/line24"
+  ],
+  "sources": [
+   {
+    "doc": "i8606-2026",
+    "quote": "If you didn't take such a distribution before 2026, enter on line 24 the total of all your conversions to Roth IRAs.",
+    "page": 15,
+    "sha256": "05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483",
+    "_file": "i8606-2026__05859147fb.pdf",
+    "_page": 15,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8606--2026.pdf"
+   },
+   {
+    "doc": "i8606-2026",
+    "quote": "line 16 of your 2001 through 2026 Forms 8606.",
+    "page": 15,
+    "sha256": "05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483",
+    "_file": "i8606-2026__05859147fb.pdf",
+    "_page": 15,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8606--2026.pdf"
+   }
+  ],
+  "_rulefile": "8606.yaml"
+ },
+ {
+  "id": "f5329.roth_early",
+  "statement": "An early Roth payout (code J) owes the 10% additional tax (Form 5329 Part I) on the part included in income (Form 8606 line 25c) plus the recapture amount, unless an exception applies. Form 5329 is required for Roth payouts; the tax goes on Schedule 2 line 5 (both spouses combined).",
+  "kind": "exact",
+  "facts": [
+   "/form5329You/line1",
+   "/schedule2Line5"
+  ],
+  "sources": [
+   {
+    "doc": "i5329-2026",
+    "quote": "If you received an early (nonqualified) distribution from your Roth IRAs, include on line 1 the part of the distribution that you must include in your income. You will find this amount on line 25c of your 2026 Form 8606.",
+    "page": 3,
+    "sha256": "09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9",
+    "_file": "i5329-2026__09905a3e22.pdf",
+    "_page": 3,
+    "_url": "https://www.irs.gov/pub/irs-prior/i5329--2026.pdf"
+   },
+   {
+    "doc": "f5329-2026",
+    "quote": "Additional tax. Enter 10% (0.10) of line 3. Include this amount on Schedule 2 (Form 1040), line 5",
+    "page": 1,
+    "sha256": "ebc438f7a940285815d43980a59c6cd5fed3ac76c4aab0e85ce0895df53fca2e",
+    "_file": "f5329-2026__ebc438f7a9.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f5329--2026.pdf"
+   }
+  ],
+  "_rulefile": "8606.yaml"
+ },
+ {
+  "id": "f5329.recapture",
+  "statement": "The recapture amount is the part of an early Roth payout that falls on the taxable part of a conversion or plan rollover made in the last five years (2022 through 2026). Payouts come first from regular contributions, then from conversions oldest first; within each conversion, first from the part that was taxed (Form 8606 line 18) and then from the part that wasn't (line 17). It is added to Form 5329 line 1 even when Form 8606 line 25c is 0.",
+  "kind": "exact",
+  "facts": [
+   "/form8606You/recapture",
+   "/form5329You/line1"
+  ],
+  "sources": [
+   {
+    "doc": "i5329-2026",
+    "quote": "If you converted or rolled over an amount to your Roth IRAs in 2022 through 2026 and you received an early distribution for 2026, the recapture amount you must include on line 1 is the amount, if any, of the early distribution allocated to the taxable portion of your 2022 through 2026 conversions or rollovers.",
+    "page": 4,
+    "sha256": "09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9",
+    "_file": "i5329-2026__09905a3e22.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i5329--2026.pdf"
+   },
+   {
+    "doc": "i5329-2026",
+    "quote": "Generally, an early distribution is allocated to your Roth IRA contributions first, then to your conversions and rollovers on a first-in, first-out basis. For each conversion or rollover, you must first allocate the early distribution to the portion that was subject to tax in the year of the conversion or rollover, and then to the portion that wasn't subject to tax.",
+    "page": 4,
+    "sha256": "09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9",
+    "_file": "i5329-2026__09905a3e22.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i5329--2026.pdf"
+   }
+  ],
+  "_rulefile": "8606.yaml"
+ },
+ {
+  "id": "f5329.exceptions",
+  "statement": "Exceptions to the 10% tax (disability, first home up to $10,000, college costs, medical costs, substantially equal payments and others) are claimed on Form 5329 line 2 with a number. They are not encoded, so a yes stops.",
+  "kind": "judgment",
+  "facts": [
+   "/form1099Rs/*/earlyExceptionClaimed"
+  ],
+  "sources": [
+   {
+    "doc": "f5329-2026",
+    "quote": "Early distributions included on line 1 that are not subject to the additional tax (see instructions).",
+    "page": 1,
+    "sha256": "ebc438f7a940285815d43980a59c6cd5fed3ac76c4aab0e85ce0895df53fca2e",
+    "_file": "f5329-2026__ebc438f7a9.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f5329--2026.pdf"
+   }
+  ],
+  "_rulefile": "8606.yaml"
+ },
+ {
+  "id": "ira.record_traditional",
+  "statement": "The traditional IRA basis carried to next year is this year's Form 8606 line 14 (line 3 when there was no payout or conversion). Keep every Form 8606 until all IRA money is paid out.",
+  "kind": "exact",
+  "facts": [
+   "/form8606You/line14"
+  ],
+  "sources": [
+   {
+    "doc": "f8606-2026",
+    "quote": "Subtract line 13 from line 3. This is your total basis in traditional IRAs for 2026 and earlier years",
+    "page": 1,
+    "sha256": "eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56",
+    "_file": "f8606-2026__eeb2c5a11d.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8606--2026.pdf"
+   },
+   {
+    "doc": "i8606-2026",
+    "quote": "To verify the nontaxable part of distributions from your IRAs, including Roth IRAs, keep a copy of the following forms and records until all distributions are made.",
+    "page": 9,
+    "sha256": "05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483",
+    "_file": "i8606-2026__05859147fb.pdf",
+    "_page": 9,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8606--2026.pdf"
+   }
+  ],
+  "_rulefile": "8606.yaml"
+ },
+ {
+  "id": "ira.record_roth_contributions",
+  "statement": "Next year's line 22 is this year's line 22 less this year's line 19 (not below 0), plus regular Roth contributions made after this year (Basis in Regular Roth IRA Contributions Worksheet). Qualified payouts (code Q, or T after five years) are not on line 19 and do not reduce it.",
+  "kind": "exact",
+  "facts": [
+   "/form8606You/line22"
+  ],
+  "sources": [
+   {
+    "doc": "i8606-2026",
+    "quote": "Enter your Roth IRA distributions* reported on Form 8606 for the year entered on line 1",
+    "page": 19,
+    "sha256": "05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483",
+    "_file": "i8606-2026__05859147fb.pdf",
+    "_page": 19,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8606--2026.pdf"
+   },
+   {
+    "doc": "i8606-2026",
+    "quote": "Subtract line 3 from line 2. Enter -0- if the resulting amount is zero or less",
+    "page": 19,
+    "sha256": "05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483",
+    "_file": "i8606-2026__05859147fb.pdf",
+    "_page": 19,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8606--2026.pdf"
+   },
+   {
+    "doc": "i8606-2026",
+    "quote": "Enter the total of all your regular contributions** to Roth IRAs after the year entered on line 1",
+    "page": 19,
+    "sha256": "05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483",
+    "_file": "i8606-2026__05859147fb.pdf",
+    "_page": 19,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8606--2026.pdf"
+   }
+  ],
+  "_rulefile": "8606.yaml"
+ },
+ {
+  "id": "ira.record_roth_conversions",
+  "statement": "Next year's line 24 is the excess of this year's line 24 over line 23 (what this year's payout took from conversions), plus later conversions (line 16) and plan rollovers to a Roth IRA. The record keeps it year by year, oldest first, so the five-year recapture can be figured.",
+  "kind": "exact",
+  "facts": [
+   "/form8606You/line24"
+  ],
+  "sources": [
+   {
+    "doc": "i8606-2026",
+    "quote": "the excess, if any, of your 2025 Form 8606, line 24, over",
+    "page": 20,
+    "sha256": "05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483",
+    "_file": "i8606-2026__05859147fb.pdf",
+    "_page": 20,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8606--2026.pdf"
+   },
+   {
+    "doc": "i8606-2026",
+    "quote": "line 16 of your 2026 Form 8606 and",
+    "page": 20,
+    "sha256": "05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483",
+    "_file": "i8606-2026__05859147fb.pdf",
+    "_page": 20,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8606--2026.pdf"
    }
   ],
   "_rulefile": "8606.yaml"
@@ -1996,13 +2300,13 @@
     "_url": "https://www.irs.gov/pub/irs-prior/f8863--2026.pdf"
    },
    {
-    "doc": "f1040-draft",
+    "doc": "f1040-2026",
     "quote": "Refundable American opportunity credit from Form 8863, line 8",
-    "page": 3,
-    "sha256": "e044e765ace334c76bda7910bd3193fc813c7789d06340124359b885c98d58d0",
-    "_file": "f1040-draft__e044e765ac.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040--dft.pdf"
+    "page": 2,
+    "sha256": "b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef",
+    "_file": "f1040-2026__b9c7d6f602.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040--2026.pdf"
    }
   ],
   "_rulefile": "education.yaml"
@@ -2158,13 +2462,13 @@
     "_url": "https://www.irs.gov/pub/irs-dft/i8863--dft.pdf"
    },
    {
-    "doc": "f1040s3-draft",
+    "doc": "f1040s3-2026",
     "quote": "Education credits from Form 8863, line 19",
-    "page": 2,
-    "sha256": "5feb6f8d0f08191a2da153573d195fc354f385e26915b99b57d4588893b7cef0",
-    "_file": "f1040s3-draft__5feb6f8d0f.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040s3--dft.pdf"
+    "page": 1,
+    "sha256": "86c6d0c15c80a287c61cbc01fa9c15690aaa4bec6f4d5a918eef2c3b1703f92c",
+    "_file": "f1040s3-2026__86c6d0c15c.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040s3--2026.pdf"
    }
   ],
   "_rulefile": "education.yaml"
@@ -2404,13 +2708,13 @@
   ],
   "sources": [
    {
-    "doc": "f1040s1-draft",
+    "doc": "f1040s1-2026",
     "quote": "Student loan interest deduction",
-    "page": 3,
-    "sha256": "a017a1b717d1c70ff8d831ef8b73c730e5b24f147c394c37f792035a9df22fad",
-    "_file": "f1040s1-draft__a017a1b717.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040s1--dft.pdf"
+    "page": 2,
+    "sha256": "975a0829bf951d2fd8e9120a7e24b795eed4d7651b0fd5969cca2c7188cb62c7",
+    "_file": "f1040s1-2026__975a0829bf.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040s1--2026.pdf"
    },
    {
     "doc": "i1040gi-draft",
@@ -2423,6 +2727,447 @@
    }
   ],
   "_rulefile": "education.yaml"
+ },
+ {
+  "id": "est.who_owes",
+  "statement": "The penalty applies when withholding plus timely estimated payments came to less than the smaller of 90% of this year's tax or 100% of last year's tax (110% when last year's AGI was over $150,000, $75,000 married filing separately). It is figured separately for each of the four due dates, so it can be owed even with a refund.",
+  "kind": "exact",
+  "facts": [],
+  "sources": [
+   {
+    "doc": "i2210-2025",
+    "quote": "In general, you may owe the penalty for 2025 if the total of your withholding and timely estimated tax payments didn't equal at least the smaller of",
+    "page": 1,
+    "sha256": "7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d",
+    "_file": "i2210-2025__7bd6a47494.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2210--2025.pdf"
+   },
+   {
+    "doc": "i2210-2025",
+    "quote": "Therefore, you may owe the penalty for an earlier due date even if you paid enough tax later to make up the underpayment. This is true even if you're due a refund when you file your tax return.",
+    "page": 1,
+    "sha256": "7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d",
+    "_file": "i2210-2025__7bd6a47494.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2210--2025.pdf"
+   },
+   {
+    "doc": "f2210-draft",
+    "quote": "Required annual payment. Enter the smaller of line 5 or line 8",
+    "page": 2,
+    "sha256": "d195d1eb96f53224cf37cd19c542d85365cf9d76be9e6479b404cbb66445aad2",
+    "_file": "f2210-draft__d195d1eb96.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-dft/f2210--dft.pdf"
+   }
+  ],
+  "_rulefile": "estimated_tax.yaml"
+ },
+ {
+  "id": "est.current_tax",
+  "statement": "Form 2210 lines 1-4. Line 1 is Form 1040 line 22; line 2 adds the other taxes (self-employment tax, the additional tax on early payouts, Additional Medicare Tax, net investment income tax, the HSA additional tax, and others the filer types); line 3 subtracts refundable credits (earned income credit, additional child tax credit, refundable American opportunity credit, and others the filer types). Under $1,000 on line 4 means no penalty.",
+  "kind": "exact",
+  "facts": [
+   "/form1040Line22",
+   "/schedule2Line4",
+   "/form1040Line27a"
+  ],
+  "sources": [
+   {
+    "doc": "f2210-draft",
+    "quote": "Enter your 2026 tax after credits from Form 1040, 1040-SR, or 1040-NR, line 22.",
+    "page": 2,
+    "sha256": "d195d1eb96f53224cf37cd19c542d85365cf9d76be9e6479b404cbb66445aad2",
+    "_file": "f2210-draft__d195d1eb96.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-dft/f2210--dft.pdf"
+   },
+   {
+    "doc": "f2210-draft",
+    "quote": "Other taxes, including self-employment tax and, if applicable, Additional Medicare Tax and/or Net Investment Income Tax (see instructions)",
+    "page": 2,
+    "sha256": "d195d1eb96f53224cf37cd19c542d85365cf9d76be9e6479b404cbb66445aad2",
+    "_file": "f2210-draft__d195d1eb96.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-dft/f2210--dft.pdf"
+   },
+   {
+    "doc": "f2210-draft",
+    "quote": "Current year tax. Combine lines 1, 2, and 3. If less than $1,000, stop; you don't owe a penalty.",
+    "page": 2,
+    "sha256": "d195d1eb96f53224cf37cd19c542d85365cf9d76be9e6479b404cbb66445aad2",
+    "_file": "f2210-draft__d195d1eb96.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-dft/f2210--dft.pdf"
+   },
+   {
+    "doc": "i2210-2025",
+    "quote": "Include refundable credits and the refundable portions of other credits you took on your current year tax return here.",
+    "page": 3,
+    "sha256": "7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d",
+    "_file": "i2210-2025__7bd6a47494.pdf",
+    "_page": 3,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2210--2025.pdf"
+   }
+  ],
+  "_rulefile": "estimated_tax.yaml"
+ },
+ {
+  "id": "est.withholding",
+  "statement": "Line 6 is withholding (Form 1040 line 25d plus Schedule 3 line 11). If tax less withholding is under $1,000, there is no penalty. Withholding counts as paid one-fourth on each due date unless the filer shows otherwise (Part II box D, not encoded).",
+  "kind": "exact",
+  "facts": [
+   "/form1040Line25a",
+   "/form1040Line25b",
+   "/form1040Line25c",
+   "/schedule3Line11"
+  ],
+  "sources": [
+   {
+    "doc": "i2210-2025",
+    "quote": "Include the taxes withheld shown on the following lines. ... Form 1040 or 1040-SR, line 25d.",
+    "page": 3,
+    "sha256": "7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d",
+    "_file": "i2210-2025__7bd6a47494.pdf",
+    "_page": 3,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2210--2025.pdf"
+   },
+   {
+    "doc": "f2210-draft",
+    "quote": "Subtract line 6 from line 4. If less than $1,000, stop; you don't owe a penalty.",
+    "page": 2,
+    "sha256": "d195d1eb96f53224cf37cd19c542d85365cf9d76be9e6479b404cbb66445aad2",
+    "_file": "f2210-draft__d195d1eb96.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-dft/f2210--dft.pdf"
+   },
+   {
+    "doc": "i2210-2025",
+    "quote": "For withheld federal income tax and excess social security or tier 1 RRTA, you are considered to have paid one-fourth of these amounts on each payment due date unless you can show otherwise.",
+    "page": 4,
+    "sha256": "7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d",
+    "_file": "i2210-2025__7bd6a47494.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2210--2025.pdf"
+   }
+  ],
+  "_rulefile": "estimated_tax.yaml"
+ },
+ {
+  "id": "est.prior_year",
+  "statement": "Line 8 is last year's tax figured the same way (line 22, the same Schedule 2 taxes, less refundable credits), times 110% when last year's AGI was over $150,000 ($75,000 if married filing separately this year). With no return last year, or a short year, line 9 is line 5. A filer with no tax last year (a full 12-month year, citizen or resident all year) owes no penalty.",
+  "kind": "exact",
+  "facts": [],
+  "sources": [
+   {
+    "doc": "i2210-2025",
+    "quote": "If the AGI shown on your 2024 tax return is more than $150,000 ($75,000 if married filing separately), enter 110% of the amount of the tax computed earlier.",
+    "page": 3,
+    "sha256": "7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d",
+    "_file": "i2210-2025__7bd6a47494.pdf",
+    "_page": 3,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2210--2025.pdf"
+   },
+   {
+    "doc": "i2210-2025",
+    "quote": "If you didn't file a return for 2024 or your 2024 tax year was less than 12 months, don't complete line 8. Instead, enter the amount from line 5 on line 9.",
+    "page": 4,
+    "sha256": "7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d",
+    "_file": "i2210-2025__7bd6a47494.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2210--2025.pdf"
+   },
+   {
+    "doc": "i2210-2025",
+    "quote": "You had no tax liability for 2024, you were a U.S. citizen or resident alien for the entire year",
+    "page": 1,
+    "sha256": "7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d",
+    "_file": "i2210-2025__7bd6a47494.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2210--2025.pdf"
+   }
+  ],
+  "_rulefile": "estimated_tax.yaml"
+ },
+ {
+  "id": "est.installments",
+  "statement": "Each required installment is 25% of line 9 (Part III line 10). Payments are placed in the column of the due date they were made by (through April 15, through June 15, through September 15, through January 15 of next year); an overpayment applied from last year counts as paid April 15.",
+  "kind": "exact",
+  "facts": [],
+  "sources": [
+   {
+    "doc": "f2210-draft",
+    "quote": "Otherwise, enter 25% (0.25) of line 9, Form 2210, in each column.",
+    "page": 3,
+    "sha256": "d195d1eb96f53224cf37cd19c542d85365cf9d76be9e6479b404cbb66445aad2",
+    "_file": "f2210-draft__d195d1eb96.pdf",
+    "_page": 3,
+    "_url": "https://www.irs.gov/pub/irs-dft/f2210--dft.pdf"
+   },
+   {
+    "doc": "i2210-2025",
+    "quote": "Column (a)-payments made through April 15, 2025.",
+    "page": 4,
+    "sha256": "7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d",
+    "_file": "i2210-2025__7bd6a47494.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2210--2025.pdf"
+   },
+   {
+    "doc": "i2210-2025",
+    "quote": "Any overpayment from your 2024 return applied to your 2025 estimated tax payments. Generally, treat the payment as made on April 15, 2025.",
+    "page": 4,
+    "sha256": "7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d",
+    "_file": "i2210-2025__7bd6a47494.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2210--2025.pdf"
+   }
+  ],
+  "_rulefile": "estimated_tax.yaml"
+ },
+ {
+  "id": "est.payment_order",
+  "statement": "A payment first pays off the oldest unpaid installment, whatever period the filer meant it for; what is left goes to the next one. A balance paid with the return counts as paid on the filing date or April 15, whichever is earlier. Filing and paying in full by January 31 (the next business day when January 31 is a weekend; February 1, 2027 for 2026 returns) removes the penalty for the January 15 installment.",
+  "kind": "exact",
+  "facts": [],
+  "sources": [
+   {
+    "doc": "i2210-2025",
+    "quote": "Your payments are applied first to any underpayment balance on an earlier installment even if you designate a payment for a later period.",
+    "page": 4,
+    "sha256": "7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d",
+    "_file": "i2210-2025__7bd6a47494.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2210--2025.pdf"
+   },
+   {
+    "doc": "i2210-2025",
+    "quote": "Use the date you filed (or will file) your return or April 15, 2026, whichever is earlier, as the payment date for these purposes.",
+    "page": 4,
+    "sha256": "7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d",
+    "_file": "i2210-2025__7bd6a47494.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2210--2025.pdf"
+   },
+   {
+    "doc": "i2210-2025",
+    "quote": "If you file your return and pay the tax due by January 31, 2026, include on line 11, column (d), the amount of tax you pay with your tax return. In this case, you won't owe a penalty for the payment due on January 15, 2026.",
+    "page": 4,
+    "sha256": "7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d",
+    "_file": "i2210-2025__7bd6a47494.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2210--2025.pdf"
+   },
+   {
+    "doc": "f1040es-2026",
+    "quote": "You don't have to make the payment due January 15, 2027, if you file your 2026 tax return by February 1, 2027, and pay the entire balance due with your return.",
+    "page": 5,
+    "sha256": "396ffad25baa737b33a67d27624f7444be3ac4e7245d287aebe5f89864f90b54",
+    "_file": "f1040es-2026__396ffad25b.pdf",
+    "_page": 5,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040es--2026.pdf"
+   }
+  ],
+  "_rulefile": "estimated_tax.yaml"
+ },
+ {
+  "id": "est.penalty",
+  "statement": "The penalty on each installment's underpayment is the amount times the days it stayed unpaid divided by 365 times the interest rate, for each rate period, ending at payment or April 15 of next year. A payment on the next business day after a due date that falls on a weekend or holiday is on time.",
+  "kind": "exact",
+  "facts": [],
+  "sources": [
+   {
+    "doc": "i2210-2025",
+    "quote": "The penalty is figured for the number of days that each underpayment remains unpaid.",
+    "page": 4,
+    "sha256": "7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d",
+    "_file": "i2210-2025__7bd6a47494.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2210--2025.pdf"
+   },
+   {
+    "doc": "i2210-2025",
+    "quote": "Number of days from the date on line 2 to the date the amount on line 1a was paid or 06/30/25, whichever is earlier",
+    "page": 7,
+    "sha256": "7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d",
+    "_file": "i2210-2025__7bd6a47494.pdf",
+    "_page": 7,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2210--2025.pdf"
+   },
+   {
+    "doc": "p505-2026",
+    "quote": "If the due date for an estimated tax payment falls on a Saturday, Sunday, or legal holiday, the payment will be on time if you make it on the next day that isn't a Saturday, Sunday, or a holiday.",
+    "page": 25,
+    "sha256": "c69e87caa93cdefa4493f0ec1d8478b1ff9ec1329ee18c7b9d442f2dcb79c621",
+    "_file": "p505-2026__c69e87caa9.pdf",
+    "_page": 25,
+    "_url": "https://www.irs.gov/pub/irs-prior/p505--2026.pdf"
+   }
+  ],
+  "_rulefile": "estimated_tax.yaml"
+ },
+ {
+  "id": "est.rates",
+  "statement": "The rate is the IRS underpayment rate for each quarter. For tax year 2026's rate periods - April 16 to June 30, 2026 6%; July 1 to September 30, 2026 7%; October 1 to December 31, 2026 7%; January 1 to April 15, 2027 8%.",
+  "kind": "exact",
+  "facts": [],
+  "sources": [
+   {
+    "doc": "irb26-08",
+    "quote": "an underpayment rate of 6 percent are established for the calendar quarter beginning April 1, 2026.",
+    "page": 3,
+    "sha256": "ac3604bf1e9fdc5714a6201e6afa287a5b83b7b0553902033f7a163d73cfc0bc",
+    "_file": "irb26-08__ac3604bf1e.pdf",
+    "_page": 3,
+    "_url": "https://www.irs.gov/pub/irs-irbs/irb26-08.pdf"
+   },
+   {
+    "doc": "irb26-22",
+    "quote": "an underpayment rate of 7 percent are established for the calendar quarter beginning July 1, 2026.",
+    "page": 6,
+    "sha256": "ee364d94f3b589274e36cdc7ce6bd9cb3c7a6c3d13599ccce297e2aef62c55ae",
+    "_file": "irb26-22__ee364d94f3.pdf",
+    "_page": 6,
+    "_url": "https://www.irs.gov/pub/irs-irbs/irb26-22.pdf"
+   },
+   {
+    "doc": "irb26-36",
+    "quote": "an underpayment rate of 7 percent are established for the calendar quarter beginning October 1, 2026.",
+    "page": 3,
+    "sha256": "cf281b729b65f45607f06d89a3056e21187193f82879c9e0fc3143c401a502e3",
+    "_file": "irb26-36__cf281b729b.pdf",
+    "_page": 3,
+    "_url": "https://www.irs.gov/pub/irs-irbs/irb26-36.pdf"
+   },
+   {
+    "doc": "rr-26-25",
+    "quote": "an underpayment rate of 8 percent are established for the calendar quarter beginning January 1, 2027.",
+    "page": 2,
+    "sha256": "6047c4d17424532cf32ac6c731d77f7e1815923df2da2145d201e20f74a17329",
+    "_file": "rr-26-25__6047c4d174.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-drop/rr-26-25.pdf"
+   }
+  ],
+  "_rulefile": "estimated_tax.yaml"
+ },
+ {
+  "id": "est.not_encoded",
+  "statement": "Not figured here - the annualized income installment method (Schedule AI, box C), using actual withholding dates (box D), waivers (boxes A and B), and farmers and fishers (Form 2210-F). The IRS figures the penalty and bills it if the filer leaves the line blank and none of boxes B, C or D applies.",
+  "kind": "judgment",
+  "facts": [],
+  "sources": [
+   {
+    "doc": "f2210-draft",
+    "quote": "Your income varied during the year and your penalty is reduced or eliminated when figured using the annualized income installment method.",
+    "page": 2,
+    "sha256": "d195d1eb96f53224cf37cd19c542d85365cf9d76be9e6479b404cbb66445aad2",
+    "_file": "f2210-draft__d195d1eb96.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-dft/f2210--dft.pdf"
+   },
+   {
+    "doc": "i2210-2025",
+    "quote": "If you didn't check box B, C, or D in Part II, you don't need to figure the penalty. The IRS will figure any penalty for underpayment of estimated tax and send you a bill.",
+    "page": 1,
+    "sha256": "7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d",
+    "_file": "i2210-2025__7bd6a47494.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2210--2025.pdf"
+   },
+   {
+    "doc": "i2210-2025",
+    "quote": "If at least two-thirds of your gross income for 2024 or 2025 is from farming and fishing, substitute 662/3% for 90% in (1) above.",
+    "page": 1,
+    "sha256": "7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d",
+    "_file": "i2210-2025__7bd6a47494.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2210--2025.pdf"
+   }
+  ],
+  "_rulefile": "estimated_tax.yaml"
+ },
+ {
+  "id": "es.required_payment",
+  "statement": "Next year's required annual payment (Form 1040-ES line 12c) is the smaller of 90% of next year's expected tax or 100% of this year's tax (110% when this year's AGI is over $150,000, or $75,000 if married filing separately next year). Paying the prior-year amount on time avoids the penalty whatever next year's income turns out to be.",
+  "kind": "exact",
+  "facts": [],
+  "sources": [
+   {
+    "doc": "p505-2026",
+    "quote": "General rule. The total amount you must pay is the smaller of: 1. 90% of your total expected tax for 2026, or 2. 100% of the total tax shown on your 2025 return. Your 2025 tax return must cover all 12 months.",
+    "page": 24,
+    "sha256": "c69e87caa93cdefa4493f0ec1d8478b1ff9ec1329ee18c7b9d442f2dcb79c621",
+    "_file": "p505-2026__c69e87caa9.pdf",
+    "_page": 24,
+    "_url": "https://www.irs.gov/pub/irs-prior/p505--2026.pdf"
+   },
+   {
+    "doc": "p505-2026",
+    "quote": "If your AGI for 2025 was more than $150,000 ($75,000 if your filing status for 2026 is Married filing a separate return), substitute 110% for 100%",
+    "page": 22,
+    "sha256": "c69e87caa93cdefa4493f0ec1d8478b1ff9ec1329ee18c7b9d442f2dcb79c621",
+    "_file": "p505-2026__c69e87caa9.pdf",
+    "_page": 22,
+    "_url": "https://www.irs.gov/pub/irs-prior/p505--2026.pdf"
+   },
+   {
+    "doc": "f1040es-2026",
+    "quote": "The tax shown on your 2025 Form 1040 or 1040-SR is the amount on Form 1040 or 1040-SR, line 24, reduced by",
+    "page": 8,
+    "sha256": "396ffad25baa737b33a67d27624f7444be3ac4e7245d287aebe5f89864f90b54",
+    "_file": "f1040es-2026__396ffad25b.pdf",
+    "_page": 8,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040es--2026.pdf"
+   }
+  ],
+  "_rulefile": "estimated_tax.yaml"
+ },
+ {
+  "id": "es.no_payments_needed",
+  "statement": "No estimated payments are needed when expected withholding covers the required annual payment (line 12c minus line 13 is zero or less), or when expected tax less withholding is under $1,000.",
+  "kind": "exact",
+  "facts": [],
+  "sources": [
+   {
+    "doc": "p505-2026",
+    "quote": "You don't have to pay estimated tax if: • Line 12c minus line 13 is zero or less, or • Line 11c minus line 13 is less than $1,000.",
+    "page": 24,
+    "sha256": "c69e87caa93cdefa4493f0ec1d8478b1ff9ec1329ee18c7b9d442f2dcb79c621",
+    "_file": "p505-2026__c69e87caa9.pdf",
+    "_page": 24,
+    "_url": "https://www.irs.gov/pub/irs-prior/p505--2026.pdf"
+   }
+  ],
+  "_rulefile": "estimated_tax.yaml"
+ },
+ {
+  "id": "es.installments",
+  "statement": "Pay a quarter of line 14a by each due date (April 15, June 15 and September 15 of next year and January 15 of the year after); an overpayment applied from this year's return comes off the first payment. A due date on a weekend or holiday moves to the next business day.",
+  "kind": "exact",
+  "facts": [],
+  "sources": [
+   {
+    "doc": "f1040es-2026",
+    "quote": "Subtract line 13 from line 12c ... If the first payment you are required to make is due April 15, 2026, enter ¼ of line 14a (minus any 2025 overpayment that you are applying to this installment)",
+    "page": 12,
+    "sha256": "396ffad25baa737b33a67d27624f7444be3ac4e7245d287aebe5f89864f90b54",
+    "_file": "f1040es-2026__396ffad25b.pdf",
+    "_page": 12,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040es--2026.pdf"
+   },
+   {
+    "doc": "f1040es-2026",
+    "quote": "April 15, 2026 June 15, 2026 Sept. 15, 2026 Jan. 15, 2027",
+    "page": 5,
+    "sha256": "396ffad25baa737b33a67d27624f7444be3ac4e7245d287aebe5f89864f90b54",
+    "_file": "f1040es-2026__396ffad25b.pdf",
+    "_page": 5,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040es--2026.pdf"
+   }
+  ],
+  "_rulefile": "estimated_tax.yaml"
  },
  {
   "id": "dep.qualifying_child",
@@ -3448,49 +4193,49 @@
   ],
   "sources": [
    {
-    "doc": "f1040-draft",
+    "doc": "f1040-2026",
     "quote": "Amount from Schedule 2, line 3",
-    "page": 3,
-    "sha256": "e044e765ace334c76bda7910bd3193fc813c7789d06340124359b885c98d58d0",
-    "_file": "f1040-draft__e044e765ac.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040--dft.pdf"
+    "page": 2,
+    "sha256": "b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef",
+    "_file": "f1040-2026__b9c7d6f602.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040--2026.pdf"
    },
    {
-    "doc": "f1040-draft",
+    "doc": "f1040-2026",
     "quote": "Add lines 16 and 17",
-    "page": 3,
-    "sha256": "e044e765ace334c76bda7910bd3193fc813c7789d06340124359b885c98d58d0",
-    "_file": "f1040-draft__e044e765ac.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040--dft.pdf"
+    "page": 2,
+    "sha256": "b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef",
+    "_file": "f1040-2026__b9c7d6f602.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040--2026.pdf"
    },
    {
-    "doc": "f1040-draft",
+    "doc": "f1040-2026",
     "quote": "Child tax credit or credit for other dependents from Schedule 8812",
-    "page": 3,
-    "sha256": "e044e765ace334c76bda7910bd3193fc813c7789d06340124359b885c98d58d0",
-    "_file": "f1040-draft__e044e765ac.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040--dft.pdf"
+    "page": 2,
+    "sha256": "b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef",
+    "_file": "f1040-2026__b9c7d6f602.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040--2026.pdf"
    },
    {
-    "doc": "f1040-draft",
+    "doc": "f1040-2026",
     "quote": "Amount from Schedule 3, line 8",
-    "page": 3,
-    "sha256": "e044e765ace334c76bda7910bd3193fc813c7789d06340124359b885c98d58d0",
-    "_file": "f1040-draft__e044e765ac.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040--dft.pdf"
+    "page": 2,
+    "sha256": "b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef",
+    "_file": "f1040-2026__b9c7d6f602.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040--2026.pdf"
    },
    {
-    "doc": "f1040-draft",
+    "doc": "f1040-2026",
     "quote": "Subtract line 21 from line 18. If zero or less, enter -0-",
-    "page": 3,
-    "sha256": "e044e765ace334c76bda7910bd3193fc813c7789d06340124359b885c98d58d0",
-    "_file": "f1040-draft__e044e765ac.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040--dft.pdf"
+    "page": 2,
+    "sha256": "b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef",
+    "_file": "f1040-2026__b9c7d6f602.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040--2026.pdf"
    }
   ],
   "_rulefile": "family_credits.yaml"
@@ -3606,22 +4351,22 @@
   ],
   "sources": [
    {
-    "doc": "f6781-draft",
+    "doc": "f6781-2026",
     "quote": "Short-term capital gain or (loss). Multiply line 7 by 40% (0.40). Enter here and include on line 4 of ... Long-term capital gain or (loss). Multiply line 7 by 60% (0.60). Enter here and include on line 11 of",
-    "page": 2,
-    "sha256": "4796657aa0fc3336740b5909701b6813219c9dadf466325d694780876e235a1a",
-    "_file": "f6781-draft__4796657aa0.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f6781--dft.pdf"
+    "page": 1,
+    "sha256": "40cf032ef46535e8695ffe22d6c76e0524f5be0eb9bc97ddd5a72207010c73c4",
+    "_file": "f6781-2026__40cf032ef4.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f6781--2026.pdf"
    },
    {
-    "doc": "f6781-draft",
+    "doc": "f6781-2026",
     "quote": "section 1256 contracts open at the end ... year, are treated as 60% long term and ... 40% short term, regardless of how long",
-    "page": 3,
-    "sha256": "4796657aa0fc3336740b5909701b6813219c9dadf466325d694780876e235a1a",
-    "_file": "f6781-draft__4796657aa0.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f6781--dft.pdf"
+    "page": 2,
+    "sha256": "40cf032ef46535e8695ffe22d6c76e0524f5be0eb9bc97ddd5a72207010c73c4",
+    "_file": "f6781-2026__40cf032ef4.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f6781--2026.pdf"
    }
   ],
   "_rulefile": "gambling.yaml"
@@ -3635,22 +4380,22 @@
   ],
   "sources": [
    {
-    "doc": "f6781-draft",
+    "doc": "f6781-2026",
     "quote": "A section 1256 contract is any: • Regulated futures contract, • Foreign currency contract, • Nonequity option, • Dealer equity option, or • Dealer securities futures contract.",
-    "page": 3,
-    "sha256": "4796657aa0fc3336740b5909701b6813219c9dadf466325d694780876e235a1a",
-    "_file": "f6781-draft__4796657aa0.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f6781--dft.pdf"
+    "page": 2,
+    "sha256": "40cf032ef46535e8695ffe22d6c76e0524f5be0eb9bc97ddd5a72207010c73c4",
+    "_file": "f6781-2026__40cf032ef4.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f6781--2026.pdf"
    },
    {
-    "doc": "f6781-draft",
+    "doc": "f6781-2026",
     "quote": "A section 1256 contract doesn't include any securities future contract, option on a securities future contract, interest rate swap, currency swap, basis swap, commodity swap, equity swap, equity index swap, credit default swap, interest rate cap, interest rate floor, or similar agreement.",
-    "page": 3,
-    "sha256": "4796657aa0fc3336740b5909701b6813219c9dadf466325d694780876e235a1a",
-    "_file": "f6781-draft__4796657aa0.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f6781--dft.pdf"
+    "page": 2,
+    "sha256": "40cf032ef46535e8695ffe22d6c76e0524f5be0eb9bc97ddd5a72207010c73c4",
+    "_file": "f6781-2026__40cf032ef4.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f6781--2026.pdf"
    },
    {
     "doc": "p550-draft",
@@ -3683,13 +4428,13 @@
     "_url": "https://www.irs.gov/pub/irs-dft/i8949--dft.pdf"
    },
    {
-    "doc": "f6781-draft",
+    "doc": "f6781-2026",
     "quote": "A section 1256 contract is any: • Regulated futures contract,",
-    "page": 3,
-    "sha256": "4796657aa0fc3336740b5909701b6813219c9dadf466325d694780876e235a1a",
-    "_file": "f6781-draft__4796657aa0.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f6781--dft.pdf"
+    "page": 2,
+    "sha256": "40cf032ef46535e8695ffe22d6c76e0524f5be0eb9bc97ddd5a72207010c73c4",
+    "_file": "f6781-2026__40cf032ef4.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f6781--2026.pdf"
    },
    {
     "doc": "p529",
@@ -3743,13 +4488,13 @@
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    },
    {
-    "doc": "f8960-draft",
+    "doc": "f8960-2026",
     "quote": "Subtract line 14 from line 13. If zero or less, enter -0- ... Enter the smaller of line 12 or line 15 ... Net investment income tax for individuals. Multiply line 16 by 3.8% (0.038).",
-    "page": 2,
-    "sha256": "2306f4f334a8b3b1ed73fd5045dec86eed194902923462bf485431c756f66982",
-    "_file": "f8960-draft__2306f4f334.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8960--dft.pdf"
+    "page": 1,
+    "sha256": "1f830ecfc27b7500bb3057fd9a8836f521f27532d9d5d2e3a0360cc801b2c42b",
+    "_file": "f8960-2026__1f830ecfc2.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8960--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -3949,13 +4694,13 @@
   ],
   "sources": [
    {
-    "doc": "f8960-draft",
+    "doc": "f8960-2026",
     "quote": "4a Rental real estate, royalties, partnerships, S corporations, trusts, trades or businesses, etc. (see instructions)",
-    "page": 2,
-    "sha256": "2306f4f334a8b3b1ed73fd5045dec86eed194902923462bf485431c756f66982",
-    "_file": "f8960-draft__2306f4f334.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8960--dft.pdf"
+    "page": 1,
+    "sha256": "1f830ecfc27b7500bb3057fd9a8836f521f27532d9d5d2e3a0360cc801b2c42b",
+    "_file": "f8960-2026__1f830ecfc2.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8960--2026.pdf"
    },
    {
     "doc": "i8960-draft",
@@ -3989,13 +4734,13 @@
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    },
    {
-    "doc": "f8960-draft",
+    "doc": "f8960-2026",
     "quote": "5d Combine lines 5a through 5c",
-    "page": 2,
-    "sha256": "2306f4f334a8b3b1ed73fd5045dec86eed194902923462bf485431c756f66982",
-    "_file": "f8960-draft__2306f4f334.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8960--dft.pdf"
+    "page": 1,
+    "sha256": "1f830ecfc27b7500bb3057fd9a8836f521f27532d9d5d2e3a0360cc801b2c42b",
+    "_file": "f8960-2026__1f830ecfc2.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8960--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -4039,13 +4784,13 @@
   ],
   "sources": [
    {
-    "doc": "f8960-draft",
+    "doc": "f8960-2026",
     "quote": "Total investment income. Combine lines 1, 2, 3, 4c, 5d, 6, and 7",
-    "page": 2,
-    "sha256": "2306f4f334a8b3b1ed73fd5045dec86eed194902923462bf485431c756f66982",
-    "_file": "f8960-draft__2306f4f334.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8960--dft.pdf"
+    "page": 1,
+    "sha256": "1f830ecfc27b7500bb3057fd9a8836f521f27532d9d5d2e3a0360cc801b2c42b",
+    "_file": "f8960-2026__1f830ecfc2.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8960--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -4178,13 +4923,13 @@
   ],
   "sources": [
    {
-    "doc": "f8960-draft",
+    "doc": "f8960-2026",
     "quote": "Net investment income. Subtract Part II, line 11, from Part I, line 8. Individuals, complete lines 13-17. Estates and trusts, complete lines 18a-21. If zero or less, enter -0-",
-    "page": 2,
-    "sha256": "2306f4f334a8b3b1ed73fd5045dec86eed194902923462bf485431c756f66982",
-    "_file": "f8960-draft__2306f4f334.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8960--dft.pdf"
+    "page": 1,
+    "sha256": "1f830ecfc27b7500bb3057fd9a8836f521f27532d9d5d2e3a0360cc801b2c42b",
+    "_file": "f8960-2026__1f830ecfc2.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8960--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -5159,13 +5904,13 @@
     "_url": "https://www.irs.gov/pub/irs-prior/f1099msc--2026.pdf"
    },
    {
-    "doc": "i1040sc-draft",
+    "doc": "i1040sc-2026",
     "quote": "Enter gross receipts from your trade or business. Be sure to check any Forms 1099 you received for business income that must be reported on this line.",
-    "page": 6,
-    "sha256": "27a6e185504f442c363b2d659a33cfc61613b669025cb2bd3de2ec81599009f9",
-    "_file": "i1040sc-draft__27a6e18550.pdf",
-    "_page": 6,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sc--dft.pdf"
+    "page": 5,
+    "sha256": "e466cc94c38ba20edb570fefa9b30c1b4a8faadd3c5fb98d8f6f45183ff11327",
+    "_file": "i1040sc-2026__e466cc94c3.pdf",
+    "_page": 5,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sc--2026.pdf"
    }
   ],
   "_rulefile": "other_forms.yaml"
@@ -5336,13 +6081,13 @@
     "_url": "https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf"
    },
    {
-    "doc": "f1040s1-draft",
+    "doc": "f1040s1-2026",
     "quote": "For 2026, enter the amount reported to you on Form(s) 1099-K that was included in error or for personal items sold at a loss",
-    "page": 2,
-    "sha256": "a017a1b717d1c70ff8d831ef8b73c730e5b24f147c394c37f792035a9df22fad",
-    "_file": "f1040s1-draft__a017a1b717.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040s1--dft.pdf"
+    "page": 1,
+    "sha256": "975a0829bf951d2fd8e9120a7e24b795eed4d7651b0fd5969cca2c7188cb62c7",
+    "_file": "f1040s1-2026__975a0829bf.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040s1--2026.pdf"
    }
   ],
   "_rulefile": "other_forms.yaml"
@@ -5386,13 +6131,13 @@
     "_url": "https://www.irs.gov/pub/irs-prior/f1099k--2026.pdf"
    },
    {
-    "doc": "i1040sc-draft",
+    "doc": "i1040sc-2026",
     "quote": "Be sure to check any Forms 1099 you received for business income that must be reported on this line.",
-    "page": 6,
-    "sha256": "27a6e185504f442c363b2d659a33cfc61613b669025cb2bd3de2ec81599009f9",
-    "_file": "i1040sc-draft__27a6e18550.pdf",
-    "_page": 6,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sc--dft.pdf"
+    "page": 5,
+    "sha256": "e466cc94c38ba20edb570fefa9b30c1b4a8faadd3c5fb98d8f6f45183ff11327",
+    "_file": "i1040sc-2026__e466cc94c3.pdf",
+    "_page": 5,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sc--2026.pdf"
    }
   ],
   "_rulefile": "other_forms.yaml"
@@ -5771,13 +6516,13 @@
     "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
    },
    {
-    "doc": "f8889-draft",
+    "doc": "f8889-2026",
     "quote": "Subtract line 11 from line 8. If zero or less, enter -0-",
-    "page": 2,
-    "sha256": "c94550b7d4b735b11e9901c5dbff5dab0aa6dcbbefab04864c61cd5275cafec8",
-    "_file": "f8889-draft__c94550b7d4.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8889--dft.pdf"
+    "page": 1,
+    "sha256": "e206d84f0ce3b2a4add7a97e5de8f873b11bd0a16e34e7cd98f9c4dcc87a178d",
+    "_file": "f8889-2026__e206d84f0c.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8889--2026.pdf"
    }
   ],
   "_rulefile": "other_forms.yaml"
@@ -5850,13 +6595,13 @@
     "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
    },
    {
-    "doc": "f8889-draft",
+    "doc": "f8889-2026",
     "quote": "Taxable HSA distributions. Subtract line 15 from line 14c. If zero or less, enter -0-. Also, include this amount in the total on Schedule 1 (Form 1040), Part I, line 8f",
-    "page": 2,
-    "sha256": "c94550b7d4b735b11e9901c5dbff5dab0aa6dcbbefab04864c61cd5275cafec8",
-    "_file": "f8889-draft__c94550b7d4.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8889--dft.pdf"
+    "page": 1,
+    "sha256": "e206d84f0ce3b2a4add7a97e5de8f873b11bd0a16e34e7cd98f9c4dcc87a178d",
+    "_file": "f8889-2026__e206d84f0c.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8889--2026.pdf"
    },
    {
     "doc": "i8889-draft",
@@ -5898,13 +6643,13 @@
     "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
    },
    {
-    "doc": "f8889-draft",
+    "doc": "f8889-2026",
     "quote": "Also include this amount in the total on Schedule 2 (Form 1040), Part II, line 13c",
-    "page": 2,
-    "sha256": "c94550b7d4b735b11e9901c5dbff5dab0aa6dcbbefab04864c61cd5275cafec8",
-    "_file": "f8889-draft__c94550b7d4.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8889--dft.pdf"
+    "page": 1,
+    "sha256": "e206d84f0ce3b2a4add7a97e5de8f873b11bd0a16e34e7cd98f9c4dcc87a178d",
+    "_file": "f8889-2026__e206d84f0c.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8889--2026.pdf"
    }
   ],
   "_rulefile": "other_forms.yaml"
@@ -5957,13 +6702,13 @@
   ],
   "sources": [
    {
-    "doc": "f8889-draft",
+    "doc": "f8889-2026",
     "quote": "Before you begin: Complete Form 8853, Archer MSAs and Long-Term Care Insurance Contracts, if required.",
-    "page": 2,
-    "sha256": "c94550b7d4b735b11e9901c5dbff5dab0aa6dcbbefab04864c61cd5275cafec8",
-    "_file": "f8889-draft__c94550b7d4.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8889--dft.pdf"
+    "page": 1,
+    "sha256": "e206d84f0ce3b2a4add7a97e5de8f873b11bd0a16e34e7cd98f9c4dcc87a178d",
+    "_file": "f8889-2026__e206d84f0c.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8889--2026.pdf"
    }
   ],
   "_rulefile": "other_forms.yaml"
@@ -7152,13 +7897,13 @@
     "_url": "https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf"
    },
    {
-    "doc": "f1040s1a-draft",
+    "doc": "f1040s1a-2026",
     "quote": "Add lines 15, 27, 36, and 43. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 13a",
-    "page": 4,
-    "sha256": "e22aec7feb2f5b734e16ee74d70acfdfdc0d66a5292f69cf0ced3b87543d95ac",
-    "_file": "f1040s1a-draft__e22aec7feb.pdf",
-    "_page": 4,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040s1a--dft.pdf"
+    "page": 3,
+    "sha256": "d9fa8bcd087b92d10cad7be644b7369e18ecd719d9524f5b0849d2a9a2840b54",
+    "_file": "f1040s1a-2026__d9fa8bcd08.pdf",
+    "_page": 3,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040s1a--2026.pdf"
    }
   ],
   "_rulefile": "schedule1a.yaml"
@@ -7211,13 +7956,13 @@
     "_url": "https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf"
    },
    {
-    "doc": "f1040s1a-draft",
+    "doc": "f1040s1a-2026",
     "quote": "Divide line 12 by $1,000. If the resulting number isn't a whole number, decrease the result to the next lower whole number.",
-    "page": 2,
-    "sha256": "e22aec7feb2f5b734e16ee74d70acfdfdc0d66a5292f69cf0ced3b87543d95ac",
-    "_file": "f1040s1a-draft__e22aec7feb.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040s1a--dft.pdf"
+    "page": 1,
+    "sha256": "d9fa8bcd087b92d10cad7be644b7369e18ecd719d9524f5b0849d2a9a2840b54",
+    "_file": "f1040s1a-2026__d9fa8bcd08.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040s1a--2026.pdf"
    }
   ],
   "_rulefile": "schedule1a.yaml"
@@ -7301,13 +8046,13 @@
   ],
   "sources": [
    {
-    "doc": "f1040s1a-draft",
+    "doc": "f1040s1a-2026",
     "quote": "If married, you must file jointly to claim this deduction.",
-    "page": 2,
-    "sha256": "e22aec7feb2f5b734e16ee74d70acfdfdc0d66a5292f69cf0ced3b87543d95ac",
-    "_file": "f1040s1a-draft__e22aec7feb.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040s1a--dft.pdf"
+    "page": 1,
+    "sha256": "d9fa8bcd087b92d10cad7be644b7369e18ecd719d9524f5b0849d2a9a2840b54",
+    "_file": "f1040s1a-2026__d9fa8bcd08.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040s1a--2026.pdf"
    }
   ],
   "_rulefile": "schedule1a.yaml"
@@ -7351,13 +8096,13 @@
     "_url": "https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf"
    },
    {
-    "doc": "f1040s1a-draft",
+    "doc": "f1040s1a-2026",
     "quote": "Qualified overtime compensation reported on Form 1099-MISC or 1099-NEC.",
-    "page": 3,
-    "sha256": "e22aec7feb2f5b734e16ee74d70acfdfdc0d66a5292f69cf0ced3b87543d95ac",
-    "_file": "f1040s1a-draft__e22aec7feb.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040s1a--dft.pdf"
+    "page": 2,
+    "sha256": "d9fa8bcd087b92d10cad7be644b7369e18ecd719d9524f5b0849d2a9a2840b54",
+    "_file": "f1040s1a-2026__d9fa8bcd08.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040s1a--2026.pdf"
    }
   ],
   "_rulefile": "schedule1a.yaml"
@@ -7400,22 +8145,22 @@
     "_url": "https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf"
    },
    {
-    "doc": "f1040s1a-draft",
+    "doc": "f1040s1a-2026",
     "quote": "Divide line 33 by $1,000. If the resulting number isn't a whole number, increase the result to the next higher whole number.",
-    "page": 4,
-    "sha256": "e22aec7feb2f5b734e16ee74d70acfdfdc0d66a5292f69cf0ced3b87543d95ac",
-    "_file": "f1040s1a-draft__e22aec7feb.pdf",
-    "_page": 4,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040s1a--dft.pdf"
+    "page": 3,
+    "sha256": "d9fa8bcd087b92d10cad7be644b7369e18ecd719d9524f5b0849d2a9a2840b54",
+    "_file": "f1040s1a-2026__d9fa8bcd08.pdf",
+    "_page": 3,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040s1a--2026.pdf"
    },
    {
-    "doc": "f1040s1a-draft",
+    "doc": "f1040s1a-2026",
     "quote": "Did final assembly of this vehicle occur within the United States",
-    "page": 4,
-    "sha256": "e22aec7feb2f5b734e16ee74d70acfdfdc0d66a5292f69cf0ced3b87543d95ac",
-    "_file": "f1040s1a-draft__e22aec7feb.pdf",
-    "_page": 4,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040s1a--dft.pdf"
+    "page": 3,
+    "sha256": "d9fa8bcd087b92d10cad7be644b7369e18ecd719d9524f5b0849d2a9a2840b54",
+    "_file": "f1040s1a-2026__d9fa8bcd08.pdf",
+    "_page": 3,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040s1a--2026.pdf"
    }
   ],
   "_rulefile": "schedule1a.yaml"
@@ -7440,22 +8185,22 @@
     "_url": "https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf"
    },
    {
-    "doc": "f1040s1a-draft",
+    "doc": "f1040s1a-2026",
     "quote": "If you have a valid social security number (see instructions) and were born before January 2, 1962, enter the amount from line 41",
-    "page": 4,
-    "sha256": "e22aec7feb2f5b734e16ee74d70acfdfdc0d66a5292f69cf0ced3b87543d95ac",
-    "_file": "f1040s1a-draft__e22aec7feb.pdf",
-    "_page": 4,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040s1a--dft.pdf"
+    "page": 3,
+    "sha256": "d9fa8bcd087b92d10cad7be644b7369e18ecd719d9524f5b0849d2a9a2840b54",
+    "_file": "f1040s1a-2026__d9fa8bcd08.pdf",
+    "_page": 3,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040s1a--2026.pdf"
    },
    {
-    "doc": "f1040s1a-draft",
+    "doc": "f1040s1a-2026",
     "quote": "Multiply line 39 by 6% (0.06)",
-    "page": 4,
-    "sha256": "e22aec7feb2f5b734e16ee74d70acfdfdc0d66a5292f69cf0ced3b87543d95ac",
-    "_file": "f1040s1a-draft__e22aec7feb.pdf",
-    "_page": 4,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040s1a--dft.pdf"
+    "page": 3,
+    "sha256": "d9fa8bcd087b92d10cad7be644b7369e18ecd719d9524f5b0849d2a9a2840b54",
+    "_file": "f1040s1a-2026__d9fa8bcd08.pdf",
+    "_page": 3,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040s1a--2026.pdf"
    }
   ],
   "_rulefile": "schedule1a.yaml"
@@ -8299,22 +9044,22 @@
   ],
   "sources": [
    {
-    "doc": "i1040sc-draft",
+    "doc": "i1040sc-2026",
     "quote": "Enter gross receipts from your trade or business. Be sure to check any Forms 1099 you received for business income that must be reported on this line.",
-    "page": 6,
-    "sha256": "27a6e185504f442c363b2d659a33cfc61613b669025cb2bd3de2ec81599009f9",
-    "_file": "i1040sc-draft__27a6e18550.pdf",
-    "_page": 6,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sc--dft.pdf"
+    "page": 5,
+    "sha256": "e466cc94c38ba20edb570fefa9b30c1b4a8faadd3c5fb98d8f6f45183ff11327",
+    "_file": "i1040sc-2026__e466cc94c3.pdf",
+    "_page": 5,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sc--2026.pdf"
    },
    {
-    "doc": "i1040sc-draft",
+    "doc": "i1040sc-2026",
     "quote": "If you received one or more Forms 1099-NEC, be sure line 1 includes amounts properly shown on your Forms 1099-NEC.",
-    "page": 6,
-    "sha256": "27a6e185504f442c363b2d659a33cfc61613b669025cb2bd3de2ec81599009f9",
-    "_file": "i1040sc-draft__27a6e18550.pdf",
-    "_page": 6,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sc--dft.pdf"
+    "page": 5,
+    "sha256": "e466cc94c38ba20edb570fefa9b30c1b4a8faadd3c5fb98d8f6f45183ff11327",
+    "_file": "i1040sc-2026__e466cc94c3.pdf",
+    "_page": 5,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sc--2026.pdf"
    }
   ],
   "_rulefile": "selfemployment.yaml"
@@ -8349,22 +9094,22 @@
   ],
   "sources": [
    {
-    "doc": "i1040sc-draft",
+    "doc": "i1040sc-2026",
     "quote": "An activity qualifies as a business if your primary purpose for engaging in the activity is for income or profit and you are involved in the activity with continuity and regularity.",
-    "page": 2,
-    "sha256": "27a6e185504f442c363b2d659a33cfc61613b669025cb2bd3de2ec81599009f9",
-    "_file": "i1040sc-draft__27a6e18550.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sc--dft.pdf"
+    "page": 1,
+    "sha256": "e466cc94c38ba20edb570fefa9b30c1b4a8faadd3c5fb98d8f6f45183ff11327",
+    "_file": "i1040sc-2026__e466cc94c3.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sc--2026.pdf"
    },
    {
-    "doc": "i1040sc-draft",
+    "doc": "i1040sc-2026",
     "quote": "For example, a sporadic activity, a not-for-profit activity, or a hobby does not qualify as a business.",
-    "page": 2,
-    "sha256": "27a6e185504f442c363b2d659a33cfc61613b669025cb2bd3de2ec81599009f9",
-    "_file": "i1040sc-draft__27a6e18550.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sc--dft.pdf"
+    "page": 1,
+    "sha256": "e466cc94c38ba20edb570fefa9b30c1b4a8faadd3c5fb98d8f6f45183ff11327",
+    "_file": "i1040sc-2026__e466cc94c3.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sc--2026.pdf"
    }
   ],
   "_rulefile": "selfemployment.yaml"
@@ -8381,22 +9126,22 @@
   ],
   "sources": [
    {
-    "doc": "f1040sc-draft",
+    "doc": "f1040sc-2026",
     "quote": "Subtract line 2 from line 1 ... Cost of goods sold (from line 42) ... Gross profit. Subtract line 4 from line 3 ... Gross income. Add lines 5 and 6",
-    "page": 2,
-    "sha256": "287b4510dd847c11f6cbbcc98fee05ac5ff187cc18e1413f8759a4a7cd802224",
-    "_file": "f1040sc-draft__287b4510dd.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040sc--dft.pdf"
+    "page": 1,
+    "sha256": "cc44e7d1150e54d991835814c1191f60a32617730ca9e50e6f532b51293a86b4",
+    "_file": "f1040sc-2026__cc44e7d115.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040sc--2026.pdf"
    },
    {
-    "doc": "f1040sc-draft",
+    "doc": "f1040sc-2026",
     "quote": "Total expenses before expenses for business use of home. Add lines 8 through 27b ... Tentative profit or (loss). Subtract line 28 from line 7 ... Net profit or (loss). Subtract line 30 from line 29.",
-    "page": 2,
-    "sha256": "287b4510dd847c11f6cbbcc98fee05ac5ff187cc18e1413f8759a4a7cd802224",
-    "_file": "f1040sc-draft__287b4510dd.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040sc--dft.pdf"
+    "page": 1,
+    "sha256": "cc44e7d1150e54d991835814c1191f60a32617730ca9e50e6f532b51293a86b4",
+    "_file": "f1040sc-2026__cc44e7d115.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040sc--2026.pdf"
    }
   ],
   "_rulefile": "selfemployment.yaml"
@@ -8411,31 +9156,31 @@
   ],
   "sources": [
    {
-    "doc": "i1040sc-draft",
+    "doc": "i1040sc-2026",
     "quote": "Multiply your business miles driven from January 1, 2026, to June 30, 2026, by 72.5 cents per mile;",
-    "page": 7,
-    "sha256": "27a6e185504f442c363b2d659a33cfc61613b669025cb2bd3de2ec81599009f9",
-    "_file": "i1040sc-draft__27a6e18550.pdf",
-    "_page": 7,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sc--dft.pdf"
+    "page": 6,
+    "sha256": "e466cc94c38ba20edb570fefa9b30c1b4a8faadd3c5fb98d8f6f45183ff11327",
+    "_file": "i1040sc-2026__e466cc94c3.pdf",
+    "_page": 6,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sc--2026.pdf"
    },
    {
-    "doc": "i1040sc-draft",
+    "doc": "i1040sc-2026",
     "quote": "Multiply your business miles driven from July 1, 2026, to December 31, 2026, by 76 cents per mile; and",
-    "page": 7,
-    "sha256": "27a6e185504f442c363b2d659a33cfc61613b669025cb2bd3de2ec81599009f9",
-    "_file": "i1040sc-draft__27a6e18550.pdf",
-    "_page": 7,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sc--dft.pdf"
+    "page": 6,
+    "sha256": "e466cc94c38ba20edb570fefa9b30c1b4a8faadd3c5fb98d8f6f45183ff11327",
+    "_file": "i1040sc-2026__e466cc94c3.pdf",
+    "_page": 6,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sc--2026.pdf"
    },
    {
-    "doc": "i1040sc-draft",
+    "doc": "i1040sc-2026",
     "quote": "Do not deduct depreciation, rent or lease payments, or your actual expenses.",
-    "page": 7,
-    "sha256": "27a6e185504f442c363b2d659a33cfc61613b669025cb2bd3de2ec81599009f9",
-    "_file": "i1040sc-draft__27a6e18550.pdf",
-    "_page": 7,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sc--dft.pdf"
+    "page": 6,
+    "sha256": "e466cc94c38ba20edb570fefa9b30c1b4a8faadd3c5fb98d8f6f45183ff11327",
+    "_file": "i1040sc-2026__e466cc94c3.pdf",
+    "_page": 6,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sc--2026.pdf"
    }
   ],
   "_rulefile": "selfemployment.yaml"
@@ -8449,13 +9194,13 @@
   ],
   "sources": [
    {
-    "doc": "i1040sc-draft",
+    "doc": "i1040sc-2026",
     "quote": "In most cases, you can deduct only 50% of your business meal expenses, including meals incurred while away from home on business.",
-    "page": 11,
-    "sha256": "27a6e185504f442c363b2d659a33cfc61613b669025cb2bd3de2ec81599009f9",
-    "_file": "i1040sc-draft__27a6e18550.pdf",
-    "_page": 11,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sc--dft.pdf"
+    "page": 10,
+    "sha256": "e466cc94c38ba20edb570fefa9b30c1b4a8faadd3c5fb98d8f6f45183ff11327",
+    "_file": "i1040sc-2026__e466cc94c3.pdf",
+    "_page": 10,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sc--2026.pdf"
    }
   ],
   "_rulefile": "selfemployment.yaml"
@@ -8469,40 +9214,40 @@
   ],
   "sources": [
    {
-    "doc": "i1040sc-draft",
+    "doc": "i1040sc-2026",
     "quote": "and exclusively for business, regularly for daycare, or regularly for storage of inventory or product samples, by $5.",
-    "page": 11,
-    "sha256": "27a6e185504f442c363b2d659a33cfc61613b669025cb2bd3de2ec81599009f9",
-    "_file": "i1040sc-draft__27a6e18550.pdf",
-    "_page": 11,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sc--dft.pdf"
+    "page": 10,
+    "sha256": "e466cc94c38ba20edb570fefa9b30c1b4a8faadd3c5fb98d8f6f45183ff11327",
+    "_file": "i1040sc-2026__e466cc94c3.pdf",
+    "_page": 10,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sc--2026.pdf"
    },
    {
-    "doc": "i1040sc-draft",
+    "doc": "i1040sc-2026",
     "quote": "The area you use to figure your deduction cannot exceed 300 square feet.",
-    "page": 11,
-    "sha256": "27a6e185504f442c363b2d659a33cfc61613b669025cb2bd3de2ec81599009f9",
-    "_file": "i1040sc-draft__27a6e18550.pdf",
-    "_page": 11,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sc--dft.pdf"
+    "page": 10,
+    "sha256": "e466cc94c38ba20edb570fefa9b30c1b4a8faadd3c5fb98d8f6f45183ff11327",
+    "_file": "i1040sc-2026__e466cc94c3.pdf",
+    "_page": 10,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sc--2026.pdf"
    },
    {
-    "doc": "i1040sc-draft",
+    "doc": "i1040sc-2026",
     "quote": "Allowable expenses using the simplified method. Enter the smaller of line 1 or line 4",
-    "page": 14,
-    "sha256": "27a6e185504f442c363b2d659a33cfc61613b669025cb2bd3de2ec81599009f9",
-    "_file": "i1040sc-draft__27a6e18550.pdf",
-    "_page": 14,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sc--dft.pdf"
+    "page": 13,
+    "sha256": "e466cc94c38ba20edb570fefa9b30c1b4a8faadd3c5fb98d8f6f45183ff11327",
+    "_file": "i1040sc-2026__e466cc94c3.pdf",
+    "_page": 13,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sc--2026.pdf"
    },
    {
-    "doc": "i1040sc-draft",
+    "doc": "i1040sc-2026",
     "quote": "If all gross income from your trade or business is from this qualified business use of your home, figure your gross income limitation as follows. ... Enter the amount from Schedule C, line 29",
-    "page": 13,
-    "sha256": "27a6e185504f442c363b2d659a33cfc61613b669025cb2bd3de2ec81599009f9",
-    "_file": "i1040sc-draft__27a6e18550.pdf",
-    "_page": 13,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sc--dft.pdf"
+    "page": 12,
+    "sha256": "e466cc94c38ba20edb570fefa9b30c1b4a8faadd3c5fb98d8f6f45183ff11327",
+    "_file": "i1040sc-2026__e466cc94c3.pdf",
+    "_page": 12,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sc--2026.pdf"
    }
   ],
   "_rulefile": "selfemployment.yaml"
@@ -8517,31 +9262,31 @@
   ],
   "sources": [
    {
-    "doc": "i1040sc-draft",
+    "doc": "i1040sc-2026",
     "quote": "Otherwise, use Form 1065. See Pub. 541 for information about partnerships.",
-    "page": 3,
-    "sha256": "27a6e185504f442c363b2d659a33cfc61613b669025cb2bd3de2ec81599009f9",
-    "_file": "i1040sc-draft__27a6e18550.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sc--dft.pdf"
+    "page": 2,
+    "sha256": "e466cc94c38ba20edb570fefa9b30c1b4a8faadd3c5fb98d8f6f45183ff11327",
+    "_file": "i1040sc-2026__e466cc94c3.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sc--2026.pdf"
    },
    {
-    "doc": "i1040sc-draft",
+    "doc": "i1040sc-2026",
     "quote": "If you are not electing to use the simplified method, use Form 8829.",
-    "page": 13,
-    "sha256": "27a6e185504f442c363b2d659a33cfc61613b669025cb2bd3de2ec81599009f9",
-    "_file": "i1040sc-draft__27a6e18550.pdf",
-    "_page": 13,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sc--dft.pdf"
+    "page": 12,
+    "sha256": "e466cc94c38ba20edb570fefa9b30c1b4a8faadd3c5fb98d8f6f45183ff11327",
+    "_file": "i1040sc-2026__e466cc94c3.pdf",
+    "_page": 12,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sc--2026.pdf"
    },
    {
-    "doc": "i1040sc-draft",
+    "doc": "i1040sc-2026",
     "quote": "the percentage is increased to 80% for business meals",
-    "page": 11,
-    "sha256": "27a6e185504f442c363b2d659a33cfc61613b669025cb2bd3de2ec81599009f9",
-    "_file": "i1040sc-draft__27a6e18550.pdf",
-    "_page": 11,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sc--dft.pdf"
+    "page": 10,
+    "sha256": "e466cc94c38ba20edb570fefa9b30c1b4a8faadd3c5fb98d8f6f45183ff11327",
+    "_file": "i1040sc-2026__e466cc94c3.pdf",
+    "_page": 10,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sc--2026.pdf"
    }
   ],
   "_rulefile": "selfemployment.yaml"
@@ -8555,13 +9300,13 @@
   ],
   "sources": [
    {
-    "doc": "f1040sc-draft",
+    "doc": "f1040sc-2026",
     "quote": "Depreciation and section 179 expense deduction (not included in Part III) (see instructions)",
-    "page": 2,
-    "sha256": "287b4510dd847c11f6cbbcc98fee05ac5ff187cc18e1413f8759a4a7cd802224",
-    "_file": "f1040sc-draft__287b4510dd.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040sc--dft.pdf"
+    "page": 1,
+    "sha256": "cc44e7d1150e54d991835814c1191f60a32617730ca9e50e6f532b51293a86b4",
+    "_file": "f1040sc-2026__cc44e7d115.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040sc--2026.pdf"
    }
   ],
   "_rulefile": "selfemployment.yaml"
@@ -8577,22 +9322,22 @@
   ],
   "sources": [
    {
-    "doc": "f1040sc-draft",
+    "doc": "f1040sc-2026",
     "quote": "Did you \"materially participate\" in the operation of this business during 2026? If \"No,\" see instructions for limit on losses",
-    "page": 2,
-    "sha256": "287b4510dd847c11f6cbbcc98fee05ac5ff187cc18e1413f8759a4a7cd802224",
-    "_file": "f1040sc-draft__287b4510dd.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040sc--dft.pdf"
+    "page": 1,
+    "sha256": "cc44e7d1150e54d991835814c1191f60a32617730ca9e50e6f532b51293a86b4",
+    "_file": "f1040sc-2026__cc44e7d115.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040sc--2026.pdf"
    },
    {
-    "doc": "i1040sc-draft",
+    "doc": "i1040sc-2026",
     "quote": "If you answered \"Yes\" on line G, your loss will not be reduced by the at-risk rules or the passive activity loss rules.",
-    "page": 16,
-    "sha256": "27a6e185504f442c363b2d659a33cfc61613b669025cb2bd3de2ec81599009f9",
-    "_file": "i1040sc-draft__27a6e18550.pdf",
-    "_page": 16,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sc--dft.pdf"
+    "page": 15,
+    "sha256": "e466cc94c38ba20edb570fefa9b30c1b4a8faadd3c5fb98d8f6f45183ff11327",
+    "_file": "i1040sc-2026__e466cc94c3.pdf",
+    "_page": 15,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sc--2026.pdf"
    }
   ],
   "_rulefile": "selfemployment.yaml"
@@ -8615,13 +9360,13 @@
     "_url": "https://www.irs.gov/pub/irs-dft/i461--dft.pdf"
    },
    {
-    "doc": "i1040sc-draft",
+    "doc": "i1040sc-2026",
     "quote": "Instead, use Form 461 to determine the amount of your excess business loss",
-    "page": 15,
-    "sha256": "27a6e185504f442c363b2d659a33cfc61613b669025cb2bd3de2ec81599009f9",
-    "_file": "i1040sc-draft__27a6e18550.pdf",
-    "_page": 15,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sc--dft.pdf"
+    "page": 14,
+    "sha256": "e466cc94c38ba20edb570fefa9b30c1b4a8faadd3c5fb98d8f6f45183ff11327",
+    "_file": "i1040sc-2026__e466cc94c3.pdf",
+    "_page": 14,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sc--2026.pdf"
    }
   ],
   "_rulefile": "selfemployment.yaml"
@@ -8636,22 +9381,22 @@
   ],
   "sources": [
    {
-    "doc": "f1040sc-draft",
+    "doc": "f1040sc-2026",
     "quote": "If a profit, enter on both Schedule 1 (Form 1040), line 3, and on Schedule SE, line 2.",
-    "page": 2,
-    "sha256": "287b4510dd847c11f6cbbcc98fee05ac5ff187cc18e1413f8759a4a7cd802224",
-    "_file": "f1040sc-draft__287b4510dd.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040sc--dft.pdf"
+    "page": 1,
+    "sha256": "cc44e7d1150e54d991835814c1191f60a32617730ca9e50e6f532b51293a86b4",
+    "_file": "f1040sc-2026__cc44e7d115.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040sc--2026.pdf"
    },
    {
-    "doc": "f1040s1-draft",
+    "doc": "f1040s1-2026",
     "quote": "Business income or (loss). Attach Schedule C",
-    "page": 2,
-    "sha256": "a017a1b717d1c70ff8d831ef8b73c730e5b24f147c394c37f792035a9df22fad",
-    "_file": "f1040s1-draft__a017a1b717.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040s1--dft.pdf"
+    "page": 1,
+    "sha256": "975a0829bf951d2fd8e9120a7e24b795eed4d7651b0fd5969cca2c7188cb62c7",
+    "_file": "f1040s1-2026__975a0829bf.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040s1--2026.pdf"
    }
   ],
   "_rulefile": "selfemployment.yaml"
@@ -8665,13 +9410,13 @@
   ],
   "sources": [
    {
-    "doc": "i1040sc-draft",
+    "doc": "i1040sc-2026",
     "quote": "Income you report on Schedule C may be qualified ... business income and entitle you to a deduction on Form 1040 or 1040-SR, line 13b.",
-    "page": 6,
-    "sha256": "27a6e185504f442c363b2d659a33cfc61613b669025cb2bd3de2ec81599009f9",
-    "_file": "i1040sc-draft__27a6e18550.pdf",
-    "_page": 6,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sc--dft.pdf"
+    "page": 5,
+    "sha256": "e466cc94c38ba20edb570fefa9b30c1b4a8faadd3c5fb98d8f6f45183ff11327",
+    "_file": "i1040sc-2026__e466cc94c3.pdf",
+    "_page": 5,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sc--2026.pdf"
    }
   ],
   "_rulefile": "selfemployment.yaml"
@@ -8686,22 +9431,22 @@
   ],
   "sources": [
    {
-    "doc": "i1040sse-draft",
+    "doc": "i1040sse-2026",
     "quote": "You must pay SE tax if you had net earnings of $400 or more as a self-employed person.",
-    "page": 2,
-    "sha256": "8c6b42b7d5852813bd03030c05afcd7d3126f3271a463ed007918165a0e388d3",
-    "_file": "i1040sse-draft__8c6b42b7d5.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sse--dft.pdf"
+    "page": 1,
+    "sha256": "7054fa6c86d893018f69d15f461430a58a1ee3759e817de660ef6cdfe84dc2c0",
+    "_file": "i1040sse-2026__7054fa6c86.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sse--2026.pdf"
    },
    {
-    "doc": "i1040sse-draft",
+    "doc": "i1040sse-2026",
     "quote": "This tax applies no matter how old you are and even if you are already getting social security or Medicare benefits.",
-    "page": 2,
-    "sha256": "8c6b42b7d5852813bd03030c05afcd7d3126f3271a463ed007918165a0e388d3",
-    "_file": "i1040sse-draft__8c6b42b7d5.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sse--dft.pdf"
+    "page": 1,
+    "sha256": "7054fa6c86d893018f69d15f461430a58a1ee3759e817de660ef6cdfe84dc2c0",
+    "_file": "i1040sse-2026__7054fa6c86.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sse--2026.pdf"
    }
   ],
   "_rulefile": "selfemployment.yaml"
@@ -8717,22 +9462,22 @@
   ],
   "sources": [
    {
-    "doc": "i1040sse-draft",
+    "doc": "i1040sse-2026",
     "quote": "If both spouses have self-employment income, each must file a separate Schedule SE.",
-    "page": 3,
-    "sha256": "8c6b42b7d5852813bd03030c05afcd7d3126f3271a463ed007918165a0e388d3",
-    "_file": "i1040sse-draft__8c6b42b7d5.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sse--dft.pdf"
+    "page": 2,
+    "sha256": "7054fa6c86d893018f69d15f461430a58a1ee3759e817de660ef6cdfe84dc2c0",
+    "_file": "i1040sse-2026__7054fa6c86.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sse--2026.pdf"
    },
    {
-    "doc": "i1040sse-draft",
+    "doc": "i1040sse-2026",
     "quote": "If you had a loss in one business, it reduces the income from another.",
-    "page": 3,
-    "sha256": "8c6b42b7d5852813bd03030c05afcd7d3126f3271a463ed007918165a0e388d3",
-    "_file": "i1040sse-draft__8c6b42b7d5.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sse--dft.pdf"
+    "page": 2,
+    "sha256": "7054fa6c86d893018f69d15f461430a58a1ee3759e817de660ef6cdfe84dc2c0",
+    "_file": "i1040sse-2026__7054fa6c86.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sse--2026.pdf"
    }
   ],
   "_rulefile": "selfemployment.yaml"
@@ -8752,58 +9497,58 @@
   ],
   "sources": [
    {
-    "doc": "f1040sse-draft",
+    "doc": "f1040sse-2026",
     "quote": "If line 3 is more than zero, multiply line 3 by 92.35% (0.9235). Otherwise, enter amount from line 3",
-    "page": 2,
-    "sha256": "a59fa5dcf2f0a8a5a71c46aa3837e9e8e605eeecc0a666bcb784a368900d141c",
-    "_file": "f1040sse-draft__a59fa5dcf2.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040sse--dft.pdf"
+    "page": 1,
+    "sha256": "a42f5a19c0e84a966a49b5f4ca021d3f49c4fda2e087da0b00bf2003525f8655",
+    "_file": "f1040sse-2026__a42f5a19c0.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040sse--2026.pdf"
    },
    {
-    "doc": "f1040sse-draft",
+    "doc": "f1040sse-2026",
     "quote": "Combine lines 4a and 4b. If less than $400, stop; you don't owe self-employment tax.",
-    "page": 2,
-    "sha256": "a59fa5dcf2f0a8a5a71c46aa3837e9e8e605eeecc0a666bcb784a368900d141c",
-    "_file": "f1040sse-draft__a59fa5dcf2.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040sse--dft.pdf"
+    "page": 1,
+    "sha256": "a42f5a19c0e84a966a49b5f4ca021d3f49c4fda2e087da0b00bf2003525f8655",
+    "_file": "f1040sse-2026__a42f5a19c0.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040sse--2026.pdf"
    },
    {
-    "doc": "f1040sse-draft",
+    "doc": "f1040sse-2026",
     "quote": "Total social security wages and tips (total of boxes 3 and 7 on Form(s) W-2)",
-    "page": 2,
-    "sha256": "a59fa5dcf2f0a8a5a71c46aa3837e9e8e605eeecc0a666bcb784a368900d141c",
-    "_file": "f1040sse-draft__a59fa5dcf2.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040sse--dft.pdf"
+    "page": 1,
+    "sha256": "a42f5a19c0e84a966a49b5f4ca021d3f49c4fda2e087da0b00bf2003525f8655",
+    "_file": "f1040sse-2026__a42f5a19c0.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040sse--2026.pdf"
    },
    {
-    "doc": "f1040sse-draft",
+    "doc": "f1040sse-2026",
     "quote": "Subtract line 8d from line 7. If zero or less, enter -0- here and on line 10 and go to line 11 ... Multiply the smaller of line 6 or line 9 by 12.4% (0.124) ... Multiply line 6 by 2.9% (0.029)",
-    "page": 2,
-    "sha256": "a59fa5dcf2f0a8a5a71c46aa3837e9e8e605eeecc0a666bcb784a368900d141c",
-    "_file": "f1040sse-draft__a59fa5dcf2.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040sse--dft.pdf"
+    "page": 1,
+    "sha256": "a42f5a19c0e84a966a49b5f4ca021d3f49c4fda2e087da0b00bf2003525f8655",
+    "_file": "f1040sse-2026__a42f5a19c0.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040sse--2026.pdf"
    },
    {
-    "doc": "f1040sse-draft",
+    "doc": "f1040sse-2026",
     "quote": "Self-employment tax. Add lines 10 and 11. Enter here and on Schedule 2 (Form 1040), line 4",
-    "page": 2,
-    "sha256": "a59fa5dcf2f0a8a5a71c46aa3837e9e8e605eeecc0a666bcb784a368900d141c",
-    "_file": "f1040sse-draft__a59fa5dcf2.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040sse--dft.pdf"
+    "page": 1,
+    "sha256": "a42f5a19c0e84a966a49b5f4ca021d3f49c4fda2e087da0b00bf2003525f8655",
+    "_file": "f1040sse-2026__a42f5a19c0.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040sse--2026.pdf"
    },
    {
-    "doc": "i1040sse-draft",
+    "doc": "i1040sse-2026",
     "quote": "For 2026, the maximum amount of self-employment income subject to social security tax is $184,500.",
-    "page": 2,
-    "sha256": "8c6b42b7d5852813bd03030c05afcd7d3126f3271a463ed007918165a0e388d3",
-    "_file": "i1040sse-draft__8c6b42b7d5.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sse--dft.pdf"
+    "page": 1,
+    "sha256": "7054fa6c86d893018f69d15f461430a58a1ee3759e817de660ef6cdfe84dc2c0",
+    "_file": "i1040sse-2026__7054fa6c86.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sse--2026.pdf"
    }
   ],
   "_rulefile": "selfemployment.yaml"
@@ -8819,22 +9564,22 @@
   ],
   "sources": [
    {
-    "doc": "f1040sse-draft",
+    "doc": "f1040sse-2026",
     "quote": "Deduction for one-half of self-employment tax. Multiply line 12 by 50% (0.50). Enter here and on Schedule 1 (Form 1040), line 15",
-    "page": 2,
-    "sha256": "a59fa5dcf2f0a8a5a71c46aa3837e9e8e605eeecc0a666bcb784a368900d141c",
-    "_file": "f1040sse-draft__a59fa5dcf2.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040sse--dft.pdf"
+    "page": 1,
+    "sha256": "a42f5a19c0e84a966a49b5f4ca021d3f49c4fda2e087da0b00bf2003525f8655",
+    "_file": "f1040sse-2026__a42f5a19c0.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040sse--2026.pdf"
    },
    {
-    "doc": "f1040s1-draft",
+    "doc": "f1040s1-2026",
     "quote": "Deductible part of self-employment tax. Attach Schedule SE",
-    "page": 3,
-    "sha256": "a017a1b717d1c70ff8d831ef8b73c730e5b24f147c394c37f792035a9df22fad",
-    "_file": "f1040s1-draft__a017a1b717.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040s1--dft.pdf"
+    "page": 2,
+    "sha256": "975a0829bf951d2fd8e9120a7e24b795eed4d7651b0fd5969cca2c7188cb62c7",
+    "_file": "f1040s1-2026__975a0829bf.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040s1--2026.pdf"
    }
   ],
   "_rulefile": "selfemployment.yaml"
@@ -8850,40 +9595,40 @@
   ],
   "sources": [
    {
-    "doc": "f8959-draft",
+    "doc": "f8959-2026",
     "quote": "Self-employment income from Schedule SE (Form 1040), Part I, line 6. If you had a loss, enter -0-",
-    "page": 2,
-    "sha256": "8f663b2ca3dd052537a4d8aea4ae9aada0606b0f7dc7711fa8948489ef870d2f",
-    "_file": "f8959-draft__8f663b2ca3.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8959--dft.pdf"
+    "page": 1,
+    "sha256": "ee48624dcd7a58e11f907e6c9ff832df605a536d6f286724683467f9bc6717fe",
+    "_file": "f8959-2026__ee48624dcd.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8959--2026.pdf"
    },
    {
-    "doc": "f8959-draft",
+    "doc": "f8959-2026",
     "quote": "Enter the amount from line 4 ... Subtract line 15 from line 14. If zero or less, enter -0- ... Subtract line 16 from line 13. If zero or less, enter -0-",
-    "page": 2,
-    "sha256": "8f663b2ca3dd052537a4d8aea4ae9aada0606b0f7dc7711fa8948489ef870d2f",
-    "_file": "f8959-draft__8f663b2ca3.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8959--dft.pdf"
+    "page": 1,
+    "sha256": "ee48624dcd7a58e11f907e6c9ff832df605a536d6f286724683467f9bc6717fe",
+    "_file": "f8959-2026__ee48624dcd.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8959--2026.pdf"
    },
    {
-    "doc": "f8959-draft",
+    "doc": "f8959-2026",
     "quote": "Additional Medicare Tax on self-employment income. Multiply line 17 by 0.9% (0.009). Enter here and on Schedule 2 (Form 1040), line 11",
-    "page": 2,
-    "sha256": "8f663b2ca3dd052537a4d8aea4ae9aada0606b0f7dc7711fa8948489ef870d2f",
-    "_file": "f8959-draft__8f663b2ca3.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8959--dft.pdf"
+    "page": 1,
+    "sha256": "ee48624dcd7a58e11f907e6c9ff832df605a536d6f286724683467f9bc6717fe",
+    "_file": "f8959-2026__ee48624dcd.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8959--2026.pdf"
    },
    {
-    "doc": "i8959-draft",
+    "doc": "i8959-2026",
     "quote": "A self-employment loss shouldn't be considered for purposes of this tax.",
-    "page": 2,
-    "sha256": "c5b1661eeb6cb33be840a0a01616d477d2731d2b3928e1bcd3fa13b1494bbaf1",
-    "_file": "i8959-draft__c5b1661eeb.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8959--dft.pdf"
+    "page": 1,
+    "sha256": "552f796206d50dde3b974753a9ed53c010c211b1a705f38005371eeaac4f301c",
+    "_file": "i8959-2026__552f796206.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8959--2026.pdf"
    }
   ],
   "_rulefile": "selfemployment.yaml"
@@ -8917,22 +9662,22 @@
   ],
   "sources": [
    {
-    "doc": "i1040sb-draft",
+    "doc": "i1040sb-2026",
     "quote": "Use Schedule B (Form 1040) if any of the following applies. • You had over $1,500 of taxable interest or ordinary dividends.",
-    "page": 2,
-    "sha256": "94d34f2eae6ff134bb31b8ba9d5f52961b44e029b1dec2b39db6b62ca5a6a57b",
-    "_file": "i1040sb-draft__94d34f2eae.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sb--dft.pdf"
+    "page": 1,
+    "sha256": "cb1efb3dd0da7c6ec7eaab7a8f59730c323a692ff96dba679fe94515facc73c0",
+    "_file": "i1040sb-2026__cb1efb3dd0.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sb--2026.pdf"
    },
    {
-    "doc": "i1040sb-draft",
+    "doc": "i1040sb-2026",
     "quote": "• You had a financial interest in, or signature authority over, a financial account in a foreign country or you received a distribution from, or were a grantor of, or transferor to, a foreign trust.",
-    "page": 2,
-    "sha256": "94d34f2eae6ff134bb31b8ba9d5f52961b44e029b1dec2b39db6b62ca5a6a57b",
-    "_file": "i1040sb-draft__94d34f2eae.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sb--dft.pdf"
+    "page": 1,
+    "sha256": "cb1efb3dd0da7c6ec7eaab7a8f59730c323a692ff96dba679fe94515facc73c0",
+    "_file": "i1040sb-2026__cb1efb3dd0.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sb--2026.pdf"
    }
   ],
   "_rulefile": "shared.yaml"
@@ -8947,13 +9692,13 @@
   ],
   "sources": [
    {
-    "doc": "f1040sb-draft",
+    "doc": "f1040sb-2026",
     "quote": "You must complete this part if you (a) had over $1,500 of taxable interest or ordinary dividends; (b) had a foreign account; or (c) received a distribution from, or were a grantor of, or a transferor to, a foreign trust.",
-    "page": 2,
-    "sha256": "aa6272f6b3b8a8c6a2aa6ef9d1069f1edb88fb9df4df60278d198da89cdfd93f",
-    "_file": "f1040sb-draft__aa6272f6b3.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040sb--dft.pdf"
+    "page": 1,
+    "sha256": "f4b1827b12113dcdc2b5e14181b3c658fa5553a277dea02e5106000b592815af",
+    "_file": "f1040sb-2026__f4b1827b12.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040sb--2026.pdf"
    }
   ],
   "_rulefile": "shared.yaml"
@@ -8968,13 +9713,13 @@
   ],
   "sources": [
    {
-    "doc": "i1040sb-draft",
+    "doc": "i1040sb-2026",
     "quote": "• You received interest from a seller-financed mortgage and the buyer used the property as a personal residence. • You have accrued interest from a bond. • You are reporting original issue discount (OID) of less than the amount shown on Form 1099-OID.",
-    "page": 2,
-    "sha256": "94d34f2eae6ff134bb31b8ba9d5f52961b44e029b1dec2b39db6b62ca5a6a57b",
-    "_file": "i1040sb-draft__94d34f2eae.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040sb--dft.pdf"
+    "page": 1,
+    "sha256": "cb1efb3dd0da7c6ec7eaab7a8f59730c323a692ff96dba679fe94515facc73c0",
+    "_file": "i1040sb-2026__cb1efb3dd0.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040sb--2026.pdf"
    }
   ],
   "_rulefile": "shared.yaml"
@@ -9052,22 +9797,22 @@
     "_url": "https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf"
    },
    {
-    "doc": "p915-draft",
+    "doc": "p915-2026",
     "quote": "The amount in box 5 shows your net benefits for 2026 (box 3 minus box 4).",
-    "page": 6,
-    "sha256": "83c99be25e9562a1be4999dd2a108f5c84f654555ccb1a626ac3483834a1bdf3",
-    "_file": "p915-draft__83c99be25e.pdf",
-    "_page": 6,
-    "_url": "https://www.irs.gov/pub/irs-dft/p915--dft.pdf"
+    "page": 5,
+    "sha256": "96379c9698f185cced2107ce22bb7ed27da5a974e3ef7bca5df2d75e62f6d65a",
+    "_file": "p915-2026__96379c9698.pdf",
+    "_page": 5,
+    "_url": "https://www.irs.gov/pub/irs-prior/p915--2026.pdf"
    },
    {
-    "doc": "p915-draft",
+    "doc": "p915-2026",
     "quote": "If you receive more than one form, a negative figure in box 5 of one form is used to offset a positive figure in box 5 of another form for that same year.",
-    "page": 17,
-    "sha256": "83c99be25e9562a1be4999dd2a108f5c84f654555ccb1a626ac3483834a1bdf3",
-    "_file": "p915-draft__83c99be25e.pdf",
-    "_page": 17,
-    "_url": "https://www.irs.gov/pub/irs-dft/p915--dft.pdf"
+    "page": 16,
+    "sha256": "96379c9698f185cced2107ce22bb7ed27da5a974e3ef7bca5df2d75e62f6d65a",
+    "_file": "p915-2026__96379c9698.pdf",
+    "_page": 16,
+    "_url": "https://www.irs.gov/pub/irs-prior/p915--2026.pdf"
    }
   ],
   "_rulefile": "ssa.yaml"
@@ -9119,13 +9864,13 @@
     "_url": "https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf"
    },
    {
-    "doc": "p915-draft",
+    "doc": "p915-2026",
     "quote": "Generally, up to 50% of your benefits will be taxable. However, up to 85% of your benefits can be taxable",
-    "page": 7,
-    "sha256": "83c99be25e9562a1be4999dd2a108f5c84f654555ccb1a626ac3483834a1bdf3",
-    "_file": "p915-draft__83c99be25e.pdf",
-    "_page": 7,
-    "_url": "https://www.irs.gov/pub/irs-dft/p915--dft.pdf"
+    "page": 6,
+    "sha256": "96379c9698f185cced2107ce22bb7ed27da5a974e3ef7bca5df2d75e62f6d65a",
+    "_file": "p915-2026__96379c9698.pdf",
+    "_page": 6,
+    "_url": "https://www.irs.gov/pub/irs-prior/p915--2026.pdf"
    }
   ],
   "_rulefile": "ssa.yaml"
@@ -9140,31 +9885,31 @@
   ],
   "sources": [
    {
-    "doc": "p915-draft",
+    "doc": "p915-2026",
     "quote": "$25,000 if you are single, head of household, or quali­fying surviving spouse;",
-    "page": 4,
-    "sha256": "83c99be25e9562a1be4999dd2a108f5c84f654555ccb1a626ac3483834a1bdf3",
-    "_file": "p915-draft__83c99be25e.pdf",
-    "_page": 4,
-    "_url": "https://www.irs.gov/pub/irs-dft/p915--dft.pdf"
+    "page": 3,
+    "sha256": "96379c9698f185cced2107ce22bb7ed27da5a974e3ef7bca5df2d75e62f6d65a",
+    "_file": "p915-2026__96379c9698.pdf",
+    "_page": 3,
+    "_url": "https://www.irs.gov/pub/irs-prior/p915--2026.pdf"
    },
    {
-    "doc": "p915-draft",
+    "doc": "p915-2026",
     "quote": "$32,000 if you are married filing jointly; or",
-    "page": 4,
-    "sha256": "83c99be25e9562a1be4999dd2a108f5c84f654555ccb1a626ac3483834a1bdf3",
-    "_file": "p915-draft__83c99be25e.pdf",
-    "_page": 4,
-    "_url": "https://www.irs.gov/pub/irs-dft/p915--dft.pdf"
+    "page": 3,
+    "sha256": "96379c9698f185cced2107ce22bb7ed27da5a974e3ef7bca5df2d75e62f6d65a",
+    "_file": "p915-2026__96379c9698.pdf",
+    "_page": 3,
+    "_url": "https://www.irs.gov/pub/irs-prior/p915--2026.pdf"
    },
    {
-    "doc": "p915-draft",
+    "doc": "p915-2026",
     "quote": "$0 if you are married filing separately and lived with your spouse at any time during 2026.",
-    "page": 4,
-    "sha256": "83c99be25e9562a1be4999dd2a108f5c84f654555ccb1a626ac3483834a1bdf3",
-    "_file": "p915-draft__83c99be25e.pdf",
-    "_page": 4,
-    "_url": "https://www.irs.gov/pub/irs-dft/p915--dft.pdf"
+    "page": 3,
+    "sha256": "96379c9698f185cced2107ce22bb7ed27da5a974e3ef7bca5df2d75e62f6d65a",
+    "_file": "p915-2026__96379c9698.pdf",
+    "_page": 3,
+    "_url": "https://www.irs.gov/pub/irs-prior/p915--2026.pdf"
    },
    {
     "doc": "i1040gi-draft",
@@ -9189,13 +9934,13 @@
   ],
   "sources": [
    {
-    "doc": "p915-draft",
+    "doc": "p915-2026",
     "quote": "If you are married filing separately and you lived with your spouse at any time in 2026, skip lines 9 through 16, multiply line 8 by 85% (0.85), and enter the result on line 17.",
-    "page": 9,
-    "sha256": "83c99be25e9562a1be4999dd2a108f5c84f654555ccb1a626ac3483834a1bdf3",
-    "_file": "p915-draft__83c99be25e.pdf",
-    "_page": 9,
-    "_url": "https://www.irs.gov/pub/irs-dft/p915--dft.pdf"
+    "page": 8,
+    "sha256": "96379c9698f185cced2107ce22bb7ed27da5a974e3ef7bca5df2d75e62f6d65a",
+    "_file": "p915-2026__96379c9698.pdf",
+    "_page": 8,
+    "_url": "https://www.irs.gov/pub/irs-prior/p915--2026.pdf"
    },
    {
     "doc": "i1040gi-draft",
@@ -9248,13 +9993,13 @@
     "_url": "https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf"
    },
    {
-    "doc": "p915-draft",
+    "doc": "p915-2026",
     "quote": "Compare the tax figured in methods 1 and 2. Your tax for 2026 is the smaller of the two amounts.",
-    "page": 17,
-    "sha256": "83c99be25e9562a1be4999dd2a108f5c84f654555ccb1a626ac3483834a1bdf3",
-    "_file": "p915-draft__83c99be25e.pdf",
-    "_page": 17,
-    "_url": "https://www.irs.gov/pub/irs-dft/p915--dft.pdf"
+    "page": 16,
+    "sha256": "96379c9698f185cced2107ce22bb7ed27da5a974e3ef7bca5df2d75e62f6d65a",
+    "_file": "p915-2026__96379c9698.pdf",
+    "_page": 16,
+    "_url": "https://www.irs.gov/pub/irs-prior/p915--2026.pdf"
    }
   ],
   "_rulefile": "ssa.yaml"
@@ -9328,13 +10073,13 @@
   ],
   "sources": [
    {
-    "doc": "p915-draft",
+    "doc": "p915-2026",
     "quote": "Benefits are included in the taxable in­come (to the extent they are taxable) of the person who has the legal right to receive the benefits.",
-    "page": 6,
-    "sha256": "83c99be25e9562a1be4999dd2a108f5c84f654555ccb1a626ac3483834a1bdf3",
-    "_file": "p915-draft__83c99be25e.pdf",
-    "_page": 6,
-    "_url": "https://www.irs.gov/pub/irs-dft/p915--dft.pdf"
+    "page": 5,
+    "sha256": "96379c9698f185cced2107ce22bb7ed27da5a974e3ef7bca5df2d75e62f6d65a",
+    "_file": "p915-2026__96379c9698.pdf",
+    "_page": 5,
+    "_url": "https://www.irs.gov/pub/irs-prior/p915--2026.pdf"
    }
   ],
   "_rulefile": "ssa.yaml"
@@ -9448,13 +10193,13 @@
     "_url": "https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf"
    },
    {
-    "doc": "iw2w3-draft",
+    "doc": "iw2w3-2026",
     "quote": "Box 1—Wages, tips, other compensation. Show the total taxable wages, tips, and other compensation that you paid to your employee during the year. However, do not include elective deferrals (such as employee contributions to a section 401(k) or 403(b) plan)",
-    "page": 18,
-    "sha256": "5408868999a2cb862909ee1e34a8a318fb26145d16171fe516f65a8e5c0fed4e",
-    "_file": "iw2w3-draft__5408868999.pdf",
-    "_page": 18,
-    "_url": "https://www.irs.gov/pub/irs-dft/iw2w3--dft.pdf"
+    "page": 17,
+    "sha256": "d16b9f506f039f5af24f01fad699b0b60d392ac7920fcff528c7d97740c792b6",
+    "_file": "iw2w3-2026__d16b9f506f.pdf",
+    "_page": 17,
+    "_url": "https://www.irs.gov/pub/irs-prior/iw2w3--2026.pdf"
    }
   ],
   "_rulefile": "w2.yaml"
@@ -9520,13 +10265,13 @@
     "_url": "https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf"
    },
    {
-    "doc": "iw2w3-draft",
+    "doc": "iw2w3-2026",
     "quote": "For 2026, the amount should not exceed $11,439 ($184,500 × 6.2%).",
-    "page": 20,
-    "sha256": "5408868999a2cb862909ee1e34a8a318fb26145d16171fe516f65a8e5c0fed4e",
-    "_file": "iw2w3-draft__5408868999.pdf",
-    "_page": 20,
-    "_url": "https://www.irs.gov/pub/irs-dft/iw2w3--dft.pdf"
+    "page": 19,
+    "sha256": "d16b9f506f039f5af24f01fad699b0b60d392ac7920fcff528c7d97740c792b6",
+    "_file": "iw2w3-2026__d16b9f506f.pdf",
+    "_page": 19,
+    "_url": "https://www.irs.gov/pub/irs-prior/iw2w3--2026.pdf"
    }
   ],
   "_rulefile": "w2.yaml"
@@ -9545,31 +10290,31 @@
   ],
   "sources": [
    {
-    "doc": "f8959-draft",
+    "doc": "f8959-2026",
     "quote": "Medicare wages and tips from Form W-2, box 5. If you have more than one Form W-2, enter the total of the amounts from box 5",
-    "page": 2,
-    "sha256": "8f663b2ca3dd052537a4d8aea4ae9aada0606b0f7dc7711fa8948489ef870d2f",
-    "_file": "f8959-draft__8f663b2ca3.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8959--dft.pdf"
+    "page": 1,
+    "sha256": "ee48624dcd7a58e11f907e6c9ff832df605a536d6f286724683467f9bc6717fe",
+    "_file": "f8959-2026__ee48624dcd.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8959--2026.pdf"
    },
    {
-    "doc": "f8959-draft",
+    "doc": "f8959-2026",
     "quote": "Additional Medicare Tax on Medicare wages. Multiply line 6 by 0.9% (0.009).",
-    "page": 2,
-    "sha256": "8f663b2ca3dd052537a4d8aea4ae9aada0606b0f7dc7711fa8948489ef870d2f",
-    "_file": "f8959-draft__8f663b2ca3.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8959--dft.pdf"
+    "page": 1,
+    "sha256": "ee48624dcd7a58e11f907e6c9ff832df605a536d6f286724683467f9bc6717fe",
+    "_file": "f8959-2026__ee48624dcd.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8959--2026.pdf"
    },
    {
-    "doc": "f8959-draft",
+    "doc": "f8959-2026",
     "quote": "Multiply line 20 by 1.45% (0.0145). This is your regular Medicare tax withholding on Medicare wages",
-    "page": 2,
-    "sha256": "8f663b2ca3dd052537a4d8aea4ae9aada0606b0f7dc7711fa8948489ef870d2f",
-    "_file": "f8959-draft__8f663b2ca3.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8959--dft.pdf"
+    "page": 1,
+    "sha256": "ee48624dcd7a58e11f907e6c9ff832df605a536d6f286724683467f9bc6717fe",
+    "_file": "f8959-2026__ee48624dcd.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8959--2026.pdf"
    },
    {
     "doc": "i1040gi-draft",
@@ -9611,13 +10356,13 @@
     "_url": "https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf"
    },
    {
-    "doc": "iw2w3-draft",
+    "doc": "iw2w3-2026",
     "quote": "Even though the 2026 limit for elective deferrals and designated Roth contributions is $24,500",
-    "page": 22,
-    "sha256": "5408868999a2cb862909ee1e34a8a318fb26145d16171fe516f65a8e5c0fed4e",
-    "_file": "iw2w3-draft__5408868999.pdf",
-    "_page": 22,
-    "_url": "https://www.irs.gov/pub/irs-dft/iw2w3--dft.pdf"
+    "page": 21,
+    "sha256": "d16b9f506f039f5af24f01fad699b0b60d392ac7920fcff528c7d97740c792b6",
+    "_file": "iw2w3-2026__d16b9f506f.pdf",
+    "_page": 21,
+    "_url": "https://www.irs.gov/pub/irs-prior/iw2w3--2026.pdf"
    }
   ],
   "_rulefile": "w2.yaml"
@@ -9741,13 +10486,13 @@
     "_url": "https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf"
    },
    {
-    "doc": "iw2w3-draft",
+    "doc": "iw2w3-2026",
     "quote": "Report distributions to an employee from a nonqualified plan or nongovernmental section 457(b) plan in box 11. Also report these distributions in box 1.",
-    "page": 20,
-    "sha256": "5408868999a2cb862909ee1e34a8a318fb26145d16171fe516f65a8e5c0fed4e",
-    "_file": "iw2w3-draft__5408868999.pdf",
-    "_page": 20,
-    "_url": "https://www.irs.gov/pub/irs-dft/iw2w3--dft.pdf"
+    "page": 19,
+    "sha256": "d16b9f506f039f5af24f01fad699b0b60d392ac7920fcff528c7d97740c792b6",
+    "_file": "iw2w3-2026__d16b9f506f.pdf",
+    "_page": 19,
+    "_url": "https://www.irs.gov/pub/irs-prior/iw2w3--2026.pdf"
    }
   ],
   "_rulefile": "w2.yaml"
@@ -9802,40 +10547,40 @@
   ],
   "sources": [
    {
-    "doc": "iw2w3-draft",
+    "doc": "iw2w3-2026",
     "quote": "Code K—20% excise tax on excess golden parachute payments",
-    "page": 22,
-    "sha256": "5408868999a2cb862909ee1e34a8a318fb26145d16171fe516f65a8e5c0fed4e",
-    "_file": "iw2w3-draft__5408868999.pdf",
-    "_page": 22,
-    "_url": "https://www.irs.gov/pub/irs-dft/iw2w3--dft.pdf"
+    "page": 21,
+    "sha256": "d16b9f506f039f5af24f01fad699b0b60d392ac7920fcff528c7d97740c792b6",
+    "_file": "iw2w3-2026__d16b9f506f.pdf",
+    "_page": 21,
+    "_url": "https://www.irs.gov/pub/irs-prior/iw2w3--2026.pdf"
    },
    {
-    "doc": "iw2w3-draft",
+    "doc": "iw2w3-2026",
     "quote": "Code Z—Income under a nonqualified deferred compensation plan that fails to satisfy section 409A.",
-    "page": 23,
-    "sha256": "5408868999a2cb862909ee1e34a8a318fb26145d16171fe516f65a8e5c0fed4e",
-    "_file": "iw2w3-draft__5408868999.pdf",
-    "_page": 23,
-    "_url": "https://www.irs.gov/pub/irs-dft/iw2w3--dft.pdf"
-   },
-   {
-    "doc": "iw2w3-draft",
-    "quote": "Code R—Employer contributions to an Archer MSA.",
-    "page": 23,
-    "sha256": "5408868999a2cb862909ee1e34a8a318fb26145d16171fe516f65a8e5c0fed4e",
-    "_file": "iw2w3-draft__5408868999.pdf",
-    "_page": 23,
-    "_url": "https://www.irs.gov/pub/irs-dft/iw2w3--dft.pdf"
-   },
-   {
-    "doc": "iw2w3-draft",
-    "quote": "Be sure to include this amount in box 1 as wages. The employee will deduct the amount on their Form 1040 or 1040-SR.",
     "page": 22,
-    "sha256": "5408868999a2cb862909ee1e34a8a318fb26145d16171fe516f65a8e5c0fed4e",
-    "_file": "iw2w3-draft__5408868999.pdf",
+    "sha256": "d16b9f506f039f5af24f01fad699b0b60d392ac7920fcff528c7d97740c792b6",
+    "_file": "iw2w3-2026__d16b9f506f.pdf",
     "_page": 22,
-    "_url": "https://www.irs.gov/pub/irs-dft/iw2w3--dft.pdf"
+    "_url": "https://www.irs.gov/pub/irs-prior/iw2w3--2026.pdf"
+   },
+   {
+    "doc": "iw2w3-2026",
+    "quote": "Code R—Employer contributions to an Archer MSA.",
+    "page": 22,
+    "sha256": "d16b9f506f039f5af24f01fad699b0b60d392ac7920fcff528c7d97740c792b6",
+    "_file": "iw2w3-2026__d16b9f506f.pdf",
+    "_page": 22,
+    "_url": "https://www.irs.gov/pub/irs-prior/iw2w3--2026.pdf"
+   },
+   {
+    "doc": "iw2w3-2026",
+    "quote": "Be sure to include this amount in box 1 as wages. The employee will deduct the amount on their Form 1040 or 1040-SR.",
+    "page": 21,
+    "sha256": "d16b9f506f039f5af24f01fad699b0b60d392ac7920fcff528c7d97740c792b6",
+    "_file": "iw2w3-2026__d16b9f506f.pdf",
+    "_page": 21,
+    "_url": "https://www.irs.gov/pub/irs-prior/iw2w3--2026.pdf"
    }
   ],
   "_rulefile": "w2.yaml"
@@ -9849,13 +10594,13 @@
   ],
   "sources": [
    {
-    "doc": "iw2w3-draft",
+    "doc": "iw2w3-2026",
     "quote": "Code W—Employer contributions to a health savings account (HSA). Show any employer contributions (including amounts the employee elected to contribute using a section 125 (cafeteria) plan) to an HSA.",
-    "page": 23,
-    "sha256": "5408868999a2cb862909ee1e34a8a318fb26145d16171fe516f65a8e5c0fed4e",
-    "_file": "iw2w3-draft__5408868999.pdf",
-    "_page": 23,
-    "_url": "https://www.irs.gov/pub/irs-dft/iw2w3--dft.pdf"
+    "page": 22,
+    "sha256": "d16b9f506f039f5af24f01fad699b0b60d392ac7920fcff528c7d97740c792b6",
+    "_file": "iw2w3-2026__d16b9f506f.pdf",
+    "_page": 22,
+    "_url": "https://www.irs.gov/pub/irs-prior/iw2w3--2026.pdf"
    }
   ],
   "_rulefile": "w2.yaml"
@@ -9869,13 +10614,13 @@
   ],
   "sources": [
    {
-    "doc": "iw2w3-draft",
+    "doc": "iw2w3-2026",
     "quote": "Code V—Income from the exercise of nonstatutory stock option(s). Show the spread ... Include this amount in boxes 1, 3 (up to the social security wage base), and 5.",
-    "page": 23,
-    "sha256": "5408868999a2cb862909ee1e34a8a318fb26145d16171fe516f65a8e5c0fed4e",
-    "_file": "iw2w3-draft__5408868999.pdf",
-    "_page": 23,
-    "_url": "https://www.irs.gov/pub/irs-dft/iw2w3--dft.pdf"
+    "page": 22,
+    "sha256": "d16b9f506f039f5af24f01fad699b0b60d392ac7920fcff528c7d97740c792b6",
+    "_file": "iw2w3-2026__d16b9f506f.pdf",
+    "_page": 22,
+    "_url": "https://www.irs.gov/pub/irs-prior/iw2w3--2026.pdf"
    }
   ],
   "_rulefile": "w2.yaml"
@@ -9889,22 +10634,22 @@
   ],
   "sources": [
    {
-    "doc": "iw2w3-draft",
+    "doc": "iw2w3-2026",
     "quote": "Code TP—Total amount of cash tips reported to the employer.",
-    "page": 24,
-    "sha256": "5408868999a2cb862909ee1e34a8a318fb26145d16171fe516f65a8e5c0fed4e",
-    "_file": "iw2w3-draft__5408868999.pdf",
-    "_page": 24,
-    "_url": "https://www.irs.gov/pub/irs-dft/iw2w3--dft.pdf"
+    "page": 23,
+    "sha256": "d16b9f506f039f5af24f01fad699b0b60d392ac7920fcff528c7d97740c792b6",
+    "_file": "iw2w3-2026__d16b9f506f.pdf",
+    "_page": 23,
+    "_url": "https://www.irs.gov/pub/irs-prior/iw2w3--2026.pdf"
    },
    {
-    "doc": "iw2w3-draft",
+    "doc": "iw2w3-2026",
     "quote": "Code TT—Total amount of qualified overtime compensation.",
-    "page": 24,
-    "sha256": "5408868999a2cb862909ee1e34a8a318fb26145d16171fe516f65a8e5c0fed4e",
-    "_file": "iw2w3-draft__5408868999.pdf",
-    "_page": 24,
-    "_url": "https://www.irs.gov/pub/irs-dft/iw2w3--dft.pdf"
+    "page": 23,
+    "sha256": "d16b9f506f039f5af24f01fad699b0b60d392ac7920fcff528c7d97740c792b6",
+    "_file": "iw2w3-2026__d16b9f506f.pdf",
+    "_page": 23,
+    "_url": "https://www.irs.gov/pub/irs-prior/iw2w3--2026.pdf"
    },
    {
     "doc": "i1040gi-draft",
@@ -9951,22 +10696,22 @@
   ],
   "sources": [
    {
-    "doc": "f1040-draft",
+    "doc": "f1040-2026",
     "quote": "Additional income from Schedule 1, line 10",
-    "page": 2,
-    "sha256": "e044e765ace334c76bda7910bd3193fc813c7789d06340124359b885c98d58d0",
-    "_file": "f1040-draft__e044e765ac.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040--dft.pdf"
+    "page": 1,
+    "sha256": "b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef",
+    "_file": "f1040-2026__b9c7d6f602.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040--2026.pdf"
    },
    {
-    "doc": "f1040-draft",
+    "doc": "f1040-2026",
     "quote": "Adjustments to income from Schedule 1, line 26",
-    "page": 2,
-    "sha256": "e044e765ace334c76bda7910bd3193fc813c7789d06340124359b885c98d58d0",
-    "_file": "f1040-draft__e044e765ac.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040--dft.pdf"
+    "page": 1,
+    "sha256": "b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef",
+    "_file": "f1040-2026__b9c7d6f602.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040--2026.pdf"
    }
   ],
   "_rulefile": "w2.yaml"
@@ -9984,31 +10729,31 @@
   ],
   "sources": [
    {
-    "doc": "f1040-draft",
+    "doc": "f1040-2026",
     "quote": "Add lines 1a through 1h",
-    "page": 2,
-    "sha256": "e044e765ace334c76bda7910bd3193fc813c7789d06340124359b885c98d58d0",
-    "_file": "f1040-draft__e044e765ac.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040--dft.pdf"
+    "page": 1,
+    "sha256": "b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef",
+    "_file": "f1040-2026__b9c7d6f602.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040--2026.pdf"
    },
    {
-    "doc": "f1040-draft",
+    "doc": "f1040-2026",
     "quote": "Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7a, and 8. This is your total income",
-    "page": 2,
-    "sha256": "e044e765ace334c76bda7910bd3193fc813c7789d06340124359b885c98d58d0",
-    "_file": "f1040-draft__e044e765ac.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040--dft.pdf"
+    "page": 1,
+    "sha256": "b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef",
+    "_file": "f1040-2026__b9c7d6f602.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040--2026.pdf"
    },
    {
-    "doc": "f1040-draft",
+    "doc": "f1040-2026",
     "quote": "Subtract line 10 from line 9. This is your adjusted gross income",
-    "page": 2,
-    "sha256": "e044e765ace334c76bda7910bd3193fc813c7789d06340124359b885c98d58d0",
-    "_file": "f1040-draft__e044e765ac.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040--dft.pdf"
+    "page": 1,
+    "sha256": "b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef",
+    "_file": "f1040-2026__b9c7d6f602.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040--2026.pdf"
    }
   ],
   "_rulefile": "w2.yaml"
@@ -10023,22 +10768,22 @@
   ],
   "sources": [
    {
-    "doc": "f1040-draft",
+    "doc": "f1040-2026",
     "quote": "Add lines 12e, 12f, 13a, and 13b",
-    "page": 3,
-    "sha256": "e044e765ace334c76bda7910bd3193fc813c7789d06340124359b885c98d58d0",
-    "_file": "f1040-draft__e044e765ac.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040--dft.pdf"
+    "page": 2,
+    "sha256": "b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef",
+    "_file": "f1040-2026__b9c7d6f602.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040--2026.pdf"
    },
    {
-    "doc": "f1040-draft",
+    "doc": "f1040-2026",
     "quote": "Subtract line 14 from line 11b. If zero or less, enter -0-. This is your taxable income",
-    "page": 3,
-    "sha256": "e044e765ace334c76bda7910bd3193fc813c7789d06340124359b885c98d58d0",
-    "_file": "f1040-draft__e044e765ac.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040--dft.pdf"
+    "page": 2,
+    "sha256": "b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef",
+    "_file": "f1040-2026__b9c7d6f602.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040--2026.pdf"
    }
   ],
   "_rulefile": "w2.yaml"

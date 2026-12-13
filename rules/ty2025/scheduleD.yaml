@@ -1,0 +1,133 @@
+# Tax year 2025 port of rules/scheduleD.yaml (tools/port_rules_2025.py). Quotes checked against final 2025 documents.
+
+- id: schedD.lines
+  statement: Schedule D line 7 nets all short-term results (including any short-term carryover as a loss).
+    Line 15 nets long-term results, capital gain distributions (line 13) and any long-term carryover.
+    Line 16 combines lines 7 and 15.
+  kind: exact
+  facts:
+  - /scheduleDLine7
+  - /scheduleDLine15
+  - /scheduleDLine16
+  sources:
+  - doc: f1040sd-2025
+    quote: Net short-term capital gain or (loss). Combine lines 1a through 6 in column (h).
+    page: 1
+    sha256: 90564c8b7e49280363612639b804d113ebedb516c2e87c70649f29c844da1d2e
+  - doc: f1040sd-2025
+    quote: Net long-term capital gain or (loss). Combine lines 8a through 14 in column (h).
+    page: 1
+    sha256: 90564c8b7e49280363612639b804d113ebedb516c2e87c70649f29c844da1d2e
+  - doc: f1040sd-2025
+    quote: Combine lines 7 and 15 and enter the result
+    page: 2
+    sha256: 90564c8b7e49280363612639b804d113ebedb516c2e87c70649f29c844da1d2e
+  port: auto
+- id: schedD.to_line7a
+  statement: A net gain on Schedule D line 16 goes to Form 1040 line 7a. A net loss goes to line 7a only
+    up to the limit on line 21.
+  kind: exact
+  facts:
+  - /form1040Line7a
+  sources:
+  - doc: f1040sd-2025
+    quote: If line 16 is a gain, enter the amount from line 16 on Form 1040, 1040-SR, or 1040-NR, line
+      7a.
+    page: 2
+    sha256: 90564c8b7e49280363612639b804d113ebedb516c2e87c70649f29c844da1d2e
+  port: auto
+- id: schedD.loss_limit
+  statement: A net capital loss reduces other income by at most $3,000 ($1,500 married filing separately).
+    The rest carries forward to 2026.
+  kind: exact
+  facts:
+  - /scheduleDLine21
+  - /form1040Line7a
+  sources:
+  - doc: f1040sd-2025
+    quote: 'If line 16 is a loss, enter here and on Form 1040, 1040-SR, or 1040-NR, line 7a, the smaller
+      of: • The loss on line 16; or • ($3,000), or if married filing separately, ($1,500)'
+    page: 2
+    sha256: 90564c8b7e49280363612639b804d113ebedb516c2e87c70649f29c844da1d2e
+  - doc: i1040sd-2025
+    quote: You can deduct capital losses up to the amount of your capital gains plus $3,000 ($1,500 if
+      married filing separately).
+    page: 3
+    sha256: 650643a686378b7573e4f4476ee4e7c9f9bab1384314dca32dc336f7b2276002
+  port: auto
+- id: schedD.carryover_in
+  statement: Capital loss carried in from 2024 is computed from the 2024 return with the Capital Loss
+    Carryover Worksheet, then entered on Schedule D line 6 (short-term) and line 14 (long-term). The graph
+    runs the worksheet from four 2024 figures the filer supplies.
+  kind: judgment
+  facts:
+  - /hasCapitalLossCarryover
+  - /carryoverLine8
+  - /carryoverLine13
+  - /scheduleDLine6
+  - /scheduleDLine14
+  sources:
+  - doc: i1040sd-2025
+    quote: Use this worksheet to figure your capital loss carryovers from 2024 to 2025 if your 2024 Schedule
+      D, line 21, is a loss
+    page: 10
+    sha256: 650643a686378b7573e4f4476ee4e7c9f9bab1384314dca32dc336f7b2276002
+  - doc: f1040sd-2025
+    quote: Short-term capital loss carryover. Enter the amount, if any, from line 8 of your Capital Loss
+      Carryover Worksheet in the instructions
+    page: 1
+    sha256: 90564c8b7e49280363612639b804d113ebedb516c2e87c70649f29c844da1d2e
+  - doc: f1040sd-2025
+    quote: Long-term capital loss carryover. Enter the amount, if any, from line 13 of your Capital Loss
+      Carryover Worksheet in the instructions
+    page: 1
+    sha256: 90564c8b7e49280363612639b804d113ebedb516c2e87c70649f29c844da1d2e
+  port: auto
+- id: schedD.tax_worksheet
+  statement: If lines 15 and 16 are both gains and there is 28% rate gain (collectibles, 1099-DIV box
+    2d) or unrecaptured section 1250 gain (box 2b), tax is figured on the Schedule D Tax Worksheet. Not
+    encoded; stop. Otherwise the Qualified Dividends and Capital Gain Tax Worksheet applies.
+  kind: stop
+  facts:
+  - /stopsScheduleDTaxWorksheet
+  sources:
+  - doc: f1040sd-2025
+    quote: Are lines 18 and 19 both zero or blank and you are not filing Form 4952? Yes. Complete the
+      Qualified Dividends and Capital Gain Tax Worksheet in the instructions for Form 1040, line 16. Don’t
+      complete lines 21 and 22 below. No. Complete the Schedule D Tax Worksheet in the instructions.
+    page: 2
+    sha256: 90564c8b7e49280363612639b804d113ebedb516c2e87c70649f29c844da1d2e
+  port: auto
+- id: schedD.qdcgt_line3
+  statement: With Schedule D, line 3 of the Qualified Dividends and Capital Gain Tax Worksheet is the
+    smaller of Schedule D line 15 or 16 (zero if either is a loss).
+  kind: exact
+  facts:
+  - /qdcgtLine3
+  sources:
+  - doc: i1040gi-2025
+    quote: Yes. Enter the smaller of line 15 or line 16 of Schedule D. If either line 15 or line 16 is
+      blank or a loss, enter -0-.
+    page: 38
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  port: auto
+- id: schedD.other_items
+  statement: Gains and losses from partnerships, S corporations, estates and trusts (K-1), Forms 4797,
+    2439, 6252, 4684, 6781 and 8824, and section 1202 small business stock exclusions are not encoded.
+    Stop.
+  kind: stop
+  facts:
+  - /hasOtherScheduleDItems
+  - /stopsOtherScheduleDItems
+  sources:
+  - doc: f1040sd-2025
+    quote: Net short-term gain or (loss) from partnerships, S corporations, estates, and trusts from Schedule(s)
+      K-1
+    page: 1
+    sha256: 90564c8b7e49280363612639b804d113ebedb516c2e87c70649f29c844da1d2e
+  - doc: f1040sd-2025
+    quote: Gain from Form 4797, Part I; long-term gain from Forms 2439 and 6252; and long-term gain or
+      (loss) from Forms 4684, 6781, and 8824
+    page: 1
+    sha256: 90564c8b7e49280363612639b804d113ebedb516c2e87c70649f29c844da1d2e
+  port: auto

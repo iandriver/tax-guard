@@ -1,0 +1,443 @@
+# Tax year 2025 port of rules/selfemployment.yaml (tools/port_rules_2025.py). Quotes checked against final 2025 documents.
+
+- id: nec.box1a
+  statement: 1099-NEC box 1 (box 1a from 2026) is self-employment income when it comes from a business
+    or side work. It goes on Schedule C, and Schedule SE figures social security and Medicare tax on it.
+  kind: exact
+  facts:
+  - /form1099Necs/*/box1a
+  sources:
+  - doc: f1099nec-2025
+    quote: Box 1. Shows nonemployee compensation. If the amount in this box is SE income, report it on
+      Schedule C or F (Form 1040) if a sole proprietor
+    page: 5
+    sha256: 7cf3272e27de046a92346375601f3211b711a9c800f9185034dd70badcab0abe
+  port: manual
+- id: nec.not_business
+  statement: A 1099-NEC from a hobby or one-off job is not self-employment income (Schedule 1 other income),
+    and one from work as a misclassified employee goes on Form 8919. Both stop the tool.
+  kind: judgment
+  facts:
+  - /form1099Necs/*/selfEmploymentIncome
+  - /stopsNecNotSelfEmployment
+  sources:
+  - doc: f1099nec-2025
+    quote: If you are not an employee but the amount in box 1 is not selfemployment (SE) income (for example,
+      it is income from a sporadic activity or a hobby), report the amount shown in box 1
+    page: 5
+    sha256: 7cf3272e27de046a92346375601f3211b711a9c800f9185034dd70badcab0abe
+  - doc: f1099nec-2025
+    quote: You must also complete Form 8919 and attach it to your return.
+    page: 5
+    sha256: 7cf3272e27de046a92346375601f3211b711a9c800f9185034dd70badcab0abe
+  port: auto
+- id: nec.box4
+  statement: Box 4 (backup withholding) counts as tax paid, on Form 1040 line 25b.
+  kind: exact
+  facts:
+  - /form1099Necs/*/box4
+  - /form1040Line25b
+  sources:
+  - doc: f1099nec-2025
+    quote: Include this amount on your income tax return as tax withheld.
+    page: 5
+    sha256: 7cf3272e27de046a92346375601f3211b711a9c800f9185034dd70badcab0abe
+  port: auto
+- id: nec.tips_overtime
+  statement: The 2025 Form 1099-NEC has no tips or overtime boxes (1b and 1d start in 2026). Tips or overtime
+    paid on a 1099 go on Schedule 1-A lines 5 and 14b, which are not encoded, so the tool stops.
+  kind: stop
+  facts:
+  - /stopsNecTipsOvertime
+  sources:
+  - doc: f1040s1a-2025
+    quote: Qualified overtime compensation included in Form 1099-NEC, box 1, or Form 1099-MISC, box 3
+    page: 1
+    sha256: 64f97b38ff4218e2f188fd55a8aab7043556687487c82bbefe0b6dd1a956ecd4
+  port: manual
+- id: nec.box3
+  statement: Box 3 (excess golden parachute payments) carries a 20% excise tax that is not encoded.
+  kind: stop
+  facts:
+  - /stopsNecGoldenParachute
+  sources:
+  - doc: f1099nec-2025
+    quote: Box 3. Shows your total compensation of excess golden parachute payments subject to a 20% excise
+      tax.
+    page: 5
+    sha256: 7cf3272e27de046a92346375601f3211b711a9c800f9185034dd70badcab0abe
+  port: auto
+- id: sc.line1
+  statement: Line 1 is all gross receipts, with or without a Form 1099. It must include every 1099-NEC
+    box 1a for that business; the tool flags a line 1 smaller than the 1099-NECs.
+  kind: exact
+  facts:
+  - /businesses/*/line1
+  - /flagsNecMoreThanReceipts
+  sources:
+  - doc: i1040sc-2025
+    quote: Enter gross receipts from your trade or business. Be sure to check any Forms 1099 you received
+      for business income that must be reported on this line.
+    page: 5
+    sha256: b5536db91498a450572e37078d7d5ee8fdc400e385d4fee3a26c230a33e399b6
+  - doc: i1040sc-2025
+    quote: If you received one or more Forms 1099-NEC, be sure line 1 includes amounts properly shown
+      on your Forms 1099-NEC.
+    page: 5
+    sha256: b5536db91498a450572e37078d7d5ee8fdc400e385d4fee3a26c230a33e399b6
+  port: auto
+- id: sc.no_schedule_c
+  statement: A 1099-NEC for a person with no Schedule C entered means income is missing. The tool stops.
+  kind: stop
+  facts:
+  - /stopsNecWithoutBusiness
+  sources:
+  - doc: f1099nec-2025
+    quote: If the amount in this box is SE income, report it on Schedule C or F (Form 1040)
+    page: 5
+    sha256: 7cf3272e27de046a92346375601f3211b711a9c800f9185034dd70badcab0abe
+  port: auto
+- id: sc.business
+  statement: Schedule C is for an activity run for profit with continuity and regularity. A hobby or sporadic
+    activity is not a business; its income goes on Schedule 1 line 8j and its expenses are not deductible.
+    The tool asks and stops on no.
+  kind: judgment
+  facts:
+  - /businesses/*/forProfit
+  - /stopsNotForProfit
+  sources:
+  - doc: i1040sc-2025
+    quote: An activity qualifies as a business if your primary purpose for engaging in the activity is
+      for income or profit and you are involved in the activity with continuity and regularity.
+    page: 2
+    sha256: b5536db91498a450572e37078d7d5ee8fdc400e385d4fee3a26c230a33e399b6
+  - doc: i1040sc-2025
+    quote: For example, a sporadic activity, a not-for-profit activity, or a hobby does not qualify as
+      a business.
+    page: 2
+    sha256: b5536db91498a450572e37078d7d5ee8fdc400e385d4fee3a26c230a33e399b6
+  port: auto
+- id: sc.lines
+  statement: Line 3 = 1 - 2; line 5 = 3 - 4 (cost of goods sold from Part III, typed); line 7 = 5 + 6;
+    line 28 adds lines 8 through 27b; line 29 = 7 - 28; line 31 = 29 - 30.
+  kind: exact
+  facts:
+  - /businesses/*/line7
+  - /businesses/*/line28
+  - /businesses/*/line29
+  - /businesses/*/line31
+  sources:
+  - doc: f1040sc-2025
+    quote: Subtract line 2 from line 1 ... Cost of goods sold (from line 42) ... Gross profit. Subtract
+      line 4 from line 3 ... Gross income. Add lines 5 and 6
+    page: 1
+    sha256: ddf401dbe060467d39f90ad2abf645df1de31512821a150dc68a3882bbf19716
+  - doc: f1040sc-2025
+    quote: Total expenses before expenses for business use of home. Add lines 8 through 27b ... Tentative
+      profit or (loss). Subtract line 28 from line 7 ... Net profit or (loss). Subtract line 30 from line
+      29.
+    page: 1
+    sha256: ddf401dbe060467d39f90ad2abf645df1de31512821a150dc68a3882bbf19716
+  port: auto
+- id: sc.mileage
+  statement: The 2025 standard mileage rate is 70 cents a mile all year. Line 9 is business miles times
+    70 cents, plus parking and tolls. Using it and actual car costs for the same vehicle stops the tool.
+  kind: exact
+  facts:
+  - /businesses/*/line9
+  - /stopsCarMileageAndActual
+  sources:
+  - doc: i1040sc-2025
+    quote: for the cost of operating your car for business use is 70 cents per
+    page: 1
+    sha256: b5536db91498a450572e37078d7d5ee8fdc400e385d4fee3a26c230a33e399b6
+  - doc: p334-2025
+    quote: 70 cents a mile.
+    page: 4
+    sha256: 722639ba7bfd6f5348234b58d21e1afd8cb0c04895138bd5c4539142dde6c60a
+  - doc: i1040sc-2025
+    quote: Do not deduct depreciation, rent or lease payments, or your actual operating expenses.
+    page: 6
+    sha256: b5536db91498a450572e37078d7d5ee8fdc400e385d4fee3a26c230a33e399b6
+  port: manual
+- id: sc.meals
+  statement: Business meals are usually 50% deductible. The tool takes the full cost and puts half on
+    line 24b.
+  kind: exact
+  facts:
+  - /businesses/*/line24b
+  sources:
+  - doc: i1040sc-2025
+    quote: In most cases, you can deduct only 50% of your business meal expenses, including meals incurred
+      while away from home on business.
+    page: 10
+    sha256: b5536db91498a450572e37078d7d5ee8fdc400e385d4fee3a26c230a33e399b6
+  port: auto
+- id: sc.home_office
+  statement: Simplified home office (line 30) is $5 per square foot, at most 300 square feet, and no more
+    than line 29 (it can't create a loss). Form 8829 is a stop through the special-cases question.
+  kind: exact
+  facts:
+  - /businesses/*/line30
+  sources:
+  - doc: i1040sc-2025
+    quote: and exclusively for business, regularly for daycare, or regularly for storage of inventory
+      or product samples, by $5.
+    page: 10
+    sha256: b5536db91498a450572e37078d7d5ee8fdc400e385d4fee3a26c230a33e399b6
+  - doc: i1040sc-2025
+    quote: The area you use to figure your deduction cannot exceed 300 square feet.
+    page: 10
+    sha256: b5536db91498a450572e37078d7d5ee8fdc400e385d4fee3a26c230a33e399b6
+  - doc: i1040sc-2025
+    quote: Allowable expenses using the simplified method. Enter the smaller of line 1 or line 4
+    page: 12
+    sha256: b5536db91498a450572e37078d7d5ee8fdc400e385d4fee3a26c230a33e399b6
+  - doc: i1040sc-2025
+    quote: If all gross income from your trade or business is from this qualified business use of your
+      home, figure your gross income limitation as follows. ... Enter the amount from Schedule C, line
+      29
+    page: 11
+    sha256: b5536db91498a450572e37078d7d5ee8fdc400e385d4fee3a26c230a33e399b6
+  port: auto
+- id: sc.special_cases
+  statement: Statutory employees, partnerships run as a couple (or a qualified joint venture), community
+    property, Form 8829 home office, the 80% transportation-worker meal rate and other unusual Schedule
+    C items are not encoded. The tool asks and stops on yes.
+  kind: stop
+  facts:
+  - /businesses/*/specialCases
+  - /stopsScheduleCSpecialCase
+  sources:
+  - doc: i1040sc-2025
+    quote: Otherwise, use Form 1065. See Pub. 541 for information about partnerships.
+    page: 2
+    sha256: b5536db91498a450572e37078d7d5ee8fdc400e385d4fee3a26c230a33e399b6
+  - doc: i1040sc-2025
+    quote: If you are not electing to use the simplified method, use Form 8829.
+    page: 11
+    sha256: b5536db91498a450572e37078d7d5ee8fdc400e385d4fee3a26c230a33e399b6
+  - doc: i1040sc-2025
+    quote: the percentage is increased to 80% for business meals
+    page: 10
+    sha256: b5536db91498a450572e37078d7d5ee8fdc400e385d4fee3a26c230a33e399b6
+  port: auto
+- id: sc.depreciation
+  statement: Depreciation or section 179 on line 13 needs Form 4562; the tool takes line 13 as typed and
+    flags it.
+  kind: judgment
+  facts:
+  - /flagsForm4562
+  sources:
+  - doc: f1040sc-2025
+    quote: Depreciation and section 179 expense deduction (not included in Part III) (see instructions)
+    page: 1
+    sha256: ddf401dbe060467d39f90ad2abf645df1de31512821a150dc68a3882bbf19716
+  port: auto
+- id: sc.loss
+  statement: A loss passes to Schedule 1 only if the owner materially participated (line G) and all investment
+    is at risk (line 32a). Otherwise Form 8582 or Form 6198 may limit it, and the tool stops.
+  kind: judgment
+  facts:
+  - /businesses/*/materiallyParticipated
+  - /businesses/*/allAtRisk
+  - /stopsBusinessLossLimited
+  sources:
+  - doc: f1040sc-2025
+    quote: Did you "materially participate" in the operation of this business during 2025? If "No," see
+      instructions for limit on losses
+    page: 1
+    sha256: ddf401dbe060467d39f90ad2abf645df1de31512821a150dc68a3882bbf19716
+  - doc: i1040sc-2025
+    quote: If you answered "Yes" on line G, your loss will not be reduced by the at-risk rules or the
+      passive activity loss rules.
+    page: 15
+    sha256: b5536db91498a450572e37078d7d5ee8fdc400e385d4fee3a26c230a33e399b6
+  port: auto
+- id: sc.excess_business_loss
+  statement: Business losses over $313,000 ($626,000 joint) are limited by Form 461. The tool stops.
+  kind: stop
+  facts:
+  - /stopsExcessBusinessLoss
+  sources:
+  - doc: i461-2025
+    quote: $313,000 ($626,000 for taxpayers filing a joint return)
+    page: 1
+    sha256: b809a8aafd955b9e4ba81c6fc9b81d2dc975c3896add21410b590f8a91d3a31e
+  - doc: i1040sc-2025
+    quote: Instead, use Form 461 to determine the amount of your excess business loss
+    page: 1
+    sha256: b5536db91498a450572e37078d7d5ee8fdc400e385d4fee3a26c230a33e399b6
+  port: auto
+- id: sc.to_schedules
+  statement: Line 31 from every business goes to Schedule 1 line 3 (and from there Form 1040 line 8),
+    and to the owner's Schedule SE line 2.
+  kind: exact
+  facts:
+  - /schedule1Line3
+  - /form1040Line8
+  sources:
+  - doc: f1040sc-2025
+    quote: If a profit, enter on both Schedule 1 (Form 1040), line 3, and on Schedule SE, line 2.
+    page: 1
+    sha256: ddf401dbe060467d39f90ad2abf645df1de31512821a150dc68a3882bbf19716
+  - doc: f1040s1-2025
+    quote: Business income or (loss). Attach Schedule C
+    page: 1
+    sha256: 8dafec719f6a4716c259a2bdaca546d9bb9e262d1eabef885fe116a7327458fa
+  port: auto
+- id: sc.qbi
+  statement: Schedule C profit may qualify for the QBI deduction on line 13a. The tool figures it on Form
+    8995 (rules qbi.*), or asks for it typed in the Form 8995-A cases.
+  kind: judgment
+  facts:
+  - /form8995Line2
+  sources:
+  - doc: i1040sc-2025
+    quote: Income you report on Schedule C may be qualified ... business income and entitle you to a deduction
+      on Form 1040 or 1040-SR, line 13a.
+    page: 5
+    sha256: b5536db91498a450572e37078d7d5ee8fdc400e385d4fee3a26c230a33e399b6
+  port: manual
+- id: se.who
+  statement: Self-employment tax is owed once net earnings (line 4c) reach $400, at any age, even while
+    collecting social security or Medicare.
+  kind: exact
+  facts:
+  - /scheduleSEYou/line4c
+  - /scheduleSEYou/line6
+  sources:
+  - doc: i1040sse-2025
+    quote: You must pay SE tax if you had net earnings of $400 or more as a self-employed person.
+    page: 1
+    sha256: ea9e3120706f9d5e21ce1c6cbec256b5e2e2bf02c44759773d9236462cf4d800
+  - doc: i1040sse-2025
+    quote: This tax applies no matter how old you are and even if you are already getting social security
+      or Medicare benefits.
+    page: 1
+    sha256: ea9e3120706f9d5e21ce1c6cbec256b5e2e2bf02c44759773d9236462cf4d800
+  port: auto
+- id: se.per_person
+  statement: Each spouse with self-employment income files their own Schedule SE. One person's businesses
+    are combined first, so a loss in one offsets a profit in another.
+  kind: exact
+  facts:
+  - /businesses/*/isSpouse
+  - /scheduleSEYou/line2
+  - /scheduleSESpouse/line2
+  sources:
+  - doc: i1040sse-2025
+    quote: If both spouses have self-employment income, each must file a separate Schedule SE.
+    page: 2
+    sha256: ea9e3120706f9d5e21ce1c6cbec256b5e2e2bf02c44759773d9236462cf4d800
+  - doc: i1040sse-2025
+    quote: If you had a loss in one business, it reduces the income from another.
+    page: 2
+    sha256: ea9e3120706f9d5e21ce1c6cbec256b5e2e2bf02c44759773d9236462cf4d800
+  port: auto
+- id: se.lines
+  statement: Line 4a is 92.35% of a positive line 3; under $400 there is no SE tax. Social security tax
+    is 12.4% of the smaller of line 6 and the wage base ($176,100) left after W-2 boxes 3 and 7; Medicare
+    tax is 2.9% of all of line 6. Line 12 goes to Schedule 2 line 4.
+  kind: exact
+  facts:
+  - /scheduleSEYou/line4a
+  - /scheduleSEYou/line8a
+  - /scheduleSEYou/line9
+  - /scheduleSEYou/line10
+  - /scheduleSEYou/line11
+  - /scheduleSEYou/line12
+  - /schedule2Line4
+  sources:
+  - doc: f1040sse-2025
+    quote: If line 3 is more than zero, multiply line 3 by 92.35% (0.9235). Otherwise, enter amount from
+      line 3
+    page: 1
+    sha256: 05bc2b3e1dfca65d8c6fc6d652af4fa3736e953c6575d6e9f82590484677d347
+  - doc: f1040sse-2025
+    quote: Combine lines 4a and 4b. If less than $400, stop; you don't owe self-employment tax.
+    page: 1
+    sha256: 05bc2b3e1dfca65d8c6fc6d652af4fa3736e953c6575d6e9f82590484677d347
+  - doc: f1040sse-2025
+    quote: Total social security wages and tips (total of boxes 3 and 7 on Form(s) W-2)
+    page: 1
+    sha256: 05bc2b3e1dfca65d8c6fc6d652af4fa3736e953c6575d6e9f82590484677d347
+  - doc: f1040sse-2025
+    quote: Subtract line 8d from line 7. If zero or less, enter -0- here and on line 10 and go to line
+      11 ... Multiply the smaller of line 6 or line 9 by 12.4% (0.124) ... Multiply line 6 by 2.9% (0.029)
+    page: 1
+    sha256: 05bc2b3e1dfca65d8c6fc6d652af4fa3736e953c6575d6e9f82590484677d347
+  - doc: f1040sse-2025
+    quote: Self-employment tax. Add lines 10 and 11. Enter here and on Schedule 2 (Form 1040), line 4
+    page: 1
+    sha256: 05bc2b3e1dfca65d8c6fc6d652af4fa3736e953c6575d6e9f82590484677d347
+  - doc: i1040sse-2025
+    quote: For 2025, the maximum amount of self-employment income subject to social security tax is $176,100.
+    page: 1
+    sha256: ea9e3120706f9d5e21ce1c6cbec256b5e2e2bf02c44759773d9236462cf4d800
+  port: auto
+- id: se.half
+  statement: Half of the SE tax (line 13) is an adjustment on Schedule 1 line 15, which lowers AGI (Form
+    1040 line 10).
+  kind: exact
+  facts:
+  - /scheduleSEYou/line13
+  - /schedule1Line15
+  - /form1040Line10
+  sources:
+  - doc: f1040sse-2025
+    quote: Deduction for one-half of self-employment tax. Multiply line 12 by 50% (0.50). Enter here and
+      on Schedule 1 (Form 1040), line 15
+    page: 1
+    sha256: 05bc2b3e1dfca65d8c6fc6d652af4fa3736e953c6575d6e9f82590484677d347
+  - doc: f1040s1-2025
+    quote: Deductible part of self-employment tax. Attach Schedule SE
+    page: 2
+    sha256: 8dafec719f6a4716c259a2bdaca546d9bb9e262d1eabef885fe116a7327458fa
+  port: auto
+- id: se.additional_medicare
+  statement: Additional Medicare Tax adds 0.9% on self-employment income (Schedule SE line 6, losses counted
+    as 0) above the threshold left after Medicare wages (Form 8959 Part II). For 2025 it is added to the
+    tax on wages and the total goes on Schedule 2 line 11.
+  kind: exact
+  facts:
+  - /form8959Line13
+  - /form8959Line18
+  - /schedule2Line11
+  sources:
+  - doc: f8959-2025
+    quote: Self-employment income from Schedule SE (Form 1040), Part I, line 6. If you had a loss, enter
+      -0-
+    page: 1
+    sha256: 13e64004948331d2b708c80b1b664bf69675028edd0b84f2de6e3ca9afaa996d
+  - doc: f8959-2025
+    quote: Enter the amount from line 4 ... Subtract line 10 from line 9. If zero or less, enter -0- ...
+      Subtract line 11 from line 8. If zero or less, enter -0-
+    page: 1
+    sha256: 13e64004948331d2b708c80b1b664bf69675028edd0b84f2de6e3ca9afaa996d
+  - doc: f8959-2025
+    quote: Additional Medicare Tax on self-employment income. Multiply line 12 by 0.9% (0.009).
+    page: 1
+    sha256: 13e64004948331d2b708c80b1b664bf69675028edd0b84f2de6e3ca9afaa996d
+  - doc: i8959-2025
+    quote: A self-employment loss shouldn't be considered for purposes of this tax.
+    page: 1
+    sha256: 1d223be73b4bac959a00e9b55784297bafa73a986567987c083671abf687b68f
+  - doc: f8959-2025
+    quote: Add lines 7, 13, and 17. Also include this amount on Schedule 2 (Form 1040), line 11
+    page: 1
+    sha256: 13e64004948331d2b708c80b1b664bf69675028edd0b84f2de6e3ca9afaa996d
+  port: manual
+- id: se.estimated_tax
+  statement: Nothing is withheld from self-employment pay. The tool flags SE tax so the filer knows to
+    make quarterly estimated payments (Form 1040-ES) next year.
+  kind: judgment
+  facts:
+  - /flagsEstimatedTax
+  sources:
+  - doc: f1099nec-2025
+    quote: If you are receiving payments on which no income, social security, and Medicare taxes are withheld,
+      you should make estimated tax payments.
+    page: 5
+    sha256: 7cf3272e27de046a92346375601f3211b711a9c800f9185034dd70badcab0abe
+  port: auto

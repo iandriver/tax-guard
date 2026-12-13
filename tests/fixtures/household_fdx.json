@@ -1,0 +1,16 @@
+{"forms": [
+ {"tax1099Int": {"taxYear": 2026, "taxFormId": "T1", "issuer": {"tin": "00-1111111", "businessName": {"name1": "Sample Credit Union"}}, "interestIncome": 412.37, "federalTaxWithheld": 0}},
+ {"tax1099Div": {"taxYear": 2026, "taxFormId": "T2", "issuer": {"tin": "00-2222222", "businessName": {"name1": "Sample Index Fund"}}, "ordinaryDividends": 1850.12, "qualifiedDividends": 1610.40, "totalCapitalGain": 220.00, "foreignTaxPaid": 41.30}},
+ {"tax1099B": {"taxYear": 2026, "taxFormId": "T3", "issuer": {"tin": "00-3333333", "businessName": {"name1": "Sample Brokerage"}}, "securityDetails": [
+   {"saleDescription": "100 sh EMPLOYER CO (RSU)", "checkboxOnForm8949": "A", "longOrShort": "SHORT", "salesPrice": 10000, "costBasis": 0, "correctedCostBasis": 9800, "basisReported": true},
+   {"saleDescription": "50 sh INDEX ETF", "checkboxOnForm8949": "D", "longOrShort": "LONG", "salesPrice": 6200, "costBasis": 4100, "basisReported": true},
+   {"saleDescription": "20 sh XYZ", "checkboxOnForm8949": "A", "longOrShort": "SHORT", "salesPrice": 900, "costBasis": 1500, "washSaleLossDisallowed": 200, "basisReported": true}]}},
+ {"tax1099Da": {"taxYear": 2026, "taxFormId": "T4", "issuer": {"tin": "00-4444444", "businessName": {"name1": "Sample Exchange"}}, "digitalAssetDetails": [
+   {"digitalAssetName": "ETH", "checkboxOnForm8949": "J", "longOrShort": "LONG", "proceeds": 2500, "costBasis": 0, "basisReported": true}]}},
+ {"tax1098": {"taxYear": 2026, "taxFormId": "T5", "issuer": {"tin": "00-5555555", "businessName": {"name1": "Sample Mortgage Co"}}, "mortgageInterest": 11240.55, "outstandingPrincipal": 310000, "mortgageInsurance": 900, "propertyTax": 5400}},
+ {"taxW2": {"taxYear": 2026, "taxFormId": "T6", "issuer": {"tin": "00-6666666", "businessName": {"name1": "Employer Co"}}, "wages": 85000, "federalTaxWithheld": 9000, "socialSecurityWages": 90000, "socialSecurityTaxWithheld": 5580, "medicareWages": 90000, "medicareTaxWithheld": 1305, "codes": [{"code": "D", "amount": 5000}, {"code": "W", "amount": 1500}, {"code": "DD", "amount": 7000}], "retirementPlan": true, "other": [{"description": "CA SDI", "amount": 1080}], "stateAndLocal": [{"stateCode": "CA", "state": {"taxWithheld": 4000, "income": 85000}, "local": {"taxWithheld": 500, "localityName": "X"}}]}},
+ {"tax1099R": {"taxYear": 2026, "taxFormId": "T8", "issuer": {"tin": "00-8888888", "businessName": {"name1": "IRA Custodian"}}, "grossDistribution": 1000, "taxableAmountNotDetermined": true, "federalTaxWithheld": 100, "distributionCodes": ["7"], "iraSepSimple": true}},
+ {"tax1099Nec": {"taxYear": 2026, "taxFormId": "T9", "issuer": {"tin": "00-9999999", "businessName": {"name1": "Client LLC"}}, "nonEmployeeCompensation": 2500}},
+ {"tax1099Misc": {"taxYear": 2026, "taxFormId": "T10", "issuer": {"tin": "00-1010101", "businessName": {"name1": "Sample Tenant Co"}}, "rents": 1200}},
+ {"tax1099Int": {"taxYear": 2025, "taxFormId": "T7", "issuer": {"tin": "00-7777777", "businessName": {"name1": "Old Bank"}}, "interestIncome": 99}}
+]}

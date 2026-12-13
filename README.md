@@ -109,6 +109,29 @@ checker confirms that each quote really appears in that file. The tests include:
 - the entire IRS Tax Table
 - thousands of random returns compared against independent reference code
 - deliberately planted mistakes, each of which a test must catch
+- every worked return replayed through the MCP server itself, the layer an assistant actually talks to
+
+An outside check: the Policy Simulation Library's Tax-Calculator (a separate open-source
+model) agreed on AGI, taxable income, tax, AMT and the 3.8% investment tax for 3,000
+random 2025 and 2026 households with wages, interest, dividends and capital gains. The
+only gaps were a few dollars from the IRS Tax Table, which the IRS requires below $100,000.
+
+### Check it yourself
+
+Everything needed is in this repository: the rules, every pinned IRS document, the
+reference code and the tests. With Node 22+, Python 3 with PyYAML, and `pdftotext`
+(poppler):
+
+```
+npm ci
+npm run verify:bundle      # the shipped server.bundle.mjs is exactly what the source builds
+npm run check              # every quote is word for word in its IRS document; every amount is in two sources
+sh tests/fetch_tdx_samples.sh
+npm run test:source        # worked returns, Tax Tables, random cross-checks, the server layer
+npm run test:planted       # plant mistakes one at a time and confirm a test catches each (slow)
+```
+
+The Checks workflow runs all but the last on every push.
 
 On one real filed 2025 return, 51 of the 59 lines matched exactly. The other 8 were
 off by $1 from rounding.

@@ -1,6 +1,6 @@
 {
   "name": "tax-guard",
-  "version": "0.24.0",
+  "version": "0.25.0",
   "mcpName": "io.github.iandriver/tax-guard",
   "description": "Checked federal tax rules (2025, 2026) for AI assistants, served over MCP. Runs locally; not tax advice.",
   "type": "module",
@@ -9,14 +9,37 @@
     "tax-guard": "mcp/server.bundle.mjs"
   },
   "files": [
-    "mcp/",
+    "mcp/server.bundle.mjs",
+    "mcp/engine.mjs",
+    "mcp/fill2025_fields.json",
+    "mcp/prior2025_fields.json",
     "engine/",
     "graph/",
-    "irs_sources/",
-    "build/",
+    "build/rules.json",
+    "build/rules_2025.json",
     "skills/",
     "PRIVACY.md",
-    "THIRD_PARTY_LICENSES.txt"
+    "THIRD_PARTY_LICENSES.txt",
+    "irs_sources/f1040-2025__3d31c226df.pdf",
+    "irs_sources/f1040s1-2025__8dafec719f.pdf",
+    "irs_sources/f1040s1a-2025__64f97b38ff.pdf",
+    "irs_sources/f1040s2-2025__64d867b683.pdf",
+    "irs_sources/f1040s3-2025__008cfd3fe3.pdf",
+    "irs_sources/f1040s8812-2025__6936462d67.pdf",
+    "irs_sources/f1040sa-2025__c14acf3478.pdf",
+    "irs_sources/f1040sb-2025__dd1ec37199.pdf",
+    "irs_sources/f1040sd-2025__90564c8b7e.pdf",
+    "irs_sources/f1040sse-2025__05bc2b3e1d.pdf",
+    "irs_sources/f2441-2025__6c3c2d1916.pdf",
+    "irs_sources/f6251-2025__6995bfd29c.pdf",
+    "irs_sources/f8606-2025__748a2bf2ef.pdf",
+    "irs_sources/f8863-2025__a251a1cfbd.pdf",
+    "irs_sources/f8889-2025__15ed4587f7.pdf",
+    "irs_sources/f8949-2025__274513891e.pdf",
+    "irs_sources/f8959-2025__13e6400494.pdf",
+    "irs_sources/f8960-2025__9b323b7166.pdf",
+    "irs_sources/f8995-2025__55380ad230.pdf",
+    "irs_sources/manifest.json"
   ],
   "engines": {
     "node": ">=22"
@@ -35,9 +58,16 @@
   },
   "scripts": {
     "start": "node mcp/server.bundle.mjs",
-    "test": "node tests/smoke.mjs"
+    "test": "node tests/smoke.mjs && node tests/server_layer.test.mjs mcp/server.bundle.mjs",
+    "check": "python3 tools/check_quotes.py && python3 tools/check_quotes.py --year 2025 && python3 tools/check_params.py && python3 tools/check_params.py 2025",
+    "test:source": "node tests/scenarios.test.mjs && TAX_YEAR=2025 node tests/scenarios.test.mjs && node tests/tax_table.test.mjs && node tests/tax_table.test.mjs 2025 && node tests/eic_table.test.mjs && node tests/eic_table.test.mjs 2025 && node tests/import_fdx.test.mjs && node tests/import_prior.test.mjs && node tests/random_cross.test.mjs 1000 && node tests/random_wages.test.mjs 500 && node tests/random_family.test.mjs 500 && node tests/server_layer.test.mjs",
+    "test:planted": "python3 tests/mutation_test.py",
+    "verify:bundle": "python3 tools/build_plugin.py /tmp/tax-guard-rebuild >/dev/null && cmp mcp/server.bundle.mjs /tmp/tax-guard-rebuild/mcp/server.bundle.mjs && echo 'bundle matches the source'"
   },
   "devDependencies": {
-    "@modelcontextprotocol/sdk": "1.32.2"
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "esbuild": "0.28.2",
+    "pdf-lib": "1.17.1",
+    "zod": "3.25.76"
   }
 }

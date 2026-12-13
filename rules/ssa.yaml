@@ -1,0 +1,204 @@
+# Rule records for Forms SSA-1099 and RRB-1099 (Social Security and tier 1 railroad benefits), tax year 2026.
+# Format: see rules/1099int.yaml. Worksheet line numbers follow the Form 1040 instructions (18 lines);
+# Pub. 915 Worksheet 1 has the same steps with one extra exclusions line.
+
+- id: ssa.net_benefits
+  statement: Line 6a is the total of box 5 (net benefits = box 3 paid minus box 4 repaid) from every SSA-1099
+    and RRB-1099, both spouses on a joint return. A negative box 5 on one form offsets a positive box
+    5 on another.
+  kind: exact
+  facts:
+  - /ssaReports/*/netBenefits
+  - /ssBenefitsWorksheet/line1
+  - /form1040Line6a
+  sources:
+  - doc: i1040gi-draft
+    quote: Enter the total amount from box 5 of all your Forms SSA-1099 and RRB-1099. Also enter this
+      amount on Form 1040 or 1040-SR, line 6a
+    page: 36
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: p915-2026
+    quote: The amount in box 5 shows your net benefits for 2026 (box 3 minus box 4).
+    page: 5
+    sha256: 96379c9698f185cced2107ce22bb7ed27da5a974e3ef7bca5df2d75e62f6d65a
+  - doc: p915-2026
+    quote: If you receive more than one form, a negative figure in box 5 of one form is used to offset
+      a positive figure in box 5 of another form for that same year.
+    page: 16
+    sha256: 96379c9698f185cced2107ce22bb7ed27da5a974e3ef7bca5df2d75e62f6d65a
+- id: ssa.worksheet
+  statement: 'Line 6b comes from the Social Security Benefits Worksheet: half the benefits plus other
+    income (lines 1z, 2b, 3b, 4b, 5b, 7a, 8 and tax-exempt interest on line 2a) minus certain Schedule
+    1 adjustments, compared with a base amount. Up to 50%, then up to 85%, of the benefits become taxable;
+    never more than 85%.'
+  kind: exact
+  facts:
+  - /ssBenefitsWorksheet/line2
+  - /ssBenefitsWorksheet/line18
+  - /form1040Line6b
+  sources:
+  - doc: i1040gi-draft
+    quote: Combine the amounts from Form 1040 or 1040-SR, lines 1z, 2b, 3b, 4b, 5b, 7a, and 8
+    page: 36
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: Enter the amount, if any, from Form 1040 or 1040-SR, line 2a
+    page: 36
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: Enter the total of the amounts from Schedule 1, lines 11 through 20, and 23 and 25
+    page: 36
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: Subtract line 10 from line 9. If zero or less, enter -0- ... Enter the smaller of line 9 or
+      line 10 ... Enter one-half of line 12 ... Enter the smaller of line 2 or line 13 ... Multiply line
+      11 by 85% (0.85). If line 11 is zero, enter -0- ... Add lines 14 and 15 ... Multiply line 1 by 85%
+      (0.85) ... Taxable social security benefits. Enter the smaller of line 16 or line 17.
+    page: 36
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: p915-2026
+    quote: Generally, up to 50% of your benefits will be taxable. However, up to 85% of your benefits
+      can be taxable
+    page: 6
+    sha256: 96379c9698f185cced2107ce22bb7ed27da5a974e3ef7bca5df2d75e62f6d65a
+- id: ssa.base_amounts
+  statement: The base amount (worksheet line 8) is $32,000 married filing jointly and $25,000 for everyone
+    else, except married filing separately while living with the spouse at any time in the year, where
+    it is $0. The second amount (line 10) is $12,000 joint and $9,000 otherwise.
+  kind: exact
+  facts:
+  - /ssBenefitsWorksheet/line8
+  - /ssBenefitsWorksheet/line10
+  sources:
+  - doc: p915-2026
+    quote: $25,000 if you are single, head of household, or quali­fying surviving spouse;
+    page: 3
+    sha256: 96379c9698f185cced2107ce22bb7ed27da5a974e3ef7bca5df2d75e62f6d65a
+  - doc: p915-2026
+    quote: $32,000 if you are married filing jointly; or
+    page: 3
+    sha256: 96379c9698f185cced2107ce22bb7ed27da5a974e3ef7bca5df2d75e62f6d65a
+  - doc: p915-2026
+    quote: $0 if you are married filing separately and lived with your spouse at any time during 2026.
+    page: 3
+    sha256: 96379c9698f185cced2107ce22bb7ed27da5a974e3ef7bca5df2d75e62f6d65a
+  - doc: i1040gi-draft
+    quote: Enter $12,000 if married filing jointly; $9,000 if single, head of household, qualifying surviving
+      spouse, or married filing separately and you lived apart from your spouse for all of 2026
+    page: 36
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: ssa.mfs_lived_together
+  statement: Married filing separately and lived with the spouse at any time in the year means 85% of
+    the worksheet line 7 amount is taxable (up to 85% of benefits). Lived apart all year means the single
+    amounts apply and the line 6d box is checked.
+  kind: exact
+  facts:
+  - /ssLivedApartAllYear
+  - /ssBenefitsWorksheet/line16
+  - /form1040Line6d
+  sources:
+  - doc: p915-2026
+    quote: If you are married filing separately and you lived with your spouse at any time in 2026, skip
+      lines 9 through 16, multiply line 8 by 85% (0.85), and enter the result on line 17.
+    page: 8
+    sha256: 96379c9698f185cced2107ce22bb7ed27da5a974e3ef7bca5df2d75e62f6d65a
+  - doc: i1040gi-draft
+    quote: If you are married filing separately and you lived apart from your spouse for all of 2026,
+      check the box on line 6d.
+    page: 35
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: ssa.withholding
+  statement: Federal tax withheld from benefits (SSA-1099 box 6, RRB-1099 box 10) goes on line 25b.
+  kind: exact
+  facts:
+  - /ssaReports/*/withholding
+  - /form1040Line25b
+  sources:
+  - doc: i1040gi-draft
+    quote: box 6 of Form SSA-1099, or box 10 of Form RRB-1099.
+    page: 43
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: ssa.repayments_exceed
+  statement: If repayments exceed benefits for the year (total box 5 is negative), none of the benefits
+    are taxable. If the excess is more than $3,000, the filer may get an itemized deduction or a section
+    1341 credit for benefits taxed in an earlier year; that comparison is not encoded.
+  kind: stop
+  facts:
+  - /stops/ssRepaymentOver3000
+  sources:
+  - doc: i1040gi-draft
+    quote: if your total repayments in 2026 exceed your total benefits received in 2026 by more than $3,000,
+      you may be able to take an itemized deduction or a credit
+    page: 35
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: p915-2026
+    quote: Compare the tax figured in methods 1 and 2. Your tax for 2026 is the smaller of the two amounts.
+    page: 16
+    sha256: 96379c9698f185cced2107ce22bb7ed27da5a974e3ef7bca5df2d75e62f6d65a
+- id: ssa.worksheet_exceptions
+  statement: The worksheet can't be used if the filer contributed to a traditional IRA while covered by
+    a workplace plan (Pub. 590-A worksheets), files Form 2555, 4563 or 8815, or excludes adoption benefits
+    or Puerto Rico income (Pub. 915 worksheet). Disability payments for terrorist-attack injuries are
+    left out of line 6b. These are stops.
+  kind: stop
+  facts:
+  - /ssWorksheetExceptions
+  - /stops/ssWorksheetException
+  sources:
+  - doc: i1040gi-draft
+    quote: You made contributions to a traditional IRA for 2026 and you or your spouse were covered by
+      a retirement plan at work or through self-employment.
+    page: 35
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: You file Form 2555, 4563, or 8815, or you exclude employer-provided adoption benefits or income
+      from sources within Puerto Rico.
+    page: 35
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: If these payments are included on your Form SSA-1099, don't include them in the amount you
+      enter on line 6b.
+    page: 35
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: ssa.lump_sum
+  statement: A lump-sum (back) payment for an earlier year may be taxed less under the lump-sum election
+    (line 6c, Pub. 915 Worksheets 2-4). The tool figures line 6b without the election and flags it.
+  kind: judgment
+  facts:
+  - /ssLumpSumForEarlierYear
+  - /flags/ssLumpSumElection
+  sources:
+  - doc: i1040gi-draft
+    quote: If any of your benefits are taxable for 2026 and they include a lump-sum benefit payment that
+      was for an earlier year, you may be able to reduce the taxable amount with the lump-sum election.
+    page: 35
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: ssa.who_is_taxed
+  statement: Benefits are income of the person with the legal right to them. A child's benefits go on
+    the child's return, even if the check is in the parent's name.
+  kind: judgment
+  facts:
+  - /ssaReports
+  sources:
+  - doc: p915-2026
+    quote: Benefits are included in the taxable in­come (to the extent they are taxable) of the person
+      who has the legal right to receive the benefits.
+    page: 5
+    sha256: 96379c9698f185cced2107ce22bb7ed27da5a974e3ef7bca5df2d75e62f6d65a
+- id: ssa.other_income_parts
+  statement: When the filer has income or adjustments this tool doesn't add up, the worksheet still needs
+    line 8 (Schedule 1 additional income) and the Schedule 1 adjustments on lines 11-20, 23 and 25, so
+    both are asked. AGI stays typed.
+  kind: judgment
+  facts:
+  - /form1040Line8
+  - /ssOtherAdjustments
+  sources:
+  - doc: i1040gi-draft
+    quote: Combine the amounts from Form 1040 or 1040-SR, lines 1z, 2b, 3b, 4b, 5b, 7a, and 8
+    page: 36
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: Enter the total of the amounts from Schedule 1, lines 11 through 20, and 23 and 25
+    page: 36
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f

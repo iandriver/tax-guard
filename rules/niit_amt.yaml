@@ -1,0 +1,872 @@
+# Layer 14: net investment income tax (Form 8960) and alternative minimum tax (Form 6251), tax year 2026,
+# common individual case. Format: see rules/1099int.yaml. 2025 differences: rules/ty2025/overrides.yml.
+
+- id: niit.formula
+  statement: An individual whose modified AGI is over the threshold for the filing status owes 3.8% of
+    the smaller of net investment income (line 12) or MAGI over the threshold (line 15). Line 16 is the
+    smaller amount; line 17 is 3.8% of line 16.
+  kind: exact
+  facts:
+  - /form8960Line15
+  - /form8960Line16
+  - /form8960Line17
+  sources:
+  - doc: i8960-draft
+    quote: 'Individuals who have MAGI over the applicable threshold for the tax year and NII must pay
+      3.8% of the smaller of: • MAGI above the applicable threshold amount, or • NII.'
+    page: 3
+    sha256: e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40
+  - doc: f8960-2026
+    quote: Subtract line 14 from line 13. If zero or less, enter -0- ... Enter the smaller of line 12
+      or line 15 ... Net investment income tax for individuals. Multiply line 16 by 3.8% (0.038).
+    page: 1
+    sha256: 1f830ecfc27b7500bb3057fd9a8836f521f27532d9d5d2e3a0360cc801b2c42b
+- id: niit.line14.threshold
+  statement: Line 14 is $250,000 for married filing jointly or qualifying surviving spouse, $125,000 for
+    married filing separately, and $200,000 for single or head of household. Same for 2025 and 2026 (not
+    indexed).
+  kind: exact
+  facts:
+  - /form8960Line14
+  sources:
+  - doc: i8960-draft
+    quote: Married filing jointly $250,000 Qualifying surviving spouse $250,000 Married filing separately
+      $125,000 Single or Head of household $200,000
+    page: 23
+    sha256: e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40
+- id: niit.line13.magi
+  statement: With no foreign earned income exclusion (Form 2555) and no interest in a CFC or PFIC, line
+    13 (MAGI) is AGI, Form 1040 line 11b.
+  kind: exact
+  facts:
+  - /form8960Line13
+  sources:
+  - doc: i8960-draft
+    quote: If you didn't exclude any amounts from your gross income under section 911 and you don't own
+      an interest in a CFC or PFIC, your MAGI is your AGI as reported on Form 1040 or 1040-SR.
+    page: 22
+    sha256: e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40
+- id: niit.line13.stop_foreign
+  statement: A filer who excludes foreign earned income or housing (Form 2555) or owns an interest in
+    a CFC or PFIC must use the Line 13 MAGI Worksheet and the line 6 adjustments. Not encoded; the tool
+    stops.
+  kind: stop
+  facts:
+  - /niitOtherItems
+  - /stopsNiitOtherItems
+  sources:
+  - doc: i8960-draft
+    quote: If you exclude amounts under section 911 or own certain CFCs or PFICs, your MAGI is your AGI
+      as modified under the rules in Regulations section 1.1411-10(e)(1).
+    page: 22
+    sha256: e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40
+- id: niit.line1
+  statement: Line 1 is taxable interest from Form 1040 line 2b.
+  kind: exact
+  facts:
+  - /form8960Line1
+  - /form1040Line2b
+  sources:
+  - doc: i8960-draft
+    quote: 'Enter your taxable interest. Include the applicable amount from your return: • Form 1040 or
+      1040-SR, line 2b.'
+    page: 8
+    sha256: e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40
+- id: niit.line1.business_interest
+  statement: Interest earned in the ordinary course of a non-section 1411 trade or business (for example,
+    interest on a business's receivables) and self-charged interest from a nonpassive partnership or S
+    corporation are adjusted on line 7. The tool asks whether any taxable interest is business interest
+    and stops if so.
+  kind: stop
+  facts:
+  - /niitOtherItems
+  - /stopsNiitOtherItems
+  sources:
+  - doc: i8960-draft
+    quote: Interest income earned in the ordinary course of your non-section 1411 trade or business is
+      excluded from NII. If this type of interest income is included on line 1, use line 7 to adjust your
+      NII.
+    page: 8
+    sha256: e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40
+- id: niit.line2
+  statement: Line 2 is ordinary dividends from Form 1040 line 3b (qualified dividends are already inside
+    it).
+  kind: exact
+  facts:
+  - /form8960Line2
+  - /form1040Line3b
+  sources:
+  - doc: i8960-draft
+    quote: 'Enter your ordinary dividends. Include the applicable amount from your return: • Form 1040
+      or 1040-SR, line 3b.'
+    page: 8
+    sha256: e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40
+- id: niit.line2.esop_alaska
+  statement: ESOP dividends deductible under section 404(k) and Alaska Permanent Fund dividends come back
+    out on line 7. Not encoded; the tool stops if the filer has either.
+  kind: stop
+  facts:
+  - /niitOtherItems
+  - /stopsNiitOtherItems
+  sources:
+  - doc: i8960-draft
+    quote: If line 2 includes dividends from employer securities held in an employee stock ownership plan
+      (ESOP) that are deductible under section 404(k), or Alaska Permanent Fund dividends, include those
+      amounts as negative modifications on line 7.
+    page: 9
+    sha256: e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40
+- id: niit.excluded_income
+  statement: Wages, unemployment, Social Security, tax-exempt interest, distributions from qualified retirement
+    plans and IRAs, and self-employment income are not net investment income. They raise MAGI (and so
+    can push a filer over the threshold) but are not on lines 1-8.
+  kind: exact
+  facts:
+  - /form8960Line8
+  sources:
+  - doc: i8960-draft
+    quote: 'Examples of excluded items include: • Wages, • Unemployment compensation, • Alaska Permanent
+      Fund dividends, • Alimony, • Social security benefits, • Tax-exempt interest income, • Income from
+      certain qualified retirement plan distributions, and • Income subject to self-employment taxes.'
+    page: 2
+    sha256: e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40
+- id: niit.line3.annuities
+  statement: Nonqualified annuity income (Form 1099-R with code D in box 7) goes on line 3. Annuities
+    from 401(k), 403(b), IRAs, Roth IRAs and governmental 457(b) plans do not. Line 3 is not encoded;
+    a 1099-R with code D stops the tool when NIIT is figured.
+  kind: stop
+  facts:
+  - /stopsNiitAnnuity
+  sources:
+  - doc: i8960-draft
+    quote: Amounts subject to NIIT should be identified with code D in box 7a. If code D is shown in box
+      7a of Form 1099-R, enter the taxable amount reported in box 2a of Form 1099-R on Form 8960, line
+      3.
+    page: 9
+    sha256: e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40
+- id: niit.line4a.stop
+  statement: Rental real estate, royalties, partnerships, S corporations, trusts and passive or trading
+    businesses (Schedule E, K-1s) go on lines 4a-4c. Not encoded; any of them stops the tool. Schedule
+    C income from a business the filer works in is not NII (it is subject to self-employment tax).
+  kind: stop
+  facts:
+  - /niitOtherItems
+  - /stopsNiitOtherItems
+  sources:
+  - doc: f8960-2026
+    quote: 4a Rental real estate, royalties, partnerships, S corporations, trusts, trades or businesses,
+      etc. (see instructions)
+    page: 1
+    sha256: 1f830ecfc27b7500bb3057fd9a8836f521f27532d9d5d2e3a0360cc801b2c42b
+  - doc: i8960-draft
+    quote: Generally, NII includes gross income from interest, dividends, annuities, royalties, and rents,
+      unless the income is derived in the ordinary course of a trade or business that isn't (a) a passive
+      activity, or (b) a trade or business of trading in financial instruments or commodities.
+    page: 2
+    sha256: e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40
+- id: niit.line5a
+  statement: Line 5a combines Form 1040 line 7a (Schedule D net gain, or the loss after the $3,000/$1,500
+    limit) and Schedule 1 line 4 (Form 4797 ordinary gain, zero in this graph). With no excluded gains
+    (line 5b) or pass-through sales (line 5c), line 5d equals line 5a.
+  kind: exact
+  facts:
+  - /form8960Line5a
+  - /form8960Line5d
+  - /form1040Line7a
+  sources:
+  - doc: i8960-draft
+    quote: Figure and enter your net gain or loss from the disposition of property by combining the following
+      amounts from your return. • Form 1040 or 1040-SR, line 7a, and Schedule 1 (Form 1040), line 4.
+    page: 10
+    sha256: e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40
+  - doc: f8960-2026
+    quote: 5d Combine lines 5a through 5c
+    page: 1
+    sha256: 1f830ecfc27b7500bb3057fd9a8836f521f27532d9d5d2e3a0360cc801b2c42b
+- id: niit.line5b.stop
+  statement: Gains excluded from NII (property of a non-section 1411 business, net unrealized appreciation
+    in employer stock from a qualified plan, prior-year capital loss carryforward adjustments for excluded
+    losses) go on line 5b. Not encoded; the tool asks and stops.
+  kind: stop
+  facts:
+  - /niitOtherItems
+  - /stopsNiitOtherItems
+  sources:
+  - doc: i8960-draft
+    quote: Use line 5b to adjust the amounts included on line 5a for gains and losses that are excluded
+      from NII.
+    page: 10
+    sha256: e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40
+  - doc: i8960-draft
+    quote: Gain attributable to net unrealized appreciation (NUA) in employer securities held by a qualified
+      plan.
+    page: 10
+    sha256: e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40
+- id: niit.line8
+  statement: Line 8 combines lines 1, 2, 3, 4c, 5d, 6 and 7. In the encoded case it is interest + ordinary
+    dividends + line 5d. A capital loss on line 5d can make line 8 smaller.
+  kind: exact
+  facts:
+  - /form8960Line8
+  sources:
+  - doc: f8960-2026
+    quote: Total investment income. Combine lines 1, 2, 3, 4c, 5d, 6, and 7
+    page: 1
+    sha256: 1f830ecfc27b7500bb3057fd9a8836f521f27532d9d5d2e3a0360cc801b2c42b
+- id: niit.line9a.stop
+  statement: Investment interest expense deducted on Schedule A line 9 (Form 4952) goes on line 9a. Not
+    in the graph; a filer with investment interest stops.
+  kind: stop
+  facts:
+  - /niitOtherItems
+  - /stopsInvestmentInterest
+  - /stopsNiitOtherItems
+  sources:
+  - doc: i8960-draft
+    quote: Enter on Form 8960, line 9a, the interest expense you paid or accrued during the tax year deducted
+      on Schedule A (Form 1040), line 9.
+    page: 19
+    sha256: e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40
+- id: niit.line9b
+  statement: An itemizer may put on line 9b the part of the state, local and foreign income tax (and real
+    and personal property tax) deducted on Schedule A that is allocable to NII, by any reasonable method;
+    the IRS names line 8 / AGI as one. It only lowers the tax. The tool enters 0 and, when the filer itemizes
+    taxes and owes NIIT, flags that an allocation could lower it. Sales tax never counts.
+  kind: judgment
+  facts:
+  - /form8960Line9b
+  - /flagsNiitStateTaxNotAllocated
+  sources:
+  - doc: i8960-draft
+    quote: You can use any reasonable method to determine the portion of your state, local, and foreign
+      income taxes; state, local, and foreign real property taxes; and state and local personal property
+      taxes that is allocable to NII.
+    page: 19
+    sha256: e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40
+  - doc: i8960-draft
+    quote: Reasonable methods of allocation include allocating the deduction based on the ratio of the
+      taxpayer's gross investment income (Form 8960, line 8) to the taxpayer's AGI.
+    page: 19
+    sha256: e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40
+  - doc: i8960-draft
+    quote: Sales taxes aren't deductible in figuring NII.
+    page: 19
+    sha256: e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40
+- id: niit.section68
+  statement: New for 2026. When taxable income plus itemized deductions is over the 37% bracket start
+    ($768,700 joint/QSS, $640,600 single/HOH, $384,350 MFS), the line 9 and 10 deductions are cut by their
+    share of the 5.4% section 68 reduction. The tool enters 0 on line 9b and stops on investment interest
+    (9a), so the cut never comes up here.
+  kind: judgment
+  facts:
+  - /form8960Line9b
+  sources:
+  - doc: i8960-draft
+    quote: 2. Enter $768,700 if married filing jointly or qualifying surviving spouse; $640,600 if head
+      of household or single; $384,350 if married filing separately.
+    page: 21
+    sha256: e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40
+  - doc: i8960-draft
+    quote: 8. Enter the smaller of line 3 or line 7 ... 9. Multiply line 8 by 5.4% (0.054). This is your
+      total reduction in itemized deductions under section 68. ... 10. Divide line 6 by line 7. ... 11.
+      Multiply line 9 by line 10.
+    page: 21
+    sha256: e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40
+- id: niit.line9c
+  statement: Investment advisory and brokerage fees, custodial fees and other miscellaneous investment
+    expenses are not deductible for the income tax, so they do not reduce NII either. Line 9c is 0.
+  kind: exact
+  facts:
+  - /form8960Line9c
+  sources:
+  - doc: i8960-draft
+    quote: Because miscellaneous itemized deductions aren't allowed in calculating taxable income, they
+      also aren't deductible in calculating NII.
+    page: 20
+    sha256: e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40
+  - doc: i8960-draft
+    quote: Examples of disallowed miscellaneous investment expenses include investment advisory and brokerage
+      fees, investment publications and research, custodial fees, and other expenses paid to manage investments
+      that produce taxable income.
+    page: 20
+    sha256: e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40
+- id: niit.line12
+  statement: Line 12 (net investment income) is line 8 minus line 11, not below zero.
+  kind: exact
+  facts:
+  - /form8960Line12
+  sources:
+  - doc: f8960-2026
+    quote: Net investment income. Subtract Part II, line 11, from Part I, line 8. Individuals, complete
+      lines 13-17. Estates and trusts, complete lines 18a-21. If zero or less, enter -0-
+    page: 1
+    sha256: 1f830ecfc27b7500bb3057fd9a8836f521f27532d9d5d2e3a0360cc801b2c42b
+- id: niit.line17.schedule2
+  statement: Line 17 goes on Schedule 2 line 6 (2026), and from there into Form 1040 line 17.
+  kind: exact
+  facts:
+  - /schedule2Line6
+  sources:
+  - doc: i8960-draft
+    quote: If you file Form 1040 or 1040-SR, include this amount on Schedule 2 (Form 1040), line 6.
+    page: 23
+    sha256: e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40
+- id: niit.who_must_file
+  statement: Form 8960 is attached when MAGI is over the threshold (even if NIIT comes out zero).
+  kind: exact
+  facts:
+  - /form8960Needed
+  sources:
+  - doc: i8960-draft
+    quote: Attach Form 8960 to your return if your modified adjusted gross income (MAGI) is greater than
+      the applicable threshold amount.
+    page: 2
+    sha256: e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40
+- id: niit.nonresident.stop
+  statement: NIIT does not apply to nonresident aliens. A citizen or resident married to a nonresident
+    alien is treated as married filing separately for NIIT unless a section 6013(g)/(h) election is made.
+    Out of scope; the tool stops.
+  kind: stop
+  facts:
+  - /niitOtherItems
+  - /stopsNiitOtherItems
+  sources:
+  - doc: i8960-draft
+    quote: The NIIT doesn't apply to nonresident alien (NRA) individuals. If you're a U.S. citizen or
+      resident married to an NRA, your filing status will be married filing separately for purposes of
+      determining your MAGI, NII, and whether you're subject to the NIIT.
+    page: 3
+    sha256: e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40
+- id: amt.who_must_file
+  statement: Form 6251 is attached when tentative minimum tax (line 7) is more than regular tax (line
+    10), and also when claiming the prior-year minimum tax credit (Form 8801). The tool computes lines
+    1-11 whenever it has the inputs, because a household with ISO exercises cannot tell without figuring
+    it.
+  kind: exact
+  facts:
+  - /form6251Needed
+  sources:
+  - doc: i6251-draft
+    quote: Attach Form 6251 to your return if any of the following statements are true. 1. Form 6251,
+      line 7, is greater than line 10.
+    page: 2
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc
+  - doc: i6251-draft
+    quote: or the credit for prior year minimum tax (Form 8801).
+    page: 2
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc
+- id: amt.line1a
+  statement: Line 1a is Form 1040 line 14 (deduction + non-itemizer charity + Schedule 1-A + QBI) minus
+    the enhanced deduction for seniors (Schedule 1-A line 43). Tips, overtime and car-loan interest deductions
+    stay allowed for the AMT; the senior deduction does not.
+  kind: exact
+  facts:
+  - /form6251Line1a
+  - /form1040Line14
+  sources:
+  - doc: f6251-draft
+    quote: 1a Subtract Schedule 1-A (Form 1040), line 43, from Form 1040, 1040-SR, or 1040-NR, line 14
+    page: 2
+    sha256: a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc
+  - doc: i6251-draft
+    quote: The deduction is treated as a personal exemption that is added back to alternative minimum
+      taxable income (AMTI) as an adjustment under section 56(b)(1)(D).
+    page: 2
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc
+- id: amt.line1b
+  statement: Line 1b is AGI (Form 1040 line 11b) minus line 1a, and may be negative. It is taxable income
+    before the zero floor, plus the senior deduction.
+  kind: exact
+  facts:
+  - /form6251Line1b
+  sources:
+  - doc: i6251-draft
+    quote: Line 1b. Enter on Form 6251, line 1b, the difference between line 1a of Form 6251 and line
+      11b of your Form 1040, 1040-SR, or 1040-NR. If less than zero, enter as a negative amount.
+    page: 3
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc
+- id: amt.line2a
+  statement: An itemizer adds back all taxes on Schedule A line 7 (state and local income or sales, real
+    estate and personal property tax, after the SALT cap). A filer who takes the standard deduction adds
+    back the standard deduction (Form 1040 line 12e). This is the main post-2017 adjustment for wage earners;
+    the standard deduction is not allowed for the AMT.
+  kind: exact
+  facts:
+  - /form6251Line2a
+  - /scheduleALine7
+  - /form1040Line12e
+  sources:
+  - doc: f6251-draft
+    quote: If filing Schedule A (Form 1040), enter the taxes from Schedule A, line 7; otherwise, enter
+      the amount from Form 1040 or 1040-SR, line 12e
+    page: 2
+    sha256: a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc
+  - doc: i6251-draft
+    quote: If you aren't filing Schedule A (Form 1040), then enter the standard deduction amount that
+      you reported on Form 1040 or 1040-SR, line 12e.
+    page: 3
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc
+- id: amt.itemize_tip
+  statement: Because the standard deduction is not allowed for the AMT, a filer who owes AMT may pay less
+    in total by itemizing even when itemized deductions are below the standard deduction. The tool flags
+    this when line 11 is over zero and the filer takes the standard deduction.
+  kind: judgment
+  facts:
+  - /flagsAmtConsiderItemizing
+  sources:
+  - doc: i6251-draft
+    quote: 'Tip: If you owe AMT, you may be able to lower your total tax (regular tax plus AMT) by claiming
+      itemized deductions on Form 1040 or 1040-SR, even if your total itemized deductions are less than
+      the standard deduction.'
+    page: 3
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc
+- id: amt.line2a.disaster_stop
+  statement: A net qualified disaster loss claimed on Schedule A with the standard deduction changes lines
+    2a and 3. Not encoded; stop.
+  kind: stop
+  facts:
+  - /amtOtherItems
+  - /stopsAmtOtherItems
+  sources:
+  - doc: i6251-draft
+    quote: If you filed Schedule A to claim a net qualified disaster loss in addition to your standard
+      deduction, enter -0- on line 2a and go to line 2b.
+    page: 3
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc
+- id: amt.line2b
+  statement: A state or local income tax refund taxed on Schedule 1 line 1 (or a property-tax refund on
+    line 8z) is entered on line 2b as a negative amount. The graph has no Schedule 1 line 1, so a filer
+    with other income is asked whether any AMT item applies; a taxable refund is one, and stops the tool.
+  kind: stop
+  facts:
+  - /amtOtherItems
+  - /stopsAmtOtherItems
+  sources:
+  - doc: i6251-draft
+    quote: Include any refund from Schedule 1 (Form 1040), line 1, that is attributable to state or local
+      income taxes.
+    page: 3
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc
+- id: amt.line2g
+  statement: Line 2g is private activity bond interest (1099-INT box 9 plus 1099-DIV box 13), reduced
+    by any deduction that would be allowed if it were taxable (none in this graph).
+  kind: exact
+  facts:
+  - /form6251Line2g
+  sources:
+  - doc: i6251-draft
+    quote: Enter on line 2g interest income from "specified private activity bonds" reduced (but not below
+      zero) by any deduction that would have been allowable if the interest were includible in gross income
+      for the regular tax.
+    page: 4
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc
+  - doc: i6251-draft
+    quote: This specified private activity bond interest dividends amount should be reported to you in
+      box 13 of Form 1099-DIV.
+    page: 5
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc
+- id: amt.line2i
+  statement: For each incentive stock option exercise in the year whose shares were not sold in the same
+    year, line 2i adds the fair market value of the shares when they first became transferable or vested,
+    minus the amount paid (exercise price plus anything paid for the option). The filer types this per
+    Form 3921 lot. Shares exercised and sold in the same year need no adjustment.
+  kind: exact
+  facts:
+  - /isoExercises/*/bargainElement
+  - /form6251Line2i
+  sources:
+  - doc: i6251-draft
+    quote: 'Instead, you must generally include on line 2i the excess, if any, of: 1. The fair market
+      value (FMV) of the stock acquired through exercise of the option (determined without regard to any
+      lapse restriction) when your rights in the acquired stock first become transferable or when these
+      rights are no longer subject to a substantial risk of forfeiture; over 2. The amount you paid for
+      the stock, including any amount you paid for the ISO used to acquire the stock.'
+    page: 5
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc
+  - doc: i6251-draft
+    quote: If you acquired stock by exercising an ISO and you disposed of that stock in the same year,
+      the tax treatment under the regular tax and the AMT is the same, and no adjustment is required.
+    page: 5
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc
+- id: amt.line2i.form3921
+  statement: When the shares were transferable and vested at exercise, the adjustment per Form 3921 is
+    (box 4 FMV per share minus box 3 exercise price per share) times box 5 shares.
+  kind: exact
+  facts:
+  - /isoExercises/*/exercisePrice
+  - /isoExercises/*/fmvAtExercise
+  - /isoExercises/*/shares
+  sources:
+  - doc: i6251-draft
+    quote: To figure your adjustment, multiply the amount in box 4, $25, by the 100 shares in box 5. The
+      result is $2,500, the FMV of all the shares. Then multiply the amount in box 3, $10, by the 100
+      shares in box 5. The result is $1,000, the amount you paid for all the shares. Your adjustment is
+      $1,500 ($2,500 - $1,000). Enter it on Form 6251, line 2i.
+    page: 5
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc
+- id: amt.line2i.unvested
+  statement: If the ISO shares were not yet transferable or were subject to a substantial risk of forfeiture
+    at exercise (early exercise), the FMV is taken when they vest, not Form 3921 box 4, unless the filer
+    made a 30-day election to include the spread at transfer. Pub. 525 Example 7 shows FMV at the later
+    transferable date. The tool asks per exercise; shares not vested at exercise stop it.
+  kind: stop
+  facts:
+  - /stopsIsoNotVested
+  sources:
+  - doc: i6251-draft
+    quote: Even if your rights in the stock aren't transferable and are subject to a substantial risk
+      of forfeiture, you may elect to include in AMTI the excess of the stock's FMV (determined without
+      regard to any lapse restriction) over the exercise price upon the transfer to you of the stock acquired
+      through exercise of the option. You must make the election by the 30th day after the date of the
+      transfer.
+    page: 5
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc
+  - doc: p525-draft
+    quote: You include $700 ($1,600 value when your rights first became transferable minus $900 option
+      price) as an adjustment on Form 6251, line 2i.
+    page: 18
+    sha256: 19338c0f2e5d6d4e5ffb9940d152395461d8d2a31a43c804d015d03020b1a604
+- id: amt.iso_basis
+  statement: 'ISO shares get a higher AMT basis (regular basis plus the line 2i amount). A later sale
+    of those shares, including a disqualifying disposition, has a different AMT gain and goes on line
+    2k (often a negative adjustment) and may need an AMT Schedule D. Not encoded: a sale of ISO shares
+    exercised in an earlier year is one of the items in the AMT question and stops the tool. The tool
+    shows the AMT basis of each exercise and tells the filer to keep it.'
+  kind: stop
+  facts:
+  - /amtOtherItems
+  - /isoExercises/*/amtBasis
+  - /stopsAmtOtherItems
+  sources:
+  - doc: i6251-draft
+    quote: Increase your AMT basis in any stock acquired through the exercise of an ISO by the amount
+      of the adjustment.
+    page: 5
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc
+  - doc: i6251-draft
+    quote: such as a disqualifying disposition of stock acquired in a prior year by exercising an incentive
+      stock option
+    page: 5
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc
+- id: amt.lines2_3.stop
+  statement: Lines 2b-2f, 2h, 2j-2t and 3 are not encoded. When line 6 is over zero and the filer has
+    other income, sales, or itemized deductions, the tool asks about them (investment interest, depletion,
+    net operating loss or ATNOLD, small business stock exclusion, Schedule K-1 (Form 1041) box 12, property
+    with a different AMT basis, depreciation on Schedule C/E/F, passive activities, loss limits, circulation,
+    long-term contracts, mining, research, pre-1987 installment sales, intangible drilling, a taxable
+    state refund, a qualified disaster loss, and line 3 items such as mortgage interest on a home that
+    is not a qualified dwelling); a yes stops it.
+  kind: stop
+  facts:
+  - /amtOtherItems
+  - /stopsAmtOtherItems
+  sources:
+  - doc: f6251-draft
+    quote: 2c Investment interest expense (difference between regular tax and AMT) ... 2k Disposition
+      of property (difference between AMT and regular tax gain or loss) ... 2t Intangible drilling costs
+      preference
+    page: 2
+    sha256: a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc
+  - doc: i6251-draft
+    quote: If you deducted home mortgage interest on Schedule A for a dwelling that isn't a principal
+      residence (within the meaning of section 121) or qualified dwelling for AMT, include that deducted
+      interest on line 3.
+    page: 9
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc
+- id: amt.line4
+  statement: Line 4 (AMTI) is line 1b plus lines 2a through 3.
+  kind: exact
+  facts:
+  - /form6251Line4
+  sources:
+  - doc: f6251-draft
+    quote: Alternative minimum taxable income. Combine lines 1b through 3.
+    page: 2
+    sha256: a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc
+- id: amt.line4.mfs
+  statement: Married filing separately, line 4 over $640,200 is increased by 50% of the excess, at most
+    $70,100 (reached at $780,400).
+  kind: exact
+  facts:
+  - /form6251Line4
+  sources:
+  - doc: i6251-draft
+    quote: If your filing status is married filing separately and line 4 is more than $640,200, you must
+      include an additional amount on line 4. If line 4 is $780,400 or more, include an additional $70,100.
+      Otherwise, include 50% of the excess of the amount on line 4 over $640,200.
+    page: 10
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc
+- id: amt.line5.exemption
+  statement: 'Line 5 exemption for 2026: $90,100 single or head of household, $140,200 joint or QSS, $70,100
+    married filing separately, when line 4 is not over $500,000 ($1,000,000 joint/QSS; $500,000 MFS).'
+  kind: exact
+  facts:
+  - /form6251Line5
+  sources:
+  - doc: f6251-draft
+    quote: Single or head of household . . . . . . $ 500,000 . . . . . $ 90,100 Married filing jointly
+      or qualifying surviving spouse 1,000,000 . . . . . 140,200 Married filing separately . . . . . .
+      . 500,000 . . . . . 70,100
+    page: 2
+    sha256: a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc
+  - doc: rp-25-32
+    quote: Joint Returns or Surviving Spouses Exemption amount $140,200 Unmarried Individuals (other than
+      Surviving Spouses) $90,100 Married Individuals Filing Separate Returns $70,100
+    page: 16
+    sha256: e9ada115fb43a4af5ea326ca91edd40ab0bf29b9be01d2c13d7b8fa96214635b
+- id: amt.line5.phaseout
+  statement: Above the line 5 chart amount, the exemption is reduced by 50% (25% in 2025) of AMTI over
+    $500,000 ($1,000,000 joint/QSS; $500,000 MFS), not below zero (Exemption Worksheet). It reaches zero
+    at $680,200 single/HOH, $1,280,400 joint/QSS, $640,200 MFS.
+  kind: exact
+  facts:
+  - /form6251Line5
+  sources:
+  - doc: i6251-draft
+    quote: 3. Enter $500,000 if single or head of household; $1,000,000 if married filing jointly or qualifying
+      surviving spouse; or $500,000 if married filing separately ... 5. Multiply line 4 by 50% (0.50)
+      ... 6. Subtract line 5 from line 1. If zero or less, enter -0-.
+    page: 10
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc
+  - doc: i6251-draft
+    quote: 'Note: If Form 6251, line 4, is equal to or more than $680,200 if single or head of household,
+      $1,280,400 if married filing jointly or qualifying surviving spouse, or $640,200 if married filing
+      separately, your exemption is zero.'
+    page: 10
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc
+  - doc: rp-25-32
+    quote: Joint Returns or Surviving Spouses $1,000,000 $1,280,400 Unmarried Individuals (other than
+      Surviving Spouses) $500,000 $680,200 Married Individuals Filing Separate Returns $500,000 $640,200
+    page: 17
+    sha256: e9ada115fb43a4af5ea326ca91edd40ab0bf29b9be01d2c13d7b8fa96214635b
+- id: amt.line6
+  statement: Line 6 is line 4 minus line 5. If zero or less, lines 6, 7, 9 and 11 are zero.
+  kind: exact
+  facts:
+  - /form6251Line6
+  sources:
+  - doc: f6251-draft
+    quote: Subtract line 5 from line 4. If more than zero, go to line 7. If zero or less, enter -0- here
+      and on lines 7, 9, and 11, and go to line 10
+    page: 2
+    sha256: a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc
+- id: amt.line7.rates
+  statement: Without qualified dividends or capital gains, line 7 is 26% of line 6 up to $244,500 ($122,250
+    MFS); above that, 28% of line 6 minus $4,890 ($2,445 MFS).
+  kind: exact
+  facts:
+  - /form6251Line7
+  sources:
+  - doc: f6251-draft
+    quote: 'All others: If line 6 is $244,500 or less ($122,250 or less if married filing separately),
+      multiply line 6 by 26% (0.26). Otherwise, multiply line 6 by 28% (0.28) and subtract $4,890 ($2,445
+      if married filing separately) from the result.'
+    page: 2
+    sha256: a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc
+  - doc: rp-25-32
+    quote: Married Individuals Filing Separate Returns $122,250 All Other Taxpayers $244,500
+    page: 16
+    sha256: e9ada115fb43a4af5ea326ca91edd40ab0bf29b9be01d2c13d7b8fa96214635b
+- id: amt.line7.part3_trigger
+  statement: With capital gain distributions on line 7a, qualified dividends on line 3a, or a gain on
+    both Schedule D lines 15 and 16, line 7 comes from Part III line 40.
+  kind: exact
+  facts:
+  - /form6251PartIIIApplies
+  sources:
+  - doc: f6251-draft
+    quote: If you reported capital gain distributions directly on Form 1040 or 1040-SR, line 7a; you reported
+      qualified dividends on Form 1040 or 1040-SR, line 3a; or you had a gain on both lines 15 and 16
+      of Schedule D (Form 1040) (as refigured for the AMT, if necessary), complete Part III on the back
+      and enter the amount from line 40 here.
+    page: 2
+    sha256: a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc
+- id: amt.line7.form2555_stop
+  statement: A filer with Form 2555 (foreign earned income exclusion) figures line 7 with the Foreign
+    Earned Income Tax Worksheet. The graph already stops on excluded foreign income.
+  kind: stop
+  facts:
+  - /stopsExcludedForeignIncome
+  sources:
+  - doc: i6251-draft
+    quote: If you claimed the foreign earned income exclusion, housing exclusion, or housing deduction
+      on Form 2555, you must use the Foreign Earned Income Tax Worksheet in these instructions to figure
+      the amount to enter on line 7.
+    page: 11
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc
+- id: amt.part3.same_as_regular
+  statement: When no Form 8949/Schedule D amount differs for the AMT, taxable income is above zero and
+    there is no K-1 (Form 1041) box 12 code B-F, lines 13-15 use the regular-tax worksheet amounts. Line
+    13 is QDCGT worksheet line 4. The Schedule D Tax Worksheet is a stop in this graph, so line 14 is
+    0 and line 15 equals line 13. When taxable income is zero, line 13 is refigured (AMT QDCGT lines 2-4,
+    that is qualified dividends plus capital gain).
+  kind: exact
+  facts:
+  - /form6251Line13
+  - /form6251Line14
+  - /form6251Line15
+  - /qdcgtLine4
+  sources:
+  - doc: i6251-draft
+    quote: None of the statements apply. If (1), (2), or (3) don't apply, then for Part III of these instructions,
+      the AMT versions of your Qualified Dividends and Capital Gain Tax Worksheet, Schedule D Tax Worksheet,
+      Unrecaptured Section 1250 Gain Worksheet, 28% Rate Gain Worksheet, and Schedule D will be the same
+      as those you used for regular tax purposes.
+    page: 14
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc
+  - doc: i6251-draft
+    quote: Step 1. Complete lines 2 through 4 of an AMT Qualified Dividends and Capital Gain Tax Worksheet
+      or lines 2 through 13 of an AMT Schedule D Tax Worksheet, whichever applies.
+    page: 14
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc
+  - doc: f6251-draft
+    quote: If you did not complete a Schedule D Tax Worksheet for the regular tax or the AMT, enter the
+      amount from line 13.
+    page: 3
+    sha256: a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc
+- id: amt.part3.lines
+  statement: 'Part III: line 12 = line 6; 16 = smaller of 12 and 15; 17 = 12 - 16; 18 = 26/28% of 17;
+    19 = 0% ceiling ($98,900 joint/QSS, $49,450 single/MFS, $66,200 HOH); 20 = QDCGT line 5 (or Form 1040
+    line 15 if no worksheet); 21 = 19 - 20 (min 0); 22 = smaller of 12 and 13; 23 = smaller of 21 and
+    22 (0%); 24 = 22 - 23; 25 = 15% ceiling ($613,700 joint/QSS, $545,500 single, $306,850 MFS, $579,600
+    HOH); 26 = 21; 27 = QDCGT line 5; 28 = 26 + 27; 29 = 25 - 28 (min 0); 30 = smaller of 24 and 29; 31
+    = 15% of 30; 32 = 23 + 30; 33 = 22 - 32; 34 = 20% of 33; 35-37 only with Schedule D line 19 (stop);
+    38 = 18 + 31 + 34 + 37; 39 = 26/28% of line 12; 40 = smaller of 38 and 39.'
+  kind: exact
+  facts:
+  - /form6251Line12
+  - /form6251Line40
+  sources:
+  - doc: f6251-draft
+    quote: • $98,900 if married filing jointly or qualifying surviving spouse, . . • $49,450 if single
+      or married filing separately, or • $66,200 if head of household.
+    page: 3
+    sha256: a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc
+  - doc: f6251-draft
+    quote: • $545,500 if single, • $306,850 if married filing separately, • $613,700 if married filing
+      jointly or qualifying surviving spouse, or • $579,600 if head of household.
+    page: 3
+    sha256: a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc
+  - doc: f6251-draft
+    quote: If lines 32 and 12 are the same, skip lines 33 through 37 and go to line 38. Otherwise, go
+      to line 33. Subtract line 32 from line 22
+    page: 3
+    sha256: a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc
+  - doc: f6251-draft
+    quote: 40 Enter the smaller of line 38 or line 39 here and on line 7.
+    page: 3
+    sha256: a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc
+- id: amt.part3.stop_amt_gain_differs
+  statement: 'If any Form 8949/Schedule D gain or loss differs for the AMT (for example ISO shares bought
+    in an earlier year and sold this year, or a different AMT capital loss carryover), or there is a K-1
+    (Form 1041) box 12 code B-F, Part III needs AMT versions of Schedule D and the worksheets. Not encoded:
+    it is one of the items in the AMT question, and a yes stops the tool.'
+  kind: stop
+  facts:
+  - /amtOtherItems
+  - /stopsAmtOtherItems
+  sources:
+  - doc: i6251-draft
+    quote: 1. The gain or loss from any transaction reported on Form 8949 or Schedule D is different for
+      the AMT (for example, because of a different basis for the AMT due to depreciation adjustments,
+      an ISO adjustment, or a different AMT capital loss carryover from 2025).
+    page: 14
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc
+- id: amt.line8
+  statement: With the election to claim the foreign tax credit without Form 1116 (the only foreign tax
+    credit the graph encodes), line 8 (AMT foreign tax credit) equals Schedule 3 line 1. Line 8 is left
+    blank when line 10 is at least line 7. With Form 1116 the tool already stops.
+  kind: exact
+  facts:
+  - /form6251Line8
+  - /schedule3Line1
+  sources:
+  - doc: i6251-draft
+    quote: If you made an election to claim the foreign tax credit on your 2026 tax return without filing
+      Form 1116, your AMTFTC is the same as the foreign tax credit
+    page: 11
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc
+  - doc: i6251-draft
+    quote: If the amount on line 10 is greater than or equal to the amount on line 7, do the following.
+      • Leave line 8 blank and enter -0- on line 11.
+    page: 11
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc
+- id: amt.line9
+  statement: Line 9 (tentative minimum tax) is line 7 minus line 8.
+  kind: exact
+  facts:
+  - /form6251Line9
+  sources:
+  - doc: f6251-draft
+    quote: Tentative minimum tax. Subtract line 8 from line 7
+    page: 2
+    sha256: a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc
+- id: amt.line10
+  statement: Line 10 is Form 1040 line 16 (minus Form 4972 tax) plus Schedule 2 line 1z, minus Schedule
+    3 line 1 (foreign tax credit), not below zero. Schedule J and Form 8978 stop.
+  kind: exact
+  facts:
+  - /form6251Line10
+  - /form1040Line16
+  - /schedule3Line1
+  sources:
+  - doc: f6251-draft
+    quote: Add Form 1040 or 1040-SR, line 16 (minus any tax from Form 4972), and Schedule 2 (Form 1040),
+      line 1z. Subtract from the result Schedule 3 (Form 1040), line 1 and any negative amount reported
+      on Form 8978, line 14 (treated as a positive number). If zero or less, enter -0-.
+    page: 2
+    sha256: a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc
+- id: amt.line11
+  statement: Line 11 (AMT) is line 9 minus line 10, not below zero, and goes on Schedule 2 line 2.
+  kind: exact
+  facts:
+  - /form6251Line11
+  - /schedule2Line2
+  sources:
+  - doc: f6251-draft
+    quote: AMT. Subtract line 10 from line 9. If zero or less, enter -0-. Enter here and on Schedule 2
+      (Form 1040), line 2
+    page: 2
+    sha256: a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc
+- id: amt.credit_8801
+  statement: 'AMT caused by deferral items (the ISO adjustment on line 2i is one; the standard deduction
+    and taxes on line 2a are exclusion items) becomes a minimum tax credit on Form 8801 in later years.
+    The tool flags any year with line 11 over zero and a line 2i amount, telling the filer to keep the
+    year''s Form 6251. Form 8801 is not encoded: when ISO exercises are entered, a flag says a credit
+    from AMT paid in an earlier year is not figured here.'
+  kind: judgment
+  facts:
+  - /flagsAmtCreditLater
+  - /flagsAmtCreditFromEarlierYears
+  sources:
+  - doc: i6251-draft
+    quote: If you pay AMT for 2026, you may be able to take a credit on Form 8801 for 2027.
+    page: 3
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc
+  - doc: i8801-draft
+    quote: Deferral items (for example, depreciation) generally don't cause a permanent difference in
+      taxable income over time. Exclusion items (for example, the standard deduction), on the other hand,
+      do cause a permanent difference. The minimum tax credit is allowed only for the AMT caused by deferral
+      items.
+    page: 2
+    sha256: e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064
+  - doc: i8801-draft
+    quote: certain itemized deductions (including any investment interest expense reported on Schedule
+      E), certain tax-exempt interest, depletion, the section 1202 exclusion, the standard deduction,
+      and any other adjustments related to exclusion items.
+    page: 2
+    sha256: e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064
+- id: amt.section68
+  statement: New for 2026, itemized deductions are cut for filers in the 37% bracket (section 68). Line
+    2a adds back Schedule A line 7 taxes, and the draft instructions don't say how the cut is treated
+    for the AMT. Line 1a as printed starts from the reduced deductions, so it gives the largest possible
+    AMT; when that is zero, the answer is zero either way. When it is over zero for an itemizer whose
+    deductions are cut, the tool stops.
+  kind: stop
+  facts:
+  - /stopsAmtSection68
+  sources:
+  - doc: i6251-draft
+    quote: Enter the amount of all taxes from Schedule A (Form 1040), line 7, except any generation-skipping
+      transfer taxes on income distributions.
+    page: 3
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc

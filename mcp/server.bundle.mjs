@@ -29333,6 +29333,57 @@ function checkInputs(input, taxYear2 = 2026) {
     const max = HSA_MAX[taxYear2] ?? HSA_MAX[2026];
     if (num2(h.contributions) > max) odd(`${at2}.contributions`, at2, `Contributions of ${usd(h.contributions)} are more than anyone can put in an HSA for ${taxYear2} (${usd(max)}); check line 2 and leave out employer and payroll money`);
   });
+  const MAY_BE_NEGATIVE = /* @__PURE__ */ new Set([
+    "socialSecurity.box5",
+    "gambling.netGain",
+    "section1256.netGain",
+    "netGain",
+    "adjustedGrossIncome",
+    "form1040Line8",
+    "prior2025Line15",
+    "priorYearLine15",
+    "prior2025SchedDLine7",
+    "priorYearSchedDLine7",
+    "prior2025SchedDLine15",
+    "priorYearSchedDLine15"
+  ]);
+  const flagged = new Set(impossible.map((x) => x.where));
+  const walk = (v, where, key2, list) => {
+    if (Array.isArray(v)) return v.forEach((x, i) => walk(x, `${where}[${i}]`, key2, list ?? key2));
+    if (v && typeof v === "object") return Object.entries(v).forEach(([k, x]) => walk(x, where ? `${where}.${k}` : k, k, list));
+    if (typeof v === "number" && v < 0 && !MAY_BE_NEGATIVE.has(key2) && !MAY_BE_NEGATIVE.has(`${list}.${key2}`) && !flagged.has(where))
+      bad(where, `${key2} is negative; enter amounts as printed, without a minus sign (only gains or losses, net benefits and last year's Schedule D lines can be negative)`);
+  };
+  for (const [k, v] of Object.entries(input)) if (!["sources", "confirmedUnusual", "proposed", "taxYear"].includes(k)) walk(v, k, k);
+  for (const k of ["prior2025SchedDLine21", "priorYearSchedDLine21"]) {
+    const v = input.answers?.[k];
+    if (typeof v === "number" && v > 0) bad(`answers.${k}`, `Schedule D line 21 is a loss (zero or below); ${usd(v)} was entered as positive. Enter it as a negative number, as printed in parentheses.`);
+  }
+  for (const k of ["prior2025Line15", "priorYearLine15"]) {
+    const v = input.answers?.[k], l21 = input.answers?.[k.replace("Line15", "SchedDLine21")];
+    if (typeof v === "number" && typeof l21 === "number" && v === -l21 && v > 0) odd(`answers.${k}`, `answers.${k}`, `Last year's line 15 equals the carryover loss with the sign flipped; check you didn't copy line 21 into line 15.`);
+  }
+  for (const [list, items] of Object.entries(input)) {
+    if (!Array.isArray(items) || ["sources", "confirmedUnusual", "dependents"].includes(list)) continue;
+    items.forEach((item, j) => {
+      if (!item || typeof item !== "object") return;
+      const nums = JSON.stringify(item).match(/:-?\d/g);
+      if (!nums) odd(`empty.${list}[${j}]`, `${list}[${j}]`, `This entry has no amounts, so it adds nothing. If the form has amounts, enter them; if it's truly blank, confirm.`);
+      else if (list === "w2s" && item.box1 === void 0) odd(`w2s[${j}].box1missing`, `w2s[${j}]`, "No box 1 was entered, so wages count as $0. Enter box 1 from the W-2, or confirm it is blank.");
+    });
+  }
+  const canon = (v) => Array.isArray(v) ? `[${v.map(canon).join(",")}]` : v && typeof v === "object" ? `{${Object.keys(v).sort().filter((k) => typeof v[k] !== "string" || k === "code" || k === "codes").map((k) => `${k}:${canon(v[k])}`).join(",")}}` : JSON.stringify(v);
+  const hasAmount = (v) => Array.isArray(v) ? v.some(hasAmount) : v && typeof v === "object" ? Object.values(v).some(hasAmount) : typeof v === "number" && v !== 0;
+  for (const [list, items] of Object.entries(input)) {
+    if (!Array.isArray(items) || list === "sources" || list === "confirmedUnusual") continue;
+    const seen = /* @__PURE__ */ new Map();
+    items.forEach((item, j) => {
+      if (!item || typeof item !== "object" || !hasAmount(item)) return;
+      const key2 = canon(item);
+      if (seen.has(key2)) odd(`duplicate.${list}[${j}]`, `${list}[${j}]`, `Every amount matches ${list}[${seen.get(key2)}]. If this is the same form entered twice (imported and also typed, or listed twice), remove one: as it stands the income is counted twice. Confirm only if the filer has two separate forms with identical amounts.`);
+      else seen.set(key2, j);
+    });
+  }
   const confirmed = new Set(input.confirmedUnusual || []);
   return {
     impossible,
@@ -29373,7 +29424,7 @@ function trace(input, sources = []) {
 var TOOL, KEY, SESSION, canonical, sha256, mac, GROUPS, at, changedAfterImport;
 var init_provenance = __esm({
   "mcp/provenance.mjs"() {
-    TOOL = { name: "tax-guard", version: "0.24.0" };
+    TOOL = { name: "tax-guard", version: "0.25.0" };
     KEY = crypto.randomBytes(32);
     SESSION = crypto.createHash("sha256").update(KEY).digest("hex").slice(0, 12);
     canonical = (v) => Array.isArray(v) ? `[${v.map(canonical).join(",")}]` : v && typeof v === "object" ? `{${Object.keys(v).sort().filter((k) => v[k] !== void 0).map((k) => `${JSON.stringify(k)}:${canonical(v[k])}`).join(",")}}` : JSON.stringify(v);
@@ -29587,6 +29638,8 @@ async function fillForms(input, { taxYear: taxYear2 = 2025 } = {}) {
     e.questions = out.questions;
     throw e;
   }
+  const blocking = out.flags.filter((f) => f.blocking);
+  if (blocking.length) throw new Error(`Nothing was filled: ${blocking.map((f) => f.label).join("; ")}. Fix that with the filer first.`);
   const checks = checkInputs(input, taxYear2);
   if (checks.impossible.length) throw new Error(`Some numbers can't be right as typed, so nothing was filled: ${checks.impossible.map((x) => `${x.where}: ${x.problem}`).join("; ")}. Re-read those boxes on the form.`);
   const open = checks.unusual.filter((u) => !u.confirmed);
@@ -30122,6 +30175,7 @@ __export(identity_exports, {
   F1040: () => F1040,
   HEADERS: () => HEADERS,
   IDENTITY_RECEIPT: () => IDENTITY_RECEIPT,
+  REMOTE_ADVICE: () => REMOTE_ADVICE,
   badAccount: () => badAccount,
   badRouting: () => badRouting,
   badTaxId: () => badTaxId,
@@ -30130,6 +30184,7 @@ __export(identity_exports, {
   fillIdentity: () => fillIdentity,
   identityFieldNames: () => identityFieldNames,
   identityStatus: () => identityStatus,
+  remoteSession: () => remoteSession,
   startIdentity: () => startIdentity,
   verifyFinal: () => verifyFinal
 });
@@ -30371,7 +30426,17 @@ ${need.refund ? `<fieldset><legend>Refund by direct deposit <i>(optional)</i></l
 <p><small>Goes into: ${esc2(forms.join(", "))}. Your draft forms stay as they are; the finished copies go to a separate folder.</small></p>
 <button type="submit">Add to my forms</button></form></body></html>`;
 }
+function remoteSession(env = process.env, platform = process.platform) {
+  if (env.TAX_GUARD_LOCAL_BROWSER === "1") return null;
+  if (env.CLAUDE_CODE_REMOTE) return "this is a Claude Code cloud session";
+  if (env.CODESPACES || env.GITPOD_WORKSPACE_ID || env.CODEX_SANDBOX || env.CODEX_CLOUD) return "this is a cloud workspace";
+  if (env.SSH_CONNECTION || env.SSH_TTY) return "this server runs over SSH on another machine";
+  if (platform === "linux" && !env.DISPLAY && !env.WAYLAND_DISPLAY) return "this computer has no screen for a browser (a server or container)";
+  return null;
+}
 async function startIdentity({ folder, finalDir, allowSyncedFolder = false, timeoutMs = 15 * 60 * 1e3, maxBadRequests = 25 } = {}) {
+  const remote = remoteSession();
+  if (remote) throw new Error(`The private identity page can't be used here: ${remote}, so your browser can't reach it. ${REMOTE_ADVICE}`);
   if (!path5.isAbsolute(folder) || !path5.isAbsolute(finalDir)) throw new Error("folder and finalDir must be absolute paths");
   const a = path5.resolve(folder), b = path5.resolve(finalDir);
   if (a === b || b.startsWith(a + path5.sep) || a.startsWith(b + path5.sep)) throw new Error("finalDir must be a separate folder, not the drafts folder or inside it, so the drafts the assistant may read never hold your SSN");
@@ -30460,7 +30525,7 @@ async function startIdentity({ folder, finalDir, allowSyncedFolder = false, time
     if (req.method === "GET") return freshPage(res, 200);
     if (req.method !== "POST") return refuse(res, 405, "Not allowed");
     const origin = req.headers.origin;
-    if (origin && origin !== `http://127.0.0.1:${port}` && origin !== `http://localhost:${port}`) return refuse(res, 403, "Refused: the form must be sent from this page");
+    if (!origin || origin !== `http://127.0.0.1:${port}` && origin !== `http://localhost:${port}`) return refuse(res, 403, "Refused: the form must be sent from this page");
     if (req.headers["sec-fetch-site"] && !["same-origin", "none"].includes(req.headers["sec-fetch-site"])) return refuse(res, 403, "Refused: the form must be sent from this page");
     if (!String(req.headers["content-type"] || "").startsWith("application/x-www-form-urlencoded")) return refuse(res, 415, "Refused");
     let body = "";
@@ -30533,7 +30598,7 @@ async function startIdentity({ folder, finalDir, allowSyncedFolder = false, time
 }
 async function verifyFinal(dir) {
   const rec = JSON.parse(fs5.readFileSync(path5.join(dir, IDENTITY_RECEIPT), "utf8"));
-  const drafts = await verifyFilled(rec.drafts_folder);
+  const drafts2 = await verifyFilled(rec.drafts_folder);
   const draftsReceiptSame = fs5.existsSync(path5.join(rec.drafts_folder, RECEIPT)) && sha256(fs5.readFileSync(path5.join(rec.drafts_folder, RECEIPT))) === rec.drafts_receipt_sha256;
   const files = [];
   for (const fm of rec.forms) {
@@ -30556,16 +30621,16 @@ async function verifyFinal(dir) {
     for (const n of names) if (!allowed.has(n) && val(ff, n) !== val(df, n)) changed.push(n.replace(T, ""));
     files.push({ file: fm.file, status: changed.length ? "OTHER BOXES CHANGED since the drafts" : "matches the drafts outside the identity boxes", ...changed.length ? { changed_boxes: changed } : {} });
   }
-  const ok = files.every((x) => x.status.startsWith("matches")) && draftsReceiptSame && drafts.verdict.startsWith("Matches");
+  const ok = files.every((x) => x.status.startsWith("matches")) && draftsReceiptSame && drafts2.verdict.startsWith("Matches");
   return {
     verdict: ok ? "The finished forms match the drafts in every box except the identity boxes, and the drafts match their receipt." : "Does NOT match: see files and drafts.",
     files,
-    drafts: { verdict: drafts.verdict, receipt_unchanged: draftsReceiptSame },
+    drafts: { verdict: drafts2.verdict, receipt_unchanged: draftsReceiptSame },
     identity_filled: rec.forms.map((f) => ({ file: f.file, boxes: f.identity_filled })),
     limits: "This compares form boxes only (it lists box names, never their contents). It cannot tell whether the names and numbers typed on the page are right: read them against your cards before signing."
   };
 }
-var import_pdf_lib4, IDENTITY_RECEIPT, T, P1, P2, F1040, full_, H, HEADERS, PER_PERSON, STILL_YOURS, digits, badAccount, STATES, NAME, ssnDashed, full, esc2, REL, DONE_PAGE, active, identityStatus;
+var import_pdf_lib4, IDENTITY_RECEIPT, T, P1, P2, F1040, full_, H, HEADERS, PER_PERSON, STILL_YOURS, digits, badAccount, STATES, NAME, ssnDashed, full, esc2, REL, DONE_PAGE, active, identityStatus, REMOTE_ADVICE;
 var init_identity = __esm({
   async "mcp/identity.mjs"() {
     import_pdf_lib4 = __toESM(require_cjs(), 1);
@@ -30648,6 +30713,7 @@ var init_identity = __esm({
     DONE_PAGE = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Done</title></head><body style="font:16px system-ui;max-width:40rem;margin:3rem auto"><h1>Done</h1><p>Your details are in the finished forms. The assistant will only hear that they were added. You can close this tab.</p><p>Before you sign, open the forms and read the names, SSNs and bank numbers against your cards and bank records.</p></body></html>';
     active = null;
     identityStatus = () => active ? active.public() : { state: "none", note: "No identity page has been opened in this session." };
+    REMOTE_ADVICE = "Names, SSNs, address and bank numbers must not go through the chat. Open the draft PDFs on your own computer and type them into the forms by hand (Adobe Reader, Preview or a browser's PDF viewer can fill them). If you are in fact on your own computer with a browser, set the environment variable TAX_GUARD_LOCAL_BROWSER=1 for this server and try again.";
   }
 });
 
@@ -31195,7 +31261,7 @@ function readStatement(text2, { year } = {}) {
   }
   const notes = [];
   if (col.pnl === void 0 && (col.cost === void 0 || col.proceeds === void 0))
-    throw new Error(`Can't find a profit-and-loss column, or both cost and proceeds columns. Columns seen: ${rows[0].join(", ")}`);
+    throw new Error(`Can't find a profit-and-loss column, or both cost and proceeds columns. ${((h) => h.every((c) => c.length <= 40 && !/\d{3}/.test(c)) ? `Columns seen: ${h.join(", ")}` : `The first row has ${h.length} cells and doesn't look like column names (not shown, in case it holds personal details).`)(rows[0])}`);
   if (col.pnl === void 0) notes.push(`Profit figured as proceeds minus cost${col.fees !== void 0 ? " minus fees" : ""} for each row.`);
   else notes.push(`Used the "${rows[0][col.pnl]}" column as each row's profit or loss (Kalshi says its statement already includes fees; check yours).`);
   const t = { wins: 0, losses: 0, longTerm: { wins: 0, losses: 0 } };
@@ -44744,24 +44810,24 @@ var McpServer = class {
       }
     });
     this.server.setRequestHandler(ListToolsRequestSchema, () => ({
-      tools: Object.entries(this._registeredTools).filter(([, tool]) => tool.enabled).map(([name, tool]) => {
+      tools: Object.entries(this._registeredTools).filter(([, tool2]) => tool2.enabled).map(([name, tool2]) => {
         const toolDefinition = {
           name,
-          title: tool.title,
-          description: tool.description,
+          title: tool2.title,
+          description: tool2.description,
           inputSchema: (() => {
-            const obj = normalizeObjectSchema(tool.inputSchema);
+            const obj = normalizeObjectSchema(tool2.inputSchema);
             return obj ? toJsonSchemaCompat(obj, {
               strictUnions: true,
               pipeStrategy: "input"
             }) : EMPTY_OBJECT_JSON_SCHEMA;
           })(),
-          annotations: tool.annotations,
-          execution: tool.execution,
-          _meta: tool._meta
+          annotations: tool2.annotations,
+          execution: tool2.execution,
+          _meta: tool2._meta
         };
-        if (tool.outputSchema) {
-          const obj = normalizeObjectSchema(tool.outputSchema);
+        if (tool2.outputSchema) {
+          const obj = normalizeObjectSchema(tool2.outputSchema);
           if (obj) {
             toolDefinition.outputSchema = toJsonSchemaCompat(obj, {
               strictUnions: true,
@@ -44774,16 +44840,16 @@ var McpServer = class {
     }));
     this.server.setRequestHandler(CallToolRequestSchema, async (request, extra) => {
       try {
-        const tool = this._registeredTools[request.params.name];
-        if (!tool) {
+        const tool2 = this._registeredTools[request.params.name];
+        if (!tool2) {
           throw new McpError(ErrorCode.InvalidParams, `Tool ${request.params.name} not found`);
         }
-        if (!tool.enabled) {
+        if (!tool2.enabled) {
           throw new McpError(ErrorCode.InvalidParams, `Tool ${request.params.name} disabled`);
         }
         const isTaskRequest = !!request.params.task;
-        const taskSupport = tool.execution?.taskSupport;
-        const isTaskHandler = "createTask" in tool.handler;
+        const taskSupport = tool2.execution?.taskSupport;
+        const isTaskHandler = "createTask" in tool2.handler;
         if ((taskSupport === "required" || taskSupport === "optional") && !isTaskHandler) {
           throw new McpError(ErrorCode.InternalError, `Tool ${request.params.name} has taskSupport '${taskSupport}' but was not registered with registerToolTask`);
         }
@@ -44791,14 +44857,14 @@ var McpServer = class {
           throw new McpError(ErrorCode.MethodNotFound, `Tool ${request.params.name} requires task augmentation (taskSupport: 'required')`);
         }
         if (taskSupport === "optional" && !isTaskRequest && isTaskHandler) {
-          return await this.handleAutomaticTaskPolling(tool, request, extra);
+          return await this.handleAutomaticTaskPolling(tool2, request, extra);
         }
-        const args = await this.validateToolInput(tool, request.params.arguments, request.params.name);
-        const result = await this.executeToolHandler(tool, args, extra);
+        const args = await this.validateToolInput(tool2, request.params.arguments, request.params.name);
+        const result = await this.executeToolHandler(tool2, args, extra);
         if (isTaskRequest) {
           return result;
         }
-        await this.validateToolOutput(tool, result, request.params.name);
+        await this.validateToolOutput(tool2, result, request.params.name);
         return result;
       } catch (error2) {
         if (error2 instanceof McpError) {
@@ -44831,15 +44897,15 @@ var McpServer = class {
   /**
    * Validates tool input arguments against the tool's input schema.
    */
-  async validateToolInput(tool, args, toolName) {
+  async validateToolInput(tool2, args, toolName) {
     if (this._maxToolInputElements !== void 0 && toolInputElementCount(args, this._maxToolInputElements) > this._maxToolInputElements) {
       throw new McpError(ErrorCode.InvalidParams, `Invalid arguments for tool ${toolName}: arguments contain more than the maximum of ${this._maxToolInputElements} elements`);
     }
-    if (!tool.inputSchema) {
+    if (!tool2.inputSchema) {
       return void 0;
     }
-    const inputObj = normalizeObjectSchema(tool.inputSchema);
-    const schemaToParse = inputObj ?? tool.inputSchema;
+    const inputObj = normalizeObjectSchema(tool2.inputSchema);
+    const schemaToParse = inputObj ?? tool2.inputSchema;
     const parseResult = await safeParseAsync2(schemaToParse, args ?? {});
     if (!parseResult.success) {
       const error2 = "error" in parseResult ? parseResult.error : "Unknown error";
@@ -44851,8 +44917,8 @@ var McpServer = class {
   /**
    * Validates tool output against the tool's output schema.
    */
-  async validateToolOutput(tool, result, toolName) {
-    if (!tool.outputSchema) {
+  async validateToolOutput(tool2, result, toolName) {
+    if (!tool2.outputSchema) {
       return;
     }
     if (!("content" in result)) {
@@ -44864,7 +44930,7 @@ var McpServer = class {
     if (!result.structuredContent) {
       throw new McpError(ErrorCode.InvalidParams, `Output validation error: Tool ${toolName} has an output schema but no structured content was provided`);
     }
-    const outputObj = normalizeObjectSchema(tool.outputSchema);
+    const outputObj = normalizeObjectSchema(tool2.outputSchema);
     const parseResult = await safeParseAsync2(outputObj, result.structuredContent);
     if (!parseResult.success) {
       const error2 = "error" in parseResult ? parseResult.error : "Unknown error";
@@ -44875,15 +44941,15 @@ var McpServer = class {
   /**
    * Executes a tool handler (either regular or task-based).
    */
-  async executeToolHandler(tool, args, extra) {
-    const handler = tool.handler;
+  async executeToolHandler(tool2, args, extra) {
+    const handler = tool2.handler;
     const isTaskHandler = "createTask" in handler;
     if (isTaskHandler) {
       if (!extra.taskStore) {
         throw new Error("No task store provided.");
       }
       const taskExtra = { ...extra, taskStore: extra.taskStore };
-      if (tool.inputSchema) {
+      if (tool2.inputSchema) {
         const typedHandler = handler;
         return await Promise.resolve(typedHandler.createTask(args, taskExtra));
       } else {
@@ -44891,7 +44957,7 @@ var McpServer = class {
         return await Promise.resolve(typedHandler.createTask(taskExtra));
       }
     }
-    if (tool.inputSchema) {
+    if (tool2.inputSchema) {
       const typedHandler = handler;
       return await Promise.resolve(typedHandler(args, extra));
     } else {
@@ -44902,12 +44968,12 @@ var McpServer = class {
   /**
    * Handles automatic task polling for tools with taskSupport 'optional'.
    */
-  async handleAutomaticTaskPolling(tool, request, extra) {
+  async handleAutomaticTaskPolling(tool2, request, extra) {
     if (!extra.taskStore) {
       throw new Error("No task store provided for task-capable tool.");
     }
-    const args = await this.validateToolInput(tool, request.params.arguments, request.params.name);
-    const handler = tool.handler;
+    const args = await this.validateToolInput(tool2, request.params.arguments, request.params.name);
+    const handler = tool2.handler;
     const taskExtra = { ...extra, taskStore: extra.taskStore };
     const createTaskResult = args ? await Promise.resolve(handler.createTask(args, taskExtra)) : (
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -45884,7 +45950,7 @@ async function importFiles(paths) {
     try {
       fdx = JSON.parse(text2);
     } catch (e) {
-      out.needs_attention.push({ where: path.basename(p), note: `Not valid FDX JSON: ${e.message}` });
+      out.needs_attention.push({ where: path.basename(p), note: "Not valid FDX JSON. (The parser's message is not shown because it quotes the file's contents, which can hold names or SSNs.) Check that this is the issuer's .json download, not a PDF or a page saved from a browser." });
       continue;
     }
     fromFdx(fdx, path.basename(p), meta, out);
@@ -45935,7 +46001,7 @@ async function readPriorForms(paths) {
     try {
       doc = await import_pdf_lib2.PDFDocument.load(fs2.readFileSync(p), { ignoreEncryption: true, updateMetadata: false });
     } catch (e) {
-      notRead.push({ file, note: `Not a readable PDF: ${e.message}` });
+      notRead.push({ file, note: "Not a readable PDF (it may be damaged, password-protected or not a PDF)" });
       continue;
     }
     const fields = doc.getForm().getFields();
@@ -46076,12 +46142,21 @@ function freshness(now = /* @__PURE__ */ new Date()) {
     likely_newer_irs_documents: passed.map((p) => p.what)
   };
 }
+function draftNotice(taxYear2 = 2026) {
+  if (taxYear2 !== 2026 || !PENDING_IRS.length) return null;
+  return { notice: "Some 2026 rules here come from DRAFT IRS forms and instructions. The IRS can still change them before filing season, so treat 2026 numbers as estimates and tell the filer.", still_draft: PENDING_IRS.map((p) => p.what) };
+}
 
 // mcp/server.mjs
 import path7 from "node:path";
 import { createRequire } from "node:module";
 import { evaluate, INT_BOXES, DIV_BOXES, OUTPUT_LINES, SALE_BOX_LIST, W2_CODES, W2_INFO_CODES, R_CODES, R_OTHER_CODES, SC_EXPENSES } from "./engine.mjs";
 import * as E2026 from "./engine.mjs";
+var zo = (shape) => external_exports.object(shape).strict();
+var drafts = (y) => {
+  const d = draftNotice(y ?? 2026);
+  return d ? { based_on_draft_irs_forms: d } : {};
+};
 var require_ = createRequire(import.meta.url);
 var E2025 = await import("./engine.mjs?year=2025");
 var ENGINES = { 2025: E2025, 2026: E2026 };
@@ -46093,7 +46168,7 @@ var divBox = Object.fromEntries(DIV_BOXES.map((b) => [`box${b}`, money3.optional
 var Input = {
   taxYear,
   filingStatus: external_exports.enum(["single", "mfj", "mfs", "hoh", "qss"]).describe("Filing status. qss = qualifying surviving spouse."),
-  w2s: external_exports.array(external_exports.object({
+  w2s: external_exports.array(zo({
     employer: external_exports.string().optional(),
     isSpouse: external_exports.boolean().optional().describe("Joint returns only: is this the spouse's W-2? Ask; never assume."),
     box1: money3.optional().describe("Box 1 wages, tips, other compensation. This, not box 3 or 5, is line 1a."),
@@ -46108,12 +46183,12 @@ var Input = {
     box8: money3.optional().describe("Box 8 allocated tips"),
     box10: money3.optional().describe("Box 10 dependent care benefits"),
     box11: money3.optional().describe("Box 11 nonqualified plans"),
-    box12: external_exports.array(external_exports.object({ code: external_exports.string(), amount: money3 })).optional().describe(`Box 12 entries, e.g. [{code:"D",amount:5000}]. Codes used: ${W2_CODES.join(", ")} (TP, TT and TA are 2026 only); information-only codes accepted and ignored: ${W2_INFO_CODES.join(", ")}`),
+    box12: external_exports.union([external_exports.array(zo({ code: external_exports.string(), amount: money3 })), external_exports.record(money3)]).optional().describe(`Box 12 entries, e.g. [{code:"D",amount:5000}] (or {"D":5000}). Codes used: ${W2_CODES.join(", ")} (TP, TT and TA are 2026 only); information-only codes accepted and ignored: ${W2_INFO_CODES.join(", ")}`),
     statutoryEmployee: external_exports.boolean().optional().describe('Box 13 "Statutory employee" checked'),
     stateLocalTax: money3.optional().describe("Boxes 17 and 19 added together (all states and localities)"),
     nonqualifiedPensionInBox1: external_exports.boolean().optional().describe("Only when box 11 has an amount: is any of box 1 a payout from a nonqualified or nongovernmental 457 plan?")
   })).default([]).describe("One entry per Form W-2. Leave blank boxes out."),
-  retirement: external_exports.array(external_exports.object({
+  retirement: external_exports.array(zo({
     payer: external_exports.string().optional(),
     box1: money3.optional().describe("Box 1 gross distribution"),
     box2a: money3.optional().describe("Box 2a taxable amount. Leave out if blank."),
@@ -46121,7 +46196,7 @@ var Input = {
     box3: money3.optional().describe("Box 3 capital gain"),
     box4: money3.optional().describe("Box 4 federal income tax withheld"),
     box5: money3.optional().describe("Box 5 employee contributions / Roth contributions / insurance premiums"),
-    codes: external_exports.string().describe(`Box 7a distribution code(s) exactly as printed, e.g. "7", "1", "G", "4G". Encoded: ${R_CODES.join(", ")}; others stop.`),
+    codes: external_exports.union([external_exports.string(), external_exports.array(external_exports.string())]).describe(`Box 7a distribution code(s) exactly as printed, e.g. "7", "1", "G", "4G" (or a list, as tax_import_forms returns them). Encoded: ${R_CODES.join(", ")}; others stop.`),
     ira: external_exports.boolean().optional().describe("Box 7b IRA/SEP/SIMPLE checked"),
     trumpAccount: external_exports.boolean().optional().describe("Box 7c Trump account checked"),
     stateLocalTax: money3.optional().describe("Boxes 14 and 17 added together"),
@@ -46132,7 +46207,7 @@ var Input = {
     convertedToRoth: money3.optional().describe("Traditional IRA with Form 8606: part of box 1 moved into a Roth IRA (a conversion). Ask; box 2a does not show this."),
     isSpouse8606: external_exports.boolean().optional().describe("Joint return with Form 8606: true if this is the spouse's IRA (Form 8606 is per person)")
   })).default([]).describe("One entry per Form 1099-R. Leave blank boxes out."),
-  vehicleLoans: external_exports.array(external_exports.object({
+  vehicleLoans: external_exports.array(zo({
     lender: external_exports.string().optional(),
     interest: money3.optional().describe("Interest paid in 2026 on this vehicle loan (Form 1098-VLI box 1, or the lender statement)"),
     deductedElsewhere: money3.optional().describe("Part of that interest deducted on Schedule C, E or F"),
@@ -46140,7 +46215,7 @@ var Input = {
     assembledInUs: external_exports.boolean().optional().describe("Final assembly in the United States (vehicle label or VIN plant code). Ask."),
     loanQualifies: external_exports.boolean().optional().describe("Loan taken out by the filer after 2024 to buy it for personal use, first lien on it, car/van/SUV/pickup/motorcycle under 14,000 lb, not a lease. Ask.")
   })).default([]).describe("New-vehicle loans for the Schedule 1-A car loan interest deduction. Leave out if none."),
-  nec: external_exports.array(external_exports.object({
+  nec: external_exports.array(zo({
     payer: external_exports.string().optional(),
     isSpouse: external_exports.boolean().optional().describe("Joint return: true if it is the spouse's 1099-NEC"),
     selfEmploymentIncome: external_exports.boolean().optional().describe("Pay from the filer's own business or side work, done regularly for profit (Schedule C). Ask; false (hobby, one-off, misclassified employee) stops the tool."),
@@ -46150,7 +46225,7 @@ var Input = {
     box3: money3.optional().describe("Box 3 excess golden parachute payments"),
     box4: money3.optional().describe("Box 4 federal income tax withheld")
   })).default([]).describe("One entry per Form 1099-NEC. Each one also needs a Schedule C under businesses whose grossReceipts include it."),
-  misc: external_exports.array(external_exports.object({
+  misc: external_exports.array(zo({
     payer: external_exports.string().optional(),
     isSpouse: external_exports.boolean().optional().describe("Joint return: true if it is the spouse's 1099-MISC"),
     box1: money3.optional().describe("Box 1 rents (Schedule E: the tool stops)"),
@@ -46170,7 +46245,7 @@ var Input = {
     box3Business: external_exports.boolean().optional().describe("Box 3 is pay from the filer's own business or side work (then add it to a Schedule C). Ask."),
     box3PrizeOrAward: external_exports.boolean().optional().describe("Box 3 is a prize or award (Schedule 1 line 8i); otherwise other income on line 8z. Ask.")
   })).default([]).describe("One entry per Form 1099-MISC"),
-  k1099: external_exports.array(external_exports.object({
+  k1099: external_exports.array(zo({
     filer: external_exports.string().optional().describe("The payment app, card processor or marketplace"),
     isSpouse: external_exports.boolean().optional().describe("Joint return: true if it is the spouse's 1099-K"),
     box1a: money3.optional().describe("Box 1a gross amount: before fees, refunds and shipping. Not income by itself."),
@@ -46183,7 +46258,7 @@ var Input = {
     otherPart: money3.optional().describe("Rental, hobby or other income (the tool stops)"),
     gainSalesEntered: external_exports.boolean().optional().describe("The personal items sold at a gain were entered under sales")
   })).default([]).describe("One entry per Form 1099-K. No 1099-K does not mean no income: business sales still count."),
-  sa1099: external_exports.array(external_exports.object({
+  sa1099: external_exports.array(zo({
     payer: external_exports.string().optional(),
     isSpouse: external_exports.boolean().optional().describe("Joint return: true if it is the spouse's 1099-SA"),
     box1: money3.optional().describe("Box 1 gross distribution"),
@@ -46191,7 +46266,7 @@ var Input = {
     code: external_exports.enum(["1", "2", "3", "4", "5", "6"]).optional().describe("Box 3 distribution code"),
     account: external_exports.enum(["hsa", "archer", "ma"]).optional().describe("Box 5 account type (default hsa)")
   })).default([]).describe("One entry per Form 1099-SA (HSA payouts). The owner also needs an entry under hsa."),
-  hsa: external_exports.array(external_exports.object({
+  hsa: external_exports.array(zo({
     isSpouse: external_exports.boolean().optional().describe("Joint return: true if it is the spouse's HSA"),
     contributions: money3.optional().describe("Form 8889 line 2: what the filer (or anyone but the employer) put in for the year, including by the April deadline. NOT W-2 code W or pre-tax payroll money."),
     monthsSelfOnly: external_exports.number().int().min(0).max(12).optional().describe("Months eligible on the 1st with self-only HDHP coverage (no other health coverage, not on Medicare, not a dependent). Ask."),
@@ -46211,14 +46286,14 @@ var Input = {
     qualifiedMedicalExpenses: money3.optional().describe("Line 15: HSA payouts used for unreimbursed qualified medical expenses. These can't also go on Schedule A."),
     exceptedAmount: money3.optional().describe("Part of the taxable payouts made after age 65, disability or death (no 20% tax)")
   })).default([]).describe("One entry per person with an HSA (Form 8889), combining all of that person's HSAs. Needed when there are contributions, W-2 code W, or a 1099-SA."),
-  iso: external_exports.array(external_exports.object({
+  iso: external_exports.array(zo({
     shares: external_exports.number().int().positive().describe("Form 3921 box 5: shares transferred"),
     exercisePrice: money3.describe("Form 3921 box 3: exercise price per share"),
     fmvAtExercise: money3.describe("Form 3921 box 4: fair market value per share on the exercise date"),
     soldSameYear: external_exports.boolean().optional().describe("All of these shares were sold in the same calendar year as the exercise (no AMT adjustment). Ask."),
     vestedAtExercise: external_exports.boolean().optional().describe("The shares were vested and transferable at exercise (false = early exercise of unvested shares: stops). Ask.")
   })).default([]).describe("Layer 14: one entry per incentive stock option exercise (Form 3921) this year. Feeds Form 6251 line 2i; the AMT is figured from it."),
-  students: external_exports.array(external_exports.object({
+  students: external_exports.array(zo({
     name: external_exports.string().optional().describe("A first name or label (never written on a form)"),
     isDependent: external_exports.boolean().optional().describe("The student is a dependent claimed on this return (not you or your spouse). Ask."),
     tuitionPaid: money3.optional().describe("Tuition and required enrollment fees actually PAID in the tax year (including books/supplies that must be paid to the school, and payments for a January-March term of next year). 1098-T box 1 is only a starting point. Never room and board, insurance, student health fees or transportation."),
@@ -46233,7 +46308,7 @@ var Input = {
     firstFourYearsDone: external_exports.boolean().optional().describe("Line 25: finished the first 4 years of college before the year (1098-T box 9 graduate suggests yes). Ask."),
     felonyDrug: external_exports.boolean().optional().describe("Line 26: felony drug conviction by year end. Ask.")
   })).default([]).describe("Layer 15: one entry per student for the education credits (Form 8863). The American opportunity credit is used when a student qualifies; otherwise the lifetime learning credit."),
-  businesses: external_exports.array(external_exports.object({
+  businesses: external_exports.array(zo({
     name: external_exports.string().optional(),
     isSpouse: external_exports.boolean().optional().describe("Joint return: true if it is the spouse's business (Schedule SE is per person)"),
     forProfit: external_exports.boolean().optional().describe("Run regularly to make a profit, not a hobby. Ask."),
@@ -46253,7 +46328,7 @@ var Input = {
     homeOfficeSqFt: money3.optional().describe("Simplified home office: square feet used regularly and only for business ($5/sq ft, max 300)"),
     ...Object.fromEntries(Object.entries(SC_EXPENSES).map(([k, l]) => [k, money3.optional().describe(`Schedule C line ${l}`)]))
   })).default([]).describe("One entry per Schedule C business or side job, including ones with no 1099."),
-  form8606: external_exports.object(Object.fromEntries(["you", "spouse"].map((who) => [who, external_exports.object({
+  form8606: zo(Object.fromEntries(["you", "spouse"].map((who) => [who, zo({
     nondeductibleContributions: money3.optional().describe("Line 1: after-tax traditional IRA contributions for 2026 (a backdoor Roth starts here)"),
     priorBasis: money3.optional().describe("Line 2: basis from earlier years, usually line 14 of the last Form 8606 filed"),
     contributionsMadeNextYear: money3.optional().describe("Line 4: part of line 1 contributed Jan 1 to Apr 15, 2027"),
@@ -46263,9 +46338,9 @@ var Input = {
     planRothTaxable: money3.optional().describe("This year's rollover from a 401(k) or other plan to a Roth IRA: the taxed part"),
     planRothNontaxable: money3.optional().describe("This year's rollover from a plan to a Roth IRA: the part that was not taxed"),
     hadRecentConversions: external_exports.boolean().optional().describe("Early Roth payout (code J): any conversion or plan rollover to a Roth IRA in the last four years? tax_ira_basis gives it"),
-    recentConversions: external_exports.record(external_exports.object({ taxable: money3, nontaxable: money3 })).optional().describe(`Early Roth payout: each of the last four years' conversions and plan rollovers to Roth IRAs, keyed by year ("2022": {taxable, nontaxable}); taxed part = Form 8606 line 18, untaxed = line 17. tax_ira_basis gives it`)
+    recentConversions: external_exports.record(zo({ taxable: money3.optional(), nontaxable: money3.optional() })).optional().describe(`Early Roth payout: each of the last four years' conversions and plan rollovers to Roth IRAs, keyed by year ("2022": {taxable, nontaxable}); taxed part = Form 8606 line 18, untaxed = line 17. tax_ira_basis gives it`)
   }).optional()]))).optional().describe("Form 8606 numbers that no 1099-R shows, per person: Part I when answers.iraBasisOrConversion is true, Part III (the Roth basis) for any Roth IRA payout. Build these with tax_ira_basis from last year's record."),
-  socialSecurity: external_exports.array(external_exports.object({
+  socialSecurity: external_exports.array(zo({
     form: external_exports.enum(["ssa", "rrb"]).optional().describe("ssa = Form SSA-1099; rrb = Form RRB-1099 (railroad tier 1, social security equivalent)"),
     box3: money3.optional().describe("Box 3 benefits paid"),
     box4: money3.optional().describe("Box 4 benefits repaid"),
@@ -46273,8 +46348,8 @@ var Input = {
     box6: money3.optional().describe("SSA-1099 box 6 voluntary federal income tax withheld"),
     box10: money3.optional().describe("RRB-1099 box 10 federal income tax withheld")
   })).default([]).describe("One entry per SSA-1099 or RRB-1099, both spouses on a joint return. A child's benefits belong on the child's return."),
-  interest: external_exports.array(external_exports.object({ payer: external_exports.string().optional(), ...intBox })).default([]).describe("One entry per Form 1099-INT. Leave blank boxes out."),
-  dividends: external_exports.array(external_exports.object({
+  interest: external_exports.array(zo({ payer: external_exports.string().optional(), ...intBox })).default([]).describe("One entry per Form 1099-INT. Leave blank boxes out."),
+  dividends: external_exports.array(zo({
     payer: external_exports.string().optional(),
     ...divBox,
     holdingPeriodMet: external_exports.boolean().optional().describe("Filer confirms every share was held long enough for box 1b to be qualified. Ask the filer; never assume."),
@@ -46282,7 +46357,7 @@ var Input = {
     box3ExceedsBasis: external_exports.boolean().optional().describe("Only if box 3 has an amount: have return-of-capital payments exceeded the cost of the shares?"),
     box5HeldOver45Days: external_exports.boolean().optional().describe("Only if box 5 has an amount: were the shares held more than 45 days? Decides Form 8995 line 6. Ask the filer; never assume.")
   })).default([]).describe("One entry per Form 1099-DIV. Leave blank boxes out."),
-  sales: external_exports.array(external_exports.object({
+  sales: external_exports.array(zo({
     description: external_exports.string().optional(),
     form: external_exports.enum(["1099b", "1099da", "noneSecurity", "noneDigital"]).describe("Which form reported the sale. noneSecurity / noneDigital = no 1099 (stock or fund / digital asset)."),
     term: external_exports.enum(["short", "long"]).optional().describe("1099-B box 2 / 1099-DA box 6. If the form leaves it blank, ask the filer for the purchase and sale dates; held more than 1 year = long."),
@@ -46299,7 +46374,7 @@ var Input = {
     correctBasis: money3.optional().describe("Employer stock only: cost plus income already on the W-2, from the supplemental statement or plan records"),
     ownBasis: money3.optional().describe("Only when the form shows no basis: what the filer paid, from their records")
   })).default([]).describe("One entry per sale (each row of a 1099-B or 1099-DA, or a sale with no form)."),
-  dependents: external_exports.array(external_exports.object({
+  dependents: external_exports.array(zo({
     name: external_exports.string().optional().describe("A first name or label so the filer can tell people apart. Never written on a form."),
     relationship: external_exports.enum(["child", "grandchild", "sibling", "niece_nephew", "parent", "other_relative", "household_member"]).optional().describe("child = son, daughter, stepchild, adopted or eligible foster child; grandchild = any descendant of your child; sibling = brother, sister, half or step sibling; niece_nephew = descendant of a sibling; parent = parent, grandparent or stepparent; other_relative = aunt, uncle or in-law; household_member = not related, lived with you all year"),
     age: external_exports.number().int().min(0).max(125).optional().describe("Age at the end of the tax year"),
@@ -46319,7 +46394,7 @@ var Input = {
     youProvidedOverHalfSupport: external_exports.boolean().optional().describe("Qualifying relative test: the filer provided over half of this person's total support"),
     careExpenses: money3.optional().describe("Paid during the year for this person's care so the filer (and spouse) could work or look for work (Form 2441)")
   })).default([]).describe("People the filer might claim: children, relatives, household members. Only pass what the filer said; the tool asks the rest and decides who is a dependent, who counts for the child tax credit, the EIC and the child care credit."),
-  mortgages: external_exports.array(external_exports.object({
+  mortgages: external_exports.array(zo({
     lender: external_exports.string().optional(),
     box1: money3.optional().describe("Form 1098 box 1 mortgage interest"),
     box2: money3.optional().describe("Box 2 outstanding principal"),
@@ -46327,14 +46402,14 @@ var Input = {
     box5: money3.optional().describe("Box 5 mortgage insurance premiums"),
     box6: money3.optional().describe("Box 6 points")
   })).default([]).describe("One entry per Form 1098."),
-  gambling: external_exports.object({
+  gambling: zo({
     winnings: money3.optional().describe("Total gambling winnings for the year, in full (W-2G box 1, sportsbook and casino wins, lotteries, fantasy sports). Prediction-market contracts only if the filer chose the gambling reading. Never subtract losses."),
     losses: money3.optional().describe("Total gambling losses for the year (positive number). Deductible only if itemizing; from 2026 only 90% count.")
   }).optional().describe("Gambling winnings (Schedule 1 line 8b) and losses (Schedule A)."),
-  form6781: external_exports.object({
+  form6781: zo({
     netGain: money3.optional().describe("Form 6781 line 7: net gain or (loss) on section 1256 contracts, including open contracts at year-end value. Negative for a loss.")
   }).optional().describe("Section 1256 contracts (futures, nonequity options). Split 40% short-term / 60% long-term onto Schedule D lines 4 and 11."),
-  deductions: external_exports.object({
+  deductions: zo({
     adjustedGrossIncome: money3.optional().describe("Form 1040 line 11a. Give it only when the filer has income or adjustments this tool does not add up (answers.hasOtherIncomeOrAdjustments true). Otherwise the tool adds it up and flags a typed value that disagrees."),
     canBeClaimedAsDependent: external_exports.boolean().optional(),
     spouseItemizes: external_exports.boolean().optional().describe("Married filing separately only"),
@@ -46359,7 +46434,7 @@ var Input = {
     studentLoanInterestPaid: money3.optional().describe("Student loan interest actually paid in the year (Form 1098-E box 1 is the starting point; add loans with no 1098-E). Schedule 1 line 21, at most $2,500, phased out by MAGI."),
     studentLoanPaidFrom529Earnings: money3.optional().describe("Part of that interest paid with tax-free 529 plan earnings (not deductible)")
   }).default({}).describe("Standard vs. itemized deductions. Only pass what the filer told you; the tool asks for the rest."),
-  answers: external_exports.object({
+  answers: zo({
     hasForeignAccountOrTrust: external_exports.boolean().optional(),
     hasOtherScheduleDItems: external_exports.boolean().optional().describe("K-1 capital gains, Forms 4797/2439/6252/4684/6781/8824, or a section 1202 exclusion"),
     hasCapitalLossCarryover: external_exports.boolean().optional().describe("A capital loss carries over from 2025"),
@@ -46416,13 +46491,14 @@ var Input = {
     studentLoanQualifies: external_exports.boolean().optional().describe("Every loan is a qualified student loan (only for higher education costs of you, your spouse or a dependent; not from a relative or employer plan) AND nobody can claim you or your spouse as a dependent. false means no deduction. Ask."),
     amtOtherItems: external_exports.boolean().optional().describe("Asked when Form 6251 line 6 is over zero and the filer has other income, sales, a business, itemized deductions or ISOs: any Form 6251 item beyond taxes, the standard deduction, private activity bond interest and ISO exercises (for example selling ISO shares exercised in an earlier year). true stops.")
   }).default({}).describe("The filer's own answers. Only pass what the filer actually told you; leave the rest out and the tool will ask."),
-  sources: external_exports.array(external_exports.object({ where: external_exports.string(), how: external_exports.string(), file: external_exports.string().optional(), session: external_exports.string().optional(), seal: external_exports.string().optional() })).optional().describe("Pass back exactly the `sources` list tax_import_forms returned (renumber `where` only if you reorder items). It records which items came from an issuer's file and lets the filler detect numbers changed after import. Leave out for typed-in items; never invent entries."),
+  sources: external_exports.array(zo({ where: external_exports.string(), how: external_exports.string(), file: external_exports.string().optional(), session: external_exports.string().optional(), seal: external_exports.string().optional() })).optional().describe("Pass back exactly the `sources` list tax_import_forms returned (renumber `where` only if you reorder items). It records which items came from an issuer's file and lets the filler detect numbers changed after import. Leave out for typed-in items; never invent entries."),
   confirmedUnusual: external_exports.array(external_exports.string()).optional().describe("Ids from input_checks.unusual that the FILER confirmed against their paper form. Never confirm on their behalf.")
 };
 var HOW_TO_USE = `Use this result as the source of truth. Do not do tax arithmetic yourself.
 - If "questions" is not empty, ask the filer those questions in plain words, then call again. Do not guess answers.
 - If "stops" is not empty, tell the filer this situation is outside what this tool has encoded and tested, give the reason, and suggest IRS Free File, VITA, or a paid preparer for that part.
 - A line with value null is not known yet. Say so; never fill it in.
+- complete: false means the return is not done: read not_complete_because to the filer. A flag marked blocking means a number is missing or wrong; never call the return finished while one is on.
 - When you state a line, cite the rule id and quote shown in "citations".`;
 var privacyShown = false;
 var withPrivacy = (obj) => {
@@ -46441,11 +46517,12 @@ var withFreshness = (obj) => {
 RULES MAY BE OUT OF DATE: ${f.warning}` : { rules_out_of_date: f, ...obj };
 };
 var text = (obj) => ({ content: [{ type: "text", text: ((o) => typeof o === "string" ? o : JSON.stringify(o, null, 1))(withFreshness(withPrivacy(obj))) }] });
+var safeMessage = (m) => /not valid JSON|Unexpected token|Unexpected end of JSON/i.test(String(m)) ? "A file or value was not valid JSON (the parser message is not shown because it quotes the contents)." : m;
 var guard = (fn) => async (args) => {
   try {
     return await fn(args);
   } catch (e) {
-    return { isError: true, ...text(`Input error: ${e.message}`) };
+    return { isError: true, ...text(`Input error: ${safeMessage(e.message)}`) };
   }
 };
 var Y2025_NOTES = [
@@ -46462,13 +46539,27 @@ var Y2025_TESTS = [
   "Planted-mistake test not yet run on the 2025 build"
 ];
 var server = new McpServer({ name: "tax-1099-fact-graph", version: TOOL.version }, { instructions: `NOT TAX ADVICE. These tools check arithmetic and cite IRS sources; they do not replace a tax professional, and the IRS does not endorse them. The filer is responsible for the return they sign. Tell the filer this once, near the start, along with the privacy notice in your first tool result: the engine is local, but what they type goes to the AI company under their account's training and retention settings (tax_privacy has the details). Never ask for or repeat SSNs, names, addresses or account numbers, and don't open tax PDFs yourself: use the import tools, which read files locally and return amounts only. For names, SSNs, address and bank details on the forms, use tax_add_identity: the filer types them on a private page on their own computer and you never see them. Tax year 2026 rules (and the same rules for 2025: pass taxYear: 2025) for Form W-2 (wages, excess social security, Additional Medicare Tax, AGI), Schedule 1-A (tips, overtime, new-car loan interest, the senior deduction), Form 1099-R (IRAs, pensions, rollovers, QCDs, early-payout tax), Form 8606 (IRA basis, the pro-rata rule, Roth conversions and backdoor Roths, Roth IRA payouts with the Form 5329 recapture amount; tax_ira_basis keeps the basis record year to year), the underpayment penalty and next year's estimated payments (tax_estimated_tax: Forms 2210 and 1040-ES), Form 1099-NEC with Schedule C, Schedule SE and Form 8959 Part IV (self-employment income and tax), Forms SSA-1099 and RRB-1099 (taxable Social Security benefits), Forms 1099-INT, 1099-DIV, 1099-B and 1099-DA (with Form 8949 and Schedule D), Form 1098, the standard vs. itemized deduction (Schedule A), Form 1099-MISC, Form 1099-K (split into business, personal and mistaken amounts), HSAs (Form 8889 and Form 1099-SA), dependents and the family credits (Schedule 8812 child tax credit, credit for other dependents and additional child tax credit; the earned income credit from the EIC Table; Form 2441 child and dependent care credit and W-2 box 10 benefits), gambling winnings and losses, Form 6781 section 1256 contracts, and prediction-market event contracts (tax_prediction_markets: the IRS hasn't decided, so it shows three readings and never picks), computed with the IRS's open-source Fact Graph engine (public domain; the IRS does not maintain or endorse this use). It can also start from a filed 2025 return (tax_import_prior_return). ${HOW_TO_USE}` });
-server.tool(
+var tool = (name, description, shape, cb) => server.registerTool(name, { description, inputSchema: zo(shape) }, cb);
+tool(
   "tax1099_prepare",
   'Turn Forms 1099-INT, 1099-DIV, 1099-B and 1099-DA into Form 1040 lines (2a, 2b, 3a, 3b, 7a/7b, 16, 25b, digital asset question), Form 8949 rows, Schedule D, Schedule A and Form 1040 lines 12e/12f (standard or itemized), Schedule B, Schedule 1 line 18, Schedule 3 line 1, Form 8960 (net investment income tax), Form 6251 (AMT, including ISO exercises from Form 3921), Form 8863 (education credits, Schedule 3 line 3 and line 29) and the student loan interest deduction (Schedule 1 line 21) for tax year 2026. Returns open questions for the filer, situations outside scope ("stops"), flags (AMT credit, NIIT, QBI), and the IRS passage behind each line. Call this instead of computing anything yourself.',
   Input,
-  guard(async ({ taxYear: taxYear2, ...args }) => text({ how_to_use: HOW_TO_USE, input_checks: { ...checkInputs(args, taxYear2 ?? 2026), how_to_use: INPUT_CHECKS_HOW_TO_USE }, where_numbers_came_from: trace(args, args.sources), ...eng3(taxYear2).evaluate(args) }))
+  guard(async ({ taxYear: taxYear2, ...args }) => {
+    const checks = checkInputs(args, taxYear2 ?? 2026), out = eng3(taxYear2).evaluate(args);
+    const open = checks.unusual.filter((u) => !u.confirmed);
+    const because = [...out.not_complete_because, ...checks.impossible.map((x) => `Impossible number at ${x.where}: ${x.problem}`), ...open.length ? [`${open.length} unusual number(s) the filer hasn't confirmed`] : []];
+    return text({
+      ...drafts(taxYear2),
+      how_to_use: HOW_TO_USE,
+      input_checks: { ...checks, how_to_use: INPUT_CHECKS_HOW_TO_USE },
+      where_numbers_came_from: trace(args, args.sources),
+      ...out,
+      complete: out.complete && !checks.impossible.length && !open.length,
+      not_complete_because: because
+    });
+  })
 );
-server.tool(
+tool(
   "tax1099_check_answer",
   "Check numbers that someone (you, another assistant, or the filer) already proposed for 1099-related lines against the rules. Pass the same forms and answers as tax1099_prepare plus the proposed values. Returns agree / disagree / cannot-tell for each line, with the rule and IRS quote that decides it.",
   { ...Input, proposed: external_exports.record(external_exports.union([external_exports.number(), external_exports.boolean()])).describe(`Proposed values keyed by fact name: ${OUTPUT_LINES.map(([p]) => p.slice(1)).join(", ")}`) },
@@ -46482,10 +46573,10 @@ server.tool(
       const agree = typeof v === "number" ? Math.abs(v - line.value) < 0.5 : v === line.value;
       return { fact: k, line: line.line, proposed: v, correct: line.value, verdict: agree ? "agree" : "disagree", why: agree ? void 0 : cite(line.rules) };
     });
-    return text({ verdicts, input_checks: checkInputs(args, taxYear2 ?? 2026), questions: out.questions, stops: out.stops.map((s) => ({ fact: s.fact, reason: s.reason })), how_to_use: HOW_TO_USE });
+    return text({ ...drafts(taxYear2), verdicts, input_checks: checkInputs(args, taxYear2 ?? 2026), questions: out.questions, stops: out.stops.map((s) => ({ fact: s.fact, reason: s.reason })), how_to_use: HOW_TO_USE });
   })
 );
-server.tool(
+tool(
   "tax_import_forms",
   'Import tax forms from issuer data files instead of reading numbers off a picture. Accepts FDX Tax JSON files and "Intelligent Tax Document" PDFs (PDFs with the FDX data embedded), as offered by some brokers, banks and lenders. Returns an `input` object ready for tax1099_prepare (w2s, retirement, interest, dividends, sales, mortgages, vehicleLoans from Form 1098-VLI), where each item came from, items that need the filer\'s attention, and forms recognized but not used. A plain PDF without embedded data is reported, not guessed at.',
   {
@@ -46514,7 +46605,7 @@ server.tool(
     });
   })
 );
-server.tool(
+tool(
   "tax_import_prior_return",
   "Start 2026 from last year: read a filed 2025 return saved as fillable IRS PDFs (Form 1040 and any of Schedules 1, 2, B, C, D, SE and Form 8606). Also returns check_2025: the filed 2025 lines, ready for tax1099_check_answer with taxYear 2025, to look for mistakes worth amending. Returns the 2025 carryovers as answers for tax1099_prepare (capital loss carryover from Schedule D, IRA basis from Form 8606 line 14), a checklist of 2026 forms to expect (each W-2, 1099 payer from Schedule B, business, benefits), a 2025 baseline (AGI, deduction, tax, refund) to compare with 2026, and items to confirm. Reads only money lines, Schedule B payer names and the Schedule C business name; never names, SSNs, addresses or bank numbers. Printed, flattened or scanned PDFs are reported, not guessed at.",
   { paths: external_exports.array(external_exports.string()).describe("Absolute paths to the 2025 return PDFs on this computer (one file per form, or the forms the filer has)") },
@@ -46526,7 +46617,7 @@ server.tool(
     });
   })
 );
-server.tool(
+tool(
   "tax_fill_forms",
   'Fill the 2025 IRS PDF forms (Form 1040 and Schedules 1, 1-A, 2, 3, A, B, D, SE, Forms 8949, 8606, 8959) from the same input tax1099_prepare takes, and write them to outDir with a "how each line was figured" page. Fills only lines the checker figured; every other line stays blank and the page says why. Never fills names, SSNs, addresses, bank numbers or signatures: afterwards, tax_add_identity lets the filer add those on a private local page you never see. Refuses while tax1099_prepare still has questions. The filer must review, complete and sign: this does not e-file. taxYear must be 2025 for now.',
   {
@@ -46566,7 +46657,7 @@ function openInBrowser(url) {
   }
 }
 var IDENTITY_TELL = "Tell the filer, in plain words: the page runs on their own computer; what they type there goes into the finished forms and is never sent to you or the chat. Do not ask them to tell you any of it, and do not open the finished folder or its PDFs yourself.";
-server.tool(
+tool(
   "tax_add_identity",
   "After tax_fill_forms: open a private one-time page on the filer's own computer where THEY type names, SSNs or ITINs, home address, dependents' names and SSNs, and refund bank numbers. Those go straight into finished copies of the forms in finalDir; the drafts stay as they are. You (the assistant) never see the values: this tool answers only which boxes were filled. Never ask the filer for these details in the chat. The page binds to 127.0.0.1, works once, and closes after 15 minutes.",
   {
@@ -46617,7 +46708,7 @@ server.tool(
     });
   })
 );
-server.tool(
+tool(
   "tax_add_identity_status",
   "Whether the private identity page from tax_add_identity is waiting, done, expired or closed, and which boxes it filled (labels only, never values).",
   {},
@@ -46627,13 +46718,13 @@ server.tool(
     return text({ ...s, how_to_use: s.state === "done" ? IDENTITY_TELL + " Ask them to open the finished forms, read every name and number against their cards and bank records, finish still_for_you, and sign. Run tax_verify_filled_forms on finalDir first." : s.state === "waiting" ? "Still waiting for the filer to submit the page." : "Nothing was written. Call tax_add_identity again if the filer wants to." });
   })
 );
-var Contracts = external_exports.object({
+var Contracts = zo({
   wins: external_exports.number().describe("Total profit on contracts that made money this year (positive), after fees"),
   losses: external_exports.number().describe("Total loss on contracts that lost money this year (positive number), after fees"),
-  longTerm: external_exports.object({ wins: external_exports.number().optional(), losses: external_exports.number().optional() }).optional().describe("Part of wins and losses on contracts held more than one year"),
+  longTerm: zo({ wins: external_exports.number().optional(), losses: external_exports.number().optional() }).optional().describe("Part of wins and losses on contracts held more than one year"),
   openAtYearEnd: external_exports.number().optional().describe("Gain (+) or loss (-) on contracts still open on December 31, at year-end value")
 });
-server.tool(
+tool(
   "tax_verify_filled_forms",
   "Check a folder of forms filled by tax_fill_forms against its filing_receipt.json: which files changed or went missing since filling, whether the inputs were edited, and whether those inputs still give the same lines. Use it before the filer signs, or when someone shares a folder and asks whether it was altered. A match shows nothing changed since filling; it does not show the inputs were true.",
   { folder: external_exports.string().describe("Absolute path of the folder tax_fill_forms wrote, or of the finished folder tax_add_identity wrote") },
@@ -46647,27 +46738,27 @@ server.tool(
     return text(await verifyFilled2(folder));
   })
 );
-server.tool(
+tool(
   "tax_prediction_markets",
   "Prediction-market event contracts (Kalshi, Polymarket, Robinhood, sports and election contracts): the IRS has not said how they are taxed. This figures the same year three ways (capital gain or loss, section 1256 60/40, gambling) on top of the rest of the return and shows the tax for each, the forms, the rule each reading relies on, and the traps (the 2026 90% gambling loss limit; gambling losses count only when itemizing). It never picks one. Pass the rest of the return (without the contracts) as for tax1099_prepare, plus the contract totals (from tax_import_pm_statement or the platform's yearly statement).",
   { ...Input, contracts: Contracts },
   guard(async ({ taxYear: taxYear2 = 2026, contracts, ...args }) => {
     const { compareTreatments: compareTreatments2 } = await Promise.resolve().then(() => (init_prediction_markets(), prediction_markets_exports));
-    return text(await compareTreatments2(args, contracts, { taxYear: taxYear2 }));
+    return text({ ...drafts(taxYear2), ...await compareTreatments2(args, contracts, { taxYear: taxYear2 }) });
   })
 );
-var PersonRecord = external_exports.object({
+var PersonRecord = zo({
   traditionalBasis: external_exports.number().describe("After-tax money (basis) left in traditional, SEP and SIMPLE IRAs: last Form 8606 line 14"),
   rothContributionBasis: external_exports.number().describe("Regular Roth IRA contributions not yet taken out"),
-  rothConversions: external_exports.array(external_exports.object({ year: external_exports.number(), taxable: external_exports.number(), nontaxable: external_exports.number() })).describe("Conversions and plan rollovers to a Roth IRA not yet taken out, by year: the part that was taxed (Form 8606 line 18) and the part that was not (line 17)"),
+  rothConversions: external_exports.array(zo({ year: external_exports.number(), taxable: external_exports.number(), nontaxable: external_exports.number() })).describe("Conversions and plan rollovers to a Roth IRA not yet taken out, by year: the part that was taxed (Form 8606 line 18) and the part that was not (line 17)"),
   firstRothYear: external_exports.number().nullable().describe("First year of any Roth IRA contribution or conversion (starts the five-year clock)")
 }).partial();
-var IraRecord = external_exports.object({ year: external_exports.number().describe("The tax year this record is the end of"), people: external_exports.object({ you: PersonRecord.optional(), spouse: PersonRecord.optional() }) });
-var ThisYearIra = external_exports.object({
-  you: external_exports.object({ rothContributions: external_exports.number().optional(), nondeductibleContributions: external_exports.number().optional() }).optional(),
-  spouse: external_exports.object({ rothContributions: external_exports.number().optional(), nondeductibleContributions: external_exports.number().optional() }).optional()
+var IraRecord = zo({ year: external_exports.number().describe("The tax year this record is the end of"), people: zo({ you: PersonRecord.optional(), spouse: PersonRecord.optional() }) });
+var ThisYearIra = zo({
+  you: zo({ rothContributions: external_exports.number().optional(), nondeductibleContributions: external_exports.number().optional() }).optional(),
+  spouse: zo({ rothContributions: external_exports.number().optional(), nondeductibleContributions: external_exports.number().optional() }).optional()
 }).optional().describe("Contributions made FOR this tax year (including ones made by the April deadline): regular Roth contributions, and nondeductible traditional contributions (Form 8606 line 1)");
-server.tool(
+tool(
   "tax_ira_basis",
   `Keep the IRA record that Form 8606 needs year to year: after-tax basis in traditional IRAs, Roth contributions and each Roth conversion by year (taxed and untaxed parts), and the Roth five-year clock. mode "start": turn last year's record into this year's form8606 answers for tax1099_prepare (and whether a code T payout has met five years). mode "roll_forward": after this year's return checks out, figure next year's record from it (Form 8606 line 14, conversions added, Roth payouts taken out contributions first, then oldest conversions). Early Roth payouts within five years of a conversion owe the 10% tax on the taxed part (the recapture amount): the record is what lets the checker find it.`,
   {
@@ -46675,7 +46766,7 @@ server.tool(
     record: IraRecord.optional().describe("Last year's record (from this tool's roll_forward, or built from past Forms 8606 with the filer). Leave out if the filer has never had IRA basis, a Roth IRA or a conversion."),
     thisYear: ThisYearIra,
     taxYear,
-    return_input: external_exports.object(Input).partial().optional().describe("roll_forward only: the same input tax1099_prepare took for this year, once it has no questions or stops")
+    return_input: zo(Input).partial().optional().describe("roll_forward only: the same input tax1099_prepare took for this year, once it has no questions or stops")
   },
   guard(async ({ mode, record: record2, thisYear = {}, taxYear: taxYear2 = 2026, return_input }) => {
     const L = await Promise.resolve().then(() => (init_ira_ledger(), ira_ledger_exports));
@@ -46703,38 +46794,39 @@ server.tool(
     });
   })
 );
-server.tool(
+tool(
   "tax_estimated_tax",
   "Underpayment penalty for this year (Form 2210, regular method, IRS rates per quarter) and next year's quarterly estimated payments (Form 1040-ES worksheet lines 12-15). Pass the same input tax1099_prepare took (once it has no questions or stops), last year's tax and AGI, and the dated estimated payments. Shows the safe harbors (90% of this year, 100% or 110% of last year), each installment, which payment paid it and how many days late, and the penalty. Does not figure the annualized income method (Schedule AI) or actual withholding dates: it flags when those might help.",
   {
     ...Input,
-    priorYear: external_exports.object({ tax: external_exports.number().describe("Last year's tax figured like Form 2210 line 4: Form 1040 line 22 plus the same Schedule 2 taxes, minus refundable credits"), agi: external_exports.number().describe("Last year's AGI (Form 1040 line 11)") }).optional(),
+    priorYear: zo({ tax: external_exports.number().describe("Last year's tax figured like Form 2210 line 4: Form 1040 line 22 plus the same Schedule 2 taxes, minus refundable credits"), agi: external_exports.number().describe("Last year's AGI (Form 1040 line 11)") }).optional(),
     noPriorReturn: external_exports.boolean().optional().describe("No return last year, or last year was shorter than 12 months"),
-    estimatedPayments: external_exports.array(external_exports.object({ date: external_exports.string().describe("YYYY-MM-DD, the day paid (postmark if mailed)"), amount: external_exports.number() })).optional(),
+    estimatedPayments: external_exports.array(zo({ date: external_exports.string().describe("YYYY-MM-DD, the day paid (postmark if mailed)"), amount: external_exports.number() })).optional(),
     priorYearOverpaymentApplied: external_exports.number().optional().describe("Last year's refund applied to this year's estimated tax"),
     filingDate: external_exports.string().optional().describe("YYYY-MM-DD the return is (or will be) filed and the balance paid; default April 15"),
     paidWithReturn: external_exports.number().optional(),
     withholding: external_exports.number().optional().describe("Only when the checker can't figure withholding (it says so): Form 1040 line 25d plus Schedule 3 line 11"),
     otherTaxes: external_exports.number().optional(),
     otherRefundableCredits: external_exports.number().optional(),
-    nextYear: external_exports.object({ expectedTax: external_exports.number().optional().describe("Next year's expected total tax (1040-ES line 11c), if the filer has an estimate"), expectedWithholding: external_exports.number().optional(), overpaymentApplied: external_exports.number().optional() }).optional()
+    nextYear: zo({ expectedTax: external_exports.number().optional().describe("Next year's expected total tax (1040-ES line 11c), if the filer has an estimate"), expectedWithholding: external_exports.number().optional(), overpaymentApplied: external_exports.number().optional() }).optional()
   },
   guard(async ({ taxYear: taxYear2 = 2026, priorYear, noPriorReturn, estimatedPayments, priorYearOverpaymentApplied, filingDate, paidWithReturn, withholding, otherTaxes, otherRefundableCredits, nextYear, ...args }) => {
     const { estimatedTax: estimatedTax2 } = await Promise.resolve().then(() => (init_estimated_tax(), estimated_tax_exports));
     const opts = Object.fromEntries(Object.entries({ priorYear, noPriorReturn, estimatedPayments, priorYearOverpaymentApplied, filingDate, paidWithReturn, withholding, otherTaxes, otherRefundableCredits, nextYear }).filter(([, v]) => v !== void 0));
     return text({
+      ...drafts(taxYear2),
       ...await estimatedTax2(args, opts, { taxYear: taxYear2 }),
       how_to_use: "State the penalty and the next-year payments from this result only. Explain the safe harbor the filer met or missed (Part I lines 5, 8, 9) and show the worksheet rows for any penalty. The IRS figures and bills the penalty itself; filing Form 2210 is needed only to claim a waiver or use the annualized method (see flags). Next year's payments assume the filer pays each one on time."
     });
   })
 );
-server.tool(
+tool(
   "tax_privacy",
   "Where the filer's tax data goes and how to protect it: what stays on this computer, what goes to the AI company, the training and retention settings to check in Claude and ChatGPT (personal and work accounts), and safe habits. Call it when the filer asks about privacy or before they share any documents.",
   {},
   guard(async () => text({ ...PRIVACY_NOTICE, how_to_use: "Walk the filer through the settings for the app they are using now. Do not claim the chat itself is private." }))
 );
-server.tool(
+tool(
   "tax_import_pm_statement",
   "Read prediction-market profit-and-loss or trade-history exports (CSV files from Kalshi, Polymarket, Robinhood and similar) into the totals tax_prediction_markets needs: wins, losses and the part held over a year. Columns are matched by name; unclear rows are reported, not guessed. Check the totals against the platform's yearly statement.",
   { paths: external_exports.array(external_exports.string()).describe("Absolute paths to CSV exports on this computer"), year: external_exports.number().optional().describe("Keep only contracts closed in this year") },
@@ -46743,7 +46835,7 @@ server.tool(
     return text({ ...readStatementFiles2(paths, { year }), how_to_use: "Read the totals back to the filer and compare them with the platform statement. Then call tax_prediction_markets with contracts set to these totals." });
   })
 );
-server.tool(
+tool(
   "tax1099_box_rule",
   'Look up what a single box on Form W-2, 1099-R, 1099-INT, 1099-DIV, 1099-B or 1099-DA means and where it goes on the 2026 return, with the exact IRS wording. Use this to answer "where does box X go?" questions.',
   { form: external_exports.enum(["W-2", "1099-R", "SSA-1099", "RRB-1099", "1099-INT", "1099-DIV", "1099-B", "1099-DA"]), box: external_exports.string().describe('Box label as printed, e.g. "1b", "9", or for W-2 box 12 "12 D"'), taxYear },
@@ -46752,7 +46844,7 @@ server.tool(
     return r ? text(r) : text(`No encoded rule for ${form} box ${box}. Encoded boxes: 1099-INT ${INT_BOXES.join(", ")}; 1099-DIV ${DIV_BOXES.join(", ")}; 1099-B ${SALE_BOX_LIST.B.join(", ")}; 1099-DA ${SALE_BOX_LIST.DA.join(", ")}; W-2 1-8, 10, 11, 12 (codes ${W2_CODES.join(", ")}), 13, 17/19. Do not guess; see the form's own "Instructions for Recipient".`);
   })
 );
-server.tool(
+tool(
   "tax1099_get_rule",
   "Get one rule record by id (as cited in other results): plain-language statement, kind (exact / judgment / stop), and its IRS sources with page, quote, file hash and download URL.",
   { id: external_exports.string(), taxYear },
@@ -46762,7 +46854,7 @@ server.tool(
     return r ? text(cite([id])[0]) : text(`No rule "${id}". Known ids: ${RULES.map((r2) => r2.id).join(", ")}`);
   })
 );
-server.tool(
+tool(
   "tax1099_coverage",
   "What this tool covers, what it refuses (stops), which IRS document versions it is pinned to, and how it was tested. Call this before relying on it for anything beyond 1099-INT, 1099-DIV, 1099-B and 1099-DA.",
   { taxYear },

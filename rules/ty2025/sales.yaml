@@ -1,0 +1,232 @@
+# Tax year 2025 port of rules/sales.yaml (tools/port_rules_2025.py). Quotes checked against final 2025 documents.
+
+- id: sale.holding_period
+  statement: A sale is short-term if the asset was held 1 year or less and long-term if held more than
+    1 year. The broker usually shows this in box 2 (1099-B) or box 6 (1099-DA); for noncovered securities
+    the box can be blank and the filer must say.
+  kind: judgment
+  facts:
+  - /sales/*/term
+  sources:
+  - doc: i1040sd-2025
+    quote: The holding period for short-term capital gains and losses is generally 1 year or less. The
+      holding period for long-term capital gains and losses is generally more than 1 year.
+    page: 2
+    sha256: 650643a686378b7573e4f4476ee4e7c9f9bab1384314dca32dc336f7b2276002
+  - doc: f1099b-2025
+    quote: If box 5 is checked, box 2 may be blank.
+    page: 7
+    sha256: 7e334cea66c2b2be3d88615a56db288a2805cb8705076b3b282a4eabbbd788ad
+  port: auto
+- id: sale.form8949_box
+  statement: Each sale belongs to exactly one Form 8949 box, set by the form it was reported on (1099-B,
+    1099-DA or none), whether basis was reported to the IRS, and the holding period. Boxes A-F are securities,
+    G-L digital assets.
+  kind: exact
+  facts:
+  - /sales/*/form8949Box
+  sources:
+  - doc: f8949-2025
+    quote: (A) Short-term transactions reported on Form(s) 1099-B showing basis was reported to the IRS
+      (see Note above) (B) Short-term transactions reported on Form(s) 1099-B showing basis was not reported
+      to the IRS (C) Short-term transactions, other than digital asset transactions, not reported to you
+      on Form 1099-B or Form 1099-DA
+    page: 1
+    sha256: 274513891e4e281d11e14286f14b9df724c24b6030fca0f0681da64fb2e7f525
+  - doc: f8949-2025
+    quote: (G) Short-term transactions reported on Form(s) 1099-DA showing basis was reported to the IRS
+      (see Note above) (H) Short-term transactions reported on Form(s) 1099-DA showing basis was not reported
+      to the IRS (I) Short-term digital asset transactions not reported to you on Form 1099-DA or Form
+      1099-B
+    page: 1
+    sha256: 274513891e4e281d11e14286f14b9df724c24b6030fca0f0681da64fb2e7f525
+  - doc: f8949-2025
+    quote: (D) Long-term transactions reported on Form(s) 1099-B showing basis was reported to the IRS
+      (see Note above)
+    page: 2
+    sha256: 274513891e4e281d11e14286f14b9df724c24b6030fca0f0681da64fb2e7f525
+  port: auto
+- id: sale.line1a8a
+  statement: Sales with basis reported to the IRS and no adjustments (no wash sale, no market discount,
+    no Ordinary or QOF box, no basis correction, not collectibles) can skip Form 8949 and go straight
+    to Schedule D line 1a (short) or 8a (long).
+  kind: exact
+  facts:
+  - /sales/*/directToScheduleD
+  - /scheduleDLine1a
+  - /scheduleDLine8a
+  sources:
+  - doc: i1040sd-2025
+    quote: 'You can report on line 1a (for short-term transactions) or line 8a (for long-term transactions)
+      the aggregate totals from any transactions (except sales of collectibles) for which: • You received
+      a Form 1099-B or Form 1099-DA (or substitute statement) that shows basis was reported to the IRS
+      and doesn’t show any adjustments in box 1f or 1g (Form 1099-B) or box 1h or 1i (Form 1099-DA);'
+    page: 10
+    sha256: 650643a686378b7573e4f4476ee4e7c9f9bab1384314dca32dc336f7b2276002
+  port: auto
+- id: sale.gain
+  statement: Gain or loss on each sale is proceeds minus basis, plus the column (g) adjustment.
+  kind: exact
+  facts:
+  - /sales/*/gainOrLoss
+  sources:
+  - doc: f1040sd-2025
+    quote: (h) Gain or (loss) Subtract column (e) from column (d) and combine the result with column (g)
+    page: 1
+    sha256: 90564c8b7e49280363612639b804d113ebedb516c2e87c70649f29c844da1d2e
+  - doc: f1099b-2025
+    quote: Box 1d. Shows the cash proceeds, reduced by any commissions or transfer taxes related to the
+      sale
+    page: 5
+    sha256: 7e334cea66c2b2be3d88615a56db288a2805cb8705076b3b282a4eabbbd788ad
+  port: auto
+- id: sale.wash_sale
+  statement: A wash sale loss shown in box 1g (1099-B) or box 1i (1099-DA) is added back as a positive
+    code W adjustment in Form 8949 column (g), so that part of the loss is not deducted.
+  kind: exact
+  facts:
+  - /sales/*/washSaleDisallowed
+  - /sales/*/adjustment
+  sources:
+  - doc: f1099b-2025
+    quote: Box 1g. Shows the amount of nondeductible loss in a wash sale transaction.
+    page: 7
+    sha256: 7e334cea66c2b2be3d88615a56db288a2805cb8705076b3b282a4eabbbd788ad
+  - doc: i8949
+    quote: Report the sale or exchange on Form 8949 and enter the amount of the nondeductible loss as
+      a positive number in column (g).
+    page: 9
+    sha256: f077991c83b086810c46cbad3755e0f126cb8dfd88cf8bf8ab2d5605d6e7ab45
+  port: auto
+- id: sale.wash_sale_digital
+  statement: Wash sale rules apply to digital assets only when they are also stock or securities (tokenized
+    securities). Ordinary crypto losses are not wash sales.
+  kind: exact
+  facts:
+  - /sales/*/washSaleDisallowed
+  sources:
+  - doc: i1040sd-2025
+    quote: The wash sale rules generally apply to transactions involving digital assets that are also
+      stock or securities for tax purposes (tokenized securities).
+    page: 5
+    sha256: 650643a686378b7573e4f4476ee4e7c9f9bab1384314dca32dc336f7b2276002
+  port: auto
+- id: sale.unreported_wash_sale
+  statement: Brokers only report wash sales they can see. Buying the same or substantially identical stock
+    within 30 days before or after a loss sale in another account or an IRA still makes it a wash sale.
+    Not encoded; stop.
+  kind: stop
+  facts:
+  - /hasUnreportedWashSale
+  - /stopsUnreportedWashSale
+  sources:
+  - doc: i1040sd-2025
+    quote: 'A wash sale occurs when you sell or otherwise dispose of stock or securities (including a
+      contract or option to acquire or sell stock or securities) at a loss and, within 30 days before
+      or after the sale or disposition, you: 1. Buy substantially identical stock or securities,'
+    page: 5
+    sha256: 650643a686378b7573e4f4476ee4e7c9f9bab1384314dca32dc336f7b2276002
+  port: auto
+- id: sale.employer_stock_basis
+  statement: For shares from employer stock options, RSUs or ESPP, the broker's basis usually leaves out
+    the income already taxed on the filer's W-2. Using it as-is taxes that income twice. The filer must
+    supply the correct basis; the graph reports the broker's basis in column (e) and corrects it with
+    a code B adjustment in column (g).
+  kind: judgment
+  facts:
+  - /anyEmployerStockSales
+  - /sales/*/isEmployerStock
+  - /sales/*/correctBasis
+  - /sales/*/basisCorrection
+  sources:
+  - doc: f1099b-2025
+    quote: If the securities were acquired through the exercise of a compensatory option, the basis has
+      not been adjusted to include any amount related to the option that was reported to you on a Form
+      W-2.
+    page: 5
+    sha256: 7e334cea66c2b2be3d88615a56db288a2805cb8705076b3b282a4eabbbd788ad
+  - doc: i8949
+    quote: For compensatory options granted after 2013, the basis information reported to you on Form
+      1099-B or Form 1099-DA (or substitute statement) won’t reflect any amount you included in income
+      upon grant or exercise of the option. Increase your basis by any amount you included in income upon
+      grant or exercise of the option.
+    page: 7
+    sha256: f077991c83b086810c46cbad3755e0f126cb8dfd88cf8bf8ab2d5605d6e7ab45
+  - doc: i8949
+    quote: enter the basis shown on Form 1099-B or Form 1099-DA (or substitute statement) in column (e),
+      even though that basis is incorrect. Correct the error by entering an adjustment in column (g).
+    page: 8
+    sha256: f077991c83b086810c46cbad3755e0f126cb8dfd88cf8bf8ab2d5605d6e7ab45
+  port: auto
+- id: sale.missing_basis
+  statement: When basis was not reported (noncovered securities, or a blank box 1g on 1099-DA), the filer
+    must supply basis from their own records. A 1099-DA box 1g showing zero is a reported basis of zero,
+    not a blank.
+  kind: judgment
+  facts:
+  - /sales/*/ownBasis
+  - /sales/*/basisForColumnE
+  sources:
+  - doc: f1099da
+    quote: If box 1g is blank, you will need to determine your basis based on your own books and records.
+      If box 1g has any entry, including zero, the information within that box has been reported to the
+      IRS as basis.
+    page: 5
+    sha256: e6f397924211a3a887cacd75f5ca6378ed728cf0bbce99909f15f4da09dad258
+  - doc: f1099b-2025
+    quote: If box 5 is checked, box 1e may be blank.
+    page: 5
+    sha256: 7e334cea66c2b2be3d88615a56db288a2805cb8705076b3b282a4eabbbd788ad
+  port: auto
+- id: sale.special_boxes
+  statement: Sales with the Ordinary box checked, collectibles, a Qualified Opportunity Fund, accrued
+    market discount, or the "loss not allowed" box need special handling (other Form 8949 codes or worksheets).
+    Not encoded; stop.
+  kind: stop
+  facts:
+  - /sales/*/needsSpecialHandling
+  - /stopsSpecialSale
+  sources:
+  - doc: f1099b-2025
+    quote: If the “Ordinary” box is checked, your security may be subject to special rules.
+    page: 7
+    sha256: 7e334cea66c2b2be3d88615a56db288a2805cb8705076b3b282a4eabbbd788ad
+  - doc: f1099b-2025
+    quote: Box 3. If checked, proceeds are from a transaction involving collectibles or from a Qualified
+      Opportunity Fund (QOF).
+    page: 7
+    sha256: 7e334cea66c2b2be3d88615a56db288a2805cb8705076b3b282a4eabbbd788ad
+  - doc: f1099b-2025
+    quote: Box 7. If checked, you cannot take a loss on your tax return based on gross proceeds from a
+      reportable change in control or capital structure reported in box 1d.
+    page: 7
+    sha256: 7e334cea66c2b2be3d88615a56db288a2805cb8705076b3b282a4eabbbd788ad
+  port: auto
+- id: sale.withholding
+  statement: Backup withholding in box 4 of Form 1099-B or 1099-DA goes on Form 1040 line 25b.
+  kind: exact
+  facts:
+  - /sales/*/withholding
+  - /form1040Line25b
+  sources:
+  - doc: f1099b-2025
+    quote: Box 4. Shows backup withholding. Generally, a payer must backup withhold if you did not furnish
+      your TIN to the payer. See Form W-9 for information on backup withholding. Include this amount on
+      your income tax return as tax withheld.
+    page: 7
+    sha256: 7e334cea66c2b2be3d88615a56db288a2805cb8705076b3b282a4eabbbd788ad
+  port: auto
+- id: sale.digital_asset_question
+  statement: Anyone who received a Form 1099-DA generally disposed of a digital asset and should answer
+    Yes to the digital asset question on page 1 of Form 1040.
+  kind: exact
+  facts:
+  - /form1040DigitalAssetQuestionYes
+  sources:
+  - doc: f1099da
+    quote: If you received a Form 1099-DA, you generally sold, exchanged, or otherwise disposed of a financial
+      interest in a digital asset and should check the “Yes” box next to the question on page 1 of Form
+      1040.
+    page: 5
+    sha256: e6f397924211a3a887cacd75f5ca6378ed728cf0bbce99909f15f4da09dad258
+  port: auto

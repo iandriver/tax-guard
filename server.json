@@ -4,12 +4,12 @@
   "title": "Tax Guard",
   "description": "Checked US federal tax rules (2025, 2026) with IRS citations. Runs locally. Not tax advice.",
   "repository": { "url": "https://github.com/iandriver/tax-guard", "source": "github" },
-  "version": "0.24.0",
+  "version": "0.25.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "tax-guard",
-      "version": "0.24.0",
+      "version": "0.25.0",
       "transport": { "type": "stdio" }
     }
   ]

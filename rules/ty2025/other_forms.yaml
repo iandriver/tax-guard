@@ -1,0 +1,565 @@
+# Tax year 2025 port of rules/other_forms.yaml (tools/port_rules_2025.py). Quotes checked against final 2025 documents.
+
+- id: misc.box3
+  statement: 1099-MISC box 3 (other income) goes on Schedule 1 as other income (line 8z), unless it is
+    a prize or award (line 8i) or business income, which goes on Schedule C line 1. The filer says which.
+  kind: judgment
+  facts:
+  - /form1099Miscs/*/box3Business
+  - /form1099Miscs/*/otherAmount
+  sources:
+  - doc: f1099misc-2025
+    quote: Box 3. Generally, report this amount on the "Other income" line of Schedule 1 (Form 1040) and
+      identify the payment. ... If it is trade or business income, report this amount on Schedule C or
+      F (Form 1040).
+    page: 5
+    sha256: a56d3bc3b224eb38ab4b85c793beed7eeafa4efa278a4833ac53918f746340be
+  port: auto
+- id: misc.prizes
+  statement: Prizes and awards go on Schedule 1 line 8i.
+  kind: exact
+  facts:
+  - /schedule1Line8i
+  sources:
+  - doc: i1040gi-2025
+    quote: Prizes and awards. Enter prizes and awards but see the instructions for line 8m
+    page: 91
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  port: auto
+- id: s1.line8z
+  statement: Schedule 1 line 8z holds taxable income not reported anywhere else, listed by type.
+  kind: exact
+  facts:
+  - /schedule1Line8z
+  sources:
+  - doc: i1040gi-2025
+    quote: Other income. Use line 8z to report any taxable income not reported else- where on your return
+      or other schedules.
+    page: 92
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  port: manual
+- id: misc.box4
+  statement: Federal income tax withheld in 1099-MISC box 4 goes on Form 1040 line 25b.
+  kind: exact
+  facts:
+  - /form1040Line25b
+  sources:
+  - doc: f1099misc-2025
+    quote: Report this amount on your income tax return as tax withheld.
+    page: 5
+    sha256: a56d3bc3b224eb38ab4b85c793beed7eeafa4efa278a4833ac53918f746340be
+  - doc: i1040gi-2025
+    quote: railroad retirement benefits, or other income you received, include the amount withheld in
+    page: 39
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  port: auto
+- id: misc.business
+  statement: 1099-MISC box 5 (fishing boat proceeds) and box 6 (medical and health care payments) are
+    business income for Schedule C line 1, along with box 3 when it is business income.
+  kind: exact
+  facts:
+  - /form1099Miscs/*/businessAmount
+  sources:
+  - doc: f1099misc-2025
+    quote: Self-employed individuals must report this amount on Schedule C (Form 1040). ... Box 6. For
+      individuals, report on Schedule C (Form 1040).
+    page: 5
+    sha256: a56d3bc3b224eb38ab4b85c793beed7eeafa4efa278a4833ac53918f746340be
+  - doc: i1040sc-2025
+    quote: Enter gross receipts from your trade or business. Be sure to check any Forms 1099 you received
+      for business income that must be reported on this line.
+    page: 5
+    sha256: b5536db91498a450572e37078d7d5ee8fdc400e385d4fee3a26c230a33e399b6
+  port: auto
+- id: misc.box8
+  statement: Box 8 substitute payments in lieu of dividends or interest are other income (Schedule 1 line
+    8z), not dividends.
+  kind: exact
+  facts:
+  - /form1099Miscs/*/otherAmount
+  sources:
+  - doc: f1099misc-2025
+    quote: Box 8. Shows substitute payments in lieu of dividends or tax-exempt interest received by your
+      broker on your behalf as a result of a loan of your securities. Report on the "Other income" line
+      of Schedule 1 (Form 1040).
+    page: 5
+    sha256: a56d3bc3b224eb38ab4b85c793beed7eeafa4efa278a4833ac53918f746340be
+  port: auto
+- id: misc.rents_royalties
+  statement: Rents (box 1) and royalties (box 2) go on Schedule E, which is not encoded, so the tool stops.
+  kind: stop
+  facts:
+  - /stopsMiscRentsRoyalties
+  sources:
+  - doc: f1099misc-2025
+    quote: Box 1. Report rents from real estate on Schedule E (Form 1040). ... Box 2. Report royalties
+      from oil, gas, or mineral properties; copyrights; and patents on Schedule E (Form 1040).
+    page: 5
+    sha256: a56d3bc3b224eb38ab4b85c793beed7eeafa4efa278a4833ac53918f746340be
+  port: auto
+- id: misc.other_boxes
+  statement: Crop insurance (box 9, Schedule F), attorney proceeds (box 10, only the taxable part is income),
+    fish bought for resale (box 11) and nonqualified deferred compensation (box 15, with a substantial
+    additional tax) are not encoded, so the tool stops.
+  kind: stop
+  facts:
+  - /stopsMiscOtherBoxes
+  sources:
+  - doc: f1099misc-2025
+    quote: Box 9. Report this amount on Schedule F (Form 1040). Box 10. Shows gross proceeds paid to an
+      attorney in connection with legal services. Report only the taxable part as income on your return.
+    page: 5
+    sha256: a56d3bc3b224eb38ab4b85c793beed7eeafa4efa278a4833ac53918f746340be
+  - doc: f1099misc-2025
+    quote: This income is also subject to a substantial additional tax to be reported on Form 1040, 1040-SR,
+      or 1040-NR.
+    page: 5
+    sha256: a56d3bc3b224eb38ab4b85c793beed7eeafa4efa278a4833ac53918f746340be
+  port: auto
+- id: misc.box12
+  statement: Box 12 shows deferrals under a section 409A plan. Any part taxable this year is also in box
+    15, so box 12 alone adds nothing to income. Flag only.
+  kind: judgment
+  facts:
+  - /flagsMiscBox12
+  sources:
+  - doc: f1099misc-2025
+    quote: Box 12. May show current year deferrals as a nonemployee under a nonqualified deferred compensation
+      (NQDC) plan that is subject to the requirements of section 409A
+    page: 5
+    sha256: a56d3bc3b224eb38ab4b85c793beed7eeafa4efa278a4833ac53918f746340be
+  - doc: f1099misc-2025
+    quote: Any amount included in box 12 that is currently taxable is also included in this box.
+    page: 5
+    sha256: a56d3bc3b224eb38ab4b85c793beed7eeafa4efa278a4833ac53918f746340be
+  port: manual
+- id: k.box1a
+  statement: Box 1a is the gross total of payments through a card processor or payment app, before fees,
+    refunds or shipping. It is not income by itself; the filer splits it into business receipts and personal
+    or mistaken amounts.
+  kind: judgment
+  facts:
+  - /form1099Ks/*/allBusiness
+  - /form1099Ks/*/partsTotal
+  sources:
+  - doc: f1099k-2025
+    quote: The gross amount is the total dollar amount of total reportable payment transactions without
+      regard to any adjustments for credits, cash equivalents, discount amounts, fees, refunded amounts,
+      shipping amounts, or any other amounts.
+    page: 5
+    sha256: 73b57b30fdb78625247119d6248d10b210468a0283bac7d8692370a1d6f429d7
+  - doc: i1040gi-2025
+    quote: The remaining amounts reported to you on Form(s) 1099-K should be reported elsewhere on your
+      return depending on the nature of the transactions.
+    page: 88
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  port: auto
+- id: k.schedule1_entry
+  statement: 1099-K amounts that were never income (gifts, reimbursements, mistakes) or that came from
+    selling personal items at a loss go in the entry space at the top of Schedule 1. They are not added
+    to income.
+  kind: exact
+  facts:
+  - /schedule1Form1099KEntry
+  sources:
+  - doc: i1040gi-2025
+    quote: received a Form(s) 1099-K that shows payments that were included in error (for example, money
+      for gifts or reimbursements) or for personal items that you sold at a loss (for example, an old
+      refrigerator), enter the amount that was included in error or for personal items sold at a loss
+      in the entry space at the top of Schedule 1.
+    page: 88
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  - doc: f1040s1-2025
+    quote: For 2025, enter the amount reported to you on Form(s) 1099-K that was included in error or
+      for personal items sold at a loss
+    page: 1
+    sha256: 8dafec719f6a4716c259a2bdaca546d9bb9e262d1eabef885fe116a7327458fa
+  port: auto
+- id: k.personal_gain
+  statement: A personal item sold at a gain is a capital gain on Form 8949 and Schedule D, not a Schedule
+    1 entry. The tool asks whether those sales were entered and stops if not.
+  kind: exact
+  facts:
+  - /form1099Ks/*/gainSalesEntered
+  sources:
+  - doc: i1040gi-2025
+    quote: sold at a gain, don't report this amount in the entry space at the top of Schedule 1; instead,
+      report it as you would report any other capital gain on Form 8949 and Schedule D.
+    page: 88
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  port: auto
+- id: k.business
+  statement: The business part of a 1099-K belongs in Schedule C line 1 gross receipts, which are checked
+    against the 1099s (with 1099-NEC and 1099-MISC business amounts).
+  kind: exact
+  facts:
+  - /form1099Ks/*/businessAmount
+  - /flagsNecMoreThanReceipts
+  sources:
+  - doc: f1099k-2025
+    quote: If the Form 1099-K is related to your business, see Pub. 334 for more information.
+    page: 5
+    sha256: 73b57b30fdb78625247119d6248d10b210468a0283bac7d8692370a1d6f429d7
+  - doc: i1040sc-2025
+    quote: Be sure to check any Forms 1099 you received for business income that must be reported on this
+      line.
+    page: 5
+    sha256: b5536db91498a450572e37078d7d5ee8fdc400e385d4fee3a26c230a33e399b6
+  port: auto
+- id: k.other
+  statement: Other 1099-K income (rental, hobby and the like) goes elsewhere on the return and is not
+    encoded, so the tool stops.
+  kind: stop
+  facts:
+  - /stopsForm1099KOtherIncome
+  sources:
+  - doc: i1040gi-2025
+    quote: The remaining amounts reported to you on Form(s) 1099-K should be reported elsewhere on your
+      return depending on the nature of the transactions.
+    page: 88
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  port: auto
+- id: k.box4
+  statement: Backup withholding in 1099-K box 4 goes on Form 1040 line 25b.
+  kind: exact
+  facts:
+  - /form1040Line25b
+  sources:
+  - doc: f1099k-2025
+    quote: Box 4. Shows backup withholding. ... Include this amount on your income tax return as tax withheld.
+    page: 5
+    sha256: 73b57b30fdb78625247119d6248d10b210468a0283bac7d8692370a1d6f429d7
+  port: auto
+- id: hsa.form
+  statement: Each spouse with an HSA files a separate Form 8889. Anyone who received HSA distributions
+    must file it.
+  kind: exact
+  facts:
+  - /hsas/*/needsForm
+  - /stopsHsaMissing
+  sources:
+  - doc: i8889-2025
+    quote: Complete a separate Form 8889 for each spouse.
+    page: 4
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  - doc: i8889-2025
+    quote: If you (or your spouse, if filing jointly) received HSA distributions in 2025, you must file
+      Form 8889
+    page: 1
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  port: auto
+- id: hsa.line2
+  statement: Line 2 is what you (or others, not your employer) contributed for the year, including contributions
+    made by the April filing deadline. Pre-tax payroll (cafeteria plan) contributions count as employer
+    contributions.
+  kind: exact
+  facts:
+  - /hsas/*/contributions
+  sources:
+  - doc: i8889-2025
+    quote: Include on line 2 only those amounts you, or others on your behalf, contributed to your HSA
+      for 2025.
+    page: 4
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  - doc: i8889-2025
+    quote: Payroll contributions through a salary reduction agreement elected by an employee (a cafeteria
+      plan) are treated as employer contributions and are not included on line 2.
+    page: 4
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  port: auto
+- id: hsa.eligible
+  statement: You can deduct for a month only if you were an eligible individual on the 1st of it, meaning
+    covered by a high-deductible health plan, with no other health plan, not on Medicare and not someone's
+    dependent. The filer counts the months.
+  kind: judgment
+  facts:
+  - /hsas/*/monthsSelfOnly
+  - /hsas/*/monthsFamily
+  sources:
+  - doc: i8889-2025
+    quote: To be eligible to have contributions made to your HSA, you must be covered under a high deductible
+      health plan (HDHP) and have no other health coverage except certain disregarded coverage.
+    page: 2
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  - doc: i8889-2025
+    quote: However, you cannot be enrolled in Medicare or be another person's dependent.
+    page: 2
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  - doc: i8889-2025
+    quote: You must be, or be considered, an eligible individual on the first day of a month to take an
+      HSA deduction for that month
+    page: 2
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  port: manual
+- id: hsa.limit
+  statement: Line 3 is $4,300 (self-only) or $8,550 (family) if eligible all year with the same coverage;
+    the greater of the monthly worksheet and the December coverage limit if coverage changed; otherwise
+    the worksheet (each month's amount, totaled and divided by 12).
+  kind: exact
+  facts:
+  - /hsas/*/line3
+  - /hsas/*/worksheet
+  sources:
+  - doc: i8889-2025
+    quote: If you were, or were considered, an eligible individual for the entire year and you did not
+      change your type of coverage, enter $4,300 for a self-only HDHP or $8,550 for a family HDHP on line
+      3.
+    page: 4
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  - doc: i8889-2025
+    quote: If you were, or were considered, an eligible individual for the entire year and you changed
+      your type of coverage during the year, enter on line 3 (see (6) in this list) the greater of
+    page: 4
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  - doc: i8889-2025
+    quote: If you were not an eligible individual on the first day of the last month of your tax year,
+      use the Line 3 Limitation Chart and Worksheet
+    page: 4
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  - doc: i8889-2025
+    quote: Limitation. Divide the total by 12.
+    page: 6
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  port: auto
+- id: hsa.last_month
+  statement: If eligible on December 1, you may treat yourself as eligible all year with December's coverage.
+    If you then stop being eligible during the testing period (through the end of the next year), the
+    extra becomes income with a 10% additional tax.
+  kind: exact
+  facts:
+  - /hsas/*/useLastMonthRule
+  - /flagsHsaLastMonthRule
+  sources:
+  - doc: i8889-2025
+    quote: You may consider yourself an "eligible individual" for the entire year if you are an eligible
+      individual on the 1st day of the last month of the tax year (December 1, for most individuals).
+    page: 2
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  - doc: i8889-2025
+    quote: You are treated as having the same HDHP coverage for the entire year as you had on the first
+      day of the last month of your tax year.
+    page: 4
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  - doc: i8889-2025
+    quote: This amount is also subject to a 10% additional tax.
+    page: 2
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  port: auto
+- id: hsa.catch_up
+  statement: At 55 or older the limit rises by $1,000. Unmarried people (and married people with self-only
+    coverage) get it in line 3 ($5,400 or $9,750 a month in the worksheet); married people with family
+    coverage get it on line 7, by months.
+  kind: exact
+  facts:
+  - /hsas/*/selfMonthAmount
+  - /hsas/*/familyMonthAmount
+  - /hsas/*/line7
+  sources:
+  - doc: i8889-2025
+    quote: If, at the end of 2025, you were age 55 or older and unmarried or married with self-only HDHP
+      coverage for the entire year, you can increase the amount determined in (3) or (4) by $1,000
+    page: 4
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  - doc: i8889-2025
+    quote: If you are married and had family coverage at any time during the year, the additional contribution
+      amount is figured on line 7 and is not included on line 3.
+    page: 5
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  - doc: i8889-2025
+    quote: If items (1) and (2) apply to all months during 2025, TIP enter $1,000 on line 7.
+    page: 7
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  port: manual
+- id: hsa.spouses
+  statement: Married people with family coverage and separate HSAs split the family limit, equally unless
+    they agree otherwise. A split for only part of the year is not encoded.
+  kind: exact
+  facts:
+  - /hsas/*/line6
+  sources:
+  - doc: i8889-2025
+    quote: If you are treated as having family coverage for each month, divide the amount on line 5 equally
+      between you and your spouse, unless you both agree on a different allocation (such as allocating
+      nothing to one spouse).
+    page: 7
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  port: auto
+- id: hsa.employer
+  statement: Employer contributions, including pre-tax payroll contributions, are W-2 box 12 code W and
+    go on line 9. If code W includes another year's money, the Employer Contribution Worksheet is needed
+    (not encoded).
+  kind: exact
+  facts:
+  - /hsas/*/line9
+  - /hsas/*/employerTimingIssue
+  sources:
+  - doc: i8889-2025
+    quote: Employer contributions (including employee payroll contributions through a cafeteria plan)
+      include any amount an employer contributes to any HSA for you for 2025.
+    page: 7
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  - doc: i8889-2025
+    quote: These contributions should be shown on Form W-2, box 12, code W. If either of the following
+      apply, complete the Employer Contribution Worksheet.
+    page: 7
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  port: manual
+- id: hsa.funding
+  statement: A once-in-a-lifetime transfer from an IRA to an HSA (line 10) reduces the limit and starts
+    a testing period. Not encoded, so the tool stops.
+  kind: stop
+  facts:
+  - /stopsHsaFundingDistribution
+  sources:
+  - doc: i8889-2025
+    quote: A distribution from your traditional IRA or Roth IRA to your HSA in a direct trustee-to-trustee
+      transfer is called an HSA funding distribution.
+    page: 7
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  port: auto
+- id: hsa.deduction
+  statement: The HSA deduction is the smaller of what you contributed (line 2) and the limit left after
+    employer contributions (line 12). It goes on Schedule 1 line 13.
+  kind: exact
+  facts:
+  - /hsas/*/line13
+  - /schedule1Line13
+  sources:
+  - doc: i8889-2025
+    quote: Generally, enter the smaller of line 2 or line 12 on line 13 and on Schedule 1 (Form 1040),
+      Part II, line 13.
+    page: 8
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  - doc: f8889-2025
+    quote: Subtract line 11 from line 8. If zero or less, enter -0-
+    page: 1
+    sha256: 15ed4587f75bec57b0b343dfd001b4016f09698af970afee633ca1a364d5f49f
+  port: auto
+- id: hsa.excess
+  statement: Contributions over the limit owe a 6% excise tax each year (Form 5329) unless the excess
+    and its earnings come out by the filing deadline. Employer contributions over the limit may be income.
+    The tool stops unless the excess is taken out.
+  kind: stop
+  facts:
+  - /stopsHsaExcess
+  - /hsas/*/excessWithdrawn
+  sources:
+  - doc: i8889-2025
+    quote: To figure your excess contributions (including those made on your behalf), subtract your deductible
+      contributions (line 13) from your actual contributions (line 2).
+    page: 8
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  - doc: i8889-2025
+    quote: You make the withdrawal by the due date, including extensions, of your 2025 tax return
+    page: 8
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  - doc: i8889-2025
+    quote: Excess employer contributions are the excess, if any, of your employer's contributions over
+      your limitation on line 8.
+    page: 8
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  port: auto
+- id: hsa.distributions
+  statement: HSA payouts (1099-SA box 1) are tax free when they pay qualified medical expenses not reimbursed
+    elsewhere; the rest is taxable on Schedule 1 line 8f. Expenses paid this way can't also go on Schedule
+    A.
+  kind: exact
+  facts:
+  - /hsas/*/line14a
+  - /hsas/*/line16
+  - /schedule1Line8f
+  sources:
+  - doc: i8889-2025
+    quote: Enter the total distributions your HSAs made in 2025. These amounts should be shown on Form
+      1099-SA, box 1.
+    page: 8
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  - doc: i8889-2025
+    quote: Only include on line 15 distributions from your HSA that were used to pay you for qualified
+      medical CAUTION expenses not reimbursed by insurance or other coverage and that you incurred after
+      the HSA was established.
+    page: 8
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  - doc: f8889-2025
+    quote: Taxable HSA distributions. Subtract line 15 from line 14c. If zero or less, enter -0-. Also,
+      include this amount in the total on Schedule 1 (Form 1040), Part I, line 8f
+    page: 1
+    sha256: 15ed4587f75bec57b0b343dfd001b4016f09698af970afee633ca1a364d5f49f
+  - doc: i8889-2025
+    quote: You cannot take a deduction on Schedule A (Form 1040) for any amount you include on line 15.
+    page: 9
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  port: manual
+- id: hsa.additional_tax
+  statement: Taxable HSA payouts owe an extra 20% tax (Schedule 2 line 17c) unless paid after the owner
+    died, became disabled or turned 65.
+  kind: exact
+  facts:
+  - /hsas/*/line17b
+  - /schedule2Line13c
+  sources:
+  - doc: i8889-2025
+    quote: The additional 20% tax does not apply to distributions made after the account beneficiary
+    page: 9
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  - doc: i8889-2025
+    quote: Enter on line 17b only 20% (0.20) of any amount included on line 16 that does not meet any
+      of the exceptions.
+    page: 9
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  - doc: f8889-2025
+    quote: Also, include this amount in the total on Schedule 2 (Form
+    page: 1
+    sha256: 15ed4587f75bec57b0b343dfd001b4016f09698af970afee633ca1a364d5f49f
+  port: manual
+- id: hsa.sa_codes
+  statement: Code 2 means excess contributions taken out; they go on line 14b, and the earnings in box
+    2 are other income. Code 4 (inherited by someone other than a spouse) and code 5 (prohibited transaction)
+    are not encoded.
+  kind: exact
+  facts:
+  - /form1099Sas/*/excessReturned
+  - /form1099Sas/*/excessEarnings
+  sources:
+  - doc: i8889-2025
+    quote: Also include any excess contributions (and the earnings on those excess contributions) included
+      on line 14a that were withdrawn by the due date, including extensions, of your return.
+    page: 8
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  - doc: f1099sa
+    quote: Box 2. Shows the earnings on any excess contributions you withdrew from an HSA or Archer MSA
+      by the due date of your income tax return.
+    page: 3
+    sha256: cc2324629a9bd416180c1e10b66ce44d914937a6c4a11cc4bb8e17c22da44bd1
+  - doc: f1099sa
+    quote: If you inherited the HSA, Archer MSA, or MA MSA from someone who wasn't your spouse, you must
+      report as income on your tax return the FMV of the account as of the date of death.
+    page: 3
+    sha256: cc2324629a9bd416180c1e10b66ce44d914937a6c4a11cc4bb8e17c22da44bd1
+  port: auto
+- id: hsa.archer
+  statement: Archer MSAs and Medicare Advantage MSAs use Form 8853, which is not encoded, so the tool
+    stops.
+  kind: stop
+  facts:
+  - /stopsHsaArcherOrSpecialCode
+  sources:
+  - doc: f8889-2025
+    quote: 'Before you begin: Complete Form 8853, Archer MSAs and Long-Term Care Insurance Contracts,
+      if required.'
+    page: 1
+    sha256: 15ed4587f75bec57b0b343dfd001b4016f09698af970afee633ca1a364d5f49f
+  port: auto
+- id: hsa.part3
+  statement: If you stopped being eligible during a testing period (after the last-month rule or an IRA
+    funding distribution), Part III adds income and a 10% tax. Not encoded, so the tool stops.
+  kind: stop
+  facts:
+  - /stopsHsaTestingPeriod
+  sources:
+  - doc: i8889-2025
+    quote: Part III-Income and Additional Tax for Failure To Maintain HDHP Coverage Use Part III to figure
+      any additional income and adjustments to income that must be reported on Schedule 1 (Form 1040)
+    page: 9
+    sha256: da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f
+  port: auto

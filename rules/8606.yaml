@@ -1,0 +1,371 @@
+# Rule records for Form 8606 Parts I and II (nondeductible IRA basis, traditional IRA payouts with basis,
+# Roth conversions) and Part III (Roth IRA payouts, with the Form 5329 recapture amount for early ones). Format: see
+# rules/1099int.yaml.
+
+- id: f8606.per_person
+  statement: Form 8606 is per person. On a joint return each spouse with IRA basis or a conversion files
+    their own, using only their own IRAs.
+  kind: exact
+  facts:
+  - /form1099Rs/*/isSpouse8606
+  sources:
+  - doc: f8606-2026
+    quote: If married, file a separate form for each spouse required to file 2026 Form 8606.
+    page: 1
+    sha256: eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56
+- id: f8606.line4
+  statement: With IRA basis, or any Roth conversion, line 4a gets the whole payout and Form 8606 decides
+    line 4b.
+  kind: exact
+  facts:
+  - /form1040Line4a
+  - /form1040Line4b
+  sources:
+  - doc: i1040gi-draft
+    quote: enter the total distribution on line 4a and see Form 8606 and its instructions to figure the
+      amount to enter on line 4b.
+    page: 31
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: You converted part or all of a traditional IRA or traditional SIMPLE IRA to a Roth IRA in 2026.
+    page: 31
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: f8606.basis
+  statement: Basis (line 2) is the after-tax money already in traditional IRAs, usually last year's Form
+    8606 line 14. Line 1 adds this year's nondeductible contributions, including ones made January 1 to
+    April 15, 2027 for 2026 (line 4 takes those back out for the payout math).
+  kind: exact
+  facts:
+  - /form8606You/line1
+  - /form8606You/line2
+  - /form8606You/line4
+  sources:
+  - doc: i8606-2026
+    quote: Generally, if this is the first year you are required to file Form 8606, enter -0-. Otherwise,
+      use the Total Basis Chart to find the amount to enter on line 2.
+    page: 9
+    sha256: 05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483
+  - doc: f8606-2026
+    quote: Enter your nondeductible contributions to traditional IRAs for 2026, including those made for
+      2026 from January 1, 2027, through April 15, 2027.
+    page: 1
+    sha256: eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56
+- id: f8606.year_end_value
+  statement: Line 6 is the December 31, 2026 value of ALL the person's traditional, SEP and SIMPLE IRAs
+    (plus outstanding rollovers), not just the one converted. Pre-tax money anywhere in them makes part
+    of a "backdoor" conversion taxable.
+  kind: exact
+  facts:
+  - /form8606You/line6
+  sources:
+  - doc: f8606-2026
+    quote: Enter the value of all your traditional IRAs as of December 31, 2026, plus any outstanding
+      rollovers.
+    page: 1
+    sha256: eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56
+  - doc: f8606-2026
+    quote: '"traditional IRA" includes traditional SEP IRAs and traditional SIMPLE IRAs'
+    page: 1
+    sha256: eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56
+- id: f8606.distributions
+  statement: Line 7 counts traditional IRA payouts except rollovers, qualified charitable distributions
+    and conversions; line 8 is the net amount converted to Roth IRAs.
+  kind: exact
+  facts:
+  - /form8606You/line7
+  - /form8606You/line8
+  - /form1099Rs/*/convertedToRoth
+  sources:
+  - doc: f8606-2026
+    quote: Enter the net amount you converted from traditional IRAs to Roth IRAs in 2026.
+    page: 1
+    sha256: eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56
+  - doc: i8606-2026
+    quote: Don't include any of the following on line 7. ... Distributions that you converted to a Roth
+      IRA.
+    page: 10
+    sha256: 05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483
+- id: f8606.pro_rata
+  statement: 'Basis comes out in proportion: the nontaxable share is (basis) / (year-end value + payouts
+    + conversions), at most 1. That share of each conversion and payout is tax-free; the rest is taxable.
+    You can''t pick the after-tax dollars to convert. Here the share is kept to 5 decimal places.'
+  kind: exact
+  facts:
+  - /form8606You/line10Times1000
+  - /form8606You/line11
+  - /form8606You/line12
+  sources:
+  - doc: f8606-2026
+    quote: Divide line 5 by line 9. Enter the result as a decimal rounded to at least 3 ... places. If
+      the result is 1.000 or more, enter "1.000"
+    page: 1
+    sha256: eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56
+  - doc: f8606-2026
+    quote: Multiply line 8 by line 10. This is the nontaxable portion of the amount you converted to Roth
+      IRAs.
+    page: 1
+    sha256: eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56
+  - doc: f8606-2026
+    quote: Multiply line 7 by line 10. This is the nontaxable portion of your distributions that you did
+      not convert to a Roth IRA
+    page: 1
+    sha256: eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56
+- id: f8606.taxable
+  statement: Line 15c (payouts) and line 18 (conversions) are the taxable amounts that go on line 4b.
+    Line 14 is the basis carried to next year.
+  kind: exact
+  facts:
+  - /form8606You/line15c
+  - /form8606You/line18
+  - /form8606You/line14
+  sources:
+  - doc: f8606-2026
+    quote: Taxable amount. Subtract line 17 from line 16. If more than zero, also include this amount
+      on 2026 Form 1040, 1040-SR, or 1040-NR, line 4b
+    page: 2
+    sha256: eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56
+  - doc: f8606-2026
+    quote: Subtract line 13 from line 3. This is your total basis in traditional IRAs for 2026 and earlier
+      years
+    page: 1
+    sha256: eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56
+- id: f8606.contribution_and_payout
+  statement: A traditional IRA payout (other than a conversion) in a year with a 2026 contribution whose
+    deductibility depends on income needs a special Pub. 590-B computation. That case is a stop.
+  kind: stop
+  facts:
+  - /stops/form8606ContributionAndPayout
+  sources:
+  - doc: i8606-2026
+    quote: you must make a special computation before completing the rest of this form.
+    page: 10
+    sha256: 05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483
+- id: f8606.special_cases
+  statement: Recharacterizations, returned or excess contributions, Roth payouts used for a first home
+    or as a qualified disaster payout (Form 8606 lines 20 and 25b), and repayments of disaster or birth/adoption
+    payouts are not encoded. Stops.
+  kind: stop
+  facts:
+  - /iraSpecialCases
+  - /stops/form8606SpecialCase
+  sources:
+  - doc: i1040gi-draft
+    quote: You recharacterized part or all of a contribution to a Roth IRA as a contribution to a traditional
+      IRA, or vice versa.
+    page: 31
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: You made excess contributions to your IRA for an earlier year and had them returned to you
+      in 2026.
+    page: 31
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: f8606.early_tax
+  statement: The taxable part of a non-converted early payout (code 1) can owe the 10% additional tax;
+    with basis, that split is not encoded. Stop.
+  kind: stop
+  facts:
+  - /stops/form8606EarlyPayout
+  sources:
+  - doc: f8606-2026
+    quote: You may be subject to an additional 10% tax on the amount on line 15c
+    page: 2
+    sha256: eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56
+- id: f8606.contribution_limit
+  statement: The 2026 IRA contribution limit is $7,500 ($8,600 at age 50 or older), across traditional
+    and Roth IRAs. A nondeductible contribution above $8,600 is flagged as likely an excess contribution.
+  kind: judgment
+  facts:
+  - /flags/iraContributionOverLimit
+  sources:
+  - doc: i8606-2026
+    quote: $7,500 ($8,600 if age 50 or older at the end of 2026)
+    page: 4
+    sha256: 05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483
+- id: f8606.roth_part3
+  statement: Form 8606 Part III figures the taxable part of Roth IRA payouts that are not qualified. Line
+    19 is the nonqualified Roth payouts not rolled over; line 22 (basis in regular Roth contributions)
+    comes out first, then line 24 (basis in conversions and plan rollovers); what is left, line 25c, is
+    taxable and goes on Form 1040 line 4b. Line 4a gets the whole payout.
+  kind: exact
+  facts:
+  - /form8606You/line19
+  - /form8606You/line23
+  - /form8606You/line25c
+  - /form1040Line4b
+  sources:
+  - doc: f8606-2026
+    quote: Enter your total nonqualified distributions from Roth IRAs in 2026
+    page: 2
+    sha256: eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56
+  - doc: f8606-2026
+    quote: Subtract line 22 from line 21. If zero or less, enter -0- and skip lines 24 and 25.
+    page: 2
+    sha256: eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56
+  - doc: f8606-2026
+    quote: Subtract line 24 from line 23. If zero or less, enter -0- and skip lines 25b and 25c
+    page: 2
+    sha256: eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56
+  - doc: i8606-2026
+    quote: Don't include on line 19 any of the following. 1. Distributions that you rolled over
+    page: 14
+    sha256: 05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483
+- id: f8606.roth_line19_excluded
+  statement: A Roth payout made on or after age 59 1/2 (code T), or because of death or disability, is
+    not on line 19 when the filer made a Roth contribution or conversion for 2021 or earlier; it is a
+    qualified payout and not taxable. Code Q payouts are qualified too.
+  kind: exact
+  facts:
+  - /form1099Rs/*/rothPart3
+  sources:
+  - doc: i8606-2026
+    quote: 4. Distributions made on or after age 591/2 if you made a contribution (including a conversion
+      or a rollover from a qualified retirement plan) for any year from 1998 through 2021.
+    page: 14
+    sha256: 05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483
+- id: f8606.roth_basis_contributions
+  statement: Line 22 is the basis in regular Roth contributions. With no earlier Roth payouts it is every
+    regular Roth contribution made for 1998 through 2026 (not rollovers between Roth IRAs or returned
+    contributions); after earlier payouts it is what the Basis in Regular Roth IRA Contributions Worksheet
+    leaves. The IRA basis record (tax_ira_basis) carries it from year to year.
+  kind: exact
+  facts:
+  - /form8606You/line22
+  sources:
+  - doc: i8606-2026
+    quote: enter on line 22 the total of all your regular contributions to Roth IRAs for 1998 through
+      2026 (excluding rollovers from other Roth IRAs and any contributions that you had returned to you)
+    page: 14
+    sha256: 05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483
+  - doc: i8606-2026
+    quote: If you did take such a distribution before 2026, see the Basis in Regular Roth IRA Contributions
+      Worksheet to figure the amount to enter.
+    page: 14
+    sha256: 05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483
+- id: f8606.roth_basis_conversions
+  statement: Line 24 is the basis in conversions and in rollovers from workplace plans to a Roth IRA,
+    including this year's conversion (line 16). With no earlier Roth payouts beyond the contribution basis
+    it is every conversion and plan rollover to date; otherwise what is left after earlier payouts.
+  kind: exact
+  facts:
+  - /form8606You/line24
+  sources:
+  - doc: i8606-2026
+    quote: If you didn't take such a distribution before 2026, enter on line 24 the total of all your
+      conversions to Roth IRAs.
+    page: 15
+    sha256: 05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483
+  - doc: i8606-2026
+    quote: line 16 of your 2001 through 2026 Forms 8606.
+    page: 15
+    sha256: 05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483
+- id: f5329.roth_early
+  statement: An early Roth payout (code J) owes the 10% additional tax (Form 5329 Part I) on the part
+    included in income (Form 8606 line 25c) plus the recapture amount, unless an exception applies. Form
+    5329 is required for Roth payouts; the tax goes on Schedule 2 line 5 (both spouses combined).
+  kind: exact
+  facts:
+  - /form5329You/line1
+  - /schedule2Line5
+  sources:
+  - doc: i5329-2026
+    quote: If you received an early (nonqualified) distribution from your Roth IRAs, include on line 1
+      the part of the distribution that you must include in your income. You will find this amount on
+      line 25c of your 2026 Form 8606.
+    page: 3
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+  - doc: f5329-2026
+    quote: Additional tax. Enter 10% (0.10) of line 3. Include this amount on Schedule 2 (Form 1040),
+      line 5
+    page: 1
+    sha256: ebc438f7a940285815d43980a59c6cd5fed3ac76c4aab0e85ce0895df53fca2e
+- id: f5329.recapture
+  statement: The recapture amount is the part of an early Roth payout that falls on the taxable part of
+    a conversion or plan rollover made in the last five years (2022 through 2026). Payouts come first
+    from regular contributions, then from conversions oldest first; within each conversion, first from
+    the part that was taxed (Form 8606 line 18) and then from the part that wasn't (line 17). It is added
+    to Form 5329 line 1 even when Form 8606 line 25c is 0.
+  kind: exact
+  facts:
+  - /form8606You/recapture
+  - /form5329You/line1
+  sources:
+  - doc: i5329-2026
+    quote: If you converted or rolled over an amount to your Roth IRAs in 2022 through 2026 and you received
+      an early distribution for 2026, the recapture amount you must include on line 1 is the amount, if
+      any, of the early distribution allocated to the taxable portion of your 2022 through 2026 conversions
+      or rollovers.
+    page: 4
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+  - doc: i5329-2026
+    quote: Generally, an early distribution is allocated to your Roth IRA contributions first, then to
+      your conversions and rollovers on a first-in, first-out basis. For each conversion or rollover,
+      you must first allocate the early distribution to the portion that was subject to tax in the year
+      of the conversion or rollover, and then to the portion that wasn't subject to tax.
+    page: 4
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+- id: f5329.exceptions
+  statement: Exceptions to the 10% tax (disability, first home up to $10,000, college costs, medical costs,
+    substantially equal payments and others) are claimed on Form 5329 line 2 with a number. They are not
+    encoded, so a yes stops.
+  kind: judgment
+  facts:
+  - /form1099Rs/*/earlyExceptionClaimed
+  sources:
+  - doc: f5329-2026
+    quote: Early distributions included on line 1 that are not subject to the additional tax (see instructions).
+    page: 1
+    sha256: ebc438f7a940285815d43980a59c6cd5fed3ac76c4aab0e85ce0895df53fca2e
+- id: ira.record_traditional
+  statement: The traditional IRA basis carried to next year is this year's Form 8606 line 14 (line 3 when
+    there was no payout or conversion). Keep every Form 8606 until all IRA money is paid out.
+  kind: exact
+  facts:
+  - /form8606You/line14
+  sources:
+  - doc: f8606-2026
+    quote: Subtract line 13 from line 3. This is your total basis in traditional IRAs for 2026 and earlier
+      years
+    page: 1
+    sha256: eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56
+  - doc: i8606-2026
+    quote: To verify the nontaxable part of distributions from your IRAs, including Roth IRAs, keep a
+      copy of the following forms and records until all distributions are made.
+    page: 9
+    sha256: 05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483
+- id: ira.record_roth_contributions
+  statement: Next year's line 22 is this year's line 22 less this year's line 19 (not below 0), plus regular
+    Roth contributions made after this year (Basis in Regular Roth IRA Contributions Worksheet). Qualified
+    payouts (code Q, or T after five years) are not on line 19 and do not reduce it.
+  kind: exact
+  facts:
+  - /form8606You/line22
+  sources:
+  - doc: i8606-2026
+    quote: Enter your Roth IRA distributions* reported on Form 8606 for the year entered on line 1
+    page: 19
+    sha256: 05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483
+  - doc: i8606-2026
+    quote: Subtract line 3 from line 2. Enter -0- if the resulting amount is zero or less
+    page: 19
+    sha256: 05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483
+  - doc: i8606-2026
+    quote: Enter the total of all your regular contributions** to Roth IRAs after the year entered on
+      line 1
+    page: 19
+    sha256: 05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483
+- id: ira.record_roth_conversions
+  statement: Next year's line 24 is the excess of this year's line 24 over line 23 (what this year's payout
+    took from conversions), plus later conversions (line 16) and plan rollovers to a Roth IRA. The record
+    keeps it year by year, oldest first, so the five-year recapture can be figured.
+  kind: exact
+  facts:
+  - /form8606You/line24
+  sources:
+  - doc: i8606-2026
+    quote: the excess, if any, of your 2025 Form 8606, line 24, over
+    page: 20
+    sha256: 05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483
+  - doc: i8606-2026
+    quote: line 16 of your 2026 Form 8606 and
+    page: 20
+    sha256: 05859147fbf321b00f4493e2021803f09bbab35108d8c8ff67427c94b5d20483

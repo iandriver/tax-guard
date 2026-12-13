@@ -10760,7 +10760,7 @@
  },
  {
   "id": "ti.line15",
-  "statement": "Taxable income (line 15) is line 11b minus lines 12e, 12f, 13a and 13b, never below zero. If a taxable income is typed and differs, the tool flags it.",
+  "statement": "Taxable income (line 15) is line 11b minus lines 12e, 12f, 13a and 13b, never below zero. If a taxable income is typed and differs, the tool flags it and figures the tax on its own line 15.",
   "kind": "exact",
   "facts": [
    "/form1040Line15",

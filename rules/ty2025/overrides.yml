@@ -1,0 +1,705 @@
+# Hand fixes for the tax year 2025 port (tools/port_rules_2025.py), for rules whose 2026 quote
+# isn't in the 2025 document or whose meaning changed. fix: {2026 source index: {doc?, quote}};
+# drop: [index]; add: [{doc, quote}]; statement and kind replace the ported ones.
+
+div.box1a.ordinary:
+  fix: {1: {quote: "This amount should be shown in box 1a of Form(s) 1099-DIV."}}
+
+r.ira_or_pension:
+  statement: A 1099-R goes on lines 4a/4b (IRA) when the IRA/SEP/SIMPLE box next to box 7 is checked or the code
+    is J, Q or T (Roth IRA). Everything else, including 401(k), 403(b) and governmental 457(b) plans, goes on
+    lines 5a/5b (pensions and annuities).
+  fix: {0: {quote: "If the IRA/SEP/SIMPLE box is checked, you've received a traditional IRA, SEP, or SIMPLE distribution."}}
+
+r.roth_ira:
+  fix:
+    0: {quote: "Distribution code T is shown in box 7 of Form 1099-R and you made a contribution (including a conversion) to a Roth IRA for 2020 or an earlier year."}
+    1: {quote: "b. Distribution code Q is shown in box 7 of Form 1099-R."}
+
+r.qcd:
+  fix: {1: {quote: "You must have been at least age 70 1/2 when the distribution was made. Generally, your total QCDs for the year can't be more than $108,000."}}
+
+r.early_distribution:
+  fix:
+    0: {quote: "If only item (1) applies and distribution code 1 is correctly shown in box 7 of all your Forms 1099-R, you don't have to file Form 5329. Instead, multiply the taxable amount of the distribution by 10% (0.10) and enter the result on line 8."}
+    1: {quote: "But you must file Form 5329 if distribution code 1 is incorrectly shown in box 7 of Form 1099-R or you qualify for an exception"}
+
+s1a.line13a:
+  fix:
+    0: {quote: "the enhanced deduction for seniors, enter on line 13b the amount, if any, from Sched"}
+    2: {quote: "Add lines 13, 21, 30, and 37. Enter here and on Form 1040 or 1040-SR, line 13b"}
+
+s1a.tips:
+  statement: For 2025, W-2s don't show tips separately, so employee qualified tips come from W-2 box 7, or from the
+    filer's Forms 4070, box 14 or an employer statement (more accurate when box 1 or box 5 is over $176,100). The
+    deduction is at most $25,000 per return (spouses combined), reduced by $100 for each full $1,000 of MAGI over
+    $150,000 ($300,000 joint).
+  fix:
+    0: {quote: "You can use the amount reported to you on your Form W-2 in box 7."}
+    2: {quote: "Divide line 10 by $1,000. If the resulting number isn't a whole number, decrease the result to the next lower whole number."}
+  add:
+    - {doc: i1040gi-2025, quote: "curate if the amount in box 1 or box 5 is more than $176,100."}
+
+s1a.overtime:
+  statement: Qualified overtime is the premium part (the "half" of time-and-a-half the FLSA requires) included in W-2
+    box 1. 2025 W-2s don't show it separately, so it comes from box 14, a pay stub or an employer statement. At most
+    $12,500 ($25,000 joint, spouses combined), with the same $100-per-$1,000 reduction.
+  fix:
+    0: {quote: "Some employers may choose to provide the amount of qualified overtime compensation to employees using box 14 of Form W-2."}
+  add:
+    - {doc: i1040gi-2025, quote: "The $5,000 is the \"half\" portion of \"time-and-a-half\" ($15,000 divided by 3)."}
+
+s1a.other_sources:
+  fix: {1: {quote: "Qualified overtime compensation included in Form 1099-NEC, box 1, or Form 1099-MISC, box 3"}}
+
+s1a.car_interest:
+  fix:
+    0: {quote: "1. Your loan was originated after December 31, 2024. 2. The loan was originated by you."}
+    1: {quote: "The vehicle has undergone final assembly in the United States."}
+    3: {quote: "Divide line 27 by $1,000. If the resulting number isn't a whole number, increase the result to the next higher whole number."}
+    4: {doc: i1040gi-2025, quote: "The original use of the vehicle starts with you (a used vehicle does not qualify)"}
+
+s1a.seniors:
+  fix:
+    1: {quote: "If you have a valid social security number (see instructions) and were born before January 2, 1961, enter the amount from line 35"}
+    2: {quote: "Multiply line 33 by 6% (0.06)"}
+
+s1a.qbi:
+  fix: {0: {quote: "If you don't meet these requirements, use Form 8995-A, Qualified Business Income Deduction."}}
+
+std.choose:
+  statement: Take the larger of the standard deduction or itemized deductions. (The deduction for non-itemizers'
+    charitable gifts starts in 2026.)
+  drop: [1]
+
+std.nonitemizer_charity:
+  statement: No deduction for non-itemizers' charitable gifts in 2025; Form 1040 line 12f for it starts in 2026.
+  fix:
+    0: {doc: f1040-2025, quote: "Add lines 12e, 13a, and 13b"}
+  drop: [1]
+
+schedA.mortgage_insurance:
+  statement: Mortgage insurance premiums (Form 1098 box 5) are not deductible for 2025; Schedule A line 8d is
+    reserved. The tool leaves them out and flags them.
+  fix:
+    0: {quote: "Line 8d Reserved for future use"}
+  drop: [1]
+
+schedA.charity_floor:
+  statement: For 2025 there is no 0.5%-of-AGI floor on itemized charitable gifts; line 14 adds the gifts (lines 11
+    through 13), subject to the Pub. 526 percentage limits (a stop when they could apply).
+  fix:
+    0: {doc: f1040sa-2025, quote: "Add lines 11 through 13"}
+  drop: [1]
+
+schedA.other_items:
+  statement: Casualty and theft losses (line 15) and other itemized deductions (line 16, such as gambling losses) are
+    not encoded; stop.
+  fix:
+    0: {quote: "Casualty and theft loss(es) from a federally declared disaster (other than net qualified disaster losses)."}
+    1: {quote: "Only the expenses listed next can be deducted on line 16."}
+
+schedA.limit_top_bracket:
+  statement: No 5.4% reduction of itemized deductions for 2025; line 17 is the total of lines 4 through 16.
+  fix:
+    0: {doc: f1040sa-2025, quote: "Add the amounts in the far right column for lines 4 through 16."}
+  drop: [1]
+
+nec.box1a:
+  statement: 1099-NEC box 1 (box 1a from 2026) is self-employment income when it comes from a business or side work.
+    It goes on Schedule C, and Schedule SE figures social security and Medicare tax on it.
+  fix:
+    0: {quote: "Box 1. Shows nonemployee compensation. If the amount in this box is SE income, report it on Schedule C or F (Form 1040) if a sole proprietor"}
+
+nec.tips_overtime:
+  statement: The 2025 Form 1099-NEC has no tips or overtime boxes (1b and 1d start in 2026). Tips or overtime paid
+    on a 1099 go on Schedule 1-A lines 5 and 14b, which are not encoded, so the tool stops.
+  fix:
+    0: {doc: f1040s1a-2025, quote: "Qualified overtime compensation included in Form 1099-NEC, box 1, or Form 1099-MISC, box 3"}
+
+sc.mileage:
+  statement: The 2025 standard mileage rate is 70 cents a mile all year. Line 9 is business miles times 70 cents, plus
+    parking and tolls. Using it and actual car costs for the same vehicle stops the tool.
+  fix:
+    0: {quote: "for the cost of operating your car for business use is 70 cents per"}
+    1: {doc: p334-2025, quote: "70 cents a mile."}
+    2: {quote: "Do not deduct depreciation, rent or lease payments, or your actual operating expenses."}
+
+sc.qbi:
+  fix: {0: {quote: "Income you report on Schedule C may be qualified ... business income and entitle you to a deduction on Form 1040 or 1040-SR, line 13a."}}
+
+se.additional_medicare:
+  statement: Additional Medicare Tax adds 0.9% on self-employment income (Schedule SE line 6, losses counted as 0)
+    above the threshold left after Medicare wages (Form 8959 Part II). For 2025 it is added to the tax on wages
+    and the total goes on Schedule 2 line 11.
+  fix:
+    1: {quote: "Enter the amount from line 4 ... Subtract line 10 from line 9. If zero or less, enter -0- ... Subtract line 11 from line 8. If zero or less, enter -0-"}
+    2: {quote: "Additional Medicare Tax on self-employment income. Multiply line 12 by 0.9% (0.009)."}
+  add:
+    - {doc: f8959-2025, quote: "Add lines 7, 13, and 17. Also include this amount on Schedule 2 (Form 1040), line 11"}
+
+foreignTax.no1116:
+  fix:
+    0: {quote: "Exception. You don't have to complete Form 1116 to take this credit if all of the following apply. 1. All of your foreign source gross income was from interest and dividends"}
+
+ssa.withholding:
+  fix: {0: {quote: "shown in box 4 of Form 1099, box 6, of Form SSA-1099, or box 10 of Form RRB-1099."}}
+
+ssa.worksheet_exceptions:
+  fix: {2: {quote: "If these payments are incorrectly reported as taxable on Form SSA-1099, don't include the nontaxable portion of income on your tax return."}}
+
+w2.excess_social_security:
+  fix:
+    0: {quote: "If you, or your spouse if filing a joint return, had more than one employer for 2025 and total wages of more than $176,100, too much social security or tier 1 railroad retirement (RRTA) tax may have been withheld."}
+
+w2.additional_medicare:
+  statement: Additional Medicare Tax is 0.9% of Medicare wages (box 5, all W-2s added together) above $250,000
+    (joint), $125,000 (separate) or $200,000 (others), figured on Form 8959. For 2025 it goes on Schedule 2 line 11
+    (with any tax on self-employment income). Box 6 withholding above 1.45% of box 5 is Additional Medicare Tax
+    withheld, on line 25c.
+  fix:
+    4: {quote: "compensation of more than $200,000, your employer may have withheld Additional Medicare Tax even"}
+
+w2.trump_account:
+  statement: Trump accounts start in 2026, so a 2025 W-2 should not show box 12 code TA. Not encoded for 2025.
+  fix:
+    0: {quote: "Trump accounts and new Form 4547."}
+
+w2.medicaid_waiver:
+  fix: {0: {quote: "waiver payments may have been reported to you ... Form(s) W-2, box 12, with Code II."}}
+
+w2.nonqualified_distribution:
+  fix: {0: {quote: "If you received a pension or annuity from a nonqualified defer ... red compensation plan or a nongovernmental section 457 plan and it was reported in box 1 of Form W-2, do not include this amount on Form 1040, line 1a."}}
+
+w2.uncollected_tax:
+  fix:
+    0: {doc: f1040s2-2025, quote: "Uncollected social security and Medicare or RRTA tax on tips or group-term li"}
+
+w2.tips_overtime:
+  statement: 2025 W-2s have no box 12 codes TP and TT (they start in 2026). For 2025, tips come from box 7 (or the
+    filer's tip records) and qualified overtime from box 14, a pay stub or an employer statement (rules s1a.tips and
+    s1a.overtime). They stay in box 1 wages; the deduction goes on Form 1040 line 13b.
+  fix:
+    0: {doc: i1040gi-2025, quote: "Because no changes have been made to Form W-2 for 2025"}
+    1: {doc: i1040gi-2025, quote: "Some employers may choose to provide the amount of qualified overtime compensation to employees using box 14 of Form W-2."}
+    2: {doc: i1040gi-2025, quote: "the enhanced deduction for seniors, enter on line 13b the amount, if any, from Sched"}
+
+ti.line15:
+  statement: Taxable income (line 15) is line 11b minus lines 12e, 13a and 13b, never below zero. If a taxable income
+    is typed and differs, the tool flags it.
+  fix: {0: {quote: "Add lines 12e, 13a, and 13b"}}
+
+r.special_codes:
+  statement: Codes 5, 6, 8, 9, A, C, D, E, F, K, L, M, N, P, R, U and W (prohibited transactions, exchanges, excess
+    contributions, insurance costs, 10-year averaging, death benefits, nonqualified annuities, EPCRS, charitable gift
+    annuities, hard-to-value assets, loans, loan offsets, recharacterizations, ESOP dividends, long-term care) or a
+    capital gain in box 3 each need rules not encoded. Stop.
+schedA.total:
+  new_in: scheduleA.yaml
+  statement: Total itemized deductions (2025 Schedule A line 17) add the far right column of lines 4 through
+    16. 2025 has no top-bracket trim of itemized deductions, so the total goes to Form 1040 line 12e as is.
+    Lines 15 (casualty) and 16 (other) are not figured by this checker; claims there stop it.
+  kind: exact
+  facts:
+  - /scheduleALine18
+  - /itemizedWorksheetLine1
+  sources:
+  - doc: f1040sa-2025
+    quote: Add the amounts in the far right column for lines 4 through 16. Also, enter this amount on Form
+      1040 or 1040-SR, line 12e
+
+# Layer 10 (gambling, section 1256, prediction markets): 2025 has no 90% limit; gambling losses go on Schedule A line 16
+gamb.loss_limit:
+  statement: For 2025, gambling losses are deductible only on Schedule A line 16 (so only when itemizing), and
+    only up to the gambling winnings reported on Schedule 1 line 8b. The 90% limit starts in 2026.
+  fix:
+    0: {quote: "Gambling losses (gambling losses include, but aren't limited to, the cost of nonwinning bingo, lottery, and raffle tickets) but only to the extent of gambling winnings reported on Schedule 1 (Form 1040), line 8b."}
+    1: {doc: p525-2025, quote: "If you itemize your deductions on Schedule A (Form 1040), you can deduct gambling losses you had during the year, but only up to the amount of your winnings."}
+
+gamb.no_netting:
+  statement: Winnings and losses are reported separately; reporting only the difference is not allowed. (Quoted
+    from Pub. 529 revised December 2026; this rule is not new for 2026.)
+
+gamb.records:
+  statement: Keep a diary or similar record of winnings and losses. For prediction-market contracts, the platform's
+    yearly profit-and-loss statement and trade history are that record. (Quoted from Pub. 529 revised December
+    2026; this rule is not new for 2026.)
+
+s1256.definition:
+  fix:
+    2: {doc: p550, quote: "Regulated futures contract. This is a contract that: • Provides that amounts which must be deposited to, or can be withdrawn from, your margin account depend on daily market conditions (a system of mark to market); and • Is traded on, or subject to the rules of, a qualified board of exchange."}
+
+pm.no_guidance:
+  fix:
+    0: {doc: i8949, quote: "Report on Part I with box C or box I checked all short-term transactions for which you can't check box A, B, G"}
+    2: {doc: p525-2025, quote: "You must include your gambling winnings in your income on Schedule 1 (Form 1040), line 8b."}
+
+f8606.contribution_limit:
+  fix: {0: {quote: "$7,000 ($8,000 if age 50 or older at the end of 2025)"}}
+
+# ---- layer 11: family credits ----
+ctc.child:
+  fix:
+    1: {quote: "For the CTC and ACTC, a valid SSN is one that is valid for employment and that is issued by the Social Security Administration before the due date of your 2025 return (including extensions)."}
+    2: {quote: "If you are filing a joint return, only one spouse is required to have a valid SSN to be eligible for the CTC or ACTC."}
+
+ctc.other_dependents:
+  fix: {1: {quote: "If you, or your spouse if filing jointly, do not have an SSN or ITIN issued on or before the due date of your 2025 return (including extensions), you can’t claim the ODC"}}
+
+actc.line21:
+  fix: {4: {quote: "Enter one-half of the Additional Medicare Tax, if any, on self-employment income (one-half of Form 8959, line 13)"}}
+
+refund.public_benefit:
+  absent: true   # Schedule 3-A starts with 2026 returns
+
+eic.filer:
+  fix: {0: {quote: "have a social security number issued on or before the due date of your 2025 return (including extensions) that allows you to"}}
+
+eic.investment_income:
+  fix: {1: {quote: "If line 7a is a loss, enter -0-."}}
+
+care.rate:
+  statement: For 2025 the credit rate is 35% up to AGI of $15,000, falling 1 point for each $2,000 (or part) over that, to a floor of 20%.
+  fix: {0: {doc: f2441-2025, quote: "Enter on line 8 the decimal amount shown below that applies to the amount on line 7."}}
+
+care.benefits:
+  statement: Dependent care benefits (W-2 box 10) are excluded up to the smallest of expenses, each spouse's earned income and $5,000 (or the plan's lower limit); the rest is taxable on Form 1040 line 1e. Excluded benefits reduce the $3,000/$6,000 limit for the credit.
+
+# Layer 12 (1099-MISC, 1099-K, HSAs)
+misc.tips_overtime: {absent: true}
+k.tips: {absent: true}
+s1.line8z:
+  fix: {0: {quote: "Other income. Use line 8z to report any taxable income not reported else- where on your return or other schedules."}}
+misc.box12:
+  fix: {0: {quote: "Box 12. May show current year deferrals as a nonemployee under a nonqualified deferred compensation (NQDC) plan that is subject to the requirements of section 409A"}}
+hsa.eligible:
+  fix: {0: {quote: "To be eligible to have contributions made to your HSA, you must be covered under a high deductible health plan (HDHP) and have no other health coverage except certain disregarded coverage."}}
+hsa.catch_up:
+  fix: {2: {quote: "If items (1) and (2) apply to all months during 2025, TIP enter $1,000 on line 7."}}
+hsa.employer:
+  fix: {1: {quote: "These contributions should be shown on Form W-2, box 12, code W. If either of the following apply, complete the Employer Contribution Worksheet."}}
+hsa.distributions:
+  fix: {1: {quote: "Only include on line 15 distributions from your HSA that were used to pay you for qualified medical CAUTION expenses not reimbursed by insurance or other coverage and that you incurred after the HSA was established."}}
+hsa.additional_tax:
+  statement: Taxable HSA payouts owe an extra 20% tax (Schedule 2 line 17c) unless paid after the owner died, became disabled
+    or turned 65.
+  fix: {2: {quote: "Also, include this amount in the total on Schedule 2 (Form"}}
+
+# ---- Layer 13: QBI (Form 8995). 2025 Form 8995 has lines 1-17: line 15 is the deduction (Form 1040 line 13a),
+# 16 and 17 the carryforwards; no minimum deduction and no ESBT box.
+qbi.form8995_threshold:
+  statement: Form 8995 is used only when taxable income before the QBI deduction (line 11) is at or below $197,300
+    ($394,600 married filing jointly). Above that the deduction is figured on Form 8995-A, which is not encoded,
+    so the filer types line 13a and a flag says why.
+  fix:
+    0: {quote: "Use this form if your taxable income, before your qualified business income deduction, is at or below $197,300 ($394,600 if married filing jointly), and you aren't a patron of an agricultural or horticultural cooperative."}
+    1: {quote: "Your 2025 taxable income before your QBI deduction is less than or equal to $394,600 if married filing jointly, and $197,300 for all other returns; and"}
+
+qbi.tips_excluded:
+  fix:
+    0: {quote: "Tip income under section 224 that is excluded from the net profit of the trade or business."}
+
+qbi.sstb_below_threshold:
+  fix:
+    0: {quote: "Exception 1: If your 2025 taxable income before the QBI deduction is less than or equal to $394,600 if married filing jointly, and $197,300 for all others, your SSTB is treated as a qualified trade or business."}
+
+qbi.sstb_phase_in:
+  statement: Above the threshold and up to $494,600 married filing jointly ($247,300 others) only an applicable
+    percentage of an SSTB counts (Schedule A, Form 8995-A); above that range none does. That is Form 8995-A, so line
+    13a is typed.
+  fix:
+    0: {quote: "Exception 2: If your taxable income before the QBI deduction is more than $394,600 but not more than $494,600 if married filing jointly, and is more than $197,300 but not more than $247,300 for all other returns, an applicable percentage of your SSTB is treated as a qualified trade or business, you must complete Schedule A (Form 8995-A)."}
+    1: {doc: rp-24-40, quote: "For taxable years beginning in 2025, the threshold amounts under § 199A(e)(2) and phase-in range amounts under § 199A(b)(3)(B) and § 199A(d)(3)(A) are"}
+
+qbi.line3:
+  statement: Line 3 is last year's qualified business net loss carryforward (2024 Form 8995 line 16, or Form
+    8995-A line 39), entered as a negative number. The tool asks whether there is one and then for the amount.
+
+qbi.line7:
+  statement: Line 7 is the prior year's qualified REIT dividends and PTP loss carryforward (2024 Form 8995 line 17),
+    a negative number.
+
+qbi.line11:
+  statement: Line 11, taxable income before the QBI deduction = Form 1040 line 11a (AGI) minus line 12e (standard
+    or itemized deductions) and line 13b (Schedule 1-A). There is no line 12f in 2025, and no top-bracket limit
+    on itemized deductions.
+  fix:
+    1: {quote: "Form 1040 or 1040-SR filers: Form 1040 or 1040-SR, line 11a, minus lines 12e and 13b."}
+  drop: [2]
+
+qbi.line12:
+  fix:
+    0: {quote: "Enter your net capital gain, if any, increased by any qualified dividends (see instructions)"}
+
+qbi.line15:
+  statement: Line 15, the QBI deduction, = the smaller of line 10 or line 14, and goes on Form 1040 line 13a.
+  fix:
+    0: {quote: "Qualified business income deduction. Enter the smaller of line 10 or line 14. Also enter this amount on the applicable line of your return (see instructions)"}
+  add:
+    - {doc: i8995-2025, quote: "Enter this amount on your Form 1040, 1040-SR, or Form 1040-NR, line 13a"}
+    - {doc: i1040gi-2025, quote: "Line 13a Qualified Business Income Deduction (Section 199A Deduction) To figure your Qualified Business Income Deduction, use Form 8995 or Form 8995-A as applicable."}
+
+qbi.line16_minimum: {absent: true}  # OBBBA minimum deduction starts with tax years beginning after 2025
+qbi.line17: {absent: true}          # 2025 line 17 is the REIT/PTP carryforward (qbi.line19); line 15 is the deduction
+
+qbi.line18:
+  statement: Line 16 = line 2 + line 3 if that is negative (else 0); it is next year's line 3. A flag reminds the
+    filer to carry it.
+  fix:
+    1: {quote: "This is the amount to be carried forward to the next year. This amount will offset QBI in later tax years regardless of whether"}
+
+qbi.line19:
+  statement: Line 17 = line 6 + line 7 if that is negative (else 0); it is next year's line 7.
+
+# ---------- layer 14: NIIT (Form 8960) and AMT (Form 6251)
+niit.formula:
+  fix:
+    0: {quote: "Individuals who have for the tax year (a) MAGI that's over an applicable threshold amount, and (b) NII, must pay 3.8% of the smaller of (a) or (b) as their NIIT."}
+niit.line13.stop_foreign:
+  fix:
+    0: {quote: "If you exclude amounts under section 911 or own certain CFCs or PFICs, your MAGI is your AGI as modified by certain rules described in Regulations section 1.1411-10(e)(1)."}
+niit.line1:
+  fix:
+    0: {quote: "Enter the amount of taxable interest received. Include the following amount from your return. • Form 1040 or 1040-SR, line 2b."}
+niit.line2:
+  fix:
+    0: {quote: "Enter the amount of ordinary dividends received. Include the following amount from your return. • Form 1040 or 1040-SR, line 3b."}
+niit.line2.esop_alaska:
+  fix:
+    0: {quote: "If line 2 includes dividends from employer securities held in an employee stock ownership plan (ESOP) that are deductible under section 404(k) or Alaska Permanent Fund Dividends, include those amounts as negative modifications on line 7."}
+niit.excluded_income:
+  fix:
+    0: {quote: "Examples of excluded items are: • Wages, • Unemployment compensation, • Alaska Permanent Fund Dividends, • Alimony, • Social security benefits, • Tax-exempt interest income, • Income from certain qualified retirement plan distributions, and • Income subject to self-employment taxes."}
+niit.line3.annuities:
+  fix:
+    0: {quote: "Amounts subject to NIIT should be identified with code \"D\" in box 7."}
+niit.line4a.stop:
+  fix:
+    1: {quote: "Generally, NII includes gross income from interest, dividends, annuities, royalties, and rents, unless they're derived from the ordinary course of a trade or business that isn't (a) a passive activity, or (b) a trade or business of trading in financial instruments or commodities."}
+niit.line5a:
+  fix:
+    0: {quote: "Calculate and enter the amount of net gain or loss from the disposition of property by combining the following amounts from your properly completed return. • Form 1040 or 1040-SR, line 7a, and Schedule 1 (Form 1040), line 4."}
+    1: {quote: "d Combine lines 5a through 5c"}
+niit.line5b.stop:
+  fix:
+    0: {quote: "Use line 5b to adjust the amounts included on line 5a for gains and losses that are excluded from the calculation of NII."}
+niit.line9a.stop:
+  fix:
+    0: {quote: "Enter on Form 8960, line 9a, interest expense you paid or accrued during the tax year deducted on Schedule A (Form 1040), line 9."}
+niit.line9b:
+  fix:
+    0: {quote: "you may use any reasonable method to determine that portion of the deduction that's properly allocable to NII."}
+    1: {quote: "Examples of reasonable methods of allocation include, but aren't limited to, an allocation of the deduction based on the ratio of the amount of a taxpayer's gross investment income (Form 8960, line 8) to the amount of the taxpayer's AGI."}
+    2: {quote: "Sales taxes aren't deductible in computing NII."}
+niit.section68:
+  statement: For 2025 the section 68 overall limitation on itemized deductions is suspended, so lines 9 and 10
+    are not reduced. (New for 2026.)
+  fix:
+    0: {quote: "the overall limitation on itemized deductions under section 68, they are suspended for tax year 2025."}
+  drop: [1]
+niit.line9c:
+  fix:
+    0: {quote: "Because miscellaneous itemized deductions are not allowed in calculating taxable income, they can't be deductible in calculating NII"}
+    1: {quote: "Examples of disallowed miscellaneous investment expenses include, but aren't limited to, investment fees, custodial fees, and other expenses paid for managing investments that produce taxable income."}
+niit.line17.schedule2:
+  statement: Line 17 goes on Schedule 2 line 12 (2025), and from there into Form 1040 line 17.
+  fix:
+    0: {quote: "Form 1040 or 1040-SR filers: Include this amount on Schedule 2 (Form 1040), line 12."}
+
+amt.line1a:
+  statement: Line 1a is Form 1040 line 14 minus the enhanced deduction for seniors (Schedule 1-A line 37 in
+    2025). Tips, overtime and car-loan interest deductions stay allowed for the AMT; the senior deduction does not.
+  fix:
+    0: {quote: "1a Subtract Schedule 1-A (Form 1040), line 37, from Form 1040, 1040-SR, or 1040-NR, line 14"}
+    1: {quote: "The deduction is treated as a personal exemption that is added back to alternative minimum taxable income as an adjustment under section 56(b)(5)(D)."}
+amt.itemize_tip:
+  fix:
+    0: {quote: "by claiming itemized deductions on Form 1040 or 1040-SR, even if your total itemized deductions are less than the standard deduction."}
+amt.line2a.disaster_stop:
+  fix:
+    0: {quote: "If you filed Schedule A just to claim an increased standard deduction on Form 1040 or 1040-SR due to a loss you suffered related to property in a federally declared disaster area, then enter zero on line 2a and go to line 2b."}
+amt.line2i.form3921:
+  fix:
+    0: {quote: "To figure your adjustment, multiply the amount in box 4, $25, by the 100 shares in box 5. ... Your adjustment is $1,500 ($2,500 - $1,000). Enter it on Form 6251, line 2i."}
+amt.line2i.unvested:
+  fix:
+    0: {quote: "Even if your rights in the stock aren't transferable and are subject to a substantial risk of forfeiture, you may elect to include in AMT income the excess of the stock's FMV (determined without regard to any lapse restriction) over the exercise price upon the transfer to you of the stock acquired through exercise of the option. You must make the election by the 30th day after the date of the transfer."}
+    1: {quote: "value when your rights first became transferable minus $900 option price) as an adjustment on Form 6251, line 2i."}
+amt.lines2_3.stop:
+  fix:
+    0: {quote: "c Investment interest expense (difference between regular tax and AMT) ... k Disposition of property (difference between AMT and regular tax gain or loss) ... t Intangible drilling costs preference"}
+amt.line4.mfs:
+  statement: Married filing separately, line 4 over $900,350 is increased by 25% of the excess, at most $68,500
+    (reached at $1,174,350).
+  fix:
+    0: {quote: "If your filing status is married filing separately and line 4 is more than $900,350, you must include an additional amount on line 4. If line 4 is $1,174,350 or more, include an additional $68,500. Otherwise, include 25% of the excess of the amount on line 4 over $900,350."}
+amt.line5.exemption:
+  statement: 'Line 5 exemption for 2025: $88,100 single or head of household, $137,000 joint or QSS, $68,500
+    married filing separately, when line 4 is not over $626,350 ($1,252,700 joint/QSS; $626,350 MFS).'
+  fix:
+    0: {quote: "Single or head of household . . . . . $ 626,350 . . . . Married filing jointly or qualifying surviving spouse 1,252,700 . . . . Married filing separately . . . . . . 626,350 . . . . THEN enter on line 5... . $ 88,100 . 137,000 . 68,500"}
+    1: {doc: rp-24-40, quote: "Joint Returns or Surviving Spouses $137,000 Unmarried Individuals (other than Surviving Spouses) $88,100 Married Individuals Filing Separate Returns $68,500"}
+amt.line5.phaseout:
+  statement: Above the line 5 chart amount, the exemption is reduced by 25% of AMTI over $626,350 ($1,252,700
+    joint/QSS; $626,350 MFS), not below zero. It reaches zero at $978,750 single/HOH, $1,800,700 joint/QSS,
+    $900,350 MFS.
+  fix:
+    0: {quote: "3. Enter $626,350 if single or head of household; $1,252,700 if married filing jointly or qualifying surviving spouse; or $626,350 if married filing separately ... 5. Multiply line 4 by 25% (0.25) ... 6. Subtract line 5 from line 1. If zero or less, enter -0-."}
+    1: {quote: "Note: If Form 6251, line 4, is equal to or more than $978,750 if single or head of household, $1,800,700 if married filing jointly or qualifying surviving spouse, or $900,350 if married filing separately, your exemption is zero."}
+    2: {doc: rp-24-40, quote: "Threshold Phaseout Amount $1,252,700 $626,350 Complete Phaseout Amount $1,800,700 $978,750 $626,350 $900,350"}
+amt.line7.rates:
+  statement: Without qualified dividends or capital gains, line 7 is 26% of line 6 up to $239,100 ($119,550
+    MFS); above that, 28% of line 6 minus $4,782 ($2,391 MFS).
+  fix:
+    0: {quote: "All others: If line 6 is $239,100 or less ($119,550 or less if married filing separately), multiply line 6 by 26% (0.26). Otherwise, multiply line 6 by 28% (0.28) and subtract $4,782 ($2,391 if married filing separately) from the result."}
+    1: {doc: rp-24-40, quote: "Married Individuals Filing Separate Returns $119,550 All Other Taxpayers $239,100"}
+amt.line7.part3_trigger:
+  fix:
+    0: {quote: "If you reported capital gain distributions directly on Form 1040 or 1040-SR, line 7; you reported qualified dividends on Form 1040 or 1040-SR, line 3a; or you had a gain on both lines 15 and 16 of Schedule D (Form 1040) (as refigured for the AMT, if necessary), complete Part III on the back and enter the amount from line 40 here."}
+amt.part3.lines:
+  statement: 'Part III as for 2026, with 2025 amounts: line 19 = $96,700 joint/QSS, $48,350 single/MFS, $64,750
+    HOH; line 25 = $600,050 joint/QSS, $533,400 single, $300,000 MFS, $566,700 HOH; lines 18 and 39 use
+    $239,100 / $4,782 ($119,550 / $2,391 MFS).'
+  fix:
+    0: {quote: "• $96,700 if married filing jointly or qualifying surviving spouse, . . • $48,350 if single or married filing separately, or • $64,750 if head of household."}
+    1: {quote: "• $533,400 if single, • $300,000 if married filing separately, • $600,050 if married filing jointly or qualifying surviving spouse, or • $566,700 if head of household."}
+amt.part3.stop_amt_gain_differs:
+  fix:
+    0: {quote: "1. The gain or loss from any transaction reported on Form 8949 or Schedule D is different for the AMT (for example, because of a different basis for the AMT due to depreciation adjustments, an ISO adjustment, or a different AMT capital loss carryover from 2024)."}
+amt.line8:
+  fix:
+    0: {quote: "If you made an election to claim the foreign tax credit on your 2025 tax return without filing Form 1116, your AMTFTC is the same as the foreign tax credit"}
+amt.credit_8801:
+  fix:
+    0: {quote: "If you pay AMT for 2025, you may be able to take a credit on Form 8801 for 2026."}
+
+amt.section68:
+  absent: true
+
+# ---------- layer 15: education (2025 quotes from the 2025 editions; Schedule 3-A is new for 2026)
+edu.who_cannot_claim:
+  statement: No education credit if you can be claimed as a dependent on someone else's return or if you file married filing separately. A nonresident alien for part of the year who didn't elect resident status is in the special-cases question (a yes is a stop). The MAGI ceiling is in edu.magi.
+  drop:
+  - 0
+  add:
+  - doc: i8863-2025
+    quote: You cannot claim an education credit on a 2025 tax return if any of the following apply. ... You're claimed as a dependent on another person's tax return, such as your parent's return. ... Your filing status is married filing separately. ... You (or your spouse) were a nonresident alien for any part of 2025 and didn't elect to be treated as a resident alien for tax purposes.
+edu.ssn:
+  statement: 'For 2025 (before the SSN rule): the American opportunity credit needs a TIN (SSN, ITIN or ATIN) issued by the return''s due date (including extensions) for the filer and the student; the lifetime learning credit needs one for the student. No work-valid SSN requirement. Asked for the filer (American opportunity credit only) and per student; a student without one is left out.'
+  drop:
+  - 0
+  - 1
+  - 2
+  add:
+  - doc: i8863-2025
+    quote: If you haven't been issued a TIN by the due date of your 2025 return (including extensions), you can't claim the American opportunity credit on either your original or an amended 2025 return. Also, the American opportunity credit isn't allowed on either your original or an amended 2025 return for a student who hasn't been issued a TIN by the due date of your 2025 return (including extensions).
+  - doc: i8863-2025
+    quote: The student has not been issued a TIN by the due date of his or her 2025 return (including extensions).
+edu.1098t_required:
+  statement: The student must have a 2025 Form 1098-T from the school (Part III line 22a(2)), unless the school isn't required to furnish one or the student asked for it and didn't get it. The filer answers; a "no" (no form and no exception) leaves the student out, with a flag.
+  drop:
+  - 0
+  - 1
+  add:
+  - doc: i8863-2025
+    quote: To be eligible to claim the American opportunity credit or the lifetime learning credit, the law requires a taxpayer (or a dependent) to have received Form 1098-T, Tuition Statement, from an eligible educational institution, whether domestic or foreign.
+  - doc: f8863-2025
+    quote: Did the student receive Form 1098-T from this institution for 2025?
+t.box1:
+  statement: 1098-T box 1 is what the school received in 2025 for qualified tuition and related expenses, net of 2025 refunds. It may differ from what was actually paid; Form 8863 uses amounts actually paid (or treated as paid) in 2025, so box 1 is a starting value the filer confirms, not the answer. Expenses paid but not in box 1 count if substantiated.
+  drop:
+  - 0
+  - 1
+  - 2
+  add:
+  - doc: f1098t-2025
+    quote: Box 1. Shows the total payments received by an eligible educational institution in 2025 from any source for qualified tuition and related expenses less any reimbursements or refunds made during 2025 that relate to those payments received during 2025.
+  - doc: i8863-2025
+    quote: the amount in box 1 of Form 1098-T may be different from the amount you paid (or are treated as having paid). In completing Form 8863, use only the amounts you actually paid (plus any amounts you're treated as having paid) in 2025
+  - doc: i8863-2025
+    quote: You may include qualified tuition and related expenses that are not reported on Form 1098-T when claiming one of the related credits if you can substantiate payment of these expenses.
+t.box5:
+  statement: 1098-T box 5 is scholarships and grants the school administered. Tax-free scholarships (including Pell grants), tax-free employer assistance, veterans' assistance and other tax-free educational assistance reduce qualified expenses; scholarships not reported by the school count too. Gifts, inheritances, loans and personal savings do not.
+  drop:
+  - 0
+  - 1
+  add:
+  - doc: f1098t-2025
+    quote: Box 5. Shows the total of all scholarships or grants administered and processed by the eligible educational institution. The amount of scholarships or grants for the calendar year (including those not reported by the institution) may reduce the amount of the education credit you claim for the year.
+  - doc: i8863-2025
+    quote: 'Tax-free educational assistance includes: 1. The tax-free part of any scholarship or fellowship grant (including Pell grants);'
+t.box7:
+  statement: 1098-T box 7 checked means box 1 includes payments for an academic period beginning January-March 2026. Those 2025 payments count for 2025 only (and make the period count as begun in 2025 for the half-time test); payments made in 2024 or 2026 never count for 2025.
+  drop:
+  - 0
+  - 1
+  - 2
+  add:
+  - doc: f1098t-2025
+    quote: Box 7. Shows whether the amount in box 1 includes amounts for an academic period beginning January-March 2026.
+  - doc: i8863-2025
+    quote: Qualified education expenses paid in 2025 for an academic period that begins in the first 3 months of 2026 can be used in figuring an education credit for 2025 only.
+  - doc: i8863-2025
+    quote: You cannot use any amount you paid in 2024 or 2026 to figure the qualified education expenses you use to figure your 2025 education credit(s).
+edu.qualified_expenses:
+  statement: Qualified expenses are tuition and fees required for enrollment paid in 2025. For the American opportunity credit, books, supplies and equipment needed for a course count wherever bought; for the lifetime learning credit, only if they must be paid to the school as a condition of enrollment. Room and board, insurance, medical costs (including student health fees) and transportation never count.
+  drop:
+  - 0
+  - 1
+  - 2
+  add:
+  - doc: i8863-2025
+    quote: Generally, qualified education expenses are amounts paid in 2025 for tuition and fees required for the student's enrollment or attendance at an eligible educational institution.
+  - doc: i8863-2025
+    quote: 'American opportunity credit: Qualified education expenses include amounts paid for tuition, fees, and course materials, which include books, supplies, and equipment needed for a course of study, whether or ... not the materials are purchased from the educational institution as a condition of enrollment or attendance. ... Lifetime learning credit: Qualified education expenses include amounts paid for books, supplies, and equipment only if required to be paid to the institution as a condition of enrollment or attendance.'
+  - doc: i8863-2025
+    quote: Personal expenses. This means room and board, insurance, medical expenses (including student health fees), transportation, and other similar personal, living, or family expenses.
+edu.adjusted_expenses:
+  statement: Per student, adjusted qualified expenses = expenses paid in 2025 minus tax-free educational assistance received in 2025 (or in 2026 before filing) allocable to the period, minus refunds received in 2025 or in 2026 before filing; not below zero.
+  drop:
+  - 0
+  add:
+  - doc: i8863-2025
+    quote: Tax-free educational assistance received in 2025 allocable to the academic period ... Tax-free educational assistance received in 2026 (and before you file your 2025 tax return) allocable to the academic period ... Refunds of qualified education expenses paid in 2025 if the refund is received in 2025 or in 2026 before you file your 2025 tax return ... Adjusted qualified education expenses. Subtract line 3 from line 1. If zero or less, enter -0-
+edu.no_double_benefit:
+  statement: Expenses used for an education credit can't also be used to make a 529 plan or Coverdell ESA distribution tax free, and can't be ones deducted elsewhere (for example on Schedule C). The tool asks for 529/ESA-paid expenses and subtracts them from the expenses entered (a 529/ESA payout is not a scholarship and does not go in box 5).
+  drop:
+  - 0
+  - 1
+  - 2
+  add:
+  - doc: i8863-2025
+    quote: Any qualified expenses used to figure the education credits cannot be taken into account in determining the amount of a distribution from a Coverdell ESA or a qualified tuition program (section 529 plan) that is excluded from gross income.
+  - doc: i8863-2025
+    quote: If you or the student takes a deduction for higher education expenses, such as on Schedule C (Form 1040), you cannot use those same expenses in your qualified education expenses when figuring your education credits.
+  - doc: i8863-2025
+    quote: An education credit can be claimed in the same year the beneficiary takes a tax-free distribution from a Coverdell ESA or qualified tuition program, as long as the same expenses aren't used for both benefits.
+edu.recapture:
+  statement: A refund or tax-free assistance for 2025 expenses received after the 2025 return is filed means refiguring the 2025 credit and adding the difference to the tax for the year received. Prior-year recapture is not encoded. Asked in the filer's special-cases question; a yes is a stop.
+  drop:
+  - 0
+  add:
+  - doc: i8863-2025
+    quote: is received after you file your 2025 income tax return, you must recapture (repay) any excess credit.
+aotc.student_questions:
+  statement: 'Per student, the American opportunity credit needs: line 23 "No" (not already claimed for any 4 prior tax years), line 24 "Yes" (at least half-time for one academic period beginning in 2025 in a degree or credential program), line 25 "No" (first 4 years of postsecondary education not completed before 2025), line 26 "No" (no felony drug conviction by the end of 2025). Any other answer sends the student to line 31 (lifetime learning credit only).'
+  drop:
+  - 0
+  - 1
+  - 2
+  add:
+  - doc: f8863-2025
+    quote: Has the American opportunity credit been claimed for this student for any 4 prior tax years? ... Was the student enrolled at least half-time for at least one academic period that began or is treated as having begun in 2025 at an eligible educational institution in a program leading toward a postsecondary degree, certificate, or other recognized postsecondary educational credential? ... Did the student complete the first 4 years of postsecondary education before 2025? ... Was the student convicted, before the end of 2025, of a felony for possession or distribution of a controlled substance?
+  - doc: i8863-2025
+    quote: The American opportunity credit has not been claimed (by you or anyone else) for this student for any 4 tax years before 2025.
+  - doc: i8863-2025
+    quote: Disregard any academic credit awarded solely on the basis of the student's performance on proficiency examinations.
+edu.magi:
+  statement: MAGI is Form 1040 line 11b (2025 form; it repeats line 11a, AGI). With Form 2555 or 4563, or excluded Puerto Rico income, see Pub. 970. Not encoded. Asked in the filer's special-cases question; a yes is a stop.
+  drop:
+  - 0
+  add:
+  - doc: f8863-2025
+    quote: Enter the amount from Form 1040 or 1040-SR, line 11b. But if you're filing Form 2555 or 4563, or you're excluding income from Puerto Rico, see Pub. 970 for the amount to enter instead
+aotc.refundable:
+  statement: Line 8, the refundable American opportunity credit, is 40% of line 7 and goes on Form 1040 line 29; line 9 (line 7 less line 8) is the nonrefundable part.
+  drop:
+  - 0
+  - 1
+  - 2
+  add:
+  - doc: f8863-2025
+    quote: Refundable American opportunity credit. Multiply line 7 by 40% (0.40). Enter the amount here and on Form 1040 or 1040-SR, line 29.
+  - doc: f8863-2025
+    quote: Subtract line 8 from line 7. Enter here and on line 2 of the Credit Limit Worksheet.
+  - doc: f1040-2025
+    quote: American opportunity credit from Form 8863, line 8
+aotc.under24:
+  statement: 'No refundable part (line 7 box checked, line 8 skipped, line 9 = line 7) when all of: (1) the filer was under 18 at year end, or 18 with earned income under half of support, or 19-23 and a full-time student with earned income under half of support; (2) at least one parent was alive at year end; (3) not filing jointly. Asked as one question listing these tests, only when line 7 is over zero and the return isn''t joint; the support comparison is the filer''s answer.'
+  drop:
+  - 0
+  - 1
+  add:
+  - doc: i8863-2025
+    quote: You don't qualify for a refundable American opportunity credit if 1 (a, b, or c), 2, and 3 below apply to you. ... Under age 18 at the end of 2025, or ... Age 18 at the end of 2025 and your earned income (defined later) was less than one-half of your support (defined later), or ... Over age 18 and under age 24 at the end of 2025 and a full-time student (defined later) and your earned income (defined later) was less than one-half of your support (defined later). ... At least one of your parents was alive at the end of 2025. ... You're not filing a joint return for 2025.
+  - doc: f8863-2025
+    quote: If you were under age 24 at the end of the year and meet the conditions described in the instructions, you can't take the refundable American opportunity credit; skip line 8, enter the amount from line 7 on line 9, and check this box
+sli.who:
+  statement: 'The student loan interest deduction (Schedule 1 line 21) needs all of: interest paid in 2025 on a qualified student loan, any filing status except married filing separately, MAGI under the limit, and neither you nor your spouse claimed as a dependent on someone else''s return. The loan and dependent tests are one question (it can''t wait for the dependent question, which needs AGI).'
+  drop:
+  - 0
+  - 1
+  add:
+  - doc: i1040gi-2025
+    quote: You can take this deduction only if all of the following apply. ... You paid interest in 2025 on a qualified student loan (defined later). ... Your filing status is any status except married filing separately.
+  - doc: i1040gi-2025
+    quote: You, or your spouse if filing jointly, aren't claimed as a dependent on someone else's (such as your parent's) 2025 tax return.
+e.box1:
+  statement: '1098-E box 1 is interest the lender received in 2025 (including capitalized interest and loan origination fees for loans made on or after September 1, 2004). The deduction is for interest you actually paid, so box 1 is the default the filer confirms; interest on a loan with no 1098-E (under $600) can be entered. Box 2 checked means pre-September-2004 loan fees aren''t in box 1: the filer adds any deductible part.'
+  drop:
+  - 0
+  - 1
+  - 2
+  add:
+  - doc: f1098e-2025
+    quote: Box 1. Shows the interest received by the lender during the year on one or more student loans made to you. For loans made on or after September 1, 2004, box 1 must include loan origination fees and capitalized interest received in 2025.
+  - doc: f1098e-2025
+    quote: You may be able to deduct student loan interest that you actually paid in 2025 on your income tax return. However, you may not be able to deduct the full amount of interest reported on this statement.
+  - doc: i1098et-2025
+    quote: Check this box if loan origination fees and/or capitalized interest are not reported in box 1 for loans made before September 1, 2004.
+sli.worksheet:
+  statement: 'Worksheet: line 1 = interest paid, at most $2,500; MAGI (line 4) = Form 1040 line 9 minus Schedule 1 lines 11-20, 23 and 25; line 5 = $85,000 (single, HOH, QSS) or $170,000 (MFJ); line 7 = (line 4 - line 5) / $15,000 ($30,000 MFJ), at most 1.000; line 9 = line 1 - line 1 x line 7. Fully phased out at $100,000 / $200,000.'
+  drop:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  add:
+  - doc: i1040gi-2025
+    quote: Enter the total interest you paid in 2025 on qualified student loans (see the instructions for line 21). Don't enter more than $2,500
+  - doc: i1040gi-2025
+    quote: Enter the amount from Form 1040 or 1040-SR, line 9 ... Enter the total of the amounts from Schedule 1, lines 11 through 20, and 23 and 25 ... Subtract line 3 from line 2
+  - doc: i1040gi-2025
+    quote: Single, head of household, or qualifying surviving spouse-$85,000 ... Married filing jointly-$170,000
+  - doc: i1040gi-2025
+    quote: Divide line 6 by $15,000 ($30,000 if married filing jointly). Enter the result as a decimal (rounded to at least three places). If the result is 1.000 or more, enter 1.000
+  - doc: rp-24-40
+    quote: For taxable years beginning in 2025, the $2,500 maximum deduction for interest paid on qualified education loans under § 221 begins to phase out under § 221(b)(2)(B), as adjusted for inflation, for taxpayers with modified adjusted gross income in excess of $85,000 ($170,000 for joint returns), and is completely phased out for taxpayers with modified adjusted gross income of $100,000 or more ($200,000 or more for joint returns).
+aotc.public_benefit:
+  absent: true
+
+# Layer 16: the five-year window and Schedule 2 line move back one year (2021-2025; Schedule 2 line 8 in 2025)
+f5329.roth_early:
+  statement: An early Roth payout (code J) owes the 10% additional tax (Form 5329 Part I) on the part included in
+    income (Form 8606 line 25c) plus the recapture amount, unless an exception applies. Form 5329 is required
+    for Roth payouts; the tax goes on Schedule 2 line 8 (both spouses combined).
+  fix: {1: {quote: "Additional tax. Enter 10% (0.10) of line 3. Include this amount on Schedule 2 (Form 1040), line 8"}}
+f5329.recapture:
+  statement: The recapture amount is the part of an early Roth payout that falls on the taxable part of a
+    conversion or plan rollover made in the last five years (2021 through 2025). Payouts come first from regular
+    contributions, then from conversions oldest first; within each conversion, first from the part that was taxed
+    (Form 8606 line 18) and then from the part that wasn't (line 17). It is added to Form 5329 line 1 even when
+    Form 8606 line 25c is 0.
+  fix: {0: {quote: "If you converted or rolled over an amount to your Roth IRAs in 2021 through 2025 and you received an early distribution for 2025, the recapture amount you must include on line 1 is the amount, if any, of the early distribution allocated to the taxable portion of your 2021 through 2025 conversions or rollovers."}}
+
+# Layer 16: the 2025 rates are printed on the 2025 penalty worksheet (7% in every period); the 2026 rules cite the
+# 2026 Revenue Rulings. The January 31 rule moves to the next business day (Jan 31, 2026 is a Saturday).
+est.rates:
+  statement: The rate is the IRS underpayment rate for each quarter. For tax year 2025 it is 7% in all
+    four rate periods (April 16, 2025 through April 15, 2026), as printed on the penalty worksheet.
+  drop: [0, 1, 2, 3]
+  add:
+  - doc: i2210-2025
+    quote: 'Rate Period 1: April 16, 2025–June 30, 2025'
+  - doc: i2210-2025
+    quote: 'Rate Period 4: January 1, 2026–April 15, 2026'
+  - doc: i2210-2025
+    quote: Underpayment on line 1a × Number of days on line 12 365 × 0.07
+est.payment_order:
+  statement: A payment first pays off the oldest unpaid installment, whatever period the filer meant it
+    for; what is left goes to the next one. A balance paid with the return counts as paid on the filing
+    date or April 15, whichever is earlier. Filing and paying in full by January 31 (the next business day
+    when January 31 is a weekend; February 2, 2026 for 2025 returns) removes the penalty for the January 15
+    installment.
+  drop: [3]

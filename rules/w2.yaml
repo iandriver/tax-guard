@@ -1,0 +1,372 @@
+# Rule records for Form W-2 wages, payroll-tax credits and AGI, tax year 2026. Format: see rules/1099int.yaml.
+# Dollar amounts live in params/ty2026.yaml (wages block) with two sources each.
+
+- id: w2.box1.wages
+  statement: Form 1040 line 1a is the total of box 1 from every W-2, including a spouse's on a joint return.
+    Box 1 already leaves out 401(k) and 403(b) deferrals. Boxes 3 and 5 are payroll-tax wages, not income-tax
+    wages, so they never go on line 1a.
+  kind: exact
+  facts:
+  - /w2s/*/box1
+  - /form1040Line1a
+  sources:
+  - doc: i1040gi-draft
+    quote: Enter the total amount from Form(s) W-2, box 1. If a joint return, also include your spouse’s
+      income from Form(s) W-2, box 1.
+    page: 27
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: iw2w3-2026
+    quote: Box 1—Wages, tips, other compensation. Show the total taxable wages, tips, and other compensation
+      that you paid to your employee during the year. However, do not include elective deferrals (such
+      as employee contributions to a section 401(k) or 403(b) plan)
+    page: 17
+    sha256: d16b9f506f039f5af24f01fad699b0b60d392ac7920fcff528c7d97740c792b6
+- id: w2.box2.withholding
+  statement: Federal income tax withheld (box 2 of every W-2) goes on Form 1040 line 25a.
+  kind: exact
+  facts:
+  - /w2s/*/box2
+  - /form1040Line25a
+  sources:
+  - doc: i1040gi-draft
+    quote: Line 25a—Form(s) W-2 Add the amounts shown as federal income tax withheld on your Form(s) W-2.
+      Enter the total on line 25a. The amount withheld should be shown in box 2 of Form W-2.
+    page: 43
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: w2.whose
+  statement: On a joint return each W-2 belongs to you or your spouse. Social security overpayment and
+    the elective deferral limit are figured per person, so the tool asks whose W-2 it is.
+  kind: judgment
+  facts:
+  - /w2s/*/isSpouse
+  sources:
+  - doc: i1040gi-draft
+    quote: Figure this amount separately for you and your spouse.
+    page: 121
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: w2.excess_social_security
+  statement: With two or more employers, social security tax withheld (box 4) above $11,439 in total is
+    a credit on Schedule 3 line 11, figured per person. Any one employer's withholding over $11,439 does
+    not count; that employer must refund it (or file Form 843).
+  kind: exact
+  facts:
+  - /w2s/*/box4
+  - /schedule3Line11
+  - /flagsEmployerOverWithheldSocialSecurity
+  sources:
+  - doc: i1040gi-draft
+    quote: If you, or your spouse if filing a joint return, had more than one employer for 2026 and total
+      wages of more than $184,500, too much social security or tier 1 railroad retirement (RRTA) tax may
+      have been withheld. You can take a credit on this line for the amount withheld in excess of $11,439.00.
+      But if any one employer withheld more than $11,439.00, you can’t claim the excess on your return.
+    page: 121
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: iw2w3-2026
+    quote: For 2026, the amount should not exceed $11,439 ($184,500 × 6.2%).
+    page: 19
+    sha256: d16b9f506f039f5af24f01fad699b0b60d392ac7920fcff528c7d97740c792b6
+- id: w2.additional_medicare
+  statement: Additional Medicare Tax is 0.9% of Medicare wages (box 5, all W-2s added together) above
+    $250,000 (joint), $125,000 (separate) or $200,000 (others). It goes on Schedule 2 line 17b through
+    Form 8959. Box 6 withholding above 1.45% of box 5 is Additional Medicare Tax already paid; it goes
+    on line 25c even if no tax is owed.
+  kind: exact
+  facts:
+  - /w2s/*/box5
+  - /w2s/*/box6
+  - /form8959Line7
+  - /form8959Line24
+  - /schedule2Line17b
+  - /form1040Line25c
+  sources:
+  - doc: f8959-2026
+    quote: Medicare wages and tips from Form W-2, box 5. If you have more than one Form W-2, enter the
+      total of the amounts from box 5
+    page: 1
+    sha256: ee48624dcd7a58e11f907e6c9ff832df605a536d6f286724683467f9bc6717fe
+  - doc: f8959-2026
+    quote: Additional Medicare Tax on Medicare wages. Multiply line 6 by 0.9% (0.009).
+    page: 1
+    sha256: ee48624dcd7a58e11f907e6c9ff832df605a536d6f286724683467f9bc6717fe
+  - doc: f8959-2026
+    quote: Multiply line 20 by 1.45% (0.0145). This is your regular Medicare tax withholding on Medicare
+      wages
+    page: 1
+    sha256: ee48624dcd7a58e11f907e6c9ff832df605a536d6f286724683467f9bc6717fe
+  - doc: i1040gi-draft
+    quote: Additional Medicare Tax you had withheld. Include the amount shown on Form 8959, line 24, in
+      the total on line 25c.
+    page: 43
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: your employer may have withheld Additional Medicare Tax even if you don’t owe the tax. In that
+      case, you may be able to get a refund of the tax withheld.
+    page: 117
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: w2.excess_deferrals
+  statement: Box 12 codes D, E, F, S, AA and BB together count toward the $24,500 elective deferral limit
+    per person (codes D and AA share one limit). Amounts over the limit are income on line 1h unless they
+    are catch-up contributions (age 50 or older) the plan allowed. SIMPLE plans and some 403(b) plans
+    have different limits. When the total is over $24,500 the tool asks; if not all catch-up, it stops.
+  kind: judgment
+  facts:
+  - /deferralsOverLimit
+  - /stopsExcessDeferrals
+  sources:
+  - doc: i1040gi-draft
+    quote: If the total amount you (or your spouse if filing jointly) deferred for 2026 under all plans
+      was more than $24,500 (excluding catch-up contributions, as explained later), include the excess
+      on line 1h.
+    page: 28
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: iw2w3-2026
+    quote: Even though the 2026 limit for elective deferrals and designated Roth contributions is $24,500
+    page: 21
+    sha256: d16b9f506f039f5af24f01fad699b0b60d392ac7920fcff528c7d97740c792b6
+- id: w2.trump_account
+  statement: Employer contributions to a Trump account (box 12 code TA) over $2,500 are income on line
+    1h. Not encoded; stop.
+  kind: stop
+  facts:
+  - /stopsW2OtherEarnedIncome
+  sources:
+  - doc: i1040gi-draft
+    quote: Excess employer contributions to Trump accounts. The amount contributed should be shown on
+      your Form W-2 with code TA. If the total amount you deferred for 2026 under all plans was more than
+      $2,500, include the excess on line 1h.
+    page: 28
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: w2.allocated_tips
+  statement: Allocated tips (box 8) are not in box 1. They go on line 1c unless you can prove smaller
+    unreported tips, and may owe payroll tax (Form 4137). Not encoded; stop.
+  kind: stop
+  facts:
+  - /stopsW2OtherEarnedIncome
+  sources:
+  - doc: i1040gi-draft
+    quote: any allocated tips shown in box 8 on your Form(s) W-2 unless you can prove that your unreported
+      tips are less than the amount in box 8. Allocated tips aren’t included as income in box 1.
+    page: 28
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: w2.dependent_care
+  statement: Dependent care benefits (box 10) go to Form 2441 Part III, which finds the taxable part for
+    line 1e (layer 11).
+  kind: exact
+  facts:
+  - /form1040Line1e
+  sources:
+  - doc: i1040gi-draft
+    quote: Dependent care benefits should be shown in box 10 of your Form(s) W-2. But first complete Form
+      2441 to see if you can exclude part or all of the benefits.
+    page: 28
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: w2.adoption
+  statement: Adoption benefits (box 12 code T) need Form 8839 for line 1f. Not encoded; stop.
+  kind: stop
+  facts:
+  - /stopsW2OtherEarnedIncome
+  sources:
+  - doc: i1040gi-draft
+    quote: Employer-provided adoption benefits should be shown in box 12 of your Form(s) W-2 with code
+      T.
+    page: 28
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: w2.medicaid_waiver
+  statement: Medicaid waiver payments (box 12 code II) involve a choice about earned income (line 1d and
+    Schedule 1 line 8s). Not encoded; stop.
+  kind: stop
+  facts:
+  - /stopsW2OtherEarnedIncome
+  sources:
+  - doc: i1040gi-draft
+    quote: waiver payments may have been reported to you ... Form(s) W-2, box 12, with code II.
+    page: 28
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: w2.nonqualified_distribution
+  statement: A pension paid from a nonqualified plan or nongovernmental 457 plan that is in box 1 (box
+    11 shows it) goes on Schedule 1 line 8t, not line 1a. The tool asks when box 11 has an amount and
+    stops if yes.
+  kind: judgment
+  facts:
+  - /w2s/*/box11
+  - /w2s/*/nonqualifiedPensionInBox1
+  sources:
+  - doc: i1040gi-draft
+    quote: If you received a pension or annuity from a nonqualified de ... ferred compensation plan or
+      a nongovernmental section 457 plan and it was reported in box 1 of Form W-2, do not include this
+      amount on Form 1040, line 1a. This amount is reported on Schedule 1, line 8t.
+    page: 28
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: iw2w3-2026
+    quote: Report distributions to an employee from a nonqualified plan or nongovernmental section 457(b)
+      plan in box 11. Also report these distributions in box 1.
+    page: 19
+    sha256: d16b9f506f039f5af24f01fad699b0b60d392ac7920fcff528c7d97740c792b6
+- id: w2.statutory_employee
+  statement: A statutory employee (box 13 checked) reports box 1 on Schedule C, not line 1a. Not encoded;
+    stop.
+  kind: stop
+  facts:
+  - /w2s/*/statutoryEmployee
+  - /stopsStatutoryEmployee
+  sources:
+  - doc: i1040gi-draft
+    quote: Statutory employees report the amount shown in box 1 of Form W-2 on a Schedule C along with
+      any related business expenses.
+    page: 29
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: w2.uncollected_tax
+  statement: Box 12 codes A, B, M and N are payroll tax the employer could not collect. You owe it on
+    Schedule 2 line 17c. Not encoded; stop.
+  kind: stop
+  facts:
+  - /stopsW2SpecialCodes
+  sources:
+  - doc: i1040gi-draft
+    quote: Uncollected social security and Medicare or RRTA tax on tips or group-term life insurance from
+      Form W-2, box 12. This tax should be shown in box 12 of Form W-2 with codes A and B or M and N.
+    page: 117
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: w2.special_codes
+  statement: Box 12 codes K (golden parachute excise tax), Z (failed section 409A plan), R (Archer MSA)
+    and H (501(c)(18)(D) plan, deducted as an adjustment) each need another form or schedule. Not encoded;
+    stop.
+  kind: stop
+  facts:
+  - /stopsW2SpecialCodes
+  sources:
+  - doc: iw2w3-2026
+    quote: Code K—20% excise tax on excess golden parachute payments
+    page: 21
+    sha256: d16b9f506f039f5af24f01fad699b0b60d392ac7920fcff528c7d97740c792b6
+  - doc: iw2w3-2026
+    quote: Code Z—Income under a nonqualified deferred compensation plan that fails to satisfy section
+      409A.
+    page: 22
+    sha256: d16b9f506f039f5af24f01fad699b0b60d392ac7920fcff528c7d97740c792b6
+  - doc: iw2w3-2026
+    quote: Code R—Employer contributions to an Archer MSA.
+    page: 22
+    sha256: d16b9f506f039f5af24f01fad699b0b60d392ac7920fcff528c7d97740c792b6
+  - doc: iw2w3-2026
+    quote: Be sure to include this amount in box 1 as wages. The employee will deduct the amount on their
+      Form 1040 or 1040-SR.
+    page: 21
+    sha256: d16b9f506f039f5af24f01fad699b0b60d392ac7920fcff528c7d97740c792b6
+- id: w2.hsa
+  statement: Box 12 code W (employer and cafeteria-plan HSA contributions) means Form 8889 must be filed.
+    The amount goes on Form 8889 line 9 (layer 12).
+  kind: judgment
+  facts:
+  - /flagsForm8889
+  sources:
+  - doc: iw2w3-2026
+    quote: Code W—Employer contributions to a health savings account (HSA). Show any employer contributions
+      (including amounts the employee elected to contribute using a section 125 (cafeteria) plan) to an
+      HSA.
+    page: 22
+    sha256: d16b9f506f039f5af24f01fad699b0b60d392ac7920fcff528c7d97740c792b6
+- id: w2.stock_option_income
+  statement: Box 12 code V is stock option income already in box 1. When those shares are sold, the same
+    amount belongs in their basis, or it gets taxed twice (see sale.employer_stock_basis). Flag only.
+  kind: judgment
+  facts:
+  - /flagsStockOptionIncome
+  sources:
+  - doc: iw2w3-2026
+    quote: Code V—Income from the exercise of nonstatutory stock option(s). Show the spread ... Include
+      this amount in boxes 1, 3 (up to the social security wage base), and 5.
+    page: 22
+    sha256: d16b9f506f039f5af24f01fad699b0b60d392ac7920fcff528c7d97740c792b6
+- id: w2.tips_overtime
+  statement: Box 12 codes TP (cash tips) and TT (qualified overtime) feed the Schedule 1-A tips and overtime
+    deductions (rules s1a.tips and s1a.overtime), which go on Form 1040 line 13a. They stay in box 1 wages.
+  kind: judgment
+  facts:
+  - /flagsScheduleOneA
+  sources:
+  - doc: iw2w3-2026
+    quote: Code TP—Total amount of cash tips reported to the employer.
+    page: 23
+    sha256: d16b9f506f039f5af24f01fad699b0b60d392ac7920fcff528c7d97740c792b6
+  - doc: iw2w3-2026
+    quote: Code TT—Total amount of qualified overtime compensation.
+    page: 23
+    sha256: d16b9f506f039f5af24f01fad699b0b60d392ac7920fcff528c7d97740c792b6
+  - doc: i1040gi-draft
+    quote: Additional deductions from Schedule 1-A are now reported on line 13a
+    page: 7
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: w2.state_tax
+  statement: State and local income tax withheld (W-2 boxes 17 and 19, 1099-R boxes 14 and 17) counts
+    toward Schedule A line 5a unless you choose sales tax. If no 5a amount is typed, the tool uses the
+    W-2 total; if a smaller amount is typed, it flags it.
+  kind: exact
+  facts:
+  - /w2s/*/stateLocalTax
+  - /stateLocalIncomeOrSalesTax
+  - /flagsStateTaxBelowW2
+  sources:
+  - doc: i1040sca-draft
+    quote: State and local income taxes withheld from your salary during 2026. Your Form(s) W-2 will show
+      these amounts. Forms W-2G, 1099-G, 1099-R, 1099-MISC, and 1099-NEC may also show state and local
+      income taxes withheld
+    page: 4
+    sha256: 68cd7e21cfe702f885f0dd670aaa7e66df79036161503b70b12add41f2bdf605
+- id: agi.other_income
+  statement: The tool adds up only W-2s, 1099-INT, 1099-DIV and 1099-B/DA sales. If the filer has any
+    other income (lines 1b-1h, 4-6, Schedule 1) or adjustments other than the early withdrawal penalty,
+    AGI must be typed, and the tool says it did not check it.
+  kind: judgment
+  facts:
+  - /hasOtherIncomeOrAdjustments
+  - /adjustedGrossIncome
+  - /flagsAgiTyped
+  sources:
+  - doc: f1040-2026
+    quote: Additional income from Schedule 1, line 10
+    page: 1
+    sha256: b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef
+  - doc: f1040-2026
+    quote: Adjustments to income from Schedule 1, line 26
+    page: 1
+    sha256: b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef
+- id: agi.lines
+  statement: Line 1z adds lines 1a-1h. Line 9 adds lines 1z, 2b, 3b, 4b, 5b, 6b, 7a and 8. Line 11a (AGI)
+    is line 9 minus line 10 (Schedule 1 adjustments, here only the early withdrawal penalty).
+  kind: exact
+  facts:
+  - /form1040Line1z
+  - /form1040Line9
+  - /form1040Line10
+  - /form1040Line11a
+  - /flagsAgiMismatch
+  sources:
+  - doc: f1040-2026
+    quote: Add lines 1a through 1h
+    page: 1
+    sha256: b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef
+  - doc: f1040-2026
+    quote: Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7a, and 8. This is your total income
+    page: 1
+    sha256: b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef
+  - doc: f1040-2026
+    quote: Subtract line 10 from line 9. This is your adjusted gross income
+    page: 1
+    sha256: b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef
+- id: ti.line15
+  statement: Taxable income (line 15) is line 11b minus lines 12e, 12f, 13a and 13b, never below zero.
+    If a taxable income is typed and differs, the tool flags it and figures the tax on its own line 15.
+  kind: exact
+  facts:
+  - /form1040Line15
+  - /flagsTaxableIncomeMismatch
+  sources:
+  - doc: f1040-2026
+    quote: Add lines 12e, 12f, 13a, and 13b
+    page: 2
+    sha256: b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef
+  - doc: f1040-2026
+    quote: Subtract line 14 from line 11b. If zero or less, enter -0-. This is your taxable income
+    page: 2
+    sha256: b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef

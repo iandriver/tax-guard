@@ -1,0 +1,271 @@
+# Tax year 2025 port of rules/estimated_tax.yaml (tools/port_rules_2025.py). Quotes checked against final 2025 documents.
+
+- id: est.who_owes
+  statement: The penalty applies when withholding plus timely estimated payments came to less than the
+    smaller of 90% of this year's tax or 100% of last year's tax (110% when last year's AGI was over $150,000,
+    $75,000 married filing separately). It is figured separately for each of the four due dates, so it
+    can be owed even with a refund.
+  kind: exact
+  facts: []
+  sources:
+  - doc: i2210-2025
+    quote: In general, you may owe the penalty for 2025 if the total of your withholding and timely estimated
+      tax payments didn't equal at least the smaller of
+    page: 1
+    sha256: 7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d
+  - doc: i2210-2025
+    quote: Therefore, you may owe the penalty for an earlier due date even if you paid enough tax later
+      to make up the underpayment. This is true even if you're due a refund when you file your tax return.
+    page: 1
+    sha256: 7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d
+  - doc: f2210-2025
+    quote: Required annual payment. Enter the smaller of line 5 or line 8
+    page: 1
+    sha256: 6899ce672648b280bf00ab47200f1b0fbf40368cfbf137df507b945b8577159a
+  port: auto
+- id: est.current_tax
+  statement: Form 2210 lines 1-4. Line 1 is Form 1040 line 22; line 2 adds the other taxes (self-employment
+    tax, the additional tax on early payouts, Additional Medicare Tax, net investment income tax, the
+    HSA additional tax, and others the filer types); line 3 subtracts refundable credits (earned income
+    credit, additional child tax credit, refundable American opportunity credit, and others the filer
+    types). Under $1,000 on line 4 means no penalty.
+  kind: exact
+  facts:
+  - /form1040Line22
+  - /schedule2Line4
+  - /form1040Line27a
+  sources:
+  - doc: f2210-2025
+    quote: Enter your 2025 tax after credits from Form 1040, 1040-SR, or 1040-NR, line 22.
+    page: 1
+    sha256: 6899ce672648b280bf00ab47200f1b0fbf40368cfbf137df507b945b8577159a
+  - doc: f2210-2025
+    quote: Other taxes, including self-employment tax and, if applicable, Additional Medicare Tax and/or
+      Net Investment Income Tax (see instructions)
+    page: 1
+    sha256: 6899ce672648b280bf00ab47200f1b0fbf40368cfbf137df507b945b8577159a
+  - doc: f2210-2025
+    quote: Current year tax. Combine lines 1, 2, and 3. If less than $1,000, stop; you don't owe a penalty.
+    page: 1
+    sha256: 6899ce672648b280bf00ab47200f1b0fbf40368cfbf137df507b945b8577159a
+  - doc: i2210-2025
+    quote: Include refundable credits and the refundable portions of other credits you took on your current
+      year tax return here.
+    page: 3
+    sha256: 7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d
+  port: auto
+- id: est.withholding
+  statement: Line 6 is withholding (Form 1040 line 25d plus Schedule 3 line 11). If tax less withholding
+    is under $1,000, there is no penalty. Withholding counts as paid one-fourth on each due date unless
+    the filer shows otherwise (Part II box D, not encoded).
+  kind: exact
+  facts:
+  - /form1040Line25a
+  - /form1040Line25b
+  - /form1040Line25c
+  - /schedule3Line11
+  sources:
+  - doc: i2210-2025
+    quote: Include the taxes withheld shown on the following lines. ... Form 1040 or 1040-SR, line 25d.
+    page: 3
+    sha256: 7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d
+  - doc: f2210-2025
+    quote: Subtract line 6 from line 4. If less than $1,000, stop; you don't owe a penalty.
+    page: 1
+    sha256: 6899ce672648b280bf00ab47200f1b0fbf40368cfbf137df507b945b8577159a
+  - doc: i2210-2025
+    quote: For withheld federal income tax and excess social security or tier 1 RRTA, you are considered
+      to have paid one-fourth of these amounts on each payment due date unless you can show otherwise.
+    page: 4
+    sha256: 7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d
+  port: auto
+- id: est.prior_year
+  statement: Line 8 is last year's tax figured the same way (line 22, the same Schedule 2 taxes, less
+    refundable credits), times 110% when last year's AGI was over $150,000 ($75,000 if married filing
+    separately this year). With no return last year, or a short year, line 9 is line 5. A filer with no
+    tax last year (a full 12-month year, citizen or resident all year) owes no penalty.
+  kind: exact
+  facts: []
+  sources:
+  - doc: i2210-2025
+    quote: If the AGI shown on your 2024 tax return is more than $150,000 ($75,000 if married filing separately),
+      enter 110% of the amount of the tax computed earlier.
+    page: 3
+    sha256: 7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d
+  - doc: i2210-2025
+    quote: If you didn't file a return for 2024 or your 2024 tax year was less than 12 months, don't complete
+      line 8. Instead, enter the amount from line 5 on line 9.
+    page: 4
+    sha256: 7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d
+  - doc: i2210-2025
+    quote: You had no tax liability for 2024, you were a U.S. citizen or resident alien for the entire
+      year
+    page: 1
+    sha256: 7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d
+  port: auto
+- id: est.installments
+  statement: Each required installment is 25% of line 9 (Part III line 10). Payments are placed in the
+    column of the due date they were made by (through April 15, through June 15, through September 15,
+    through January 15 of next year); an overpayment applied from last year counts as paid April 15.
+  kind: exact
+  facts: []
+  sources:
+  - doc: f2210-2025
+    quote: Otherwise, enter 25% (0.25) of line 9, Form 2210, in each column.
+    page: 2
+    sha256: 6899ce672648b280bf00ab47200f1b0fbf40368cfbf137df507b945b8577159a
+  - doc: i2210-2025
+    quote: Column (a)-payments made through April 15, 2025.
+    page: 4
+    sha256: 7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d
+  - doc: i2210-2025
+    quote: Any overpayment from your 2024 return applied to your 2025 estimated tax payments. Generally,
+      treat the payment as made on April 15, 2025.
+    page: 4
+    sha256: 7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d
+  port: auto
+- id: est.payment_order
+  statement: A payment first pays off the oldest unpaid installment, whatever period the filer meant it
+    for; what is left goes to the next one. A balance paid with the return counts as paid on the filing
+    date or April 15, whichever is earlier. Filing and paying in full by January 31 (the next business
+    day when January 31 is a weekend; February 2, 2026 for 2025 returns) removes the penalty for the January
+    15 installment.
+  kind: exact
+  facts: []
+  sources:
+  - doc: i2210-2025
+    quote: Your payments are applied first to any underpayment balance on an earlier installment even
+      if you designate a payment for a later period.
+    page: 4
+    sha256: 7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d
+  - doc: i2210-2025
+    quote: Use the date you filed (or will file) your return or April 15, 2026, whichever is earlier,
+      as the payment date for these purposes.
+    page: 4
+    sha256: 7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d
+  - doc: i2210-2025
+    quote: If you file your return and pay the tax due by January 31, 2026, include on line 11, column
+      (d), the amount of tax you pay with your tax return. In this case, you won't owe a penalty for the
+      payment due on January 15, 2026.
+    page: 4
+    sha256: 7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d
+  port: auto
+- id: est.penalty
+  statement: The penalty on each installment's underpayment is the amount times the days it stayed unpaid
+    divided by 365 times the interest rate, for each rate period, ending at payment or April 15 of next
+    year. A payment on the next business day after a due date that falls on a weekend or holiday is on
+    time.
+  kind: exact
+  facts: []
+  sources:
+  - doc: i2210-2025
+    quote: The penalty is figured for the number of days that each underpayment remains unpaid.
+    page: 4
+    sha256: 7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d
+  - doc: i2210-2025
+    quote: Number of days from the date on line 2 to the date the amount on line 1a was paid or 06/30/25,
+      whichever is earlier
+    page: 7
+    sha256: 7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d
+  - doc: p505-2026
+    quote: If the due date for an estimated tax payment falls on a Saturday, Sunday, or legal holiday,
+      the payment will be on time if you make it on the next day that isn't a Saturday, Sunday, or a holiday.
+    page: 25
+    sha256: c69e87caa93cdefa4493f0ec1d8478b1ff9ec1329ee18c7b9d442f2dcb79c621
+  port: auto
+- id: est.rates
+  statement: The rate is the IRS underpayment rate for each quarter. For tax year 2025 it is 7% in all
+    four rate periods (April 16, 2025 through April 15, 2026), as printed on the penalty worksheet.
+  kind: exact
+  facts: []
+  sources:
+  - doc: i2210-2025
+    quote: 'Rate Period 1: April 16, 2025–June 30, 2025'
+    page: 7
+    sha256: 7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d
+  - doc: i2210-2025
+    quote: 'Rate Period 4: January 1, 2026–April 15, 2026'
+    page: 7
+    sha256: 7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d
+  - doc: i2210-2025
+    quote: Underpayment on line 1a × Number of days on line 12 365 × 0.07
+    page: 7
+    sha256: 7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d
+  port: hand
+- id: est.not_encoded
+  statement: Not figured here - the annualized income installment method (Schedule AI, box C), using actual
+    withholding dates (box D), waivers (boxes A and B), and farmers and fishers (Form 2210-F). The IRS
+    figures the penalty and bills it if the filer leaves the line blank and none of boxes B, C or D applies.
+  kind: judgment
+  facts: []
+  sources:
+  - doc: f2210-2025
+    quote: Your income varied during the year and your penalty is reduced or eliminated when figured using
+      the annualized income installment method.
+    page: 1
+    sha256: 6899ce672648b280bf00ab47200f1b0fbf40368cfbf137df507b945b8577159a
+  - doc: i2210-2025
+    quote: If you didn't check box B, C, or D in Part II, you don't need to figure the penalty. The IRS
+      will figure any penalty for underpayment of estimated tax and send you a bill.
+    page: 1
+    sha256: 7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d
+  - doc: i2210-2025
+    quote: If at least two-thirds of your gross income for 2024 or 2025 is from farming and fishing, substitute
+      662/3% for 90% in (1) above.
+    page: 1
+    sha256: 7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d
+  port: auto
+- id: es.required_payment
+  statement: Next year's required annual payment (Form 1040-ES line 12c) is the smaller of 90% of next
+    year's expected tax or 100% of this year's tax (110% when this year's AGI is over $150,000, or $75,000
+    if married filing separately next year). Paying the prior-year amount on time avoids the penalty whatever
+    next year's income turns out to be.
+  kind: exact
+  facts: []
+  sources:
+  - doc: p505-2026
+    quote: 'General rule. The total amount you must pay is the smaller of: 1. 90% of your total expected
+      tax for 2026, or 2. 100% of the total tax shown on your 2025 return. Your 2025 tax return must cover
+      all 12 months.'
+    page: 24
+    sha256: c69e87caa93cdefa4493f0ec1d8478b1ff9ec1329ee18c7b9d442f2dcb79c621
+  - doc: p505-2026
+    quote: If your AGI for 2025 was more than $150,000 ($75,000 if your filing status for 2026 is Married
+      filing a separate return), substitute 110% for 100%
+    page: 22
+    sha256: c69e87caa93cdefa4493f0ec1d8478b1ff9ec1329ee18c7b9d442f2dcb79c621
+  - doc: f1040es-2026
+    quote: The tax shown on your 2025 Form 1040 or 1040-SR is the amount on Form 1040 or 1040-SR, line
+      24, reduced by
+    page: 8
+    sha256: 396ffad25baa737b33a67d27624f7444be3ac4e7245d287aebe5f89864f90b54
+  port: auto
+- id: es.no_payments_needed
+  statement: No estimated payments are needed when expected withholding covers the required annual payment
+    (line 12c minus line 13 is zero or less), or when expected tax less withholding is under $1,000.
+  kind: exact
+  facts: []
+  sources:
+  - doc: p505-2026
+    quote: 'You don''t have to pay estimated tax if: • Line 12c minus line 13 is zero or less, or • Line
+      11c minus line 13 is less than $1,000.'
+    page: 24
+    sha256: c69e87caa93cdefa4493f0ec1d8478b1ff9ec1329ee18c7b9d442f2dcb79c621
+  port: auto
+- id: es.installments
+  statement: Pay a quarter of line 14a by each due date (April 15, June 15 and September 15 of next year
+    and January 15 of the year after); an overpayment applied from this year's return comes off the first
+    payment. A due date on a weekend or holiday moves to the next business day.
+  kind: exact
+  facts: []
+  sources:
+  - doc: f1040es-2026
+    quote: Subtract line 13 from line 12c ... If the first payment you are required to make is due April
+      15, 2026, enter ¼ of line 14a (minus any 2025 overpayment that you are applying to this installment)
+    page: 12
+    sha256: 396ffad25baa737b33a67d27624f7444be3ac4e7245d287aebe5f89864f90b54
+  - doc: f1040es-2026
+    quote: April 15, 2026 June 15, 2026 Sept. 15, 2026 Jan. 15, 2027
+    page: 5
+    sha256: 396ffad25baa737b33a67d27624f7444be3ac4e7245d287aebe5f89864f90b54
+  port: auto

@@ -1,0 +1,211 @@
+# Rule records for Schedule 1-A (additional deductions: tips, overtime, car loan interest, seniors), tax year 2026.
+# Format: see rules/1099int.yaml. Schedule 1-A instructions are printed inside the Form 1040 instructions.
+
+- id: s1a.line13a
+  statement: Schedule 1-A line 44 (tips + overtime + car loan interest + seniors) goes on Form 1040 line
+    13a. Each deduction is taken whether the filer itemizes or takes the standard deduction.
+  kind: exact
+  facts:
+  - /schedule1ALine44
+  - /form1040Line13a
+  sources:
+  - doc: i1040gi-draft
+    quote: enter on line 13a the amount, if any, from Schedule 1-A, line 44.
+    page: 38
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: You can claim this deduction whether you claim the standard deduction or itemize deductions
+      on Schedule A or Schedule A (Form 1040-NR).
+    page: 106
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: f1040s1a-2026
+    quote: Add lines 15, 27, 36, and 43. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 13a
+    page: 3
+    sha256: d9fa8bcd087b92d10cad7be644b7369e18ecd719d9524f5b0849d2a9a2840b54
+- id: s1a.magi
+  statement: The phase-outs use MAGI, which is AGI (line 11b) unless the filer excluded Puerto Rico income
+    or files Form 2555 or 4563; those cases are stops.
+  kind: exact
+  facts:
+  - /schedule1ALine3
+  sources:
+  - doc: i1040gi-draft
+    quote: If you don't have income from Puerto Rico that you excluded from your income, or you aren't
+      filing Form 2555 or 4563, then enter the amount from Form 1040, 1040-SR, or 1040-NR, line 11b, on
+      Schedule 1-A, line 3.
+    page: 106
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: s1a.tips
+  statement: Employee qualified tips are the W-2 box 12 code TP amounts. The deduction is at most $25,000
+    per return (spouses combined), reduced by $100 for each full $1,000 of MAGI over $150,000 ($300,000
+    joint).
+  kind: exact
+  facts:
+  - /schedule1ALine9
+  - /schedule1ALine15
+  sources:
+  - doc: i1040gi-draft
+    quote: these tips should be included in the amount of cash tips reported to you on Form W-2, box 12,
+      with code "TP."
+    page: 108
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: You can't deduct more than $25,000 of qualified tips, regardless of your filing status.
+    page: 106
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: f1040s1a-2026
+    quote: Divide line 12 by $1,000. If the resulting number isn't a whole number, decrease the result
+      to the next lower whole number.
+    page: 1
+    sha256: d9fa8bcd087b92d10cad7be644b7369e18ecd719d9524f5b0849d2a9a2840b54
+- id: s1a.tips_qualify
+  statement: Only tips earned in an occupation on the IRS list of occupations that customarily received
+    tips before 2025, paid voluntarily by the customer, count. Automatic service charges don't. The filer
+    is asked; "no" is a stop because splitting the amount is not encoded.
+  kind: judgment
+  facts:
+  - /tipsQualify
+  - /stops/tipsNotAllQualified
+  sources:
+  - doc: i1040gi-draft
+    quote: it must have been paid to you while you were working in an occupation that customarily and
+      regularly received tips on or before December 31, 2024.
+    page: 107
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: Qualified tips do not include service charges, automatic gratuities, or any other mandatory
+      amounts
+    page: 107
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: s1a.overtime
+  statement: Qualified overtime is the W-2 box 12 code TT amount (the "half" of time-and-a-half the FLSA
+    requires). At most $12,500 ($25,000 joint, spouses combined), with the same $100-per-$1,000 reduction.
+  kind: exact
+  facts:
+  - /schedule1ALine21
+  - /schedule1ALine27
+  sources:
+  - doc: i1040gi-draft
+    quote: Enter on line 16 only the qualified overtime compensation amount that is reported on Form W-2,
+      box 12 with code "TT."
+    page: 110
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: You can't deduct more than $12,500 ($25,000 if married filing jointly) of qualified overtime
+      compensation.
+    page: 109
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: This generally means the "half" portion of "time-and-a ... compensation that is required by
+      the FLSA.
+    page: 109
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: s1a.married_joint
+  statement: Married filers must file jointly to deduct tips, overtime or the senior amount. Car loan
+    interest has no such rule.
+  kind: exact
+  facts:
+  - /schedule1AEligible
+  - /flags/schedule1AMarriedSeparate
+  sources:
+  - doc: f1040s1a-2026
+    quote: If married, you must file jointly to claim this deduction.
+    page: 1
+    sha256: d9fa8bcd087b92d10cad7be644b7369e18ecd719d9524f5b0849d2a9a2840b54
+- id: s1a.valid_ssn
+  statement: The person who earned the tips or overtime, or who claims the senior amount, needs an SSN
+    valid for work, issued before the return's due date.
+  kind: judgment
+  facts:
+  - /schedule1AValidSsn
+  sources:
+  - doc: i1040gi-draft
+    quote: A valid SSN for purposes of the deduction for qualified tips is one that is valid for employment
+      and that is issued by the Social Security Administration (SSA) before the due date of your 2026
+      return (including extensions).
+    page: 108
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: s1a.other_sources
+  statement: Tips or overtime reported on Form 4137 or on Forms 1099-NEC, 1099-MISC or 1099-K (self-employed,
+    limited to the business's net income) are not encoded; neither is MAGI with excluded foreign or Puerto
+    Rico income. These are stops.
+  kind: stop
+  facts:
+  - /schedule1AOtherItems
+  - /stops/schedule1AOtherItems
+  sources:
+  - doc: i1040gi-draft
+    quote: Qualified tips from a trade or business can't be more than the gross income from the trade
+      or business in which the qualified tips were received minus the total of all deductions allocable
+      to that trade or business
+    page: 108
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: f1040s1a-2026
+    quote: Qualified overtime compensation reported on Form 1099-MISC or 1099-NEC.
+    page: 2
+    sha256: d9fa8bcd087b92d10cad7be644b7369e18ecd719d9524f5b0849d2a9a2840b54
+- id: s1a.car_interest
+  statement: 'Interest on a loan taken out after 2024 to buy a new (original use), U.S.-assembled car,
+    SUV, pickup, van or motorcycle for personal use, secured by the vehicle: up to $10,000, reduced by
+    $200 for each $1,000 or part of $1,000 of MAGI over $100,000 ($200,000 joint). Leases and used vehicles
+    don''t qualify. Interest deducted on Schedule C, E or F is left out.'
+  kind: exact
+  facts:
+  - /vehicleLoans/*/qualifies
+  - /schedule1ALine30
+  - /schedule1ALine36
+  sources:
+  - doc: i1040gi-draft
+    quote: 1. The loan was originated after December 31, 2024.
+    page: 111
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: Lease payments do not qualify.
+    page: 111
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: You can't deduct more than $10,000 of the QPVLI you paid or accrued in 2026.
+    page: 111
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: f1040s1a-2026
+    quote: Divide line 33 by $1,000. If the resulting number isn't a whole number, increase the result
+      to the next higher whole number.
+    page: 3
+    sha256: d9fa8bcd087b92d10cad7be644b7369e18ecd719d9524f5b0849d2a9a2840b54
+  - doc: f1040s1a-2026
+    quote: Did final assembly of this vehicle occur within the United States
+    page: 3
+    sha256: d9fa8bcd087b92d10cad7be644b7369e18ecd719d9524f5b0849d2a9a2840b54
+- id: s1a.seniors
+  statement: $6,000 for each spouse born before January 2, 1962 (with a valid SSN), reduced by 6% of MAGI
+    over $75,000 ($150,000 joint). It is in addition to the regular extra standard deduction for age 65.
+  kind: exact
+  facts:
+  - /youBornBefore1962
+  - /spouseBornBefore1962
+  - /schedule1ALine43
+  sources:
+  - doc: i1040gi-draft
+    quote: The maximum amount of the enhanced deduction for seniors is $6,000 per person.
+    page: 113
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: f1040s1a-2026
+    quote: If you have a valid social security number (see instructions) and were born before January
+      2, 1962, enter the amount from line 41
+    page: 3
+    sha256: d9fa8bcd087b92d10cad7be644b7369e18ecd719d9524f5b0849d2a9a2840b54
+  - doc: f1040s1a-2026
+    quote: Multiply line 39 by 6% (0.06)
+    page: 3
+    sha256: d9fa8bcd087b92d10cad7be644b7369e18ecd719d9524f5b0849d2a9a2840b54
+- id: s1a.qbi
+  statement: Line 13b, the qualified business income deduction, comes from Form 8995 or 8995-A. This tool
+    figures Form 8995 (rules qbi.*); in the Form 8995-A cases the filer types it (0 if none).
+  kind: judgment
+  facts:
+  - /form1040Line13b
+  sources:
+  - doc: i1040gi-draft
+    quote: To figure your qualified business income deduction, use Form 8995 or Form 8995-A as applicable.
+    page: 38
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f

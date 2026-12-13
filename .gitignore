@@ -4,3 +4,6 @@ _sync/
 *.tgz
 .DS_Store
 filled*/
+__pycache__/
+*.pyc
+tests/fixtures/tdx/

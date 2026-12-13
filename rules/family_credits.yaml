@@ -1,0 +1,624 @@
+# Rule records for layer 11, family credits, tax year 2026: who counts as a dependent, the child tax credit and
+# credit for other dependents (Schedule 8812), the earned income credit and the child and dependent care credit
+# (Form 2441). Format: see rules/1099int.yaml. Schedule 8812, Form 2441, the 1040 instructions and their
+# Schedule 3-A section are 2026 drafts; Rev. Proc. 2025-32 is final.
+
+- id: dep.qualifying_child
+  statement: A qualifying child is a son, daughter, stepchild, foster child, sibling or step- or half-sibling,
+    or a descendant of one (grandchild, niece, nephew) who was under 19, or under 24 and a full-time student,
+    or any age and permanently and totally disabled (and younger than you unless disabled); who didn't
+    provide over half of their own support; who isn't filing a joint return except to claim a refund;
+    and who lived with you more than half the year.
+  kind: exact
+  facts:
+  - /dependents/*/isQualifyingChild
+  sources:
+  - doc: i1040gi-draft
+    quote: Son, daughter, stepchild, foster child, brother, sister, stepbrother, stepsister, half brother,
+      half sister, or a descendant of any of them (for example, your grandchild, niece, or nephew) ...
+      Under age 19 at the end of 2026 and younger than you (or your spouse if filing jointly) ... Under
+      age 24 at the end of 2026, a full-time student (defined later), and younger than you (or your spouse
+      if filing jointly) ... Any age and permanently and totally disabled (defined later) ... Who didn't
+      provide over half of their own support for 2026 ... Who isn't filing a joint return for 2026 or
+      is filing a joint return for 2026 only to claim a refund of withheld income tax or estimated tax
+      paid ... Who lived with you for more than half of 2026.
+    page: 21
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: dep.definitions
+  statement: A full-time student was enrolled full time during some part of 5 calendar months. Permanently
+    and totally disabled means unable to do any substantial gainful activity because of a condition a
+    doctor says has lasted or will last at least a year, or lead to death. These are the filer's answers;
+    the tool doesn't judge them.
+  kind: judgment
+  facts:
+  - /dependents/*/student
+  - /dependents/*/disabled
+  sources:
+  - doc: i1040gi-draft
+    quote: A full-time student is a child who during any part of 5 calendar months of 2026 was enrolled
+      as a full-time student
+    page: 25
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: A person is permanently and totally disabled if, at any time in 2026, the person can't engage
+      in any substantial gainful activity
+    page: 25
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: dep.qualifying_relative
+  statement: Someone who isn't anyone's qualifying child can still be your dependent as a qualifying relative
+    if they are a listed relative (or lived with you all year as a household member), had gross income
+    under $5,300, and you provided over half their support.
+  kind: exact
+  facts:
+  - /dependents/*/isQualifyingRelative
+  sources:
+  - doc: i1040gi-draft
+    quote: Father, mother, or an ancestor or sibling of either of them (for example, your grandmother,
+      grandfather, aunt, or uncle) ... Stepbrother, stepsister, stepfather, stepmother, son-in-law, daughter-in-law,
+      father-in-law, mother-in-law, brother-in-law, or sister-in-law ... Any other person (other than
+      your spouse) who lived with you all year as a member of your household if your relationship didn't
+      violate local law.
+    page: 23
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: Who wasn't a qualifying child (see Step 1) of any taxpayer for 2026. ... Who had gross income
+      of less than $5,300 in 2026. ... For whom you provided over half of the person's support in 2026.
+    page: 23
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: rp-25-32
+    quote: the exemption amount referred to in § 152(d)(1)(B) is $5,300.
+    page: 20
+    sha256: e9ada115fb43a4af5ea326ca91edd40ab0bf29b9be01d2c13d7b8fa96214635b
+- id: dep.citizen
+  statement: A dependent must be a U.S. citizen, national or resident alien, or a resident of Canada or
+    Mexico. Residents of Canada or Mexico are not encoded here (stop).
+  kind: exact
+  facts:
+  - /dependents/*/isDependent
+  - /stops/dependentAbroad
+  sources:
+  - doc: i1040gi-draft
+    quote: Was the child a U.S. citizen, U.S. national, U.S. resident alien, or a resident of Canada or
+      Mexico?
+    page: 22
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: dep.filer_is_dependent
+  statement: If someone else can claim you as a dependent, you can't claim any dependents.
+  kind: exact
+  facts:
+  - /dependents/*/isDependent
+  sources:
+  - doc: i1040gi-draft
+    quote: Could you be claimed as a dependent on someone else's 2026 tax return?
+    page: 22
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: dep.more_than_one
+  statement: 'When a child could be the qualifying child of more than one person (divorced or separated
+    parents, a grandparent in the home, a multiple support agreement), tie-breaker rules decide who claims
+    the child. They are not encoded: the tool stops.'
+  kind: judgment
+  facts:
+  - /stops/dependentTieBreaker
+  sources:
+  - doc: i1040gi-draft
+    quote: only one person can claim the child as a qualifying child for all of the following tax benefits
+    page: 25
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: ctc.child
+  statement: The child tax credit ($2,200 per child) is for a dependent qualifying child under 17 at year
+    end who has an SSN valid for work; at least one filer also needs a valid SSN (the other an SSN or
+    ITIN).
+  kind: exact
+  facts:
+  - /dependents/*/ctcChild
+  - /schedule8812/line4
+  - /schedule8812/line5
+  sources:
+  - doc: i1040s8812-draft
+    quote: To claim a child for the CTC and ACTC, the child must be your dependent, under age 17 at the
+      end of 2026, and meet all the conditions in Steps 1 through 3 under Who Qualifies as Your Dependent
+      in the Instructions for Form 1040.
+    page: 3
+    sha256: d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335
+  - doc: i1040s8812-draft
+    quote: A valid SSN is one that is valid for employment and that is issued by the Social Security Administration
+      before the due date of your 2026 return (including extensions).
+    page: 2
+    sha256: d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335
+  - doc: i1040s8812-draft
+    quote: If you are filing a joint return, only one filer is required to have a valid SSN to be eligible
+      for the CTC or ACTC.
+    page: 2
+    sha256: d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335
+  - doc: f1040s8812-draft
+    quote: Number of qualifying children under age 17 with the required social security number ... Multiply
+      line 4 by $2,200
+    page: 1
+    sha256: 0638b2863bdaeadfd3fccee12a9145bf92a442d8de156584c5602cc7e3881422
+- id: ctc.other_dependents
+  statement: The credit for other dependents ($500 each) is for every other dependent who is a U.S. citizen,
+    national or resident alien with an SSN, ITIN or ATIN, including a child 17 or older or one without
+    a valid SSN.
+  kind: exact
+  facts:
+  - /dependents/*/odcDependent
+  - /schedule8812/line6
+  - /schedule8812/line7
+  sources:
+  - doc: i1040s8812-draft
+    quote: The person was a U.S. citizen, U.S. national, or U.S. resident alien. ... The person has an
+      SSN, ITIN, or ATIN issued on or before the due date of your return (including extensions).
+    page: 3
+    sha256: d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335
+  - doc: i1040s8812-draft
+    quote: you (and your spouse if filing jointly) must have an SSN or ITIN issued on or before the due
+      date of your return (including extensions)
+    page: 2
+    sha256: d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335
+  - doc: f1040s8812-draft
+    quote: Number of other dependents, including any qualifying children who are not under age 17 or who
+      do not have the required social security number
+    page: 1
+    sha256: 0638b2863bdaeadfd3fccee12a9145bf92a442d8de156584c5602cc7e3881422
+- id: ctc.phaseout
+  statement: The credits shrink by $50 for each $1,000 (or part) of modified AGI over $400,000 (joint)
+    or $200,000 (others). Modified AGI is AGI here, since excluded foreign and Puerto Rico income are
+    not encoded.
+  kind: exact
+  facts:
+  - /schedule8812/line10
+  - /schedule8812/line11
+  - /schedule8812/line12
+  sources:
+  - doc: f1040s8812-draft
+    quote: If more than zero and not a multiple of $1,000, enter the next multiple of $1,000.
+    page: 1
+    sha256: 0638b2863bdaeadfd3fccee12a9145bf92a442d8de156584c5602cc7e3881422
+  - doc: f1040s8812-draft
+    quote: Multiply line 10 by 5% (0.05)
+    page: 1
+    sha256: 0638b2863bdaeadfd3fccee12a9145bf92a442d8de156584c5602cc7e3881422
+  - doc: i1040s8812-draft
+    quote: For purposes of the CTC and ODC, your modified AGI is the amount on line 3 of Schedule 8812.
+    page: 3
+    sha256: d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335
+- id: ctc.limit
+  statement: 'The nonrefundable part can''t exceed the tax on Form 1040 line 18 less the foreign tax credit
+    and the child care credit (Credit Limit Worksheet A). Other Schedule 3 credits, and the Worksheet
+    B credits (mortgage interest, adoption, residential energy, D.C. homebuyer), are not encoded: the
+    tool asks and stops.'
+  kind: exact
+  facts:
+  - /schedule8812/line13
+  - /schedule8812/line14
+  - /form1040/line19
+  sources:
+  - doc: i1040s8812-draft
+    quote: Enter the amount from line 18 of your Form 1040, 1040-SR, or 1040-NR
+    page: 5
+    sha256: d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335
+  - doc: i1040s8812-draft
+    quote: Complete Credit Limit Worksheet B only if you meet all of the following.
+    page: 4
+    sha256: d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335
+  - doc: f1040s8812-draft
+    quote: Enter the smaller of line 12 or line 13. This is your child tax credit and credit for other
+      dependents
+    page: 1
+    sha256: 0638b2863bdaeadfd3fccee12a9145bf92a442d8de156584c5602cc7e3881422
+- id: actc.lines
+  statement: The refundable part (ACTC) is the unused credit, at most $1,700 per child, limited to 15%
+    of earned income over $2,500. With three or more children, it can instead be social security and Medicare
+    taxes withheld less the EIC (Part II-B), if larger.
+  kind: exact
+  facts:
+  - /schedule8812/line16a
+  - /schedule8812/line16b
+  - /schedule8812/line17
+  - /schedule8812/line20
+  - /schedule8812/line27
+  - /form1040/line28
+  sources:
+  - doc: f1040s8812-draft
+    quote: Subtract line 14 from line 12. If zero, stop here; you cannot take the additional child tax
+      credit
+    page: 2
+    sha256: 0638b2863bdaeadfd3fccee12a9145bf92a442d8de156584c5602cc7e3881422
+  - doc: f1040s8812-draft
+    quote: Is the amount on line 18a more than $2,500?
+    page: 2
+    sha256: 0638b2863bdaeadfd3fccee12a9145bf92a442d8de156584c5602cc7e3881422
+  - doc: f1040s8812-draft
+    quote: Yes. If line 20 is equal to or more than line 17, skip Part II-B and enter the amount from
+      line 17 on line 27.
+    page: 2
+    sha256: 0638b2863bdaeadfd3fccee12a9145bf92a442d8de156584c5602cc7e3881422
+  - doc: f1040s8812-draft
+    quote: Enter the total of the amounts from Form 1040 or 1040-SR, line 27a, and Schedule 3 (Form 1040),
+      line 11.
+    page: 2
+    sha256: 0638b2863bdaeadfd3fccee12a9145bf92a442d8de156584c5602cc7e3881422
+  - doc: f1040s8812-draft
+    quote: Next, enter the smaller of line 17 or line 26 on line 27.
+    page: 2
+    sha256: 0638b2863bdaeadfd3fccee12a9145bf92a442d8de156584c5602cc7e3881422
+- id: actc.earned_income
+  statement: Earned income for the ACTC (and the EIC) is Form 1040 line 1z plus Schedule C profit, less
+    the deductible part of self-employment tax (Schedule 1 line 15).
+  kind: exact
+  facts:
+  - /credits/earnedIncome
+  - /schedule8812/line18a
+  sources:
+  - doc: i1040s8812-draft
+    quote: Enter the amount from line 1z of Form 1040, 1040-SR, or 1040-NR
+    page: 9
+    sha256: d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335
+  - doc: i1040s8812-draft
+    quote: Enter any net profit or (loss) from Schedule C, line 31
+    page: 9
+    sha256: d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335
+  - doc: i1040s8812-draft
+    quote: Enter the amount from Schedule 1 (Form 1040), line 15
+    page: 9
+    sha256: d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335
+- id: actc.line21
+  statement: Part II-B line 21 is W-2 boxes 4 and 6, plus Form 8959 line 7, less Additional Medicare Tax
+    withheld (Form 8959 line 22), plus half the Additional Medicare Tax on self-employment income.
+  kind: exact
+  facts:
+  - /schedule8812/line21
+  sources:
+  - doc: i1040s8812-draft
+    quote: Enter the social security tax withheld (Form(s) W-2, box 4
+    page: 10
+    sha256: d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335
+  - doc: i1040s8812-draft
+    quote: Enter the Medicare tax withheld (Form(s) W-2, box 6
+    page: 10
+    sha256: d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335
+  - doc: i1040s8812-draft
+    quote: Enter any amount from Form 8959, line 7
+    page: 10
+    sha256: d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335
+  - doc: i1040s8812-draft
+    quote: Enter the Additional Medicare Tax withheld (Form 8959, line 22)
+    page: 10
+    sha256: d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335
+  - doc: i1040s8812-draft
+    quote: Enter one-half of the Additional Medicare Tax, if any, on self-employment income (one-half
+      of Form 8959, line 18)
+    page: 10
+    sha256: d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335
+- id: refund.public_benefit
+  statement: New for 2026, the refunded part of the EIC and ACTC is paid only if you (or your spouse on
+    a joint return) are a U.S. citizen, U.S. national or qualified alien (Schedule 3-A). Schedule 3-A
+    is not encoded; the tool asks and stops if the answer is no.
+  kind: exact
+  facts:
+  - /stops/publicBenefitNotEligible
+  sources:
+  - doc: i1040gi-draft
+    quote: You are eligible under PRWORA to receive a federal public benefit if you (or your spouse if
+      filing jointly) are a U.S. citizen, U.S. national, or qualified alien on the date you file a return
+      first claiming the credit
+    page: 123
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040s8812-draft
+    quote: To receive a refund of the ACTC, you must be a U.S. citizen, U.S. national, or qualified alien.
+    page: 3
+    sha256: d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335
+- id: eic.filer
+  statement: To take the EIC you (and your spouse) need SSNs valid for work, can't file Form 2555, and
+    can't have been a nonresident alien during the year; you also can't be someone else's qualifying child.
+    Married filing separately is allowed only under the separated-spouse rule, which is not encoded (stop).
+  kind: exact
+  facts:
+  - /eic/filerEligible
+  - /stops/eicSeparatedSpouse
+  sources:
+  - doc: i1040gi-draft
+    quote: Do you, and your spouse if filing a joint return, have a social security number issued on or
+      before the due date of your 2026 return (including extensions) that allows you to work and is valid
+      for EIC purposes
+    page: 45
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: Are you filing Form 2555 (relating to foreign earned income)?
+    page: 45
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: Were you or your spouse a nonresident alien for any part of 2026?
+    page: 45
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: Could you be a qualifying child of another person for 2026?
+    page: 46
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: Are you a married taxpayer whose filing status is married filing separately or head of household?
+    page: 46
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: eic.investment_income
+  statement: No EIC if investment income (Form 1040 lines 2a, 2b, 3b and 7a, a loss counting as 0) is
+    over $12,200.
+  kind: exact
+  facts:
+  - /eic/investmentIncome
+  sources:
+  - doc: i1040gi-draft
+    quote: Is your investment income more than $12,200?
+    page: 45
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: '* If line 7a is a loss, enter -0-.'
+    page: 45
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: rp-25-32
+    quote: the earned income tax credit is not allowed under § 32(i) if the aggregate amount of certain
+      investment income exceeds $12,200.
+    page: 15
+    sha256: e9ada115fb43a4af5ea326ca91edd40ab0bf29b9be01d2c13d7b8fa96214635b
+- id: eic.qualifying_child
+  statement: An EIC qualifying child meets the relationship, age and joint-return tests and lived with
+    you in the United States more than half the year. There is no support test and the child need not
+    be your dependent. Only children with valid SSNs count toward the credit amount.
+  kind: exact
+  facts:
+  - /dependents/*/eicChild
+  - /eic/children
+  sources:
+  - doc: i1040gi-draft
+    quote: Who lived with you in the United States for more than half of 2026.
+    page: 46
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: You can't take the credit for a child who didn't live with you for more than half the year,
+      even if you paid most of the child's living expenses.
+    page: 46
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: eic.no_child
+  statement: Without a qualifying child, you (or your spouse) must be at least 25 and under 65 at year
+    end and your main home must have been in the United States more than half the year.
+  kind: exact
+  facts:
+  - /eic/filerEligible
+  sources:
+  - doc: i1040gi-draft
+    quote: Were you, or your spouse if filing a joint return, at least age 25 but under age 65 at the
+      end of 2026?
+    page: 46
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: Was your main home, and your spouse's if filing a joint return, in the United States for more
+      than half of 2026?
+    page: 47
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: eic.earned_income
+  statement: With self-employment, EIC earned income is Schedule SE line 3 less the deductible part of
+    SE tax plus wages (Worksheet B); otherwise it is wages (Worksheet A).
+  kind: exact
+  facts:
+  - /credits/earnedIncome
+  sources:
+  - doc: i1040gi-draft
+    quote: Enter the amount from Schedule SE, Part I, line 3.
+    page: 52
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: Enter any net profit or (loss) from Schedule C, line 31
+    page: 52
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: eic.table
+  statement: The credit is looked up in the EIC Table for earned income; if AGI differs from earned income
+    and is at or over the phase-out start, AGI is looked up too and the smaller amount is the credit.
+    The table applies the revenue procedure's credit and phase-out rates to the middle of each $50 row;
+    a row that holds the end of the phase-in or the start of the phase-out gets the maximum credit.
+  kind: exact
+  facts:
+  - /eic/byEarnedIncome
+  - /eic/byAgi
+  - /form1040/line27a
+  sources:
+  - doc: i1040gi-draft
+    quote: Look up the amount on line 1 above in the EIC Table
+    page: 51
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: Are the amounts on lines 3 and 1 the same?
+    page: 51
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: rp-25-32
+    quote: The "earned income amount" is the amount of earned income at or above which the maximum amount
+      of the earned income credit is allowed.
+    page: 14
+    sha256: e9ada115fb43a4af5ea326ca91edd40ab0bf29b9be01d2c13d7b8fa96214635b
+- id: care.qualifying_person
+  statement: A qualifying person for the child care credit is a dependent qualifying child under 13, or
+    a disabled dependent (or disabled spouse) who lived with you more than half the year. Disabled adults
+    and spouses are not encoded (stop).
+  kind: exact
+  facts:
+  - /dependents/*/careQualifyingPerson
+  - /form2441/qualifyingPersons
+  sources:
+  - doc: i2441-draft
+    quote: A qualifying child under age 13 whom you can claim as a dependent.
+    page: 2
+    sha256: 7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7
+  - doc: i2441-draft
+    quote: Any disabled person who wasn't physically or mentally able to care for themselves who lived
+      with you for more than half the year
+    page: 2
+    sha256: 7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7
+- id: care.conditions
+  statement: 'The care must let you (and your spouse) work or look for work, and the provider can''t be
+    your spouse, the child''s parent, your dependent, or your child under 19. Married filing separately
+    generally can''t take the credit (not encoded: stop).'
+  kind: judgment
+  facts:
+  - /careProviderQualifies
+  - /stops/careMarriedSeparate
+  sources:
+  - doc: i2441-draft
+    quote: The care was provided so you (or your spouse if filing jointly) could work or look for work.
+    page: 3
+    sha256: 7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7
+  - doc: i2441-draft
+    quote: The person who provided the care wasn't your spouse, the parent of your qualifying child, or
+      a person whom you can claim as a dependent.
+    page: 3
+    sha256: 7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7
+  - doc: i2441-draft
+    quote: Generally, married persons must file a joint return to claim the credit.
+    page: 2
+    sha256: 7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7
+- id: care.expenses
+  statement: Expenses count up to $3,000 for one qualifying person or $6,000 for two or more, and no more
+    than the earned income of you or (if joint) your spouse, whichever is less. A student or disabled
+    spouse's deemed income and 2025 expenses paid in 2026 are not encoded (stop).
+  kind: exact
+  facts:
+  - /form2441/line3
+  - /form2441/line4
+  - /form2441/line5
+  - /form2441/line6
+  sources:
+  - doc: f2441-draft
+    quote: Don't enter more than $3,000 if you had one qualifying person or $6,000 if you had two or more
+      persons
+    page: 2
+    sha256: 67eca7567ce5ff06e72d40a07db487f406da33139e664c0c0d9c67a4e31e9385
+  - doc: i2441-draft
+    quote: The amount shown on Form 1040, 1040-SR, or 1040-NR, line 1z
+    page: 5
+    sha256: 7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7
+  - doc: i2441-draft
+    quote: The amount shown on Schedule SE (Form 1040), line 3, minus any deduction you claim on Schedule
+      1 (Form 1040), line 15.
+    page: 5
+    sha256: 7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7
+  - doc: f2441-draft
+    quote: Enter the smallest of line 3, 4, or 5. If zero or less, enter -0-
+    page: 2
+    sha256: 67eca7567ce5ff06e72d40a07db487f406da33139e664c0c0d9c67a4e31e9385
+  - doc: i2441-draft
+    quote: For each month or part of a month your spouse was a student or was disabled, they are considered
+      to have worked and earned income.
+    page: 5
+    sha256: 7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7
+  - doc: i2441-draft
+    quote: If you had qualified expenses for 2025 that you didn't pay until 2026
+    page: 6
+    sha256: 7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7
+- id: care.rate
+  statement: For 2026 the credit rate is 50% up to AGI of $15,000, falling 1 point per $2,000 (or part)
+    to 35%, then from AGI over $150,000 (joint; $75,000 others) 1 point per $4,000 ($2,000 others) to
+    a floor of 20%.
+  kind: exact
+  facts:
+  - /form2441/line8
+  - /form2441/line9a
+  sources:
+  - doc: i2441-draft
+    quote: Use the table that follows to find the decimal amount that applies to the amount on line 7.
+    page: 5
+    sha256: 7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7
+  - doc: f2441-draft
+    quote: Multiply line 6 by the decimal amount on line 8
+    page: 2
+    sha256: 67eca7567ce5ff06e72d40a07db487f406da33139e664c0c0d9c67a4e31e9385
+- id: care.limit
+  statement: The credit can't exceed Form 1040 line 18 less the foreign tax credit (Credit Limit Worksheet).
+    It goes on Schedule 3 line 2.
+  kind: exact
+  facts:
+  - /form2441/line10
+  - /form2441/line11
+  - /schedule3/line2
+  sources:
+  - doc: i2441-draft
+    quote: Enter the amount from Form 1040, 1040-SR, or 1040-NR, line 18
+    page: 6
+    sha256: 7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7
+  - doc: i2441-draft
+    quote: Enter the amount from Schedule 3 (Form 1040), line 1 (foreign tax credit)
+    page: 6
+    sha256: 7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7
+  - doc: f2441-draft
+    quote: Enter the smaller of line 9c or line 10 here and on Schedule 3 (Form 1040), line 2
+    page: 2
+    sha256: 67eca7567ce5ff06e72d40a07db487f406da33139e664c0c0d9c67a4e31e9385
+- id: care.benefits
+  statement: Dependent care benefits (W-2 box 10) are excluded up to the smallest of expenses, each spouse's
+    earned income and $7,500 (or the plan's lower limit); the rest is taxable on Form 1040 line 1e. Excluded
+    benefits reduce the $3,000/$6,000 limit for the credit.
+  kind: exact
+  facts:
+  - /form2441/line12
+  - /form2441/line25
+  - /form2441/line26
+  - /form1040/line1e
+  - /form2441/line31
+  sources:
+  - doc: f2441-draft
+    quote: Enter the total amount of dependent care benefits you received in 2026.
+    page: 3
+    sha256: 67eca7567ce5ff06e72d40a07db487f406da33139e664c0c0d9c67a4e31e9385
+  - doc: f2441-draft
+    quote: Enter the smallest of line 17, 18, or 19.
+    page: 3
+    sha256: 67eca7567ce5ff06e72d40a07db487f406da33139e664c0c0d9c67a4e31e9385
+  - doc: f2441-draft
+    quote: Excluded benefits. If you checked "No" on line 22, enter the smaller of line 20 or line 21.
+    page: 3
+    sha256: 67eca7567ce5ff06e72d40a07db487f406da33139e664c0c0d9c67a4e31e9385
+  - doc: i2441-draft
+    quote: Don't enter more than the maximum amount allowed under your dependent care plan.
+    page: 7
+    sha256: 7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7
+  - doc: i2441-draft
+    quote: If line 26 is more than zero, you have taxable dependent care benefits. Enter this amount on
+      Form 1040, 1040-SR, or 1040-NR, line 1e.
+    page: 7
+    sha256: 7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7
+  - doc: i2441-draft
+    quote: earned income doesn't include any dependent care benefits shown on line 12
+    page: 7
+    sha256: 7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7
+  - doc: f2441-draft
+    quote: Subtract line 28 from line 27. If zero or less, stop.
+    page: 3
+    sha256: 67eca7567ce5ff06e72d40a07db487f406da33139e664c0c0d9c67a4e31e9385
+- id: tax.credits_lines
+  statement: 'Form 1040 line 18 is line 16 plus Schedule 2 line 3 (AMT and excess premium tax credit repayment,
+    not encoded here: the tool asks); line 19 is the Schedule 8812 credit, line 20 is Schedule 3 line
+    8, and line 22 is line 18 less lines 19 and 20 (not below zero).'
+  kind: exact
+  facts:
+  - /form1040/line17
+  - /form1040/line18
+  - /form1040/line20
+  - /form1040/line21
+  - /form1040/line22
+  sources:
+  - doc: f1040-2026
+    quote: Amount from Schedule 2, line 3
+    page: 2
+    sha256: b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef
+  - doc: f1040-2026
+    quote: Add lines 16 and 17
+    page: 2
+    sha256: b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef
+  - doc: f1040-2026
+    quote: Child tax credit or credit for other dependents from Schedule 8812
+    page: 2
+    sha256: b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef
+  - doc: f1040-2026
+    quote: Amount from Schedule 3, line 8
+    page: 2
+    sha256: b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef
+  - doc: f1040-2026
+    quote: Subtract line 21 from line 18. If zero or less, enter -0-
+    page: 2
+    sha256: b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef

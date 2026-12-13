@@ -1,0 +1,293 @@
+# Rule records for itemized deductions (Schedule A, Form 1040), the standard deduction and
+# the non-itemizer charitable deduction, tax year 2026. Format: see rules/1099int.yaml.
+# Schedule A and its instructions are 2026 drafts; Form 1098 is the April 2025 revision.
+
+- id: std.amount
+  statement: The 2026 basic standard deduction is $16,100 (single or married filing separately), $24,150
+    (head of household) and $32,200 (married filing jointly or qualifying surviving spouse). Each box
+    checked for age 65+ or blindness adds $1,650, or $2,050 if single or head of household.
+  kind: exact
+  facts:
+  - /standardDeduction
+  sources:
+  - doc: rp-25-32
+    quote: For taxable years beginning in 2026, the standard deduction amounts under § 63(c)(2) are as
+      follows
+    page: 18
+    sha256: e9ada115fb43a4af5ea326ca91edd40ab0bf29b9be01d2c13d7b8fa96214635b
+  - doc: i1040gi-draft
+    quote: If born before January 2, 1962, or blind, multiply the number on line 1 by $1,650 ($2,050 if
+      single or head of
+    page: 39
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: std.spouse_itemizes
+  statement: If filing separately and the spouse itemizes, the standard deduction is not available, so
+    this filer must itemize too.
+  kind: exact
+  facts:
+  - /standardDeduction
+  sources:
+  - doc: i1040gi-draft
+    quote: You also can’t take the standard deduction if your spouse itemizes deductions.
+    page: 18
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: std.dependent
+  statement: Someone who can be claimed as a dependent figures a smaller standard deduction on a worksheet.
+    Not encoded; stop.
+  kind: stop
+  facts:
+  - /canBeClaimedAsDependent
+  - /stopsDependentStandardDeduction
+  sources:
+  - doc: i1040gi-draft
+    quote: If you checked a box on line 12a, use the Standard Deduction Worksheet for Dependents to figure
+      your standard deduction.
+    page: 38
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: std.choose
+  statement: Take the larger of the standard deduction (plus the non-itemizer charitable deduction) or
+    itemized deductions.
+  kind: exact
+  facts:
+  - /itemizes
+  - /form1040Line12e
+  sources:
+  - doc: i1040gi-draft
+    quote: In most cases, your federal income tax will be less if you take the larger of your standard
+      deduction or itemized deductions.
+    page: 38
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040sca-draft
+    quote: Be sure to consider the charitable contribution deduction ... for non-itemizers on Form 1040
+      or 1040-SR, line 12f, ... when deciding whether to itemize. You can only claim that deduction if
+      you don’t elect to itemize your deductions.
+    page: 15
+    sha256: 68cd7e21cfe702f885f0dd670aaa7e66df79036161503b70b12add41f2bdf605
+- id: std.nonitemizer_charity
+  statement: Filers who don't itemize can deduct cash gifts to qualifying charities on line 12f, up to
+    $1,000 ($2,000 married filing jointly). Gifts to donor-advised funds and 509(a)(3) supporting organizations
+    don't count.
+  kind: judgment
+  facts:
+  - /cashGiftsEligibleForLine12f
+  - /form1040Line12f
+  sources:
+  - doc: i1040gi-draft
+    quote: Enter the total amount of your contributions on line 12f. Don’t enter more ... than $1,000
+      ($2,000 if married filing jointly).
+    page: 38
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: A deduction can’t be taken for a contribution to an organization described in section 509(a)(3)
+      or for the establishment of a new, or maintenance of an existing, donor-advised fund.
+    page: 38
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: schedA.medical
+  statement: Medical and dental expenses (not reimbursed) count only above 7.5% of AGI.
+  kind: exact
+  facts:
+  - /scheduleALine4
+  sources:
+  - doc: i1040sca-draft
+    quote: You can deduct only the part of your medical and dental expenses that exceeds 7.5% of the amount
+      of your adjusted gross income on Form 1040 or 1040-SR, line 11b.
+    page: 3
+    sha256: 68cd7e21cfe702f885f0dd670aaa7e66df79036161503b70b12add41f2bdf605
+- id: schedA.salt_cap
+  statement: State and local income (or sales) and property taxes are capped at $40,400 ($20,200 married
+    filing separately). Above $505,000 of income ($252,500 MFS) the cap shrinks by 30% of the excess,
+    but not below $10,000 ($5,000 MFS).
+  kind: exact
+  facts:
+  - /scheduleALine5e
+  - /saltWorksheetLine9
+  sources:
+  - doc: i1040sca-draft
+    quote: The overall limit on the deduction for state and local income, sales, and property taxes has
+      increased to $40,400 ($20,200 if married filing separately). The overall limit is reduced if your
+      modified adjusted gross income is more than $505,000 ($252,500 if married filing separately) but
+      will not be reduced below $10,000
+    page: 2
+    sha256: 68cd7e21cfe702f885f0dd670aaa7e66df79036161503b70b12add41f2bdf605
+  - doc: f1040sa-draft
+    quote: Enter the smaller of line 5d or $40,400 ($20,200 if married filing separately).
+    page: 2
+    sha256: cb9d9e8da952e486d1e024a3b713021d63728a4b67b209290458f87a6aab6631
+- id: schedA.salt_income_or_sales
+  statement: Line 5a takes state and local income taxes or general sales taxes, not both.
+  kind: exact
+  facts:
+  - /scheduleALine5a
+  sources:
+  - doc: f1040sa-draft
+    quote: You may include either income taxes or general sales taxes on line 5a, but not both.
+    page: 2
+    sha256: cb9d9e8da952e486d1e024a3b713021d63728a4b67b209290458f87a6aab6631
+- id: schedA.salt_foreign_exclusion
+  statement: Filers with Form 2555, Form 4563 or excluded Puerto Rico income use extra worksheet lines.
+    Not encoded; stop.
+  kind: stop
+  facts:
+  - /hasExcludedForeignIncome
+  - /stopsExcludedForeignIncome
+  sources:
+  - doc: f1040sa-draft
+    quote: or if you completed Form 2555, Form 4563, or excluded income from Puerto Rico, see instructions
+    page: 2
+    sha256: cb9d9e8da952e486d1e024a3b713021d63728a4b67b209290458f87a6aab6631
+- id: schedA.mortgage_interest
+  statement: Mortgage interest (Form 1098 box 1) and points (box 6) go on line 8a unless a limit applies.
+  kind: exact
+  facts:
+  - /scheduleALine8a
+  sources:
+  - doc: i1040sca-draft
+    quote: Enter on line 8a mortgage interest and points reported to you on Form 1098 unless one or more
+      of the limits on home mortgage interest apply to you.
+    page: 10
+    sha256: 68cd7e21cfe702f885f0dd670aaa7e66df79036161503b70b12add41f2bdf605
+  - doc: f1098
+    quote: Box 6 shows points you or the seller paid this year for the purchase of your principal residence
+      that are required to be reported to you.
+    page: 4
+    sha256: 304da9c0f67a46ff04ba831359185dc13dde335199cbf7c413dc879e5410dd87
+- id: schedA.mortgage_limits
+  statement: Interest is deductible on up to $750,000 of home debt ($375,000 MFS), or $1 million for debt
+    from before December 16, 2017, and only for loans used to buy, build or improve the home. Over the
+    limit, or with other uses or other borrowers, the Pub. 936 worksheet is needed. Not encoded; stop.
+  kind: stop
+  facts:
+  - /stopsMortgageLimit
+  - /mortgageSpecialSituations
+  sources:
+  - doc: p936-draft
+    quote: You can deduct home mortgage interest on the first $750,000 ($375,000 if married filing separately)
+      of indebtedness.
+    page: 2
+    sha256: cffebfc18a51480ced26c807b771666b2f99251adc69a2b71ddcf17fb761d960
+  - doc: i1040sca-draft
+    quote: Interest paid on home mortgage proceeds used for other purposes isn’t deductible on lines 8a
+      or 8b.
+    page: 10
+    sha256: 68cd7e21cfe702f885f0dd670aaa7e66df79036161503b70b12add41f2bdf605
+- id: schedA.mortgage_refund
+  statement: A refund of overpaid interest (Form 1098 box 4) does not reduce this year's deduction; it
+    may be income on Schedule 1.
+  kind: exact
+  facts:
+  - /flagsMortgageInterestRefund
+  sources:
+  - doc: f1098
+    quote: Box 4. Do not deduct this amount. It is a refund (or credit) for overpayment(s) of interest
+      you made in a prior year or years.
+    page: 4
+    sha256: 304da9c0f67a46ff04ba831359185dc13dde335199cbf7c413dc879e5410dd87
+- id: schedA.mortgage_insurance
+  statement: Mortgage insurance premiums (Form 1098 box 5) are deductible again in 2026, reduced by 10%
+    for each $1,000 ($500 MFS) of AGI over $100,000 ($50,000 MFS), and gone above $109,000 ($54,500 MFS).
+  kind: exact
+  facts:
+  - /scheduleALine8d
+  sources:
+  - doc: i1040sca-draft
+    quote: You can’t deduct your mortgage insurance premiums if the amount on Form 1040 or 1040-SR, line
+      11b, is more than $109,000 ($54,500 if married filing separately).
+    page: 11
+    sha256: 68cd7e21cfe702f885f0dd670aaa7e66df79036161503b70b12add41f2bdf605
+  - doc: i1040sca-draft
+    quote: Divide line 4 by $10,000 ($5,000 if married filing separately). Enter the result as a decimal.
+      If the result is 1.0 or more, enter 1.0
+    page: 11
+    sha256: 68cd7e21cfe702f885f0dd670aaa7e66df79036161503b70b12add41f2bdf605
+- id: schedA.investment_interest
+  statement: Investment interest (line 9) usually needs Form 4952. Not encoded; stop.
+  kind: stop
+  facts:
+  - /stopsInvestmentInterest
+  sources:
+  - doc: f1040sa-draft
+    quote: Investment interest. Attach Form 4952 if required.
+    page: 2
+    sha256: cb9d9e8da952e486d1e024a3b713021d63728a4b67b209290458f87a6aab6631
+- id: schedA.charity_floor
+  statement: From 2026, itemizers deduct only charitable gifts above 0.5% of AGI.
+  kind: exact
+  facts:
+  - /scheduleALine15
+  sources:
+  - doc: i1040sca-draft
+    quote: Beginning in 2026, you can only deduct charitable contributions that are more than 0.5% of
+      your adjusted gross income.
+    page: 2
+    sha256: 68cd7e21cfe702f885f0dd670aaa7e66df79036161503b70b12add41f2bdf605
+  - doc: i1040sca-draft
+    quote: Multiply line 5 by 0.5% (0.005). This is your 0.5% floor
+    page: 14
+    sha256: 68cd7e21cfe702f885f0dd670aaa7e66df79036161503b70b12add41f2bdf605
+- id: schedA.charity_limits
+  statement: Gifts over 30% of AGI (cash or ordinary property), gifts of appreciated property, and carryovers
+    from earlier years follow Pub. 526 limits. Not encoded; stop.
+  kind: stop
+  facts:
+  - /stopsCharityLimits
+  - /giftsOfAppreciatedProperty
+  sources:
+  - doc: i1040sca-draft
+    quote: Your cash contributions or contributions of ordinary income property are more than 30% of the
+      amount on Form 1040 or 1040-SR, line 11b.
+    page: 12
+    sha256: 68cd7e21cfe702f885f0dd670aaa7e66df79036161503b70b12add41f2bdf605
+  - doc: i1040sca-draft
+    quote: You gave gifts of property that increased in value or gave gifts of the use of property.
+    page: 12
+    sha256: 68cd7e21cfe702f885f0dd670aaa7e66df79036161503b70b12add41f2bdf605
+- id: schedA.charity_records
+  statement: Gifts of $250 or more need a written acknowledgment from the charity; noncash gifts over
+    $500 need Form 8283.
+  kind: exact
+  facts:
+  - /flagsForm8283
+  sources:
+  - doc: f1040sa-draft
+    quote: You must attach Form 8283 if over $500
+    page: 3
+    sha256: cb9d9e8da952e486d1e024a3b713021d63728a4b67b209290458f87a6aab6631
+  - doc: i1040sca-draft
+    quote: You can deduct a gift of $250 or more only if you have a contemporaneous written acknowledgment
+      from the charitable organization
+    page: 12
+    sha256: 68cd7e21cfe702f885f0dd670aaa7e66df79036161503b70b12add41f2bdf605
+- id: schedA.other_items
+  statement: Casualty and theft losses (line 16) and other itemized deductions (line 17, such as gambling
+    losses) are not encoded; stop.
+  kind: stop
+  facts:
+  - /hasOtherItemizedDeductions
+  - /stopsOtherItemizedDeductions
+  sources:
+  - doc: f1040sa-draft
+    quote: Casualty and theft loss(es) from a federally or state-declared disaster
+    page: 3
+    sha256: cb9d9e8da952e486d1e024a3b713021d63728a4b67b209290458f87a6aab6631
+  - doc: i1040sca-draft
+    quote: Only the expenses listed next can be deducted on lines 17a through 17z.
+    page: 14
+    sha256: 68cd7e21cfe702f885f0dd670aaa7e66df79036161503b70b12add41f2bdf605
+- id: schedA.limit_top_bracket
+  statement: Itemized deductions are cut by 5.4% of the smaller of total itemized deductions or the amount
+    by which AGI minus Form 1040 lines 13a and 13b exceeds $768,700 (joint or surviving spouse), $640,600
+    (single or head of household) or $384,350 (separately).
+  kind: exact
+  facts:
+  - /scheduleALine18
+  sources:
+  - doc: i1040sca-draft
+    quote: Your itemized deductions will be reduced by 5.4% of the lesser of (1) your total itemized deductions
+      or (2) the amount your taxable income, plus your itemized deductions, that is more than the following
+      amounts.
+    page: 15
+    sha256: 68cd7e21cfe702f885f0dd670aaa7e66df79036161503b70b12add41f2bdf605
+  - doc: i1040sca-draft
+    quote: Multiply line 7 by 5.4% (0.054)
+    page: 15
+    sha256: 68cd7e21cfe702f885f0dd670aaa7e66df79036161503b70b12add41f2bdf605

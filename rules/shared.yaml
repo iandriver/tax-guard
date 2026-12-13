@@ -1,0 +1,88 @@
+# Rules shared by 1099-INT and 1099-DIV, tax year 2026. Format: see rules/1099int.yaml.
+
+- id: scheduleB.required
+  statement: Schedule B is required if taxable interest or ordinary dividends are over $1,500, if there
+    is a bond premium (ABP) adjustment, a savings bond exclusion, nominee income, seller-financed mortgage
+    interest, accrued bond interest, reduced OID, or any foreign account or foreign trust.
+  kind: exact
+  facts:
+  - /scheduleBRequired
+  sources:
+  - doc: i1040sb-2026
+    quote: Use Schedule B (Form 1040) if any of the following applies. • You had over $1,500 of taxable
+      interest or ordinary dividends.
+    page: 1
+    sha256: cb1efb3dd0da7c6ec7eaab7a8f59730c323a692ff96dba679fe94515facc73c0
+  - doc: i1040sb-2026
+    quote: • You had a financial interest in, or signature authority over, a financial account in a foreign
+      country or you received a distribution from, or were a grantor of, or transferor to, a foreign trust.
+    page: 1
+    sha256: cb1efb3dd0da7c6ec7eaab7a8f59730c323a692ff96dba679fe94515facc73c0
+- id: scheduleB.partIII
+  statement: Schedule B Part III (foreign accounts and trusts) must be answered if interest or dividends
+    are over $1,500 or the filer has a foreign account or trust. Whether the filer has a foreign account
+    is a question only the filer can answer.
+  kind: judgment
+  facts:
+  - /hasForeignAccountOrTrust
+  - /scheduleBPartIIIRequired
+  sources:
+  - doc: f1040sb-2026
+    quote: You must complete this part if you (a) had over $1,500 of taxable interest or ordinary dividends;
+      (b) had a foreign account; or (c) received a distribution from, or were a grantor of, or a transferor
+      to, a foreign trust.
+    page: 1
+    sha256: f4b1827b12113dcdc2b5e14181b3c658fa5553a277dea02e5106000b592815af
+- id: scheduleB.out_of_scope
+  statement: Nominee income, seller-financed mortgage interest, accrued interest on bonds bought between
+    payment dates, and Form 1099-OID are not encoded. If any applies, stop.
+  kind: stop
+  facts:
+  - /hasOutOfScopeInterestItems
+  - /stopsScheduleBSpecialItems
+  sources:
+  - doc: i1040sb-2026
+    quote: • You received interest from a seller-financed mortgage and the buyer used the property as
+      a personal residence. • You have accrued interest from a bond. • You are reporting original issue
+      discount (OID) of less than the amount shown on Form 1099-OID.
+    page: 1
+    sha256: cb1efb3dd0da7c6ec7eaab7a8f59730c323a692ff96dba679fe94515facc73c0
+- id: foreignTax.no1116
+  statement: Foreign tax from box 6 (1099-INT) and box 7 (1099-DIV) can be claimed on Schedule 3 line
+    1 without Form 1116 only if all five conditions hold; the graph checks the dollar limit ($300, or
+    $600 married filing jointly) and the filer must confirm the other four. Otherwise Form 1116 is needed
+    (not encoded; stop).
+  kind: judgment
+  facts:
+  - /foreignTaxTotal
+  - /foreignTaxWithinLimit
+  - /foreignTaxOtherConditionsConfirmed
+  - /schedule3Line1
+  - /stopsForm1116Needed
+  sources:
+  - doc: i1040gi-draft
+    quote: Exception. You don’t have to complete Form 1116 to take this credit if all of the following
+      apply. 1. All of your foreign source gross income was qualified passive income (which includes most
+      interest and dividends) and all of that income and the foreign tax paid on it were reported to you
+      on Form 1099-INT, Form 1099-DIV, Schedule K-1 (Form 1041), or Schedule K-3 (or substitute statement).
+      2. The total of your foreign taxes wasn’t more than $300 (not more than $600 if married filing jointly).
+    page: 119
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: Yes. Enter on line 1 the smaller of (a) your total foreign taxes, or (b) the total of the amounts
+      on Form 1040 or 1040-SR, line 16, and Schedule 2, line 1a.
+    page: 119
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: niit.threshold
+  statement: Net investment income tax (Form 8960) may apply when modified AGI is over $250,000 (married
+    filing jointly or qualifying surviving spouse), $125,000 (married filing separately) or $200,000 (single
+    or head of household). These thresholds are not indexed for inflation. Form 8960 is not encoded; the
+    graph raises a flag.
+  kind: exact
+  facts:
+  - /flagsCheckNiit
+  sources:
+  - doc: i8960-draft
+    quote: Married filing separately is $125,000. • Single or Head of household is $200,000.
+    page: 3
+    sha256: e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40

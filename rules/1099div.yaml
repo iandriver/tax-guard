@@ -1,0 +1,203 @@
+# Rule records for Form 1099-DIV, tax year 2026. Format: see rules/1099int.yaml.
+
+- id: div.box1a.ordinary
+  statement: Box 1a is total ordinary dividends. It goes on Form 1040 line 3b.
+  kind: exact
+  facts:
+  - /dividendReports/*/box1a
+  - /form1040Line3b
+  sources:
+  - doc: f1099div
+    quote: Box 1a. Shows total ordinary dividends that are taxable. Include this amount on the “Ordinary
+      dividends” line of Form 1040 or 1040-SR.
+    page: 5
+    sha256: 4ea1de804ff1db921753bd6319beeccfe4647299e03d79816e04d852a9cd1435
+  - doc: i1040gi-draft
+    quote: Enter your total ordinary dividends on line 3b. This amount should be shown in box 1a of Form(s)
+      1099-DIV.
+    page: 30
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: div.box1b.inside_1a
+  statement: Qualified dividends (line 3a) are a part of ordinary dividends (line 3b), not an addition
+    to them. Never add box 1b to box 1a.
+  kind: exact
+  facts:
+  - /form1040Line3a
+  - /form1040Line3b
+  sources:
+  - doc: f1099div
+    quote: Box 1b. Shows the portion of the amount in box 1a that may be eligible for reduced capital
+      gains rates.
+    page: 5
+    sha256: 4ea1de804ff1db921753bd6319beeccfe4647299e03d79816e04d852a9cd1435
+  - doc: i1040gi-draft
+    quote: Qualified dividends are also included in the ordinary dividend total required to be shown on
+      line 3b.
+    page: 30
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: div.box1b.holding_period
+  statement: Box 1b is not automatically qualified. Dividends on stock held less than 61 days of the 121-day
+    window around the ex-dividend date (91 of 181 days for some preferred stock) are not qualified. The
+    filer must confirm the holding period, or say how much of box 1b fails it.
+  kind: judgment
+  facts:
+  - /dividendReports/*/holdingPeriodMet
+  - /dividendReports/*/nonQualifyingPortionOf1b
+  - /form1040Line3a
+  sources:
+  - doc: i1040gi-draft
+    quote: Some dividends may be reported as qualified dividends in box 1b of Form 1099-DIV but aren’t
+      qualified dividends.
+    page: 30
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: Dividends you received on any share of stock that you held for less than 61 days during the
+      121-day period that began 60 days before the ex-dividend date.
+    page: 30
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: div.box2a.capgain_dist
+  statement: Box 2a capital gain distributions go on Form 1040 line 7a with the "Schedule D not required"
+    box checked on line 7b, but only when there are no capital losses, no other capital gains, and no
+    amounts in boxes 2b, 2c or 2d. Otherwise they go on Schedule D line 13.
+  kind: exact
+  facts:
+  - /dividendReports/*/box2a
+  - /form1040Line7a
+  - /form1040Line7bScheduleDNotRequired
+  - /scheduleDRequired
+  sources:
+  - doc: i1040gi-draft
+    quote: Exception 1. You don’t have to file Form 8949 or Schedule D if you aren’t deferring any capital
+      gain by investing in a qualified opportunity fund and both of the following apply. 1. You have no
+      capital losses, and your only capital gains are capital gain
+    page: 35
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: 2. None of the Form(s) 1099-DIV (or substitute statements) have an amount in box 2b (unrecaptured
+      section 1250 gain), box 2c (section 1202 gain), or box 2d (collectibles (28%) gain).
+    page: 37
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: If Exception 1 applies, enter your total capital gain distributions (from box 2a of Form(s)
+      1099-DIV) on line 7a and check the box “Schedule D not required” on line 7b.
+    page: 37
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040sd-draft
+    quote: Enter on Schedule D, line 13, the total capital gain distributions paid to you during the year,
+      regardless of how long you held your investment. This amount is shown in box 2a of Form 1099-DIV.
+    page: 3
+    sha256: 19edf0b79b86bd5b0ea16c7d989618eee7cffd448b8c593c62b9059bafc4758a
+- id: div.box2bcd.inside_2a
+  statement: Boxes 2b, 2c and 2d are portions of box 2a. Do not add them again. Any amount in them requires
+    Schedule D and its worksheets.
+  kind: exact
+  facts:
+  - /dividendReports/*/box2b
+  - /dividendReports/*/box2c
+  - /dividendReports/*/box2d
+  - /scheduleDRequired
+  sources:
+  - doc: f1099div
+    quote: Box 2b. Shows the portion of the amount in box 2a that is unrecaptured section 1250 gain from
+      certain depreciable real property.
+    page: 5
+    sha256: 4ea1de804ff1db921753bd6319beeccfe4647299e03d79816e04d852a9cd1435
+  - doc: f1099div
+    quote: Box 2c. Shows the portion of the amount in box 2a that is section 1202 gain from certain small
+      business stock that may be subject to an exclusion.
+    page: 5
+    sha256: 4ea1de804ff1db921753bd6319beeccfe4647299e03d79816e04d852a9cd1435
+  - doc: f1099div
+    quote: Box 2d. Shows the portion of the amount in box 2a that is 28% rate gain from sales or exchanges
+      of collectibles.
+    page: 5
+    sha256: 4ea1de804ff1db921753bd6319beeccfe4647299e03d79816e04d852a9cd1435
+- id: div.box2ef.foreign_persons
+  statement: Boxes 2e and 2f are portions of boxes 1a and 2a that matter only to foreign persons. A U.S.
+    filer does not report them separately.
+  kind: exact
+  facts:
+  - /dividendReports/*/box2e
+  - /dividendReports/*/box2f
+  sources:
+  - doc: f1099div
+    quote: 'Note: Boxes 2e and 2f apply only to foreign persons and entities whose income maintains its
+      character when passed through or distributed to its direct or'
+    page: 5
+    sha256: 4ea1de804ff1db921753bd6319beeccfe4647299e03d79816e04d852a9cd1435
+- id: div.box3.return_of_capital
+  statement: Box 3 is a return of capital. It is not income. It lowers the filer's cost basis. Only the
+    part above basis is taxable, as capital gain, which needs Schedule D (not encoded; stop).
+  kind: judgment
+  facts:
+  - /dividendReports/*/box3
+  - /dividendReports/*/box3ExceedsBasis
+  - /stopsReturnOfCapitalOverBasis
+  sources:
+  - doc: f1099div
+    quote: Box 3. Shows a return of capital. To the extent of your cost (or other basis) in the stock,
+      the distribution reduces your basis and is not taxable. Any amount received in excess of your basis
+      is taxable to you as capital gain.
+    page: 5
+    sha256: 4ea1de804ff1db921753bd6319beeccfe4647299e03d79816e04d852a9cd1435
+- id: div.box5.sec199a
+  statement: Box 5 (section 199A dividends) is part of box 1a. It may qualify for the 20% qualified business
+    income deduction on Form 8995 if the REIT shares were held more than 45 days (asked per form). It
+    goes on Form 8995 line 6 (rule qbi.line6_reit).
+  kind: judgment
+  facts:
+  - /dividendReports/*/box5
+  - /form8995QualifiedReitDividends
+  sources:
+  - doc: f1099div
+    quote: Box 5. Shows the portion of the amount in box 1a that may be eligible for the 20% qualified
+      business income deduction under section 199A.
+    page: 5
+    sha256: 4ea1de804ff1db921753bd6319beeccfe4647299e03d79816e04d852a9cd1435
+  - doc: i8995-draft
+    quote: Qualified REIT dividends include any dividends you received from a REIT held for more than
+      45 days
+    page: 5
+    sha256: 08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4
+- id: div.box6.expenses
+  statement: Box 6 investment expenses are already inside box 1a and are not deductible.
+  kind: exact
+  facts:
+  - /dividendReports/*/box6
+  sources:
+  - doc: f1099div
+    quote: Box 6. Shows your share of expenses of a nonpublicly offered RIC, generally a nonpublicly offered
+      mutual fund. This amount is included in box 1a.
+    page: 5
+    sha256: 4ea1de804ff1db921753bd6319beeccfe4647299e03d79816e04d852a9cd1435
+- id: div.box12.exempt_interest_div
+  statement: Box 12 exempt-interest dividends go on line 2a with tax-exempt interest.
+  kind: exact
+  facts:
+  - /dividendReports/*/box12
+  - /form1040Line2a
+  sources:
+  - doc: i1040sb-2026
+    quote: Also include on line 2a of your Form 1040 or 1040-SR any exempt-interest dividends from a mutual
+      fund or other regulated investment company. This amount should be shown in box 12 of Form 1099-DIV.
+    page: 2
+    sha256: cb1efb3dd0da7c6ec7eaab7a8f59730c323a692ff96dba679fe94515facc73c0
+- id: div.box13.pab
+  statement: Box 13 is part of box 12. It goes on Form 6251 line 2g, so the filer must check whether alternative
+    minimum tax applies.
+  kind: exact
+  facts:
+  - /dividendReports/*/box13
+  - /form6251Line2g
+  - /flagsCheckAmt
+  sources:
+  - doc: f1099div
+    quote: Box 13. Shows exempt-interest dividends subject to the alternative minimum tax. This amount
+      is included in box 12. See the Instructions for Form 6251.
+    page: 5
+    sha256: 4ea1de804ff1db921753bd6319beeccfe4647299e03d79816e04d852a9cd1435
+  - doc: i6251-draft
+    quote: Enter on line 2g interest income from “specified private activity bonds” reduced (but not below
+      zero) by any deduction
+    page: 4
+    sha256: e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc

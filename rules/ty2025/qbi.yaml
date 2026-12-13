@@ -1,0 +1,475 @@
+# Tax year 2025 port of rules/qbi.yaml (tools/port_rules_2025.py). Quotes checked against final 2025 documents.
+
+- id: qbi.form8995_threshold
+  statement: Form 8995 is used only when taxable income before the QBI deduction (line 11) is at or below
+    $197,300 ($394,600 married filing jointly). Above that the deduction is figured on Form 8995-A, which
+    is not encoded, so the filer types line 13a and a flag says why.
+  kind: judgment
+  facts:
+  - /form8995Line11
+  - /form8995Computed
+  - /flagsQbiTyped
+  sources:
+  - doc: f8995-2025
+    quote: Use this form if your taxable income, before your qualified business income deduction, is at
+      or below $197,300 ($394,600 if married filing jointly), and you aren't a patron of an agricultural
+      or horticultural cooperative.
+    page: 1
+    sha256: 55380ad230303e1586ce97f0f224265b8337ad18c9204f0fb7325e95a76b5cde
+  - doc: i8995-2025
+    quote: Your 2025 taxable income before your QBI deduction is less than or equal to $394,600 if married
+      filing jointly, and $197,300 for all other returns; and
+    page: 1
+    sha256: 875843baead68f6fa9aa7c3f6f27d6c1f37cb971ac334bcf414acdb4c1487684
+  - doc: i8995-2025
+    quote: Otherwise, use Form 8995-A, Qualified Business Income Deduction, to figure your QBI deduction.
+    page: 1
+    sha256: 875843baead68f6fa9aa7c3f6f27d6c1f37cb971ac334bcf414acdb4c1487684
+  port: manual
+- id: qbi.coop_patron
+  statement: 'A patron of a specified agricultural or horticultural cooperative (qualified payments on
+    Form 1099-PATR) must reduce QBI by the patron reduction and use Form 8995-A. It is one of the cases
+    in the qbiOtherSources question. When the filer has it, this tool doesn''t figure Form 8995: line
+    13a is typed (from Form 8995 or 8995-A) and a flag says why.'
+  kind: judgment
+  facts:
+  - /qbiOtherSources
+  - /flagsQbiTyped
+  sources:
+  - doc: i8995-2025
+    quote: You aren't a patron in a specified agricultural or horticultural cooperative.
+    page: 1
+    sha256: 875843baead68f6fa9aa7c3f6f27d6c1f37cb971ac334bcf414acdb4c1487684
+  - doc: i8995-2025
+    quote: If you received qualified payments reported to you on Form 1099-PATR from a specified agricultural
+      or horticultural cooperative, you must reduce your QBI by the patron reduction and use Form 8995-A
+      to compute your QBI deduction.
+    page: 3
+    sha256: 875843baead68f6fa9aa7c3f6f27d6c1f37cb971ac334bcf414acdb4c1487684
+  port: auto
+- id: qbi.aggregation
+  statement: 'Aggregating several businesses into one needs Schedule B (Form 8995-A). Each Schedule C
+    is its own business here; aggregation is one of the cases in the qbiOtherSources question. When the
+    filer has it, this tool doesn''t figure Form 8995: line 13a is typed (from Form 8995 or 8995-A) and
+    a flag says why.'
+  kind: judgment
+  facts:
+  - /qbiOtherSources
+  - /flagsQbiTyped
+  sources:
+  - doc: i8995-2025
+    quote: 'Note: If you aggregated trades or businesses, you must attach Schedule B (Form 8995-A) or
+      similar schedule.'
+    page: 4
+    sha256: 875843baead68f6fa9aa7c3f6f27d6c1f37cb971ac334bcf414acdb4c1487684
+  port: auto
+- id: qbi.pass_through_k1
+  statement: 'QBI from a partnership, S corporation, estate or trust (Schedule K-1) and qualified PTP
+    income are not encoded (no K-1 in the graph); they are cases in the qbiOtherSources question. Line
+    6 here holds only qualified REIT dividends. When the filer has it, this tool doesn''t figure Form
+    8995: line 13a is typed (from Form 8995 or 8995-A) and a flag says why.'
+  kind: judgment
+  facts:
+  - /qbiOtherSources
+  - /flagsQbiTyped
+  sources:
+  - doc: i8995-2025
+    quote: The amounts reported on your Schedule K-1 as "QBI/Qualified PTP Items Subject to Taxpayer-Specific
+      Determinations" from a partnership, S corporation, estate, or trust aren't automatically included
+      in your QBI.
+    page: 3
+    sha256: 875843baead68f6fa9aa7c3f6f27d6c1f37cb971ac334bcf414acdb4c1487684
+  - doc: i8995-2025
+    quote: Qualified PTP income or loss includes your share of qualified items of income, gain, deduction,
+      and loss from a PTP that is not treated as a corporation for federal income tax purposes.
+    page: 3
+    sha256: 875843baead68f6fa9aa7c3f6f27d6c1f37cb971ac334bcf414acdb4c1487684
+  port: auto
+- id: qbi.suspended_losses
+  statement: 'Losses suspended by other rules (at-risk, passive, excess business loss and others) are
+    not QBI until allowed, and released losses are tracked separately. A limited Schedule C loss already
+    stops the checker; a released prior-year loss is a case in the qbiOtherSources question. When the
+    filer has it, this tool doesn''t figure Form 8995: line 13a is typed (from Form 8995 or 8995-A) and
+    a flag says why.'
+  kind: judgment
+  facts:
+  - /qbiOtherSources
+  - /flagsQbiTyped
+  sources:
+  - doc: i8995-2025
+    quote: Losses or deductions from a qualified trade or business that are suspended by other provisions
+      of the Internal Revenue Code are not qualified losses or deductions and, therefore, are not included
+      in your QBI for the year. Such Code provisions include, but aren't limited to, sections 163(j),
+      179, 461(l), 465, 469, 704(d), and 1366(d).
+    page: 3
+    sha256: 875843baead68f6fa9aa7c3f6f27d6c1f37cb971ac334bcf414acdb4c1487684
+  port: auto
+- id: qbi.sched_c_not_automatic
+  statement: Schedule C net profit or loss (line 31) is the starting point for each business's QBI, but
+    it is not QBI automatically; items attributable to the business that are deducted elsewhere reduce
+    it (next rule), and capital gains, interest not allocable to the business and other excluded items
+    are left out.
+  kind: judgment
+  facts:
+  - /businesses/*/line31
+  - /form8995Line2
+  sources:
+  - doc: i8995-2025
+    quote: The net gain or loss reported on your Schedule C (Form 1040) isn't automatically included in
+      your QBI.
+    page: 3
+    sha256: 875843baead68f6fa9aa7c3f6f27d6c1f37cb971ac334bcf414acdb4c1487684
+  port: auto
+- id: qbi.reductions
+  statement: QBI is Schedule C net profit less the deductible part of SE tax (Schedule 1 line 15), the
+    self-employed health insurance deduction and contributions to SEP, SIMPLE or solo 401(k) plans for
+    that business. The graph takes the SE tax part from Schedule SE; the other two are not in the graph,
+    so when the filer has other adjustments the tool asks for them per business. Splitting a person's
+    SE tax deduction over several profitable businesses (shown per business on line 1) is done in proportion
+    to profit, which is a judgment call; line 2 doesn't depend on it.
+  kind: judgment
+  facts:
+  - /form8995Line2
+  - /schedule1Line15
+  - /businesses/*/qbiOtherAdjustments
+  sources:
+  - doc: i8995-2025
+    quote: This includes, but isn't limited to, unreimbursed partnership expenses, business interest expense,
+      deductible part of self-employment tax, self-employment health insurance deduction, and contributions
+      to qualified retirement plans.
+    page: 2
+    sha256: 875843baead68f6fa9aa7c3f6f27d6c1f37cb971ac334bcf414acdb4c1487684
+  port: auto
+- id: qbi.not_wages
+  statement: W-2 wages are never QBI, except box 1 of a W-2 with the Statutory Employee box (box 13) checked
+    (a statutory employee's Schedule C already stops the checker).
+  kind: exact
+  facts:
+  - /form8995Line2
+  - /form8995AnySource
+  sources:
+  - doc: i8995-2025
+    quote: Therefore, any amounts reported on Form W-2, box 1, other than amounts reported in box 1 if
+      "Statutory Employee" on Form W-2, box 13, is checked, aren't QBI.
+    page: 2
+    sha256: 875843baead68f6fa9aa7c3f6f27d6c1f37cb971ac334bcf414acdb4c1487684
+  port: auto
+- id: qbi.tips_excluded
+  statement: Tips for which the Schedule 1-A qualified tips deduction is allowed are not QBI. Self-employed
+    tips stop the checker (1099-NEC box 1b), so none are in a Schedule C here.
+  kind: exact
+  facts:
+  - /form8995Line2
+  sources:
+  - doc: i8995-2025
+    quote: Tip income under section 224 that is excluded from the net profit of the trade or business.
+    page: 3
+    sha256: 875843baead68f6fa9aa7c3f6f27d6c1f37cb971ac334bcf414acdb4c1487684
+  port: manual
+- id: qbi.sstb_below_threshold
+  statement: A specified service business (health, law, accounting, consulting, financial services and
+    so on) counts in full when taxable income before the QBI deduction is at or below the threshold, so
+    on Form 8995 the tool never needs to ask. Above the threshold the deduction is typed.
+  kind: exact
+  facts:
+  - /form8995Line2
+  - /form8995Computed
+  sources:
+  - doc: i8995-2025
+    quote: 'Exception 1: If your 2025 taxable income before the QBI deduction is less than or equal to
+      $394,600 if married filing jointly, and $197,300 for all others, your SSTB is treated as a qualified
+      trade or business.'
+    page: 2
+    sha256: 875843baead68f6fa9aa7c3f6f27d6c1f37cb971ac334bcf414acdb4c1487684
+  port: manual
+- id: qbi.sstb_phase_in
+  statement: Above the threshold and up to $494,600 married filing jointly ($247,300 others) only an applicable
+    percentage of an SSTB counts (Schedule A, Form 8995-A); above that range none does. That is Form 8995-A,
+    so line 13a is typed.
+  kind: judgment
+  facts:
+  - /form8995Computed
+  - /flagsQbiTyped
+  sources:
+  - doc: i8995-2025
+    quote: 'Exception 2: If your taxable income before the QBI deduction is more than $394,600 but not
+      more than $494,600 if married filing jointly, and is more than $197,300 but not more than $247,300
+      for all other returns, an applicable percentage of your SSTB is treated as a qualified trade or
+      business, you must complete Schedule A (Form 8995-A).'
+    page: 2
+    sha256: 875843baead68f6fa9aa7c3f6f27d6c1f37cb971ac334bcf414acdb4c1487684
+  - doc: rp-24-40
+    quote: For taxable years beginning in 2025, the threshold amounts under § 199A(e)(2) and phase-in
+      range amounts under § 199A(b)(3)(B) and § 199A(d)(3)(A) are
+    page: 15
+    sha256: 4de9db6b6662b5c305a59100a027051628823b42fd5817ea4e383ad4c302af1f
+  port: manual
+- id: qbi.line1
+  statement: Line 1, one row per business (up to five; more on an attached statement, still totaled on
+    line 2), column (c) is that business's QBI or loss for the year, without suspended or released losses.
+  kind: exact
+  facts:
+  - /form8995Line2
+  sources:
+  - doc: i8995-2025
+    quote: Enter on line 1(c) the net QBI or (loss) for the trade, business, or aggregation reported in
+      the corresponding row.
+    page: 4
+    sha256: 875843baead68f6fa9aa7c3f6f27d6c1f37cb971ac334bcf414acdb4c1487684
+  - doc: i8995-2025
+    quote: If you have more than five trades or businesses, attach a statement with the name and taxpayer
+      identification number of the trade(s) or business(es) and include the income and loss from those
+      trade(s) or business(es) in the total for line 2.
+    page: 4
+    sha256: 875843baead68f6fa9aa7c3f6f27d6c1f37cb971ac334bcf414acdb4c1487684
+  port: auto
+- id: qbi.line2
+  statement: Line 2 = the sum of line 1 column (c) (losses included).
+  kind: exact
+  facts:
+  - /form8995Line2
+  sources:
+  - doc: f8995-2025
+    quote: Total qualified business income or (loss). Combine lines 1i through 1v, column (c)
+    page: 1
+    sha256: 55380ad230303e1586ce97f0f224265b8337ad18c9204f0fb7325e95a76b5cde
+  port: auto
+- id: qbi.line3
+  statement: Line 3 is last year's qualified business net loss carryforward (2024 Form 8995 line 16, or
+    Form 8995-A line 39), entered as a negative number. The tool asks whether there is one and then for
+    the amount.
+  kind: exact
+  facts:
+  - /qbiHasCarryforward
+  - /qbiLossCarryforward
+  - /form8995Line3
+  sources:
+  - doc: f8995-2025
+    quote: Qualified business net (loss) carryforward from the prior year
+    page: 1
+    sha256: 55380ad230303e1586ce97f0f224265b8337ad18c9204f0fb7325e95a76b5cde
+  - doc: i8995-2025
+    quote: Include here the qualified portion of trade or business (loss) carryforward allowed in calculating
+      taxable income in the current year, even if the loss was from a trade or business that is no longer
+      in existence.
+    page: 4
+    sha256: 875843baead68f6fa9aa7c3f6f27d6c1f37cb971ac334bcf414acdb4c1487684
+  port: manual
+- id: qbi.line4
+  statement: Line 4 = line 2 + line 3, not below zero. A net loss means no QBI component this year; it
+    carries forward (line 18).
+  kind: exact
+  facts:
+  - /form8995Line4
+  sources:
+  - doc: f8995-2025
+    quote: Total qualified business income. Combine lines 2 and 3. If zero or less, enter -0
+    page: 1
+    sha256: 55380ad230303e1586ce97f0f224265b8337ad18c9204f0fb7325e95a76b5cde
+  - doc: i8995-2025
+    quote: If you have a qualified business net loss for the year, you don't qualify for the QBI deduction
+      unless you have qualified REIT dividends or qualified PTP income. The loss will be carried forward
+      to next year.
+    page: 4
+    sha256: 875843baead68f6fa9aa7c3f6f27d6c1f37cb971ac334bcf414acdb4c1487684
+  port: auto
+- id: qbi.line5
+  statement: Line 5 = 20% of line 4.
+  kind: exact
+  facts:
+  - /form8995Line5
+  sources:
+  - doc: f8995-2025
+    quote: Qualified business income component. Multiply line 4 by 20% (0.20)
+    page: 1
+    sha256: 55380ad230303e1586ce97f0f224265b8337ad18c9204f0fb7325e95a76b5cde
+  port: auto
+- id: qbi.line6_reit
+  statement: Line 6 holds qualified REIT dividends, 1099-DIV box 5 (section 199A dividends), but only
+    from shares held more than 45 days (asked per 1099-DIV). PTP income would also go here; it is a case
+    in the qbiOtherSources question.
+  kind: judgment
+  facts:
+  - /dividendReports/*/box5HeldOver45Days
+  - /form8995Line6
+  sources:
+  - doc: f8995-2025
+    quote: Qualified REIT dividends and publicly traded partnership (PTP) income or (loss) (see instructions)
+    page: 1
+    sha256: 55380ad230303e1586ce97f0f224265b8337ad18c9204f0fb7325e95a76b5cde
+  - doc: i8995-2025
+    quote: Qualified REIT dividends include any dividends you received from a REIT held for more than
+      45 days and for which the payment isn't obligated to someone else and that isn't a capital gain
+      dividend or qualified dividend, plus your qualified REIT dividends received from a regulated investment
+      company (RIC). This amount is reported to you on Form 1099-DIV, line 5.
+    page: 3
+    sha256: 875843baead68f6fa9aa7c3f6f27d6c1f37cb971ac334bcf414acdb4c1487684
+  port: auto
+- id: qbi.line7
+  statement: Line 7 is the prior year's qualified REIT dividends and PTP loss carryforward (2024 Form
+    8995 line 17), a negative number.
+  kind: exact
+  facts:
+  - /qbiReitLossCarryforward
+  - /form8995Line7
+  sources:
+  - doc: f8995-2025
+    quote: Qualified REIT dividends and qualified PTP (loss) carryforward from the prior year
+    page: 1
+    sha256: 55380ad230303e1586ce97f0f224265b8337ad18c9204f0fb7325e95a76b5cde
+  port: manual
+- id: qbi.line8
+  statement: Line 8 = line 6 + line 7, not below zero.
+  kind: exact
+  facts:
+  - /form8995Line8
+  sources:
+  - doc: f8995-2025
+    quote: Total qualified REIT dividends and PTP income. Combine lines 6 and 7. If zero or less, enter
+      -0-
+    page: 1
+    sha256: 55380ad230303e1586ce97f0f224265b8337ad18c9204f0fb7325e95a76b5cde
+  port: auto
+- id: qbi.line9
+  statement: Line 9 = 20% of line 8.
+  kind: exact
+  facts:
+  - /form8995Line9
+  sources:
+  - doc: f8995-2025
+    quote: REIT and PTP component. Multiply line 8 by 20% (0.20)
+    page: 1
+    sha256: 55380ad230303e1586ce97f0f224265b8337ad18c9204f0fb7325e95a76b5cde
+  port: auto
+- id: qbi.line10
+  statement: Line 10 = line 5 + line 9.
+  kind: exact
+  facts:
+  - /form8995Line10
+  sources:
+  - doc: f8995-2025
+    quote: Qualified business income deduction before the income limitation. Add lines 5 and 9
+    page: 1
+    sha256: 55380ad230303e1586ce97f0f224265b8337ad18c9204f0fb7325e95a76b5cde
+  port: auto
+- id: qbi.line11
+  statement: Line 11, taxable income before the QBI deduction = Form 1040 line 11a (AGI) minus line 12e
+    (standard or itemized deductions) and line 13b (Schedule 1-A). There is no line 12f in 2025, and no
+    top-bracket limit on itemized deductions.
+  kind: exact
+  facts:
+  - /form8995Line11
+  sources:
+  - doc: f8995-2025
+    quote: Taxable income before qualified business income deduction (see instructions)
+    page: 1
+    sha256: 55380ad230303e1586ce97f0f224265b8337ad18c9204f0fb7325e95a76b5cde
+  - doc: i8995-2025
+    quote: 'Form 1040 or 1040-SR filers: Form 1040 or 1040-SR, line 11a, minus lines 12e and 13b.'
+    page: 4
+    sha256: 875843baead68f6fa9aa7c3f6f27d6c1f37cb971ac334bcf414acdb4c1487684
+  port: manual
+- id: qbi.line12
+  statement: Line 12 = qualified dividends (Form 1040 line 3a) plus net capital gain. Without Schedule
+    D, net capital gain is Form 1040 line 7a (capital gain distributions); with Schedule D it is the smaller
+    of Schedule D line 15 or 16, or nothing if either is zero or less.
+  kind: exact
+  facts:
+  - /form8995Line12
+  - /qdcgtLine4
+  sources:
+  - doc: f8995-2025
+    quote: Enter your net capital gain, if any, increased by any qualified dividends (see instructions)
+    page: 1
+    sha256: 55380ad230303e1586ce97f0f224265b8337ad18c9204f0fb7325e95a76b5cde
+  - doc: i8995-2025
+    quote: Form 1040, 1040-SR, or 1040-NR, line 3a, plus your net capital gain. If you're not required
+      to file Schedule D (Form 1040), your net capital gain is the amount reported on Form 1040, 1040-SR,
+      or 1040-NR, line 7a. If you file Schedule D (Form 1040), your net capital gain is the smaller of
+      Schedule D (Form 1040), line 15 or 16, unless line 15 or 16 is zero or less, in which case nothing
+      is added to the qualified dividends.
+    page: 4
+    sha256: 875843baead68f6fa9aa7c3f6f27d6c1f37cb971ac334bcf414acdb4c1487684
+  port: manual
+- id: qbi.line13
+  statement: Line 13 = line 11 minus line 12, not below zero.
+  kind: exact
+  facts:
+  - /form8995Line13
+  sources:
+  - doc: f8995-2025
+    quote: Subtract line 12 from line 11. If zero or less, enter -0-
+    page: 1
+    sha256: 55380ad230303e1586ce97f0f224265b8337ad18c9204f0fb7325e95a76b5cde
+  port: auto
+- id: qbi.line14
+  statement: Line 14, the income limitation, = 20% of line 13.
+  kind: exact
+  facts:
+  - /form8995Line14
+  sources:
+  - doc: f8995-2025
+    quote: Income limitation. Multiply line 13 by 20% (0.20)
+    page: 1
+    sha256: 55380ad230303e1586ce97f0f224265b8337ad18c9204f0fb7325e95a76b5cde
+  - doc: i8995-2025
+    quote: However, your total QBI deduction is limited to 20% of your taxable income, calculated before
+      the QBI deduction, minus net capital gain (increased by any qualified dividends).
+    page: 1
+    sha256: 875843baead68f6fa9aa7c3f6f27d6c1f37cb971ac334bcf414acdb4c1487684
+  port: auto
+- id: qbi.line15
+  statement: Line 15, the QBI deduction, = the smaller of line 10 or line 14, and goes on Form 1040 line
+    13a.
+  kind: exact
+  facts:
+  - /form8995Line15
+  - /form8995Deduction
+  sources:
+  - doc: f8995-2025
+    quote: Qualified business income deduction. Enter the smaller of line 10 or line 14. Also enter this
+      amount on the applicable line of your return (see instructions)
+    page: 1
+    sha256: 55380ad230303e1586ce97f0f224265b8337ad18c9204f0fb7325e95a76b5cde
+  - doc: i8995-2025
+    quote: Enter this amount on your Form 1040, 1040-SR, or Form 1040-NR, line 13a
+    page: 5
+    sha256: 875843baead68f6fa9aa7c3f6f27d6c1f37cb971ac334bcf414acdb4c1487684
+  - doc: i1040gi-2025
+    quote: Line 13a Qualified Business Income Deduction (Section 199A Deduction) To figure your Qualified
+      Business Income Deduction, use Form 8995 or Form 8995-A as applicable.
+    page: 34
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  port: manual
+- id: qbi.line18
+  statement: Line 16 = line 2 + line 3 if that is negative (else 0); it is next year's line 3. A flag
+    reminds the filer to carry it.
+  kind: exact
+  facts:
+  - /form8995Line18
+  - /flagsQbiCarryforward
+  sources:
+  - doc: f8995-2025
+    quote: Total qualified business (loss) carryforward. Combine lines 2 and 3. If greater than zero,
+      enter -0-
+    page: 1
+    sha256: 55380ad230303e1586ce97f0f224265b8337ad18c9204f0fb7325e95a76b5cde
+  - doc: i8995-2025
+    quote: This is the amount to be carried forward to the next year. This amount will offset QBI in later
+      tax years regardless of whether
+    page: 5
+    sha256: 875843baead68f6fa9aa7c3f6f27d6c1f37cb971ac334bcf414acdb4c1487684
+  port: manual
+- id: qbi.line19
+  statement: Line 17 = line 6 + line 7 if that is negative (else 0); it is next year's line 7.
+  kind: exact
+  facts:
+  - /form8995Line19
+  - /flagsQbiCarryforward
+  sources:
+  - doc: f8995-2025
+    quote: Total qualified REIT dividends and PTP (loss) carryforward. Combine lines 6 and 7. If greater
+      than zero, enter -0-
+    page: 1
+    sha256: 55380ad230303e1586ce97f0f224265b8337ad18c9204f0fb7325e95a76b5cde
+  port: manual

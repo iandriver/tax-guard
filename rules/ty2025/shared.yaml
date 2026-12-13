@@ -1,0 +1,90 @@
+# Tax year 2025 port of rules/shared.yaml (tools/port_rules_2025.py). Quotes checked against final 2025 documents.
+
+- id: scheduleB.required
+  statement: Schedule B is required if taxable interest or ordinary dividends are over $1,500, if there
+    is a bond premium (ABP) adjustment, a savings bond exclusion, nominee income, seller-financed mortgage
+    interest, accrued bond interest, reduced OID, or any foreign account or foreign trust.
+  kind: exact
+  facts:
+  - /scheduleBRequired
+  sources:
+  - doc: i1040sb-2025
+    quote: Use Schedule B (Form 1040) if any of the following applies. • You had over $1,500 of taxable
+      interest or ordinary dividends.
+    page: 1
+    sha256: b92f31ece57a82ea576ac96507fe5df637dbda7489a80eb28aaab88e7c87b287
+  - doc: i1040sb-2025
+    quote: • You had a financial interest in, or signature authority over, a financial account in a foreign
+      country or you received a distribution from, or were a grantor of, or transferor to, a foreign trust.
+    page: 1
+    sha256: b92f31ece57a82ea576ac96507fe5df637dbda7489a80eb28aaab88e7c87b287
+  port: auto
+- id: scheduleB.partIII
+  statement: Schedule B Part III (foreign accounts and trusts) must be answered if interest or dividends
+    are over $1,500 or the filer has a foreign account or trust. Whether the filer has a foreign account
+    is a question only the filer can answer.
+  kind: judgment
+  facts:
+  - /hasForeignAccountOrTrust
+  - /scheduleBPartIIIRequired
+  sources:
+  - doc: f1040sb-2025
+    quote: You must complete this part if you (a) had over $1,500 of taxable interest or ordinary dividends;
+      (b) had a foreign account; or (c) received a distribution from, or were a grantor of, or a transferor
+      to, a foreign trust.
+    page: 1
+    sha256: dd1ec3719954532bd219343d81385a2ada3c8e9573fc755a3893f1fbbecc63e2
+  port: auto
+- id: scheduleB.out_of_scope
+  statement: Nominee income, seller-financed mortgage interest, accrued interest on bonds bought between
+    payment dates, and Form 1099-OID are not encoded. If any applies, stop.
+  kind: stop
+  facts:
+  - /hasOutOfScopeInterestItems
+  - /stopsScheduleBSpecialItems
+  sources:
+  - doc: i1040sb-2025
+    quote: • You received interest from a seller-financed mortgage and the buyer used the property as
+      a personal residence. • You have accrued interest from a bond. • You are reporting original issue
+      discount (OID) of less than the amount shown on Form 1099-OID.
+    page: 1
+    sha256: b92f31ece57a82ea576ac96507fe5df637dbda7489a80eb28aaab88e7c87b287
+  port: auto
+- id: foreignTax.no1116
+  statement: Foreign tax from box 6 (1099-INT) and box 7 (1099-DIV) can be claimed on Schedule 3 line
+    1 without Form 1116 only if all five conditions hold; the graph checks the dollar limit ($300, or
+    $600 married filing jointly) and the filer must confirm the other four. Otherwise Form 1116 is needed
+    (not encoded; stop).
+  kind: judgment
+  facts:
+  - /foreignTaxTotal
+  - /foreignTaxWithinLimit
+  - /foreignTaxOtherConditionsConfirmed
+  - /schedule3Line1
+  - /stopsForm1116Needed
+  sources:
+  - doc: i1040gi-2025
+    quote: Exception. You don't have to complete Form 1116 to take this credit if all of the following
+      apply. 1. All of your foreign source gross income was from interest and dividends
+    page: 115
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  - doc: i1040gi-2025
+    quote: Yes. Enter on line 1 the smaller of (a) your total foreign taxes, or (b) the total of the amounts
+      on Form 1040 or 1040-SR, line 16, and Schedule 2, line 1a.
+    page: 115
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  port: manual
+- id: niit.threshold
+  statement: Net investment income tax (Form 8960) may apply when modified AGI is over $250,000 (married
+    filing jointly or qualifying surviving spouse), $125,000 (married filing separately) or $200,000 (single
+    or head of household). These thresholds are not indexed for inflation. Form 8960 is not encoded; the
+    graph raises a flag.
+  kind: exact
+  facts:
+  - /flagsCheckNiit
+  sources:
+  - doc: i8960-2025
+    quote: Married filing separately is $125,000. • Single or Head of household is $200,000.
+    page: 2
+    sha256: b10fbb23ff4a053db197285497a00914c558e3ae0cdf5c956b7c0c7867376428
+  port: auto

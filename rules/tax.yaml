@@ -1,0 +1,41 @@
+# Tax computation rules, tax year 2026. Format: see rules/1099int.yaml.
+# Dollar amounts live in params/ty2026.yaml with two independent sources each.
+
+- id: tax.qdcgt_worksheet
+  statement: When there are qualified dividends or capital gain distributions and no Schedule D, tax on
+    line 16 comes from the Qualified Dividends and Capital Gain Tax Worksheet, which taxes that income
+    at 0%, 15% or 20% instead of ordinary rates.
+  kind: exact
+  facts:
+  - /qdcgtLine1 ... /qdcgtLine25
+  - /form1040Line16
+  sources:
+  - doc: i1040gi-draft
+    quote: If you don’t have to file Sched ... use the Qualified Dividends and Capital Gain Tax Worksheet
+      in the line 16 instructions to figure your tax.
+    page: 37
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: Qualified Dividends and Capital Gain Tax Worksheet—Line 16
+    page: 42
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: tax.ordinary_rates
+  statement: Tax on ordinary income uses the 2026 rate schedules. Below $100,000 the Tax Table applies,
+    which equals the rate schedule applied to the midpoint of each $50 row ($25 rows below $3,000). Method
+    taken from Direct File's taxCalculations.xml.
+  kind: exact
+  facts:
+  - /taxOnQdcgtLine5
+  - /taxOnQdcgtLine1
+  sources:
+  - doc: rp-25-32
+    quote: '.01 Tax Rate Tables. For taxable years beginning in 2026, the tax rate tables under § 1 are
+      as follows:'
+    page: 10
+    sha256: e9ada115fb43a4af5ea326ca91edd40ab0bf29b9be01d2c13d7b8fa96214635b
+  - doc: i1040gi-draft
+    quote: Figure the tax on the amount on line 5. If the amount on line 5 is less than $100,000, use
+      the Tax Table to figure the tax. If the amount on line 5 is $100,000 or more, use the Tax Computation
+      Worksheet
+    page: 42
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f

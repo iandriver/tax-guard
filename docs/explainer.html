@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1099 Rule Graph</title>
+<meta name="claude:search" content="An illustrated explainer of a rules graph for 2026 Forms 1099-INT, 1099-DIV, 1099-B and 1099-DA (Form 8949, Schedule D) built on the IRS Fact Graph. A second diagram shows how an RSU sale is taxed twice unless the basis is corrected. A third chart shows the 2026 state and local tax deduction cap against income. A fifth shows how a $40,000 IRA payout splits into taxable income, rollover and charitable distribution. A fourth shows when social security tax withheld by two employers becomes a credit, figured per person. A diagram shows form boxes flowing through cited rules to Form 1040 lines, with a toggle that answers the qualified-dividend holding question. Tables list the four verification checks and how Direct File's unsupported cases were handled.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical explainer for a builder
+   IDEA a printed IRS form: black rules, red dropout ink, boxed fields
+   PICTURE form boxes routed through cited rules to 1040 lines; a question gate you can answer
+   COLOUR white paper, ink #111, form red #c4122f for stops, blue #0b4f8a for questions
+   TYPE Libre Franklin 800 titles + Libre Franklin text
+   LAYOUT title and finding across the top, diagram full width under it; phone stacks controls under picture */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111416);--ink:light-dark(#111111,#eceae6);--mute:light-dark(#555,#a9a6a0);--rule:light-dark(#111,#d8d5cf);--red:light-dark(#c4122f,#ff6b7d);--blue:light-dark(#0b4f8a,#7cb8f0);--tint:light-dark(#fbeff1,#2a1a1d);--btint:light-dark(#eaf2fa,#14232f);--paper:light-dark(#fff,#181c1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance;max-width:24ch}
+h2{font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+p{max-width:68ch;margin:0 0 12px}
+.lede{font-size:18px;max-width:62ch}
+.formhead{display:flex;flex-wrap:wrap;gap:8px 24px;border-top:3px solid var(--rule);border-bottom:1px solid var(--rule);padding:8px 0;margin-bottom:22px;font-size:14px}
+.formhead b{font-weight:800}
+.fig{position:relative;height:440px;border:1px solid var(--rule);background:var(--paper)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"Libre Franklin",system-ui,sans-serif;paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.controls span{font-weight:600;margin-right:4px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.cap{font-size:14px;color:var(--mute);margin-top:8px;max-width:80ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:800px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:800;border-bottom:2px solid var(--rule);padding:8px 10px 6px 0;vertical-align:bottom}
+td{border-bottom:1px solid color-mix(in srgb,var(--rule) 30%,transparent);padding:8px 10px 8px 0;vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 7px;border:1.5px solid currentColor;white-space:nowrap}
+.ex{color:var(--ink)}.ju{color:var(--blue)}.st{color:var(--red)}
+.alt{background:color-mix(in srgb,var(--rule) 4%,var(--bg));border-top:1px solid var(--rule)}
+pre{overflow-x:auto;background:var(--paper);border:1px solid var(--rule);padding:14px;font-size:13.5px;line-height:1.45;margin:0}
+code{font-size:.92em;overflow-wrap:anywhere}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:18px 0 6px}
+.flow div{border:1.5px solid var(--rule);border-right:0;padding:12px 10px;font-size:14px;position:relative;background:var(--paper)}
+.flow div:last-child{border-right:1.5px solid var(--rule)}
+.flow b{display:block;font-size:15px;font-weight:800;margin-bottom:2px}
+.flow i{font-style:normal;color:var(--mute);font-size:13px}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}.flow div{border-right:1.5px solid var(--rule);border-bottom:0}.flow div:last-child{border-bottom:1.5px solid var(--rule)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:600}.fig{height:520px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+
+<section class="band"><div class="wrap">
+  <div class="formhead"><span><b>Tax years 2026 and 2025</b></span><span>Forms W-2, 1099-R, 1099-INT, 1099-DIV, 1099-B, 1099-DA, 1098 and Schedule A</span><span>Runs on the IRS Fact Graph engine</span><span>Checked 10 Dec 2026</span></div>
+  <h1>A 1099 rules graph that answers with an IRS quote, asks, or stops</h1>
+  <p class="lede">Each 1099 box flows through a rule that quotes a hash-pinned IRS document. If a line depends on something only the filer knows, the graph leaves that line blank and asks, instead of guessing. Try it on the qualified-dividend rule below.</p>
+
+  <div class="fig" id="fig" role="img" aria-label="Form 1099-DIV boxes 1a, 1b and 2a route through cited rules to Form 1040 lines 3b, 3a and 7a; line 3a waits on a holding-period question"><svg id="s"></svg></div>
+  <div class="controls" role="group" aria-label="Answer the holding period question">
+    <span>Did the filer hold the shares long enough?</span>
+    <button id="a0" aria-pressed="true">Not answered</button>
+    <button id="a1" aria-pressed="false">Yes</button>
+    <button id="a2" aria-pressed="false">No, $500 of 1b fails</button>
+  </div>
+  <p class="cap">Sample 1099-DIV: box 1a $3,000, box 1b $2,500, box 2a $400. This toy redraws with the same rule the engine applies; scenario tests 1, 6 and 7 run it for real. The grey strike shows the most common chatbot slip: adding 1b to 1a.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Every number is traceable to a sentence in an IRS PDF</h2>
+  <p>The model's job stops at drafting rules. Everything after that is mechanical, and each step can fail loudly.</p>
+  <div class="flow">
+    <div><b>IRS PDF</b>49 files, each saved under its SHA-256 hash <i>fetch_irs_sources.py</i></div>
+    <div><b>Quote check</b>Quote must appear word for word on the cited page <i>check 1</i></div>
+    <div><b>Rule record</b>Statement, kind, quotes, page, hash <i>rules/*.yaml</i></div>
+    <div><b>Fact Graph XML</b>390 facts; each names its rule ids <i>graph/*.xml</i></div>
+    <div><b>MCP server</b>Computes, asks, stops, cites <i>mcp/server.mjs</i></div>
+    <div><b>Agent + skill</b>Never does the arithmetic itself <i>tax-1099-guard</i></div>
+  </div>
+  <p class="cap">If the IRS revises a draft, the new file gets a new hash and every rule citing the old one fails the quote check until someone re-reads it.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Layer 2: the RSU sale that gets taxed twice</h2>
+  <p>When an employer's stock vests, its value is pay and shows up on the W-2. Brokers often report the sale with a basis of $0 anyway, because the rules don't require them to count that pay. Copy the 1099-B as printed and the same $9,800 is taxed a second time. The graph keeps the broker's number in column (e), as the IRS asks, and fixes it with a code B adjustment in column (g).</p>
+  <div class="fig" id="fig2" role="img" aria-label="An RSU sale of $10,000 with broker basis $0 flows to Form 8949 and Schedule D; answering that the shares came from an employer plan adds a minus $9,800 adjustment, so line 7a drops from $10,000 to $200"><svg id="s2"></svg></div>
+  <div class="controls" role="group" aria-label="Answer the employer stock question">
+    <span>Were these shares from an employer plan?</span>
+    <button id="r0" aria-pressed="true">Not answered</button>
+    <button id="r1" aria-pressed="false">No</button>
+    <button id="r2" aria-pressed="false">Yes, $9,800 was on the W-2</button>
+  </div>
+  <p class="cap">Sample 1099-B: 100 shares, short-term, proceeds $10,000, basis $0, basis reported to the IRS. Scenarios "RSU sale" and "RSU question is asked" run this through the engine. A "No" here sends the sale straight to Schedule D line 1a; "Yes" needs Form 8949 box A because of the adjustment.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Layer 3: the state and local tax cap moved, then bends</h2>
+  <p>For 2026 the cap on state, local and property taxes is $40,400, not the $10,000 many assistants still quote. Above $505,000 of income it shrinks by 30 cents per dollar, but never below $10,000. The line is the most this filer can deduct; whatever they actually paid is capped by it.</p>
+  <div class="fig" id="fig3" role="img" aria-label="Chart of the 2026 SALT deduction cap against adjusted gross income: flat at $40,400 up to $505,000, falling 30 cents per dollar to a $10,000 floor at about $606,000; the old $10,000 cap shown dashed"><svg id="s3"></svg></div>
+  <div class="controls" role="group" aria-label="Filing status">
+    <span>Filing status</span>
+    <button id="t0" aria-pressed="true">Single or joint</button>
+    <button id="t1" aria-pressed="false">Married filing separately</button>
+  </div>
+  <p class="cap">Drawn from the State and Local Tax Deduction Worksheet in the draft 2026 Schedule A instructions; the graph runs the same worksheet (rule schedA.salt_cap). Separate filers follow the joint worksheet and halve the result at the end, so their cap starts at $20,200 and shrinks from $252,500. Five SALT scenarios in the tests pin the corners.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Layer 4: two jobs, too much social security tax</h2>
+  <p>Social security tax stops at $11,439 a year per person (6.2% of the first $184,500 of pay). Each employer withholds as if it were your only job, so two jobs can go over. The extra comes back as a credit on Schedule 3 line 11, but only when it adds up across employers for the same person. Pick a household to see which money comes back.</p>
+  <div class="fig" id="fig4" role="img" aria-label="Bar chart of social security tax withheld per person against the $11,439 limit. With both jobs held by one person, $13,640 was withheld and $2,201 comes back as a credit. Split between spouses, neither bar reaches the limit and nothing comes back. With one employer over-withholding, the excess is that employer's to refund."><svg id="s4"></svg></div>
+  <div class="controls" role="group" aria-label="Household">
+    <span>Household</span>
+    <button id="h0" aria-pressed="true">One person, two jobs</button>
+    <button id="h1" aria-pressed="false">Couple, one job each</button>
+    <button id="h2" aria-pressed="false">One employer over-withholds</button>
+  </div>
+  <p class="cap">Rule w2.excess_social_security quotes the draft 2026 Form 1040 instructions: "if any one employer withheld more than $11,439.00, you can't claim the excess on your return" and "Figure this amount separately for you and your spouse." Both cases are scenarios in the tests, and two planted mistakes (adding spouses together, counting one employer's over-withholding) are caught. The same layer figures Additional Medicare Tax, which works the other way: the 0.9% is owed on Medicare wages added across jobs and spouses, above $200,000 single or $250,000 joint, so couples often owe more than either employer withheld.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Layer 5: the same $40,000 IRA payout, three different tax bills</h2>
+  <p>Box 1 of a 1099-R says how much left the account. It doesn't say how much is taxed: that depends on facts only the filer knows, such as money put back within 60 days or paid straight to a charity. An assistant that copies box 1, or a blank box 2a, gets it wrong in one direction or the other. Pick a filer.</p>
+  <div class="fig" id="fig5" role="img" aria-label="Bar showing a $40,000 IRA payout split into taxable and not-taxable parts. Age 45 with code 1 and nothing put back: all $40,000 taxable plus a $4,000 extra tax. Age 45 with $30,000 put back within 60 days: $10,000 taxable plus $1,000 extra tax. Age 74 with $12,000 sent to charity: $28,000 taxable and no extra tax."><svg id="s5"></svg></div>
+  <div class="controls" role="group" aria-label="Filer">
+    <span>Filer</span>
+    <button id="q0" aria-pressed="true">Age 45, kept it all</button>
+    <button id="q1" aria-pressed="false">Age 45, put $30,000 back</button>
+    <button id="q2" aria-pressed="false">Age 74, $12,000 to charity</button>
+  </div>
+  <p class="cap">Each split is a scenario in the tests (rules r.rollover, r.qcd, r.early_distribution). The tool asks the rollover and charity questions for every payout instead of assuming, and asks about exceptions before charging the 10%. A filer with after-tax money in any traditional IRA, or a Roth conversion, goes through Form 8606 (layer 8 below).</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Layer 6: how much of $24,000 in Social Security is taxed</h2>
+  <p>Chatbots tend to give one of two wrong answers: "Social Security isn't taxed" or "85% is taxed." The real answer depends on other income. The worksheet adds half the benefits to other income (including tax-exempt bond interest) and compares the total with a base amount. Above the base, each extra dollar makes 50 cents of benefits taxable; above a second step, 85 cents. The taxed part never goes above 85% of the benefits. Drag the slider, then switch filing status.</p>
+  <div class="fig" id="fig6" role="img" aria-label="Line chart of taxable Social Security against other income for $24,000 of benefits. Single: nothing taxed until other income passes $13,000, then the taxed amount rises at 50 cents per dollar, then at 85 cents after $22,000, and stops at $20,400 (85%) from about $40,700. Married filing jointly: the steps start at $20,000 and $32,000. Married filing separately and living together: the base is $0, so $10,200 is taxed even with no other income, rising 85 cents per dollar."><svg id="s6"></svg></div>
+  <div class="controls" role="group" aria-label="Filing status">
+    <span>Status</span>
+    <button id="f0" aria-pressed="true">Single</button>
+    <button id="f1" aria-pressed="false">Married, joint</button>
+    <button id="f2" aria-pressed="false">Married, separate, lived together</button>
+  </div>
+  <div class="controls"><label for="oi">Other income</label> <input id="oi" type="range" min="0" max="80000" step="500" value="30000" style="flex:1;min-width:160px"> <span id="oiv" class="n">$30,000</span></div>
+  <p class="cap">Rules ssa.worksheet, ssa.base_amounts and ssa.mfs_lived_together quote the draft 2026 Form 1040 instructions and Pub. 915. The graph follows the 18-line Form 1040 worksheet; the random check re-implements Pub. 915's 19-line Worksheet 1 separately and agrees on 2,000 of 2,000 households. Pub. 915's own Example 1 ($5,980 of benefits, $28,990 of other income, $2,990 taxable) is a test scenario. The tool stops for a traditional IRA contribution while covered by a workplace plan, since Pub. 590-A then figures the IRA deduction and the taxable benefits together.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Layer 7: four new deductions, four different ways to shrink</h2>
+  <p>New for 2026, Schedule 1-A adds deductions for tips, overtime, new-car loan interest and people born before 1962. They come off on line 13a, so the filer gets them with the standard deduction too. Each one shrinks as income rises, and each shrinks differently. Tips and overtime lose $100 for each full $1,000 over the limit. Car interest loses $200 for each $1,000 or any part of one, so $1 over the limit costs $200. The senior amount slides down smoothly at 6 cents per dollar. The panels assume the filer qualifies for the full amount of each. Move the income slider.</p>
+  <div class="fig" id="fig7" style="height:560px" role="img" aria-label="Four small charts of deduction against modified AGI. Single filer: tips $25,000 until $150,000, then down in $100 steps to zero at $400,000. Overtime $12,500 until $150,000, zero at $275,000. Car loan interest $10,000 until $100,000, zero at $150,000. Senior $6,000 until $75,000, zero at $175,000. Joint limits are higher: tips and overtime $25,000 until $300,000, car interest until $200,000, seniors $6,000 per spouse until $150,000."><svg id="s7"></svg></div>
+  <div class="controls" role="group" aria-label="Filing status">
+    <span>Status</span>
+    <button id="g0" aria-pressed="true">Single</button>
+    <button id="g1" aria-pressed="false">Married, joint</button>
+  </div>
+  <div class="controls"><label for="mg">Modified AGI</label> <input id="mg" type="range" min="0" max="600000" step="500" value="160500" style="flex:1;min-width:160px"> <span id="mgv" class="n">$160,500</span></div>
+  <p class="cap">Rules s1a.tips, s1a.overtime, s1a.car_interest and s1a.seniors quote the draft 2026 Schedule 1-A. Building this layer turned up a real bug: the rules engine rounds money to the cent after dividing, so $151,999 counted as two $1,000 steps over the limit, not one. Helpers now multiply back and correct the step. The same slip sat in the layer 3 mortgage insurance phase-out, where $1 over $100,000 counted as one step instead of two. That is fixed and has its own test. Married couples filing separately get no tips, overtime or senior deduction. Car interest has no such rule.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Layer 8: when a backdoor Roth isn't tax-free</h2>
+  <p>A backdoor Roth means putting $7,000 of after-tax money into a traditional IRA and converting it to a Roth IRA. People expect no tax, since the money was already taxed. Box 2a of the 1099-R usually says the whole $7,000 is taxable, and that is wrong too. Form 8606 settles it with the pro-rata rule. You can't pick which dollars you convert. Every dollar converted carries the same mix of after-tax and pre-tax money as all your traditional, SEP and SIMPLE IRAs put together, counted at December 31. If $93,000 of pre-tax money sits in another IRA, 93% of the conversion is taxed. The after-tax money you didn't use carries forward to next year. Drag the slider to change how much pre-tax money is in other IRAs at year end.</p>
+  <div class="fig" id="fig8" style="height:470px" role="img" aria-label="Two bars and a curve. The top bar is all of one person's traditional IRA money: $7,000 after-tax plus the pre-tax balance chosen with the slider. The second bar is the $7,000 conversion, split in the same proportion into a tax-free part and a taxable part. With $0 of pre-tax money nothing is taxed; with $93,000, $6,510 of the $7,000 is taxed and $6,510 of after-tax basis carries to 2027. The curve shows the taxable part rising toward $7,000 as the pre-tax balance grows."><svg id="s8"></svg></div>
+  <div class="controls"><label for="pt">Pre-tax money in other IRAs on Dec 31</label> <input id="pt" type="range" min="0" max="200000" step="1000" value="93000" style="flex:1;min-width:160px"> <span id="ptv" class="n">$93,000</span></div>
+  <p class="cap">Rules f8606.year_end_value, f8606.pro_rata and f8606.taxable quote the draft 2026 Form 8606 and its instructions. Money in a 401(k) doesn't count, which is why people roll a pre-tax IRA into a workplace plan before a backdoor Roth. Each spouse has a separate Form 8606 and a separate ratio. The tool asks for the year-end value of every traditional IRA, not just the one converted. It stops for recharacterizations, returned contributions, payouts from a Roth IRA (Part III), early payouts with after-tax money in them, and a year with both a new contribution and a payout that wasn't converted. A random check against a separate re-implementation of Parts I and II agrees on 2,000 of 2,000 households.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Layer 9: what self-employment tax does to each dollar of profit</h2>
+  <p>A freelancer pays income tax and self-employment tax, which is both halves of social security and Medicare: 15.3%. It isn't charged on the whole profit, only on 92.35% of it, so the real rate is about 14.1%. Below $400 of that 92.35% amount there is no tax at all. The 12.4% social security part stops at $184,500, and a salary uses up that room first, because W-2 social security wages count against the same limit. Above $200,000 of wages plus self-employment income (single), an extra 0.9% Medicare tax starts. Half of the self-employment tax comes back as a deduction that lowers AGI. Move the salary slider to see the social security part end sooner.</p>
+  <div class="fig" id="fig9" style="height:470px" role="img" aria-label="Line chart of self-employment tax against Schedule C net profit from $0 to $300,000 for a single filer. With no salary the tax rises at about 14.1 cents per dollar of profit until profit reaches about $199,800, where social security stops, then at 2.7 cents, then at 3.5 cents once the 0.9% Additional Medicare Tax starts at about $216,600. A W-2 salary moves the social security stop to the left: with a $150,000 salary it comes at about $37,400 of profit."><svg id="s9"></svg></div>
+  <div class="controls"><label for="wg">W-2 salary (social security wages)</label> <input id="wg" type="range" min="0" max="250000" step="5000" value="0" style="flex:1;min-width:160px"> <span id="wgv" class="n">$0</span></div>
+  <p class="cap">Rules se.lines, se.who, se.half and se.additional_medicare quote the draft 2026 Schedule SE, its instructions and Form 8959. Each spouse has their own Schedule SE and their own $184,500, so one spouse's salary never shrinks the other's room. Schedule C itself follows the 2026 instructions: the standard mileage rate changed on July 1 (72.5 cents, then 76 cents), meals count at 50%, and the simplified home office is $5 a square foot up to 300. A random check against a separate re-implementation agrees on 2,000 of 2,000 households. The tool stops for hobbies, misclassified employees, partnerships, Form 8829 home offices, losses without material participation, and losses over $256,000.</p>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+  <div>
+    <h2>Four checks, each catching a different kind of error</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Check</th><th>What it catches</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>1. Quote check</td><td>Invented or paraphrased citations</td><td class="n">300 of 300</td></tr>
+        <tr><td>2. Two-source match</td><td>Misread dollar amounts: Rev. Proc. 2025-32 vs. the 1040 instructions, which encode brackets differently</td><td class="n">283 of 283</td></tr>
+        <tr><td>3. Known answers</td><td>Wrong logic: every row of the printed 2026 Tax Table, 4 columns, top and bottom of each row</td><td class="n">16,496 of 16,496</td></tr>
+        <tr><td>3. Mistake scenarios</td><td>The slips chatbots make (table below)</td><td class="n">180 of 180</td></tr>
+        <tr><td>4. Random households</td><td>Edge cases: graph vs. an independent re-implementation of the tax</td><td class="n">3,000 of 3,000</td></tr>
+        <tr><td>4. Random sellers</td><td>Same idea for Form 8949, Schedule D and the carryover worksheet</td><td class="n">1,691 of 1,691</td></tr>
+        <tr><td>4. Random deductions</td><td>Standard vs. itemized, every Schedule A worksheet</td><td class="n">2,000 of 2,000</td></tr>
+        <tr><td>4. Random W-2 households</td><td>One to four W-2s: social security credit, Additional Medicare Tax, AGI, taxable income and tax</td><td class="n">2,000 of 2,000</td></tr>
+        <tr><td>4. Random 1099-R households</td><td>IRAs, pensions, rollovers, charity payouts, Roth, early-payout tax</td><td class="n">2,000 of 2,000</td></tr>
+        <tr><td>4. Random Schedule 1-A households</td><td>Tips, overtime, car loans and seniors around every phase-down threshold, both filing statuses</td><td class="n">2,000 of 2,000</td></tr>
+        <tr><td>4. Random Social Security households</td><td>Box 5 offsets, all filing statuses, other income, the 50% and 85% steps, against Pub. 915's worksheet</td><td class="n">2,000 of 2,000</td></tr>
+        <tr><td>4. Random Form 8606 households</td><td>Roth conversions, after-tax basis and the pro-rata rule, one or two people, against a separate re-implementation of Parts I and II</td><td class="n">2,000 of 2,000</td></tr>
+        <tr><td>4. Random self-employed households</td><td>One to three businesses per couple, 1099-NECs, salaries: SE tax, the wage base, 0.9% Medicare, AGI</td><td class="n">2,000 of 2,000</td></tr>
+        <tr><td>Planted mistakes</td><td>Checks that pass no matter what</td><td class="n">53 of 53 caught</td></tr>
+      </tbody></table></div>
+    <p class="cap">The quote check rejected one of my own quotes while building: a "TIP" icon sits in the middle of the sentence in the PDF. Working as intended.</p>
+  </div>
+  <div>
+    <h2>Direct File's exits became rules or stop signs</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Direct File refused</th><th>Now</th></tr></thead>
+      <tbody>
+        <tr><td>Early withdrawal penalty</td><td><span class="tag ex">rule</span> Schedule 1 line 18</td></tr>
+        <tr><td>Tax-exempt interest</td><td><span class="tag ex">rule</span> Line 2a, net of bond premium</td></tr>
+        <tr><td>Bonds, boxes 9 to 13</td><td><span class="tag ex">rule</span> ABP adjustment, Form 6251 line 2g, AMT flag. <span class="tag st">stop</span> if premium exceeds interest</td></tr>
+        <tr><td>Foreign tax paid</td><td><span class="tag ju">asks</span> four conditions; <span class="tag st">stop</span> above $300 ($600 joint)</td></tr>
+        <tr><td>Income over NIIT threshold</td><td>Flag for Form 8960</td></tr>
+        <tr><td>Any 1099-DIV</td><td><span class="tag ex">rule</span> All 15 boxes; <span class="tag ju">asks</span> holding period and basis</td></tr>
+        <tr><td>Any 1099-B or 1099-DA sale</td><td><span class="tag ex">rule</span> Form 8949 boxes A to L, Schedule D, loss limit, carryover. <span class="tag ju">asks</span> employer stock, missing basis. <span class="tag st">stop</span> collectibles, unreported wash sales, Schedule D Tax Worksheet</td></tr>
+      </tbody></table></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap grid2">
+  <div>
+    <h2>What an agent gets back when it is wrong</h2>
+    <p>An agent proposed $5,500 for line 3b (1a plus 1b) and $2,500 for line 3a without asking about the holding period. <code>tax1099_check_answer</code> returns:</p>
+    <pre id="out"></pre>
+  </div>
+  <div>
+    <h2>Mistakes the scenarios pin down</h2>
+    <div class="scroll"><table><thead><tr><th>Common slip</th><th>Rule that blocks it</th></tr></thead><tbody id="slips"></tbody></table></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Getting the forms in: four routes, ranked by how much to trust them</h2>
+  <p>A rules engine is only as good as the numbers typed into it. So every imported value keeps a note of where it came from, and the tools treat each source differently.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Route</th><th>How it works</th><th>Trust</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Issuer data file</td><td>FDX Tax JSON, or a PDF with the same data embedded inside it. 57 form types, including W-2, 1098 and the 1099s</td><td><span class="tag ex">exact</span></td><td>Built: <code>tax_import_forms</code>, tested on all 56 published samples</td></tr>
+      <tr><td>Linked account</td><td>The same FDX data pulled through an aggregator such as Akoya (tax API in beta)</td><td><span class="tag ex">exact</span></td><td>Needs a data-recipient agreement. The federal open-banking rule (CFPB 1033) is blocked in court, so firms aren't required to share</td></tr>
+      <tr><td>PDF or photo</td><td>The agent reads the form like a person would</td><td><span class="tag ju">confirm</span></td><td>Next: consistency checks, plus the filer confirms each number before use</td></tr>
+      <tr><td>Last year's return</td><td>The filed 2025 return saved as fillable IRS PDFs (Form 1040 and its schedules)</td><td><span class="tag ex">exact</span>, then confirm</td><td>Built: <code>tax_import_prior_return</code>, see below</td></tr>
+      <tr><td>IRS transcript</td><td>The filer downloads their Wage and Income transcript, which lists every W-2 and 1099 filed under their Social Security number</td><td><span class="tag ex">cross-check</span></td><td>Next: flag forms that are missing from the return</td></tr>
+    </tbody></table></div>
+  <p class="cap">The agent never signs in with the filer's passwords. Imported broker extras, such as a corrected cost basis on a supplemental statement, arrive as suggestions the filer must confirm. Sources: <a href="https://taxdataexchange.org/docs/fdx/v6.6.0/index.html">FDX Tax 6.6.0</a>, <a href="https://docs.akoya.com/reference/tax-guide">Akoya tax guide</a>, <a href="https://www.openbankingtracker.com/guides/section-1033-status">Section 1033 status</a>.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Starting from last year's return</h2>
+  <p>A few 2026 numbers can only come from the 2025 return, and they are easy to get wrong because nothing in 2026 shows them. The rest of last year's return is still useful as a checklist: every payer on 2025 Schedule B will probably send a 1099 again, and a form that doesn't show up is either income that stopped or a form that got lost. The importer reads the PDF's form fields, not the printed page, so the numbers are exact. It recognizes each form by its field names and refuses printed, scanned or wrong-year copies instead of guessing.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>2025 line</th><th>Goes into 2026 as</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td>Schedule D lines 7, 15, 16, 21 and Form 1040 line 15</td><td>Capital loss carryover answers (2026 Schedule D lines 6 and 14)</td><td>Only the part of the loss not used in 2025 carries over. A $7,000 loss with $3,000 used leaves $4,000, split between short and long term by a worksheet. Carrying the whole $7,000 is a common mistake.</td></tr>
+      <tr><td>Form 8606 line 14, each spouse</td><td>That person's 2026 Form 8606 line 2 (IRA basis)</td><td>Basis is after-tax money already taxed once. Lose track of it and a Roth conversion is taxed twice.</td></tr>
+      <tr><td>Form 1040 line 36</td><td>A 2026 payment (line 26)</td><td>Refund applied to next year is easy to forget because no form reports it.</td></tr>
+      <tr><td>Schedule B payers, Schedule C, lines 1a, 4, 5, 6a</td><td>A checklist of 2026 forms to expect</td><td>A 1099 left off the return is a common cause of IRS mismatch notices (CP2000), because the IRS gets a copy of every one.</td></tr>
+      <tr><td>Lines 11a, 12e, 15, 24, 34, 37</td><td>A baseline to compare with</td><td>A big change from last year is worth a question before filing. Note that 2025 line 13a (QBI) and 13b (Schedule 1-A) swap places on the 2026 form.</td></tr>
+    </tbody></table></div>
+  <p class="cap">It reads only money lines, Schedule B payer names and the Schedule C business name, never names, Social Security numbers, addresses or bank numbers. The test fills the blank IRS forms with sample numbers, puts a fake SSN in every other field, and checks that it never comes back out. Each carryover is a suggestion: an amended return or an IRS notice changes it, so the filer confirms each one against what they actually filed.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Checking a 2025 return: same rules, last year's numbers</h2>
+  <p>A return for 2025 is still being filed late or amended in 2026, and an agent asked about it will reach for 2026 numbers. So every layer was rebuilt against the final 2025 forms. Each rule's IRS quote was found again in the 2025 document (299 of 299), and the random households were re-run against references retyped from the 2025 forms. Here is one filer, a server born in 1960 with $60,000 of wages, $8,000 of tips and $3,000 of overtime pay, run through both years:</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>What</th><th>2025 return</th><th>2026 return</th><th>Why they differ</th></tr></thead>
+    <tbody>
+      <tr><td>Where the tips number comes from</td><td>W-2 box 7</td><td>W-2 box 12, code TP</td><td>Code TP is new for 2026. On a 2025 W-2, tips sit in box 7, and overtime comes from pay stubs.</td></tr>
+      <tr><td>Standard deduction, with the age-65 amount</td><td class="n">17,750</td><td class="n">18,150</td><td>Inflation adjustment: 15,750 + 2,000 vs. 16,100 + 2,050.</td></tr>
+      <tr><td>Tips + overtime + senior deduction (Schedule 1-A)</td><td class="n"><b>line 13b</b> 17,000</td><td class="n"><b>line 13a</b> 17,000</td><td>Same amounts by law, but the two lines swap places: in 2025, 13a is the business income (QBI) deduction.</td></tr>
+      <tr><td>Taxable income, line 15</td><td class="n">25,250</td><td class="n">24,850</td><td>The smaller 2025 standard deduction.</td></tr>
+      <tr><td>Tax, line 16</td><td class="n">2,795</td><td class="n">2,737</td><td>Each from that year's Tax Table.</td></tr>
+    </tbody></table></div>
+  <p class="cap">Other 2025 differences the checker handles: SALT cap $40,000 (not $40,400) phasing down above $500,000; mortgage insurance not deductible; no 0.5% charity floor, 5.4% top-bracket trim or $1,000/$2,000 charity deduction for non-itemizers; 70 cents a mile all year; a $176,100 Social Security wage base; Additional Medicare Tax all on Schedule 2 line 11. A 2026-style W-2 code TP or a "born before 1962" answer on a 2025 return is refused with a message saying why.</p>
+  <p><b>Finding mistakes worth amending.</b> The prior-year importer now also returns the filed 2025 lines in a form the checker takes. Give the checker the 2025 W-2s and 1099s and it marks each filed line agree or disagree, with the rule. In the test, a return filed with the 2026 standard deduction shows lines 12e, 15 and 16 as disagreeing (15,750 should have been used). A disagreement is a lead to look at, not proof: a line that includes income this tool doesn't cover will disagree for that reason alone.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Limits, stated plainly</h2>
+  <p>Covered: W-2 wages (line 1a), 1099-R payouts (lines 4 and 5, rollovers, QCDs, the 10% early-payout tax), Form 8606 Roth conversions and IRA basis, self-employment (1099-NEC, Schedule C, Schedule SE), Social Security and railroad benefits (lines 6a to 6d), Schedule 1-A tips, overtime, new-car loan interest and senior deductions (line 13a), withholding, the excess social security credit, Additional Medicare Tax (Form 8959), AGI and taxable income when there is no other income, 1099-INT, 1099-DIV, 1099-B, 1099-DA, Form 8949, Schedule D (through line 21), Form 1098, the standard deduction and Schedule A (through line 18), Schedule B, Schedule 1 line 18, the no-Form-1116 foreign tax credit, the qualified dividends worksheet and the 2026 rate schedules. Not covered: Roth IRA payouts (Form 8606 Part III) and recharacterizations, annuities without a taxable amount, the Social Security lump-sum election and the Pub. 590-A worksheets, farms, partnerships and K-1s, Form 8829 home offices, other Schedule 1 income and adjustments (AGI is typed and labeled unchecked then), the QBI deduction (typed as line 13b), Schedule 1-A tips or overtime reported on 1099s, credits, AMT and NIIT amounts, state returns.</p>
+  <p>The 2025 copy covers the same lines, from final 2025 forms. Not yet run on it: the planted-mistake test.</p>
+  <p>Several 2026 sources are IRS drafts dated October to December 2026. Re-run the fetcher when they go final in January; any changed file breaks the quote check for the rules that cite it.</p>
+  <p>The only Form 8949 instructions published so far are the 2025 edition; the 2026 Form 8949 and Schedule D are drafts. Not yet covered: the qualified business income deduction (line 13b, typed) and credits.</p>
+</div></section>
+
+<script>{
+const S=[[ 'Adds box 1b to 1a on line 3b','div.box1b.inside_1a'],['Copies 1b to 3a without the 61-day question','div.box1b.holding_period'],['Counts box 9 again on top of box 8','int.box9.pab'],['Nets the CD penalty out of interest','int.box2.penalty'],['Requires Schedule B at exactly $1,500','scheduleB.required'],['Skips Schedule B for a small foreign account','scheduleB.partIII'],['Puts 2a on line 7a when box 2b has an amount','div.box2a.capgain_dist'],['Uses the $600 foreign tax limit for a single filer','foreignTax.no1116'],['Inflation-adjusts the NIIT threshold','niit.threshold'],['Uses the broker\'s $0 basis on RSU shares','sale.employer_stock_basis'],['Treats a 1099-DA basis of $0 as blank, or blank as $0','sale.missing_basis'],['Calls a crypto loss a wash sale','sale.wash_sale_digital'],['Deducts a $10,000 net loss in one year','schedD.loss_limit'],['Carries in the whole 2025 loss','schedD.carryover_in'],['Puts the full long-term gain in the 15% worksheet despite a short-term loss','schedD.qdcgt_line3'],['Applies the old $10,000 SALT cap','schedA.salt_cap'],['Forgets mortgage insurance is deductible again','schedA.mortgage_insurance'],['Deducts every dollar of charity when itemizing','schedA.charity_floor'],['Counts a donor-advised fund gift on line 12f','std.nonitemizer_charity'],['Takes the standard deduction when a separate-filing spouse itemizes','std.spouse_itemizes'],['Puts W-2 box 5 (Medicare wages) on line 1a','w2.box1.wages'],['Adds both spouses\' social security tax to find the credit','w2.excess_social_security'],['Forgets the 0.9% Additional Medicare Tax, or the refund of it','w2.additional_medicare'],['Checks each employer\'s 401(k) against $24,500 separately','w2.excess_deferrals'],['Figures AGI from the W-2 without asking about other income','agi.other_income'],['Reads a blank IRA box 2a as $0 taxable','r.ira_taxable'],['Taxes money rolled back into an IRA within 60 days','r.rollover'],['Taxes a charitable IRA payout, then deducts it too','r.qcd'],['Skips the 10% tax on a code 1 payout','r.early_distribution'],['Says Social Security is never taxed, or always 85% taxed','ssa.worksheet'],['Uses the $25,000 base for a couple filing jointly','ssa.base_amounts'],['Leaves municipal bond interest out of the Social Security test','ssa.worksheet'],['Uses box 3 instead of box 5, or ignores a negative box 5','ssa.net_benefits'],['Gives a separate filer who lived with the spouse the $25,000 base','ssa.mfs_lived_together'],['Says the tips or senior deduction needs itemizing','s1a.line13a'],['Allows $25,000 of tips per spouse','s1a.tips'],['Deducts the whole overtime wage, not the TT amount','s1a.overtime'],['Forgets the $6,000 senior deduction on top of the age-65 standard deduction','s1a.seniors'],['Deducts interest on a used or imported car','s1a.car_interest']];
+document.getElementById('slips').innerHTML=S.map(r=>`<tr><td>${r[0]}</td><td><code>${r[1]}</code></td></tr>`).join('');
+document.getElementById('out').textContent=`form1040Line3b  proposed 5,500  correct 3,000  DISAGREE
+  rule div.box1a.ordinary
+  "Enter your total ordinary dividends on line 3b. This
+   amount should be shown in box 1a of Form(s) 1099-DIV."
+   i1040gi-draft p30, sha256 d25f70df6575
+
+form1040Line3a  proposed 2,500  CANNOT TELL
+  question for the filer (div.box1b.holding_period):
+  "Did you hold every share that paid these dividends for
+   more than 60 days of the 121-day window?"`;
+const s=document.getElementById('s'),fig=document.getElementById('fig');let st=0;
+const val=()=>st===0?null:st===1?2500:2000;
+const fmt=v=>v===null?'blank':'$'+v.toLocaleString('en-US');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,narrow=W<620;
+ const L=narrow?12:24,R=W-(narrow?12:24),bw=narrow?108:150,cx=W/2,rw=narrow?120:210;
+ const ys=[0.2,0.5,0.8].map(f=>f*H);
+ const box=(x,y,w,label,v,cls)=>`<rect x="${x}" y="${y-26}" width="${w}" height="52" fill="var(--paper)" stroke="${cls||'currentColor'}" stroke-width="1.5"/><text x="${x+8}" y="${y-8}" font-size="12" fill="var(--mute)">${label}</text><text x="${x+8}" y="${y+16}" font-size="${narrow?15:18}" font-weight="800" fill="${cls||'currentColor'}">${v}</text>`;
+ const arrow=(x1,y1,x2,y2,c,dash)=>`<line x1="${x1}" y1="${y1}" x2="${x2-6}" y2="${y2}" stroke="${c}" stroke-width="2" ${dash?'stroke-dasharray="5 4"':''} marker-end="url(#m${c==='var(--blue)'?'b':'k'})"/>`;
+ const v=val(),q=st===0;
+ let g=`<defs><marker id="mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker><marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--blue)"/></marker></defs>`;
+ g+=`<text x="${L}" y="24" font-size="13" font-weight="800" fill="currentColor">Form 1099-DIV</text><text x="${R}" y="24" font-size="13" font-weight="800" text-anchor="end" fill="currentColor">Form 1040</text>`;
+ const left=[['Box 1a ordinary','$3,000'],['Box 1b qualified','$2,500'],['Box 2a cap. gain dist.','$400']];
+ left.forEach((b,i)=>g+=box(L,ys[i],bw,b[0],b[1]));
+ const rx=R-rw;
+ g+=box(rx,ys[0],rw,'Line 3b ordinary dividends','$3,000');
+ g+=box(rx,ys[1],rw,'Line 3a qualified dividends',q?'blank: asks first':fmt(v),q?'var(--blue)':null);
+ g+=box(rx,ys[2],rw,narrow?'Line 7a':'Line 7a, box 7b checked','$400');
+ const mx=cx, chip=(y,t,c)=>`<text x="${mx}" y="${y-8}" font-size="${narrow?10.5:12}" text-anchor="middle" fill="${c||'var(--mute)'}">${t}</text>`;
+ g+=arrow(L+bw,ys[0],rx,ys[0],'currentColor')+chip(ys[0],'div.box1a.ordinary');
+ g+=arrow(L+bw,ys[2],rx,ys[2],'currentColor')+chip(ys[2],'div.box2a.capgain_dist');
+ const gx=mx,gy=ys[1],r=narrow?20:26;
+ g+=`<line x1="${L+bw}" y1="${gy}" x2="${gx-r}" y2="${gy}" stroke="var(--blue)" stroke-width="2"/>`;
+ g+=`<path d="M${gx},${gy-r}L${gx+r},${gy}L${gx},${gy+r}L${gx-r},${gy}z" fill="${q?'var(--btint)':'var(--blue)'}" stroke="var(--blue)" stroke-width="2"/><text x="${gx}" y="${gy+6}" font-size="18" font-weight="800" text-anchor="middle" fill="${q?'var(--blue)':'#fff'}" style="stroke:none">${q?'?':st===1?'✓':'−'}</text>`;
+ g+=q?`<line x1="${gx+r}" y1="${gy}" x2="${rx-6}" y2="${gy}" stroke="var(--blue)" stroke-width="2" stroke-dasharray="5 4"/>`:arrow(gx+r,gy,rx,gy,'var(--blue)');
+ g+=chip(gy-r-2,narrow?'holding period':'div.box1b.holding_period: 61 of 121 days','var(--blue)');
+ if(!narrow){g+=`<text x="${mx}" y="${gy+r+20}" font-size="12" text-anchor="middle" fill="var(--mute)">${q?'line stays blank until the filer answers':st===1?'all of 1b qualifies':'$2,500 − $500 that failed the test'}</text>`}
+ const sy=(ys[0]+ys[1])/2;
+ g+=`<path d="M${L+bw},${ys[1]-14} C${cx-40},${sy} ${cx+40},${sy} ${rx},${ys[0]+18}" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="2 4" opacity=".7"/>`;
+ g+=`<text x="${rx-8}" y="${ys[0]+44}" font-size="12" text-anchor="end" fill="var(--red)">chatbot: 3b = $5,500 ✗</text>`;
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=g};
+const ro=new ResizeObserver(draw);ro.observe(fig);
+['a0','a1','a2'].forEach((id,i)=>document.getElementById(id).addEventListener('click',()=>{st=i;['a0','a1','a2'].forEach((d,j)=>document.getElementById(d).setAttribute('aria-pressed',String(j===i)));draw()}));
+}</script>
+<script>{
+const s=document.getElementById('s2'),fig=document.getElementById('fig2');let st=0;
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,n=W<620;
+ const cols=n?[0.03,0.36,0.69]:[0.03,0.37,0.71],bw=n?(W*0.3):(W*0.26),y0=H*0.18;
+ const q=st===0,rsu=st===2;
+ const box=(x,y,w,h,label,v,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--paper)" stroke="${c||'currentColor'}" stroke-width="1.5"/><text x="${x+8}" y="${y+17}" font-size="12" fill="var(--mute)">${label}</text><text x="${x+8}" y="${y+h-12}" font-size="${n?14:18}" font-weight="800" fill="${c||'currentColor'}">${v}</text>`;
+ const X=cols.map(f=>f*W),bh=52,gap=n?12:16;
+ let g=`<defs><marker id="k2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>`;
+ const head=(x,t)=>`<text x="${x}" y="${y0-14}" font-size="13" font-weight="800" fill="currentColor">${t}</text>`;
+ g+=head(X[0],'Form 1099-B')+head(X[1],rsu?'Form 8949, box A':st===1?'Schedule D line 1a':'Form 8949 or line 1a?')+head(X[2],'Result');
+ g+=box(X[0],y0,bw,bh,'Box 1d proceeds','$10,000')+box(X[0],y0+bh+gap,bw,bh,'Box 1e basis','$0')+box(X[0],y0+2*(bh+gap),bw,bh,'W-2 already taxed','$9,800','var(--mute)');
+ const e='$0',gv=q?'?':rsu?'−$9,800 (B)':'none',h=q?'blank':rsu?'$200':'$10,000';
+ g+=box(X[1],y0,bw,bh,'(d) proceeds','$10,000')+box(X[1],y0+bh+gap,bw,bh,'(e) basis, as reported',e)+box(X[1],y0+2*(bh+gap),bw,bh,'(g) adjustment',gv,q?'var(--blue)':rsu?'var(--blue)':null);
+ g+=box(X[2],y0,bw,bh,'(h) gain',h,q?'var(--blue)':null)+box(X[2],y0+bh+gap,bw,bh,'Form 1040 line 7a',h,q?'var(--blue)':null);
+ const ar=(x1,y,x2)=>`<line x1="${x1}" y1="${y}" x2="${x2-6}" y2="${y}" stroke="currentColor" stroke-width="2" marker-end="url(#k2)"/>`;
+ for(let i=0;i<2;i++)g+=ar(X[0]+bw,y0+i*(bh+gap)+bh/2,X[1]);
+ g+=ar(X[1]+bw,y0+bh/2,X[2]);
+ g+=`<path d="M${X[0]+bw},${y0+2*(bh+gap)+bh/2} L${X[1]-6},${y0+2*(bh+gap)+bh/2}" stroke="var(--blue)" stroke-width="2" ${rsu?'':'stroke-dasharray="5 4"'} fill="none"/>`;
+ const ty=y0+3*(bh+gap)+18;
+ const note=q?(n?'Asks first: line 7a stays blank':'The graph asks before it answers: line 7a stays blank (rule sale.employer_stock_basis)'):rsu?'Taxed once: $10,000 − $0 + (−$9,800) = $200':'Not employer stock: the broker basis stands, gain $10,000';
+ g+=`<text x="${X[0]}" y="${ty}" font-size="${n?12:14}" font-weight="600" fill="${q?'var(--blue)':'currentColor'}">${note}</text>`;
+ g+=`<text x="${X[0]}" y="${ty+22}" font-size="12" fill="var(--red)">${n?'chatbot copying the form: $10,000 ✗':'chatbot copying the form: gain $10,000 even for RSU shares, $9,800 taxed twice ✗'}</text>`;
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=g};
+new ResizeObserver(draw).observe(fig);
+['r0','r1','r2'].forEach((id,i)=>document.getElementById(id).addEventListener('click',()=>{st=i;['r0','r1','r2'].forEach((d,j)=>document.getElementById(d).setAttribute('aria-pressed',String(j===i)));draw()}));
+}</script>
+<script>{
+const s=document.getElementById('s3'),fig=document.getElementById('fig3');let mfs=false;
+const cap=a=>{const t=mfs?252500:505000;const w9=Math.max(40400-0.3*Math.max(a-t,0),10000);return mfs?w9/2:w9};
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,n=W<620,L=n?52:70,R=W-(n?14:30),T=30,B=H-46;
+ const xmax=mfs?700000:1000000,x=a=>L+(R-L)*a/xmax,y=v=>B-(B-T)*v/45000;
+ let g='';
+ for(const v of [0,10000,20000,30000,40000]){g+=`<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity=".12"/><text x="${L-8}" y="${y(v)+4}" font-size="12" text-anchor="end" fill="var(--mute)">$${v/1000}k</text>`}
+ const step=mfs?100000:200000;
+ for(let a=0;a<=xmax;a+=step){g+=`<text x="${x(a)}" y="${B+18}" font-size="12" text-anchor="middle" fill="var(--mute)">$${a>=1e6?(a/1e6)+'M':(a/1000)+'k'}</text>`}
+ g+=`<text x="${(L+R)/2}" y="${B+38}" font-size="12" text-anchor="middle" fill="var(--mute)">Adjusted gross income (Form 1040 line 11b)</text>`;
+ const old=mfs?5000:10000;
+ g+=`<line x1="${x(0)}" x2="${x(xmax)}" y1="${y(old)}" y2="${y(old)}" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 5"/><text x="${x(xmax)-4}" y="${y(old)-8}" font-size="12" text-anchor="end" fill="var(--red)">old cap a chatbot may quote: $${old.toLocaleString()} ✗</text>`;
+ let d='';for(let i=0;i<=400;i++){const a=xmax*i/400;d+=(i?'L':'M')+x(a).toFixed(1)+','+y(cap(a)).toFixed(1)}
+ g+=`<path d="${d}" fill="none" stroke="var(--blue)" stroke-width="3"/>`;
+ const t=mfs?252500:505000,kink2=t+(40400-10000)/0.3;
+ g+=`<circle cx="${x(t)}" cy="${y(cap(t))}" r="4" fill="var(--blue)"/><text x="${x(t)+6}" y="${y(cap(t))-10}" font-size="12" fill="var(--blue)">${n?'':'phase-down starts '}$${t.toLocaleString()}</text>`;
+ g+=`<circle cx="${x(kink2)}" cy="${y(cap(kink2))}" r="4" fill="var(--blue)"/><text x="${x(kink2)+6}" y="${y(cap(kink2))+18}" font-size="12" fill="var(--blue)">floor $${cap(kink2).toLocaleString()}</text>`;
+ g+=`<text x="${x(0)+6}" y="${y(cap(0))-10}" font-size="${n?13:15}" font-weight="800" fill="var(--blue)">2026 cap $${cap(0).toLocaleString()}</text>`;
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=g};
+new ResizeObserver(draw).observe(fig);
+['t0','t1'].forEach((id,i)=>document.getElementById(id).addEventListener('click',()=>{mfs=i===1;['t0','t1'].forEach((d,j)=>document.getElementById(d).setAttribute('aria-pressed',String(j===i)));draw()}));
+}</script>
+<script>{
+const s=document.getElementById('s4'),fig=document.getElementById('fig4');let h=0;
+const CAP=11439;
+const H=[{bars:[{who:'You',jobs:[['Job A',7440],['Job B',6200]]}],credit:2201,note:'$2,201 back on Schedule 3 line 11'},
+ {bars:[{who:'You',jobs:[['Job A',7440]]},{who:'Spouse',jobs:[['Job B',6200]]}],credit:0,note:'Nothing back: neither person went over'},
+ {bars:[{who:'You',jobs:[['Job A',12400]]}],credit:0,emp:true,note:'Not a credit: ask Job A to refund $961 (Form 843)'}];
+const draw=()=>{const W=s.clientWidth,Ht=s.clientHeight,n=W<620,c=H[h];
+ const L=n?54:80,R=W-(n?12:40),T=40,B=Ht-56,max=15000,y=v=>B-(B-T)*v/max;
+ let g='';
+ for(const v of [0,5000,10000,15000]){g+=`<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity=".12"/><text x="${L-8}" y="${y(v)+4}" font-size="12" text-anchor="end" fill="var(--mute)">$${v/1000}k</text>`}
+ const bw=Math.min(n?90:140,(R-L)/(c.bars.length*2+1)),gap=(R-L-bw*c.bars.length)/(c.bars.length+1);
+ c.bars.forEach((b,i)=>{const x=L+gap*(i+1)+bw*i;let acc=0;
+  b.jobs.forEach(([name,v],j)=>{const kept=Math.min(v,CAP);const y0=y(acc),y1=y(acc+v);
+   g+=`<rect x="${x}" y="${y1}" width="${bw}" height="${y0-y1}" fill="${j?'color-mix(in srgb,var(--ink) 22%,var(--paper))':'color-mix(in srgb,var(--ink) 40%,var(--paper))'}" stroke="var(--paper)" stroke-width="2"/>`;
+   g+=`<text x="${x+bw/2}" y="${(y0+y1)/2+4}" font-size="${n?12:13}" text-anchor="middle" font-weight="600" fill="currentColor">${name} $${v.toLocaleString()}</text>`;acc+=v});
+  if(acc>CAP){g+=`<rect x="${x}" y="${y(acc)}" width="${bw}" height="${y(CAP)-y(acc)}" fill="${c.emp?'var(--red)':'var(--blue)'}" fill-opacity=".85"/>`;
+   g+=`<text x="${x+bw+8}" y="${(y(acc)+y(CAP))/2+4}" font-size="${n?12:14}" font-weight="800" fill="${c.emp?'var(--red)':'var(--blue)'}">${c.emp?'over-withheld':'credit'} $${(acc-CAP).toLocaleString()}</text>`}
+  g+=`<text x="${x+bw/2}" y="${B+20}" font-size="14" font-weight="800" text-anchor="middle" fill="currentColor">${b.who}</text>`});
+ g+=`<line x1="${L}" x2="${R}" y1="${y(CAP)}" y2="${y(CAP)}" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 5"/><text x="${R}" y="${y(CAP)-8}" font-size="12" text-anchor="end" fill="var(--red)">limit per person $11,439</text>`;
+ g+=`<text x="${L}" y="${T-16}" font-size="${n?14:16}" font-weight="800" fill="${c.credit?'var(--blue)':c.emp?'var(--red)':'currentColor'}">${c.note}</text>`;
+ g+=`<text x="${(L+R)/2}" y="${B+42}" font-size="12" text-anchor="middle" fill="var(--mute)">Social security tax withheld, W-2 box 4</text>`;
+ s.setAttribute('viewBox',`0 0 ${W} ${Ht}`);s.innerHTML=g};
+new ResizeObserver(draw).observe(fig);
+['h0','h1','h2'].forEach((id,i)=>document.getElementById(id).addEventListener('click',()=>{h=i;['h0','h1','h2'].forEach((d,j)=>document.getElementById(d).setAttribute('aria-pressed',String(j===i)));draw()}));
+}</script>
+<script>{
+const s=document.getElementById('s5'),fig=document.getElementById('fig5');let q=0;
+const C=[{tax:40000,roll:0,qcd:0,extra:4000,note:'All $40,000 taxable, plus $4,000 extra tax (code 1, no exception)'},
+ {tax:10000,roll:30000,qcd:0,extra:1000,note:'$10,000 taxable, plus $1,000 extra tax on that part only'},
+ {tax:28000,roll:0,qcd:12000,extra:0,note:'$28,000 taxable; the charity part is left out, not deducted'}];
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,n=W<620,c=C[q];
+ const L=n?12:40,R=W-(n?12:40),x=v=>L+(R-L)*v/44000,y0=H*0.34,bh=n?64:80;let g='';
+ g+=`<text x="${L}" y="${y0-44}" font-size="13" fill="var(--mute)">1099-R box 1: $40,000 left the IRA</text>`;
+ const seg=(a,w,fill,label,col)=>{if(!w)return;g+=`<rect x="${x(a)}" y="${y0-24}" width="${x(a+w)-x(a)}" height="${bh}" fill="${fill}" stroke="var(--paper)" stroke-width="2"/>`;
+  g+=`<text x="${(x(a)+x(a+w))/2}" y="${y0-24+bh/2+5}" font-size="${n?12:14}" font-weight="700" text-anchor="middle" fill="${col}">${label}</text>`};
+ seg(0,c.tax,'color-mix(in srgb,var(--ink) 75%,var(--paper))',`taxable $${c.tax.toLocaleString()}`,'var(--paper)');
+ seg(c.tax,c.roll,'var(--btint)',n?'rolled over':`rolled over $${c.roll.toLocaleString()}`,'var(--blue)');
+ seg(c.tax+c.roll,c.qcd,'var(--btint)',n?'charity':`charity (QCD) $${c.qcd.toLocaleString()}`,'var(--blue)');
+ const ly=y0+bh+24;
+ g+=`<text x="${L}" y="${ly}" font-size="${n?13:15}" fill="currentColor">Line 4b: <tspan font-weight="800">$${c.tax.toLocaleString()}</tspan>${c.tax<40000?'  ·  line 4a: $40,000':''}</text>`;
+ if(c.extra){g+=`<rect x="${x(0)}" y="${ly+18}" width="${x(c.extra)-x(0)}" height="26" fill="var(--red)"/><text x="${x(c.extra)+8}" y="${ly+36}" font-size="${n?12:14}" font-weight="700" fill="var(--red)">+ $${c.extra.toLocaleString()} on Schedule 2 line 5 (10%)</text>`}
+ else g+=`<text x="${L}" y="${ly+36}" font-size="${n?12:14}" fill="var(--mute)">No 10% extra tax (code 7: age 59½ or older)</text>`;
+ g+=`<text x="${L}" y="${H-24}" font-size="${n?14:16}" font-weight="800" fill="currentColor">${c.note}</text>`;
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=g};
+new ResizeObserver(draw).observe(fig);
+['q0','q1','q2'].forEach((id,i)=>document.getElementById(id).addEventListener('click',()=>{q=i;['q0','q1','q2'].forEach((d,j)=>document.getElementById(d).setAttribute('aria-pressed',String(j===i)));draw()}));
+}</script>
+<script>{
+const s=document.getElementById('s6'),fig=document.getElementById('fig6'),sl=document.getElementById('oi'),out=document.getElementById('oiv');let f=0;
+const BEN=24000;
+const tx=(o,st)=>{const l2=BEN/2,l7=Math.max(l2+o,0);
+ if(st===2)return Math.min(l7*0.85,BEN*0.85);
+ const base=st===1?32000:25000,sec=st===1?12000:9000,l9=Math.max(l7-base,0),l11=Math.max(l9-sec,0),l12=Math.min(l9,sec);
+ return Math.min(Math.min(l2,l12/2)+l11*0.85,BEN*0.85)};
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,n=W<620,o=+sl.value,L=n?52:70,R=W-(n?14:30),T=34,B=H-46;
+ const x=v=>L+(R-L)*v/80000,y=v=>B-(B-T)*v/24000;let g='';
+ for(const v of [0,6000,12000,18000,24000]){g+=`<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity=".12"/><text x="${L-8}" y="${y(v)+4}" font-size="12" text-anchor="end" fill="var(--mute)">$${v/1000}k</text>`}
+ for(let a=0;a<=80000;a+=20000)g+=`<text x="${x(a)}" y="${B+18}" font-size="12" text-anchor="middle" fill="var(--mute)">$${a/1000}k</text>`;
+ g+=`<text x="${(L+R)/2}" y="${B+38}" font-size="12" text-anchor="middle" fill="var(--mute)">Other income (wages, pensions, interest, including tax-exempt)</text>`;
+ g+=`<line x1="${L}" x2="${R}" y1="${y(BEN)}" y2="${y(BEN)}" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 5"/><text x="${R-4}" y="${y(BEN)-8}" font-size="12" text-anchor="end" fill="var(--red)">"85% is taxed" or "all of it" ✗</text>`;
+ g+=`<line x1="${L}" x2="${R}" y1="${y(BEN*0.85)}" y2="${y(BEN*0.85)}" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="2 4"/><text x="${L+6}" y="${y(BEN*0.85)-6}" font-size="12" fill="var(--mute)">ceiling: 85% of benefits, $20,400</text>`;
+ let d='';for(let i=0;i<=400;i++){const a=80000*i/400;d+=(i?'L':'M')+x(a).toFixed(1)+','+y(tx(a,f)).toFixed(1)}
+ g+=`<path d="${d}" fill="none" stroke="var(--blue)" stroke-width="3"/>`;
+ const v=tx(o,f);g+=`<line x1="${x(o)}" x2="${x(o)}" y1="${B}" y2="${y(v)}" stroke="var(--blue)" stroke-opacity=".4"/><circle cx="${x(o)}" cy="${y(v)}" r="6" fill="var(--blue)"/>`;
+ const pct=Math.round(v/BEN*100);
+ g+=`<text x="${L}" y="${T-14}" font-size="${n?14:16}" font-weight="800" fill="var(--blue)">$${Math.round(v).toLocaleString()} of $24,000 taxable (${pct}%) on line 6b</text>`;
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=g;out.textContent='$'+o.toLocaleString()};
+new ResizeObserver(draw).observe(fig);sl.addEventListener('input',draw);
+['f0','f1','f2'].forEach((id,i)=>document.getElementById(id).addEventListener('click',()=>{f=i;['f0','f1','f2'].forEach((d,j)=>document.getElementById(d).setAttribute('aria-pressed',String(j===i)));draw()}));
+}</script>
+<script>{
+const s=document.getElementById('s7'),fig=document.getElementById('fig7'),sl=document.getElementById('mg'),out=document.getElementById('mgv');let j=0;
+const fl=x=>x>0?Math.floor(x/1000):0,ce=x=>x>0?Math.ceil(x/1000):0;
+const P=[
+ {name:'Tips (W-2 code TP)',max:()=>25000,f:(m,J)=>Math.max(25000-100*fl(m-(J?300000:150000)),0)},
+ {name:'Overtime (W-2 code TT)',max:J=>J?25000:12500,f:(m,J)=>Math.max((J?25000:12500)-100*fl(m-(J?300000:150000)),0)},
+ {name:'New-car loan interest',max:()=>10000,f:(m,J)=>Math.max(10000-200*ce(m-(J?200000:100000)),0)},
+ {name:'Seniors',max:J=>J?12000:6000,f:(m,J)=>(J?2:1)*Math.max(6000-0.06*Math.max(m-(J?150000:75000),0),0)}];
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,n=W<620,m=+sl.value,J=j===1,cols=n?1:2,rows=4/cols,pw=W/cols,ph=(H-34)/rows;let g='';
+ let total=0;
+ P.forEach((p,i)=>{const c=i%cols,r=Math.floor(i/cols),x0=c*pw+(n?46:58),x1=(c+1)*pw-16,y0=34+r*ph+26,y1=34+(r+1)*ph-26,ym=Math.max(p.max(J),1);
+  const x=v=>x0+(x1-x0)*v/600000,y=v=>y1-(y1-y0)*v/ym;
+  g+=`<text x="${x0}" y="${y0-10}" font-size="13" font-weight="700" fill="currentColor">${p.name}</text>`;
+  g+=`<line x1="${x0}" x2="${x1}" y1="${y1}" y2="${y1}" stroke="currentColor" stroke-opacity=".3"/><line x1="${x0}" x2="${x0}" y1="${y0}" y2="${y1}" stroke="currentColor" stroke-opacity=".3"/>`;
+  g+=`<text x="${x0-6}" y="${y0+4}" font-size="11" text-anchor="end" fill="var(--mute)">$${(ym/1000).toFixed(ym%1000?1:0)}k</text><text x="${x0-6}" y="${y1+4}" font-size="11" text-anchor="end" fill="var(--mute)">0</text>`;
+  for(const v of [0,200000,400000,600000])g+=`<text x="${x(v)}" y="${y1+14}" font-size="11" text-anchor="middle" fill="var(--mute)">$${v/1000}k</text>`;
+  let d='';for(let k=0;k<=1200;k++){const v=600000*k/1200;d+=(k?'L':'M')+x(v).toFixed(1)+','+y(p.f(v,J)).toFixed(1)}
+  g+=`<path d="${d}" fill="none" stroke="var(--blue)" stroke-width="2.5"/>`;
+  const val=p.f(m,J);total+=val;
+  g+=`<line x1="${x(m)}" x2="${x(m)}" y1="${y0}" y2="${y1}" stroke="var(--red)" stroke-opacity=".5"/><circle cx="${x(m)}" cy="${y(val)}" r="5" fill="var(--blue)"/>`;
+  g+=`<text x="${x1}" y="${y0-10}" font-size="13" font-weight="800" text-anchor="end" fill="var(--blue)">$${Math.round(val).toLocaleString()}</text>`});
+ g+=`<text x="${n?10:16}" y="20" font-size="${n?14:16}" font-weight="800" fill="currentColor">At $${m.toLocaleString()}: up to $${Math.round(total).toLocaleString()} on line 13a</text>`;
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=g;out.textContent='$'+m.toLocaleString()};
+new ResizeObserver(draw).observe(fig);sl.addEventListener('input',draw);
+['g0','g1'].forEach((id,i)=>document.getElementById(id).addEventListener('click',()=>{j=i;['g0','g1'].forEach((d,k)=>document.getElementById(d).setAttribute('aria-pressed',String(k===i)));draw()}));
+}</script>
+<script>{
+const s=document.getElementById('s8'),fig=document.getElementById('fig8'),sl=document.getElementById('pt'),out=document.getElementById('ptv');
+const BASIS=7000,CONV=7000,f$=v=>'$'+Math.round(v).toLocaleString();
+const calc=p=>{const l9=p+CONV,r=Math.min(1,Math.round(BASIS/l9*1e5)/1e5),free=Math.round(CONV*r*100)/100;return{free,tax:CONV-free,carry:BASIS-free}};
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,n=W<620,p=+sl.value,c=calc(p),L=n?12:40,R=W-(n?12:40),bh=n?34:40;let g='';
+ const tot=p+BASIS,sx=v=>(R-L)*v/207000;
+ g+=`<text x="${L}" y="26" font-size="13" fill="var(--mute)">All your traditional IRA money: ${f$(tot)}</text>`;
+ g+=`<rect x="${L}" y="36" width="${Math.max(sx(BASIS),2)}" height="${bh}" fill="var(--blue)"/>`;
+ if(p)g+=`<rect x="${L+sx(BASIS)}" y="36" width="${sx(p)}" height="${bh}" fill="color-mix(in srgb,var(--ink) 30%,var(--paper))"/>`;
+ g+=`<text x="${L}" y="${36+bh+18}" font-size="12" font-weight="700" fill="var(--blue)">after-tax $7,000</text>`;
+ if(p>15000)g+=`<text x="${L+sx(BASIS)+sx(p)}" y="${36+bh+(n?34:18)}" font-size="12" text-anchor="end" fill="var(--mute)">pre-tax ${f$(p)}</text>`;
+ const y2=36+bh+(n?70:56),cw=R-L,fx=cw*c.free/CONV;
+ g+=`<text x="${L}" y="${y2-10}" font-size="13" fill="var(--mute)">The $7,000 you converted carries the same mix</text>`;
+ g+=`<rect x="${L}" y="${y2}" width="${fx}" height="${bh}" fill="var(--btint)" stroke="var(--blue)"/><rect x="${L+fx}" y="${y2}" width="${cw-fx}" height="${bh}" fill="color-mix(in srgb,var(--ink) 75%,var(--paper))"/>`;
+ if(fx>(n?90:120))g+=`<text x="${L+fx/2}" y="${y2+bh/2+5}" font-size="13" font-weight="700" text-anchor="middle" fill="var(--blue)">tax-free ${f$(c.free)}</text>`;
+ if(cw-fx>(n?90:120))g+=`<text x="${L+fx+(cw-fx)/2}" y="${y2+bh/2+5}" font-size="13" font-weight="700" text-anchor="middle" fill="var(--paper)" style="stroke:none">taxable ${f$(c.tax)}</text>`;
+ const y3=y2+bh+30;
+ g+=`<text x="${L}" y="${y3}" font-size="${n?14:16}" font-weight="800" fill="currentColor">Line 18 (and 4b): ${f$(c.tax)} taxable</text>`;
+ g+=`<text x="${L}" y="${y3+22}" font-size="${n?12:14}" fill="var(--mute)">After-tax basis carried to 2027 (line 14): ${f$(c.carry)}</text>`;
+ const T=y3+48,B=H-40,cx=v=>L+(R-L)*v/200000,cy=v=>B-(B-T)*v/CONV;
+ for(const v of [0,3500,7000])g+=`<line x1="${L}" x2="${R}" y1="${cy(v)}" y2="${cy(v)}" stroke="currentColor" stroke-opacity=".12"/><text x="${L+2}" y="${cy(v)-4}" font-size="11" fill="var(--mute)">${f$(v)}</text>`;
+ for(const v of [0,50000,100000,150000,200000])g+=`<text x="${cx(v)}" y="${B+16}" font-size="11" text-anchor="${v?v===200000?'end':'middle':'start'}" fill="var(--mute)">$${v/1000}k</text>`;
+ let d='';for(let i=0;i<=200;i++){const v=200000*i/200;d+=(i?'L':'M')+cx(v).toFixed(1)+','+cy(calc(v).tax).toFixed(1)}
+ g+=`<path d="${d}" fill="none" stroke="var(--red)" stroke-width="2.5"/><circle cx="${cx(p)}" cy="${cy(c.tax)}" r="5" fill="var(--red)"/>`;
+ g+=`<text x="${R}" y="${cy(5300)}" font-size="12" text-anchor="end" fill="var(--red)">taxable part of the $7,000</text><text x="${(L+R)/2}" y="${B+30}" font-size="12" text-anchor="middle" fill="var(--mute)">pre-tax money in other IRAs on Dec 31</text>`;
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=g;out.textContent=f$(p)};
+new ResizeObserver(draw).observe(fig);sl.addEventListener('input',draw);
+}</script>
+<script>{
+const s=document.getElementById('s9'),fig=document.getElementById('fig9'),sl=document.getElementById('wg'),out=document.getElementById('wgv');
+const f$=v=>'$'+Math.round(v).toLocaleString();
+const se=(p,w)=>{const a=p>0?p*0.9235:0,l6=a>=400?a:0,room=Math.max(184500-w,0),ss=Math.min(l6,room)*0.124,med=l6*0.029,am=Math.max(l6-Math.max(200000-w,0),0)*0.009;return{ss,med,am,tot:ss+med+am}};
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,n=W<620,w=+sl.value,L=n?50:66,R=W-(n?14:30),T=n?62:46,B=H-46,MX=300000,MY=48000;
+ const x=v=>L+(R-L)*v/MX,y=v=>B-(B-T)*v/MY;let g='';
+ for(const v of [0,12000,24000,36000,48000])g+=`<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity=".12"/><text x="${L-8}" y="${y(v)+4}" font-size="12" text-anchor="end" fill="var(--mute)">$${v/1000}k</text>`;
+ for(let a=0;a<=MX;a+=50000)g+=`<text x="${x(a)}" y="${B+18}" font-size="12" text-anchor="middle" fill="var(--mute)">$${a/1000}k</text>`;
+ g+=`<text x="${(L+R)/2}" y="${B+38}" font-size="12" text-anchor="middle" fill="var(--mute)">Schedule C net profit</text>`;
+ let d='',dn='';for(let i=0;i<=600;i++){const p=MX*i/600;d+=(i?'L':'M')+x(p).toFixed(1)+','+y(se(p,w).tot).toFixed(1);dn+=(i?'L':'M')+x(p).toFixed(1)+','+y(p*0.153).toFixed(1)}
+ g+=`<path d="${dn}" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 5"/><text x="${x(n?150000:200000)}" y="${y((n?150000:200000)*0.153)-8}" font-size="12" text-anchor="end" fill="var(--red)">"15.3% of profit" ✗</text>`;
+ g+=`<path d="${d}" fill="none" stroke="var(--blue)" stroke-width="3"/>`;
+ const kink=Math.max(184500-w,0)/0.9235;if(kink>0&&kink<MX){g+=`<line x1="${x(kink)}" x2="${x(kink)}" y1="${y(se(kink,w).tot)}" y2="${B}" stroke="var(--blue)" stroke-opacity=".4" stroke-dasharray="3 4"/><text x="${x(kink)+6}" y="${B-8}" font-size="12" fill="var(--blue)">social security stops</text>`}
+ const p0=100000,v=se(p0,w);
+ g+=`<circle cx="${x(p0)}" cy="${y(v.tot)}" r="6" fill="var(--blue)"/>`;
+ const X0=n?8:L;g+=`<text x="${X0}" y="${n?18:T-22}" font-size="${n?14:16}" font-weight="800" fill="currentColor">${n?'$100,000 profit':'On $100,000 of profit'}: ${f$(v.tot)} ${n?'SE tax':'self-employment tax'}</text>`;
+ const parts=[`social security ${f$(v.ss)}`,`Medicare ${f$(v.med)}`,...(v.am?[`extra 0.9% ${f$(v.am)}`]:[]),`half (${f$((v.ss+v.med)/2)}) lowers AGI`];
+ if(n){g+=`<text x="${X0}" y="36" font-size="12" fill="var(--mute)">${parts.slice(0,-1).join(' · ')}</text><text x="${X0}" y="52" font-size="12" fill="var(--mute)">${parts.at(-1)}</text>`}
+ else g+=`<text x="${L}" y="${T-4}" font-size="13" fill="var(--mute)">${parts.join(' · ')}</text>`;
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=g;out.textContent=f$(w)};
+new ResizeObserver(draw).observe(fig);sl.addEventListener('input',draw);
+}</script>
+</body></html>

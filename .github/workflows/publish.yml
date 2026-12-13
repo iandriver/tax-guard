@@ -1,6 +1,8 @@
 # One-click release: Actions > "Publish to npm and the MCP Registry" > Run workflow.
-# Needs one repository secret, NPM_TOKEN (an npm "granular access token" allowed to publish the tax-guard package).
-# The MCP Registry step signs in with GitHub's own short-lived token (OIDC): no second secret.
+# npm: the first publish needs a repository secret NPM_TOKEN (an npm granular access token). After that, set this
+# repo and workflow as the package's trusted publisher on npmjs.com and delete the secret: npm then signs in with
+# GitHub's short-lived token (no stored password) and adds a provenance record linking the package to this commit.
+# The MCP Registry step signs in with GitHub's short-lived token too.
 name: Publish to npm and the MCP Registry
 on:
   workflow_dispatch:
@@ -8,13 +10,13 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     permissions:
-      id-token: write   # for the MCP Registry sign-in
+      id-token: write   # short-lived sign-in for npm trusted publishing, provenance and the MCP Registry
       contents: read
     env:
       MCP_PUBLISHER_VERSION: v1.8.1
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: "22"
           registry-url: "https://registry.npmjs.org"
@@ -26,14 +28,18 @@ jobs:
           done
           test "$(node -p "require('./server.json').packages[0].version")" = "$v" || { echo "server.json package version differs"; exit 1; }
           echo "VERSION=$v" >> "$GITHUB_ENV"
-      - run: npm install --no-audit --no-fund
-      - name: Smoke test (starts the server, runs one calculation)
+      - name: npm 11.5.1 or later (trusted publishing)
+        run: npm install -g npm@11
+      - run: npm ci --no-audit --no-fund
+      - name: The bundle is exactly what the source builds
+        run: npm run verify:bundle
+      - name: The packaged server, end to end (every worked scenario through it)
         run: npm test
       - name: Publish to npm (skipped if this version is already there)
         run: |
-          if npm view "tax-guard@$VERSION" version >/dev/null 2>&1; then echo "tax-guard@$VERSION already on npm"; else npm publish --access public; fi
+          if npm view "tax-guard@$VERSION" version >/dev/null 2>&1; then echo "tax-guard@$VERSION already on npm"; else npm publish --access public --provenance; fi
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}   # empty once trusted publishing is set up; npm then uses OIDC
       - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
       - name: Download and verify mcp-publisher
         run: |

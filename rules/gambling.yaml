@@ -1,0 +1,155 @@
+# Rule records for gambling winnings and losses, section 1256 contracts (Form 6781), and
+# prediction-market event contracts (Kalshi, Polymarket, Robinhood and similar), tax year 2026.
+# Format: see rules/1099int.yaml. Schedule A, Schedule 1, Form 6781, Pub. 525 and Pub. 550 are
+# 2026 drafts; Pub. 529 (12-2026) and the Form 8275 instructions are final.
+
+- id: gamb.winnings_income
+  statement: Gambling winnings go on Schedule 1 line 8b in full, which carries to Form 1040 line 8. Winnings
+    from fantasy sports leagues count as gambling winnings.
+  kind: exact
+  facts:
+  - /schedule1Line8b
+  - /gamblingWinnings
+  sources:
+  - doc: i1040gi-draft
+    quote: Gambling. Enter gambling winnings not attributable to a trade or business.
+    page: 96
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: p525-draft
+    quote: You must include your gambling winnings in your income on Schedule 1 (Form 1040), line 8b.
+      Winnings from fantasy sports leagues are gambling winnings.
+    page: 49
+    sha256: 19338c0f2e5d6d4e5ffb9940d152395461d8d2a31a43c804d015d03020b1a604
+- id: gamb.no_netting
+  statement: Winnings and losses are reported separately. Subtracting losses from winnings and reporting
+    only the difference is not allowed.
+  kind: exact
+  facts:
+  - /schedule1Line8b
+  sources:
+  - doc: p529
+    quote: You can't reduce your gambling winnings by your gambling losses and report the difference.
+      You must report the full amount of your winnings as income and claim your allowable gambling losses
+      separately as an itemized deduction.
+    page: 10
+    sha256: 67888809ad60fb366c996692ebd5d7531865c8d4199d73fa9be267d87d4da29e
+- id: gamb.loss_limit
+  statement: Starting in 2026, gambling losses are deductible only on Schedule A (so only when itemizing),
+    on line 17a, and only up to the lesser of 90% of the losses or the winnings. Someone who breaks even
+    is taxed on at least 10% of their winnings, and on all of them if they take the standard deduction.
+  kind: exact
+  facts:
+  - /scheduleAGamblingLosses
+  sources:
+  - doc: i1040sca-draft
+    quote: Line 17a. Deductible gambling losses. Your gambling loss deduction is now limited to the lesser
+      of (1) 90% of your gambling losses or (2) your gambling winnings.
+    page: 14
+    sha256: 68cd7e21cfe702f885f0dd670aaa7e66df79036161503b70b12add41f2bdf605
+  - doc: p529
+    quote: Deduct your allowable gambling losses for the year on Schedule A (Form 1040). Your deduction
+      for gambling losses is limited to 90% of your losses for the year and can't be more than your gambling
+      winnings for the year.
+    page: 10
+    sha256: 67888809ad60fb366c996692ebd5d7531865c8d4199d73fa9be267d87d4da29e
+- id: gamb.records
+  statement: Keep a diary or similar record of winnings and losses. For prediction-market contracts, the
+    platform's yearly profit-and-loss statement and trade history are that record; keep them.
+  kind: judgment
+  facts:
+  - /gamblingLosses
+  sources:
+  - doc: p529
+    quote: 'Records: Diary of winnings and losses. You must keep an accurate diary or similar record of
+      your losses and winnings.'
+    page: 10
+    sha256: 67888809ad60fb366c996692ebd5d7531865c8d4199d73fa9be267d87d4da29e
+- id: s1256.sixty_forty
+  statement: A net gain or loss on section 1256 contracts (Form 6781 line 7) is split 40% short-term,
+    onto Schedule D line 4, and 60% long-term, onto Schedule D line 11, however long the contracts were
+    held. Contracts still open at year end are treated as sold at their year-end value.
+  kind: exact
+  facts:
+  - /form6781Line8
+  - /form6781Line9
+  - /scheduleDLine4
+  - /scheduleDLine11
+  sources:
+  - doc: f6781-2026
+    quote: Short-term capital gain or (loss). Multiply line 7 by 40% (0.40). Enter here and include on
+      line 4 of ... Long-term capital gain or (loss). Multiply line 7 by 60% (0.60). Enter here and include
+      on line 11 of
+    page: 1
+    sha256: 40cf032ef46535e8695ffe22d6c76e0524f5be0eb9bc97ddd5a72207010c73c4
+  - doc: f6781-2026
+    quote: section 1256 contracts open at the end ... year, are treated as 60% long term and ... 40% short
+      term, regardless of how long
+    page: 2
+    sha256: 40cf032ef46535e8695ffe22d6c76e0524f5be0eb9bc97ddd5a72207010c73c4
+- id: s1256.definition
+  statement: Only five kinds of contract are section 1256 contracts. The one a prediction-market contract
+    would have to be is a regulated futures contract, which needs both a daily mark-to-market margin system
+    and trading on a CFTC-designated exchange. Swaps and similar agreements are excluded. Whether event
+    contracts meet this test is not settled; claiming it is a position to disclose (see pm.disclosure).
+  kind: judgment
+  facts:
+  - /form6781Line7
+  sources:
+  - doc: f6781-2026
+    quote: 'A section 1256 contract is any: • Regulated futures contract, • Foreign currency contract,
+      • Nonequity option, • Dealer equity option, or • Dealer securities futures contract.'
+    page: 2
+    sha256: 40cf032ef46535e8695ffe22d6c76e0524f5be0eb9bc97ddd5a72207010c73c4
+  - doc: f6781-2026
+    quote: A section 1256 contract doesn't include any securities future contract, option on a securities
+      future contract, interest rate swap, currency swap, basis swap, commodity swap, equity swap, equity
+      index swap, credit default swap, interest rate cap, interest rate floor, or similar agreement.
+    page: 2
+    sha256: 40cf032ef46535e8695ffe22d6c76e0524f5be0eb9bc97ddd5a72207010c73c4
+  - doc: p550-draft
+    quote: 'Regulated futures contract. This is a contract that: • Provides that amounts which must be
+      deposited to, or can be withdrawn from, your margin account depend on daily market conditions (a
+      system of mark to market); and • Is traded on, or subject to the rules of, a qualified board of
+      exchange.'
+    page: 57
+    sha256: e85d60459cdadd9f4d13cbe5ed0168194a69019a4f9f32633e042363038260bb
+- id: pm.no_guidance
+  statement: The IRS has not said how event contracts on prediction markets (Kalshi, Polymarket, Robinhood
+    and others) are taxed. None of the forms, instructions or publications cited here mention them. Three
+    readings are in use, and they can give very different answers for the same year - as capital assets
+    (Form 8949 and Schedule D), as section 1256 contracts (Form 6781), or as wagers (Schedule 1 line 8b
+    and Schedule A). The cited passages are the rules each reading relies on. Pick one with the filer,
+    use it for every contract, and keep the records. Never pick one silently.
+  kind: judgment
+  facts:
+  - /gamblingWinnings
+  - /form6781Line7
+  sources:
+  - doc: i8949-draft
+    quote: Report on Part I with box C or box I checked all short-term transactions for which you can't
+      check box A, B, G
+    page: 4
+    sha256: 357c6bc47453021b14427ecc69832e3e5dea79d2837f49f976d926c4f4faa2c2
+  - doc: f6781-2026
+    quote: 'A section 1256 contract is any: • Regulated futures contract,'
+    page: 2
+    sha256: 40cf032ef46535e8695ffe22d6c76e0524f5be0eb9bc97ddd5a72207010c73c4
+  - doc: p529
+    quote: You must report the full amount of your gambling winnings for the year on Schedule 1 (Form
+      1040).
+    page: 10
+    sha256: 67888809ad60fb366c996692ebd5d7531865c8d4199d73fa9be267d87d4da29e
+- id: pm.disclosure
+  statement: A filer taking a position that isn't settled (such as section 1256 treatment for event contracts)
+    can disclose it on Form 8275. Disclosure can avoid parts of the accuracy-related penalty when the
+    position has a reasonable basis. It does not protect against negligence.
+  kind: judgment
+  facts:
+  - /form6781Line7
+  sources:
+  - doc: i8275
+    quote: The form is filed to avoid the portions of the accuracy-related penalty due to disregard of
+      rules or to a substantial understatement of income tax for non-tax shelter items if the return position
+      has a reasonable basis.
+    page: 1
+    sha256: a7b4d8b93922ad83f3fb9c65f05637b0a8e1eeb4dcbe36149aeb549694a0f785

@@ -1,0 +1,30 @@
+# Reruns the project's own checks on every push and pull request, so the README's claims can be verified by anyone.
+name: Checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "22"
+      - name: Tools (pdftotext for the quote check, PyYAML for the references)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils && python3 -m pip install --quiet pyyaml
+      - run: npm ci --no-audit --no-fund
+      - name: The published bundle is exactly what the source builds
+        run: npm run verify:bundle
+      - name: Every quote is word for word in its pinned IRS document; every amount is in two IRS sources
+        run: npm run check
+      - name: FDX sample files (not redistributed here)
+        run: sh tests/fetch_tdx_samples.sh
+      - name: Worked scenarios, Tax Table, EIC table, importers, random cross-checks, the server layer
+        run: npm run test:source
+      - name: The packaged server, end to end
+        run: npm test

@@ -1,0 +1,220 @@
+# Tax year 2025 dollar amounts, for checking last year's return. Final 2025 sources only.
+# Check 2 (tools/check_params.py 2025) confirms each number appears in BOTH listed sources.
+# The 2025 brackets are Rev. Proc. 2024-40's (the July 2025 law kept them); the standard deduction
+# and SALT cap are the July 2025 law's, as printed in the final 2025 instructions.
+tax_year: 2025
+
+brackets:
+  sources: {A: rp-24-40, B: i1040gi-2025}
+  single:
+    - {floor: 0,      rate: 0.10, base: 0}
+    - {floor: 11925,  rate: 0.12, base: 1192.50}
+    - {floor: 48475,  rate: 0.22, base: 5578.50,   subtraction: 5086.00}
+    - {floor: 103350, rate: 0.24, base: 17651,     subtraction: 7153.00}
+    - {floor: 197300, rate: 0.32, base: 40199,     subtraction: 22937.00}
+    - {floor: 250525, rate: 0.35, base: 57231,     subtraction: 30452.75}
+    - {floor: 626350, rate: 0.37, base: 188769.75, subtraction: 42979.75}
+  mfj:
+    - {floor: 0,      rate: 0.10, base: 0}
+    - {floor: 23850,  rate: 0.12, base: 2385}
+    - {floor: 96950,  rate: 0.22, base: 11157,     subtraction: 10172.00}
+    - {floor: 206700, rate: 0.24, base: 35302,     subtraction: 14306.00}
+    - {floor: 394600, rate: 0.32, base: 80398,     subtraction: 45874.00}
+    - {floor: 501050, rate: 0.35, base: 114462,    subtraction: 60905.50}
+    - {floor: 751600, rate: 0.37, base: 202154.50, subtraction: 75937.50}
+  mfs:
+    - {floor: 0,      rate: 0.10, base: 0}
+    - {floor: 11925,  rate: 0.12, base: 1192.50}
+    - {floor: 48475,  rate: 0.22, base: 5578.50,   subtraction: 5086.00}
+    - {floor: 103350, rate: 0.24, base: 17651,     subtraction: 7153.00}
+    - {floor: 197300, rate: 0.32, base: 40199,     subtraction: 22937.00}
+    - {floor: 250525, rate: 0.35, base: 57231,     subtraction: 30452.75}
+    - {floor: 375800, rate: 0.37, base: 101077.25, subtraction: 37968.75}
+  hoh:
+    - {floor: 0,      rate: 0.10, base: 0}
+    - {floor: 17000,  rate: 0.12, base: 1700}
+    - {floor: 64850,  rate: 0.22, base: 7442,      subtraction: 6825.00}
+    - {floor: 103350, rate: 0.24, base: 15912,     subtraction: 8892.00}
+    - {floor: 197300, rate: 0.32, base: 38460,     subtraction: 24676.00}
+    - {floor: 250500, rate: 0.35, base: 55484,     subtraction: 32191.00}
+    - {floor: 626350, rate: 0.37, base: 187031.50, subtraction: 44718.00}
+
+capital_gains:
+  sources: {A: rp-24-40, B: i1040gi-2025}
+  zero_rate_max:    {single: 48350,  mfj: 96700,  mfs: 48350,  hoh: 64750}
+  fifteen_rate_max: {single: 533400, mfj: 600050, mfs: 300000, hoh: 566700}
+
+thresholds:
+  schedule_b: {value: 1500, sources: [i1040sb-2025, f1040sb-2025]}
+  foreign_tax_no1116: {value: 300, value_mfj: 600, sources: [i1040gi-2025, i1116-2025]}
+  niit: {mfj: 250000, mfs: 125000, other: 200000, sources: [i8960-2025, i1040gi-2025]}
+  capital_loss_limit: {value: 3000, value_mfs: 1500, sources: [f1040sd-2025, i1040sd-2025]}
+
+# Not in 2025 (they start in 2026): the 0.5% charity floor, the $1,000/$2,000 deduction for
+# non-itemizers' gifts (line 12f), the 5.4% top-bracket trim, and mortgage insurance premiums
+# (2025 Schedule A line 8d is "Reserved for future use").
+deductions:
+  standard: {single: 15750, mfj: 31500, mfs: 15750, hoh: 23625, qss: 31500, sources: [i1040gi-2025, f1040-2025]}
+  additional_aged_blind: {married: 1600, unmarried: 2000, sources: [rp-24-40, i1040gi-2025]}
+  salt: {cap: 40000, cap_mfs: 20000, threshold: 500000, threshold_mfs: 250000, floor: 10000, floor_mfs: 5000, phase_rate: 0.30, sources: [i1040sca-2025, i1040gi-2025]}
+  mortgage_debt_limit: {value: 750000, value_mfs: 375000, sources: [i1040sca-2025, p936-2025]}
+  medical_floor: {rate: 0.075}
+
+wages:
+  ss_wage_base: {value: 176100, sources: [iw2w3-2025, i1040gi-2025]}
+  ss_max_tax: {value: 10918.20, sources: [iw2w3-2025, i1040gi-2025]}
+  elective_deferral_limit: {value: 23500, sources: [iw2w3-2025, i1040gi-2025]}
+  additional_medicare: {mfj: 250000, mfs: 125000, other: 200000, rate: 0.009, regular_rate: 0.0145, sources: [f8959-2025, i1040gi-2025]}
+
+retirement:
+  qcd_limit: {value: 108000, sources: [i1040gi-2025, p590b-2025]}
+  early_distribution_rate: {rate: 0.10}
+
+social_security:
+  base_amount: {mfj: 32000, other: 25000, sources: [i1040gi-2025, p915-2025]}
+  second_amount: {mfj: 12000, other: 9000, sources: [i1040gi-2025, p915-2025]}
+  repayment_deduction_floor: {value: 3000, sources: [i1040gi-2025, p915-2025]}
+  first_rate: {rate: 0.50}
+  second_rate: {rate: 0.85}
+
+# 2025 Schedule 1-A has the same limits as 2026 but different line numbers, and 2025 tips and
+# overtime come from records or employer statements, not W-2 box 12 codes TP and TT.
+schedule_1a:
+  tips_max: {value: 25000, sources: [f1040s1a-2025, i1040gi-2025]}
+  tips_overtime_threshold: {mfj: 300000, other: 150000, sources: [f1040s1a-2025, i1040gi-2025]}
+  overtime_max: {mfj: 25000, other: 12500, sources: [f1040s1a-2025, i1040gi-2025]}
+  car_max: {value: 10000, sources: [f1040s1a-2025, i1040gi-2025]}
+  car_threshold: {mfj: 200000, other: 100000, sources: [f1040s1a-2025, i1040gi-2025]}
+  senior_amount: {value: 6000, sources: [f1040s1a-2025, i1040gi-2025]}
+  senior_threshold: {mfj: 150000, other: 75000, sources: [f1040s1a-2025, i1040gi-2025]}
+  step: {value: 1000, sources: [f1040s1a-2025]}
+  tips_overtime_reduction: {value: 100, sources: [f1040s1a-2025]}
+  car_reduction: {value: 200, sources: [f1040s1a-2025]}
+  senior_rate: {rate: 0.06}
+
+ira:
+  contribution_limit: {value: 7000, age50: 8000, sources: [i8606-2025, i1040gi-2025]}
+
+self_employment:
+  ss_wage_base: {value: 176100, sources: [f1040sse-2025, i1040sse-2025]}
+  minimum_net_earnings: {value: 400, sources: [f1040sse-2025, i1040sse-2025]}
+  net_earnings_rate: {rate: 0.9235}
+  ss_rate: {rate: 0.124}
+  medicare_rate: {rate: 0.029}
+  deduction_rate: {rate: 0.5}
+schedule_c:
+  mileage_rate: {jan_jun: 0.70, jul_dec: 0.70}
+  meals_rate: {rate: 0.5}
+  home_office: {rate: 5, max_sqft: 300}
+  excess_business_loss: {mfj: 626000, other: 313000, sources: [i461-2025]}
+
+# Layer 10: gambling losses and section 1256 contracts (prediction markets). Checked next to the line text.
+gambling:
+  loss_rate: {rate: 1, sources: [i1040sca-2025, p525-2025]}
+section_1256:
+  short_rate: {rate: 0.4, sources: [f6781-2025]}
+  long_rate: {rate: 0.6, sources: [f6781-2025]}
+
+# Layer 11: family credits (see params/ty2026.yaml for how each is checked)
+family:
+  qualifying_relative_income: {value: 5200, sources: [rp-24-40, i1040gi-2025]}
+  ctc: {per_child: 2200, refundable_per_child: 1700, sources: [f1040s8812-2025, i1040s8812-2025]}
+  odc: {per_dependent: 500, sources: [f1040s8812-2025, i1040s8812-2025]}
+  ctc_phaseout: {mfj: 400000, other: 200000, sources: [f1040s8812-2025, i1040s8812-2025]}
+  ctc_phaseout_rate: {rate: 0.05}
+  ctc_age: {under: 17}
+  actc_earned_floor: {value: 2500, sources: [f1040s8812-2025, i1040s8812-2025]}
+  actc_rate: {rate: 0.15}
+  actc_three_children: {value: 5100, sources: [f1040s8812-2025, i1040s8812-2025]}
+eic:
+  earned_amount: [8490, 12730, 17880, 17880]
+  max_credit: [649, 4328, 7152, 8046]
+  threshold_mfj: [17730, 30470, 30470, 30470]
+  completed_mfj: [26214, 57554, 64430, 68675]
+  threshold_other: [10620, 23350, 23350, 23350]
+  completed_other: [19104, 50434, 57310, 61555]
+  credit_rate: [0.0765, 0.34, 0.40, 0.45]
+  phaseout_rate: [0.0765, 0.1598, 0.2106, 0.2106]
+  investment_income_limit: {value: 11950, sources: [rp-24-40, i1040gi-2025]}
+  childless_age: {min: 25, max: 65}
+  sources: [rp-24-40, i1040gi-2025]
+dependent_care:
+  expense_limit: {one: 3000, two: 6000, sources: [f2441-2025, i2441-2025]}
+  benefit_exclusion: {value: 5000, mfs: 2500, sources: [f2441-2025, i2441-2025]}
+  rate: {start: 0.35, middle: 0.35, floor: 0.20, first_threshold: 15000, first_step: 2000,
+         second_threshold: {mfj: 15000, other: 15000}, second_step: {mfj: 2000, other: 2000}}
+
+# Layer 12: Form 1099-K, Form 1099-MISC, HSAs (see params/ty2026.yaml)
+hsa:
+  limit: {self_only: 4300, family: 8550, sources: [i8889-2025, p969-2025]}
+  catch_up: {value: 1000, age: 55, sources: [i8889-2025, p969-2025]}
+  additional_tax_rate: {rate: 0.20}
+form1099k:
+  threshold: {amount: 20000, transactions: 200, sources: [i1040gi-2025]}
+
+# Layer 13: QBI deduction (Form 8995). Checked by tools/check_params_layer13.py.
+qbi:
+  threshold: {mfj: 394600, mfs: 197300, other: 197300, sources: [rp-24-40, i8995-2025, f8995-2025]}
+  component_rate: {rate: 0.20}
+
+# Layer 14: Form 8960 (NIIT) and Form 6251 (AMT). Checked by tools/check_params_layer14.py: every amount
+# printed in every listed source. The NIIT threshold stays in thresholds.niit.
+niit_form:
+  rate: {rate: 0.038, sources: [f8960-2025, i8960-2025]}
+amt:
+  exemption: {single: 88100, hoh: 88100, mfj: 137000, qss: 137000, mfs: 68500, sources: [f6251-2025,
+    i6251-2025, rp-24-40]}
+  phaseout_start: {single: 626350, hoh: 626350, mfj: 1252700, qss: 1252700, mfs: 626350, sources: [
+    f6251-2025, i6251-2025, rp-24-40]}
+  phaseout_complete: {single: 978750, hoh: 978750, mfj: 1800700, qss: 1800700, mfs: 900350, sources: [
+    i6251-2025, rp-24-40]}
+  phaseout_rate: {rate: 0.25, sources: [i6251-2025]}
+  rate_breakpoint: {value: 239100, mfs: 119550, sources: [f6251-2025, i6251-2025, rp-24-40]}
+  rate_subtraction: {value: 4782, mfs: 2391, sources: [f6251-2025, i6251-2025]}
+  rates: {low: 0.26, high: 0.28, sources: [f6251-2025]}
+  mfs_line4_start: {value: 900350, sources: [f6251-2025, i6251-2025]}
+  mfs_line4_addition: {full_at: 1174350, max: 68500, rate: 0.25, sources: [i6251-2025]}
+  part3_zero_rate_max: {single: 48350, mfs: 48350, mfj: 96700, qss: 96700, hoh: 64750, sources: [f6251-2025,
+    rp-24-40]}
+  part3_fifteen_rate_max: {single: 533400, mfs: 300000, mfj: 600050, qss: 600050, hoh: 566700, sources: [f6251-2025,
+    rp-24-40]}
+
+# Layer 15: education credits (Form 8863) and student loan interest. Checked by tools/check_params_layer15.py.
+education:
+  aotc_expense_cap: {value: 4000, sources: [f8863-2025, i8863-2025]}
+  aotc_full_rate_part: {value: 2000, sources: [f8863-2025, i8863-2025]}
+  aotc_second_rate: {rate: 0.25, sources: [f8863-2025, i8863-2025]}
+  aotc_max_per_student: {value: 2500, sources: [i8863-2025, p970-2025]}
+  aotc_refundable_rate: {rate: 0.4, sources: [f8863-2025, i8863-2025]}
+  llc_expense_cap: {value: 10000, sources: [f8863-2025, i8863-2025]}
+  llc_rate: {rate: 0.2, sources: [f8863-2025, i8863-2025]}
+  llc_max_per_return: {value: 2000, sources: [i8863-2025, p970-2025]}
+  magi_limit: {mfj: 180000, other: 90000, sources: [f8863-2025, i8863-2025]}
+  magi_range: {mfj: 20000, other: 10000, sources: [f8863-2025, p970-2025]}
+  magi_phaseout_start: {mfj: 160000, other: 80000, sources: [i8863-2025, p970-2025]}
+  under24_age: {value: 24, sources: [f8863-2025, i8863-2025]}
+  prior_aotc_years_max: {value: 4, sources: [f8863-2025, i8863-2025]}
+  prepaid_months_next_year: {value: 3, sources: [i8863-2025, p970-2025]}
+student_loan_interest:
+  max_deduction: {value: 2500, sources: [i1040gi-2025, rp-24-40]}
+  phaseout_start: {mfj: 170000, other: 85000, sources: [i1040gi-2025, rp-24-40]}
+  phaseout_end: {mfj: 200000, other: 100000, sources: [p970-2025, rp-24-40]}
+  phaseout_range: {mfj: 30000, other: 15000, sources: [i1040gi-2025, p970-2025]}
+  form1098e_threshold: {value: 600, sources: [f1098e-2025, i1098et-2025]}
+# Layer 16: underpayment penalty (Form 2210) and next year's estimated tax (Form 1040-ES (2026)). Checked by tools/check_params_layer16.py.
+estimated_tax:
+  min_owed: {value: 1000, sources: [f2210-2025, i2210-2025]}
+  current_year_rate: {rate: 0.9, sources: [f2210-2025, i2210-2025]}
+  high_income_agi: {other: 150000, mfs: 75000, sources: [i2210-2025, p505-2026]}
+  high_income_rate: {rate: 1.1, sources: [i2210-2025, p505-2026]}
+  installment_share: {rate: 0.25, sources: [f2210-2025, i2210-2025]}
+  due_dates: {dates: ['2025-04-15', '2025-06-15', '2025-09-15', '2026-01-15'], sources: [f2210-2025, i2210-2025]}
+  return_due: {date: '2026-04-15'}
+  january_rule_date: {date: '2026-01-31'}
+  # printed in the 2025 Form 2210 instructions' penalty worksheet (x 0.07 in every rate period)
+  rate_periods:
+  - {start: '2025-04-16', end: '2025-06-30', rate: 0.07, source: i2210-2025, quarter: 'April 16, 2025-June 30, 2025'}
+  - {start: '2025-07-01', end: '2025-09-30', rate: 0.07, source: i2210-2025, quarter: 'July 1, 2025-September 30, 2025'}
+  - {start: '2025-10-01', end: '2025-12-31', rate: 0.07, source: i2210-2025, quarter: 'October 1, 2025-December 31, 2025'}
+  - {start: '2026-01-01', end: '2026-04-15', rate: 0.07, source: i2210-2025, quarter: 'January 1, 2026-April 15, 2026'}
+  next_year_due_dates: {dates: ['2026-04-15', '2026-06-15', '2026-09-15', '2027-01-15'], sources: [f1040es-2026, p505-2026]}

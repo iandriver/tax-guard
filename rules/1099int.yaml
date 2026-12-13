@@ -1,0 +1,209 @@
+# Rule records for Form 1099-INT, tax year 2026.
+# Each quote is checked word-for-word against the pinned PDF by tools/check_quotes.py.
+# "..." inside a quote means the fragments appear in this order on the same page.
+# kind: exact (the graph computes it), judgment (needs the filer's answer), stop (outside tested scope).
+
+- id: int.box1.taxable
+  statement: Box 1 is taxable interest. It goes on Form 1040 line 2b (through Schedule B when Schedule
+    B is required). Box 1 does not include box 3.
+  kind: exact
+  facts:
+  - /interestReports/*/box1
+  - /form1040Line2b
+  sources:
+  - doc: f1099int
+    quote: Box 1. Shows taxable interest paid to you during the calendar year by the payer. This does
+      not include interest shown in box 3.
+    page: 5
+    sha256: ee7697c9b29374596fd9645b157b7312d121ae3c2f76bebf68908c3fc2b739e6
+  - doc: i1040gi-draft
+    quote: Enter your total taxable interest income on line 2b. But you must fill in and attach Schedule
+      B if the total is over $1,500
+    page: 29
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: int.box2.penalty
+  statement: Box 2 (early withdrawal penalty) is an adjustment to income on Schedule 1 line 18. It does
+    not reduce the interest on line 2b.
+  kind: exact
+  facts:
+  - /interestReports/*/box2
+  - /schedule1Line18
+  sources:
+  - doc: f1099int
+    quote: Box 2. Shows interest or principal forfeited because of early withdrawal of time savings. You
+      may deduct this amount to figure your adjusted gross income on your income tax return.
+    page: 5
+    sha256: ee7697c9b29374596fd9645b157b7312d121ae3c2f76bebf68908c3fc2b739e6
+  - doc: i1040gi-draft
+    quote: Line 18 Penalty on Early Withdrawal of Savings The Form 1099-INT or Form 1099-OID you received
+      will show the amount of any penalty you were charged.
+    page: 100
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: int.box3.treasury
+  statement: Box 3 (U.S. savings bonds and Treasury interest) is not in box 1. Add it to taxable interest.
+    It is exempt from state tax, but not from federal tax unless the savings bond education exclusion
+    (Form 8815) applies.
+  kind: exact
+  facts:
+  - /interestReports/*/box3
+  - /form1040Line2b
+  sources:
+  - doc: f1099int
+    quote: Box 3. Shows interest on U.S. Savings Bonds, Treasury bills, Treasury bonds, and Treasury notes.
+      This may or may not all be taxable. See Pub. 550. This interest is exempt from state and local income
+      taxes. This interest is not included in box 1.
+    page: 5
+    sha256: ee7697c9b29374596fd9645b157b7312d121ae3c2f76bebf68908c3fc2b739e6
+- id: int.box3.ee_exclusion
+  statement: Excluding savings bond interest used for higher education (Form 8815) is not encoded. If
+    the filer claims it, stop.
+  kind: stop
+  facts:
+  - /claimsSavingsBondEducationExclusion
+  - /stopsSavingsBondExclusion
+  sources:
+  - doc: i1040sb-2026
+    quote: You are claiming the exclusion of interest from series EE or I U.S. savings bonds issued after
+      1989.
+    page: 1
+    sha256: cb1efb3dd0da7c6ec7eaab7a8f59730c323a692ff96dba679fe94515facc73c0
+- id: withholding.line25b
+  statement: Federal tax withheld in box 4 of 1099-INT and 1099-DIV goes on Form 1040 line 25b.
+  kind: exact
+  facts:
+  - /interestReports/*/box4
+  - /dividendReports/*/box4
+  - /form1040Line25b
+  sources:
+  - doc: f1099int
+    quote: Box 4. Shows backup withholding. Generally, a payer must backup withhold if you did not furnish
+      your TIN or you did not furnish the correct TIN to the payer. See Form W-9. Include this amount
+      on your income tax return as tax withheld.
+    page: 5
+    sha256: ee7697c9b29374596fd9645b157b7312d121ae3c2f76bebf68908c3fc2b739e6
+  - doc: i1040gi-draft
+    quote: Line 25b—Form(s) 1099 ... If you received a 2026 Form 1099 showing federal income tax withheld
+      on dividends, taxable or tax-exempt interest income
+    page: 43
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: int.box8.taxexempt
+  statement: Box 8 tax-exempt interest goes on line 2a, not line 2b. If box 13 shows premium amortization,
+    report the net amount.
+  kind: exact
+  facts:
+  - /interestReports/*/box8
+  - /interestReports/*/box13
+  - /form1040Line2a
+  sources:
+  - doc: f1099int
+    quote: Box 8. Shows tax-exempt interest paid to you during the calendar year by the payer. See how
+      to report this amount in the Instructions for Form 1040.
+    page: 5
+    sha256: ee7697c9b29374596fd9645b157b7312d121ae3c2f76bebf68908c3fc2b739e6
+  - doc: i1040sb-2026
+    quote: Enter the total on line 2a of your Form 1040 or 1040-SR. However, if you acquired a tax-exempt
+      bond at a premium, only report the net amount of tax-exempt interest on line 2a of your Form 1040
+      or 1040-SR (that is, the excess of the tax-exempt interest received during the year over the amortized
+      bond premium for the year).
+    page: 2
+    sha256: cb1efb3dd0da7c6ec7eaab7a8f59730c323a692ff96dba679fe94515facc73c0
+- id: int.box9.pab
+  statement: Box 9 is already inside box 8. Do not add it again. It goes on Form 6251 line 2g, so the
+    filer must check whether alternative minimum tax applies.
+  kind: exact
+  facts:
+  - /interestReports/*/box9
+  - /form6251Line2g
+  - /flagsCheckAmt
+  sources:
+  - doc: f1099int
+    quote: Box 9. Shows tax-exempt interest subject to the alternative minimum tax. This amount is included
+      in box 8. See the Instructions for Form 6251.
+    page: 5
+    sha256: ee7697c9b29374596fd9645b157b7312d121ae3c2f76bebf68908c3fc2b739e6
+  - doc: i1040sb-2026
+    quote: If an amount is shown in box 9 of Form 1099-INT, you must generally report it on line 2g of
+      Form 6251.
+    page: 2
+    sha256: cb1efb3dd0da7c6ec7eaab7a8f59730c323a692ff96dba679fe94515facc73c0
+- id: int.box10.market_discount
+  statement: Box 10 accrued market discount is reported as taxable interest income (Schedule B line 1).
+  kind: exact
+  facts:
+  - /interestReports/*/box10
+  - /form1040Line2b
+  sources:
+  - doc: f1099int
+    quote: Report the accrued market discount on your income tax return as directed in the Instructions
+      for Form 1040. Market discount on a tax-exempt security is includible in taxable income as interest
+      income.
+    page: 5
+    sha256: ee7697c9b29374596fd9645b157b7312d121ae3c2f76bebf68908c3fc2b739e6
+  - doc: i1040sb-2026
+    quote: Also include any accrued market discount that is includible in income
+    page: 1
+    sha256: cb1efb3dd0da7c6ec7eaab7a8f59730c323a692ff96dba679fe94515facc73c0
+- id: int.box11.abp
+  statement: Box 11 bond premium is subtracted from taxable interest on Schedule B as an "ABP Adjustment",
+    which also makes Schedule B required. If box 1 is already net, box 11 is blank and nothing is subtracted.
+  kind: exact
+  facts:
+  - /interestReports/*/box11
+  - /scheduleBAbpAdjustment
+  - /scheduleBRequired
+  sources:
+  - doc: f1099int
+    quote: If an amount is reported in this box, see the Instructions for Schedule B (Form 1040) to determine
+      the net amount of interest includible in income on Form 1040 or 1040-SR with respect to the security.
+    page: 7
+    sha256: ee7697c9b29374596fd9645b157b7312d121ae3c2f76bebf68908c3fc2b739e6
+  - doc: i1040sb-2026
+    quote: But identify the amount to be subtracted as “ABP Adjustment.” However, if the payer reported
+      to you a net amount of interest income on the bond reflecting the offset of the gross amount of
+      interest income by the amortizable bond premium, no reduction of the amount of interest income reported
+      to you by the payer is permitted on Schedule B for the bond.
+    page: 2
+    sha256: cb1efb3dd0da7c6ec7eaab7a8f59730c323a692ff96dba679fe94515facc73c0
+  - doc: i1040sb-2026
+    quote: You are reporting interest income of less than the amount shown on a Form 1099 due to amortizable
+      bond premium.
+    page: 1
+    sha256: cb1efb3dd0da7c6ec7eaab7a8f59730c323a692ff96dba679fe94515facc73c0
+- id: int.box12.abp_treasury
+  statement: Box 12 is bond premium on Treasury obligations. It reduces the box 3 interest the same way
+    box 11 reduces box 1.
+  kind: exact
+  facts:
+  - /interestReports/*/box12
+  - /scheduleBAbpAdjustment
+  sources:
+  - doc: f1099int
+    quote: Box 12. For a U.S. Treasury obligation that is a covered security, shows the amount of premium
+      amortization allocable to the interest payment(s)
+    page: 7
+    sha256: ee7697c9b29374596fd9645b157b7312d121ae3c2f76bebf68908c3fc2b739e6
+- id: int.abp.excess
+  statement: If bond premium (box 11 or 12) is more than the interest it offsets, Regulations section
+    1.171-2(a)(4) applies. Not encoded; stop.
+  kind: stop
+  facts:
+  - /stopsBondPremiumExceedsInterest
+  sources:
+  - doc: f1099int
+    quote: If the amount in box 11 is greater than the amount of interest paid on the covered security,
+      see Regulations section 1.171-2(a)(4).
+    page: 7
+    sha256: ee7697c9b29374596fd9645b157b7312d121ae3c2f76bebf68908c3fc2b739e6
+- id: int.box13.abp_exempt
+  statement: Box 13 is bond premium on tax-exempt bonds. It reduces box 8 to the net amount reported on
+    line 2a.
+  kind: exact
+  facts:
+  - /interestReports/*/box13
+  - /form1040Line2a
+  sources:
+  - doc: f1099int
+    quote: Box 13. For a tax-exempt covered security, shows the amount of premium amortization allocable
+      to the interest payment(s).
+    page: 7
+    sha256: ee7697c9b29374596fd9645b157b7312d121ae3c2f76bebf68908c3fc2b739e6

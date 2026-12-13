@@ -1,0 +1,247 @@
+# Tax year 2026 dollar amounts. Check 2 (tools/check_params.py) confirms each number
+# appears in BOTH listed sources and that the two encodings agree.
+tax_year: 2026
+
+# Rate schedules. Source A: Rev. Proc. 2025-32 section 4.01 ("base + rate x excess over floor").
+# Source B: 2026 Tax Computation Worksheet in the draft Form 1040 instructions
+# ("rate x income - subtraction"). They agree when subtraction = rate*floor - base.
+brackets:
+  sources: {A: rp-25-32, B: i1040gi-draft}
+  single:   # Rev. Proc. Table 3; worksheet Section A
+    - {floor: 0,      rate: 0.10, base: 0}
+    - {floor: 12400,  rate: 0.12, base: 1240}
+    - {floor: 50400,  rate: 0.22, base: 5800,      subtraction: 5288.00}
+    - {floor: 105700, rate: 0.24, base: 17966,     subtraction: 7402.00}
+    - {floor: 201775, rate: 0.32, base: 41024,     subtraction: 23544.00}
+    - {floor: 256225, rate: 0.35, base: 58448,     subtraction: 31230.75}
+    - {floor: 640600, rate: 0.37, base: 192979.25, subtraction: 44042.75}
+  mfj:      # Table 1 (also qualifying surviving spouse); worksheet Section B
+    - {floor: 0,      rate: 0.10, base: 0}
+    - {floor: 24800,  rate: 0.12, base: 2480,      subtraction: 496.00}
+    - {floor: 100800, rate: 0.22, base: 11600,     subtraction: 10576.00}
+    - {floor: 211400, rate: 0.24, base: 35932,     subtraction: 14804.00}
+    - {floor: 403550, rate: 0.32, base: 82048,     subtraction: 47088.00}
+    - {floor: 512450, rate: 0.35, base: 116896,    subtraction: 62461.50}
+    - {floor: 768700, rate: 0.37, base: 206583.50, subtraction: 77835.50}
+  mfs:      # Table 4; worksheet Section C
+    - {floor: 0,      rate: 0.10, base: 0}
+    - {floor: 12400,  rate: 0.12, base: 1240}
+    - {floor: 50400,  rate: 0.22, base: 5800,      subtraction: 5288.00}
+    - {floor: 105700, rate: 0.24, base: 17966,     subtraction: 7402.00}
+    - {floor: 201775, rate: 0.32, base: 41024,     subtraction: 23544.00}
+    - {floor: 256225, rate: 0.35, base: 58448,     subtraction: 31230.75}
+    - {floor: 384350, rate: 0.37, base: 103291.75, subtraction: 38917.75}
+  hoh:      # Table 2; worksheet Section D
+    - {floor: 0,      rate: 0.10, base: 0}
+    - {floor: 17700,  rate: 0.12, base: 1770}
+    - {floor: 67450,  rate: 0.22, base: 7740,      subtraction: 7099.00}
+    - {floor: 105700, rate: 0.24, base: 16155,     subtraction: 9213.00}
+    - {floor: 201750, rate: 0.32, base: 39207,     subtraction: 25353.00}
+    - {floor: 256200, rate: 0.35, base: 56631,     subtraction: 33039.00}
+    - {floor: 640600, rate: 0.37, base: 191171,    subtraction: 45851.00}
+
+# Qualified dividends / capital gains breakpoints.
+# Source A: Rev. Proc. 2025-32 section 4.03. Source B: QDCGT worksheet lines 6 and 13.
+capital_gains:
+  sources: {A: rp-25-32, B: i1040gi-draft}
+  zero_rate_max:    {single: 49450,  mfj: 98900,  mfs: 49450,  hoh: 66200}
+  fifteen_rate_max: {single: 545500, mfj: 613700, mfs: 306850, hoh: 579600}
+
+# Simple thresholds, each with two documents that state it.
+thresholds:
+  schedule_b: {value: 1500, sources: [i1040sb-2026, f1040sb-2026]}
+  foreign_tax_no1116: {value: 300, value_mfj: 600, sources: [i1040gi-draft, i1116-draft]}
+  niit: {mfj: 250000, mfs: 125000, other: 200000, sources: [i8960-draft, i1040gi-draft]}
+  capital_loss_limit: {value: 3000, value_mfs: 1500, sources: [f1040sd-draft, i1040sd-draft]}
+
+# Layer 3: deductions. Each amount must appear in both documents.
+deductions:
+  standard: {single: 16100, mfj: 32200, mfs: 16100, hoh: 24150, qss: 32200, sources: [rp-25-32, i1040gi-draft]}
+  additional_aged_blind: {married: 1650, unmarried: 2050, sources: [rp-25-32, i1040gi-draft]}
+  salt: {cap: 40400, cap_mfs: 20200, threshold: 505000, threshold_mfs: 252500, floor: 10000, floor_mfs: 5000, phase_rate: 0.30, sources: [i1040sca-draft, i1040gi-draft]}
+  mortgage_insurance: {start: 100000, start_mfs: 50000, end: 109000, end_mfs: 54500, step: 1000, step_mfs: 500, sources: [i1040sca-draft, p936-draft]}
+  mortgage_debt_limit: {value: 750000, value_mfs: 375000, sources: [i1040sca-draft, p936-draft]}
+  nonitemizer_charity: {value: 1000, value_mfj: 2000, sources: [i1040gi-draft, i1040sca-draft]}
+  itemized_limit: {mfj: 768700, qss: 768700, single: 640600, hoh: 640600, mfs: 384350, rate: 0.054, sources: [i1040sca-draft, rp-25-32]}
+  medical_floor: {rate: 0.075}
+  charity_floor: {rate: 0.005}
+
+# Layer 4: W-2 wages, payroll-tax credits, AGI. Each amount must appear in both documents.
+wages:
+  ss_wage_base: {value: 184500, sources: [iw2w3-2026, i1040gi-draft]}
+  ss_max_tax: {value: 11439, sources: [iw2w3-2026, i1040gi-draft]}
+  elective_deferral_limit: {value: 24500, sources: [iw2w3-2026, i1040gi-draft]}
+  trump_account_employer_limit: {value: 2500, sources: [iw2w3-2026, i1040gi-draft]}
+  additional_medicare: {mfj: 250000, mfs: 125000, other: 200000, rate: 0.009, regular_rate: 0.0145, sources: [f8959-2026, i1040gi-draft]}
+
+# Layer 5: Form 1099-R. Each amount must appear in both documents.
+retirement:
+  qcd_limit: {value: 111000, sources: [i1040gi-draft, p590b-draft]}
+  early_distribution_rate: {rate: 0.10}
+
+# Layer 6: Social Security benefits (lines 6a-6d). Each amount must appear in both documents.
+social_security:
+  base_amount: {mfj: 32000, other: 25000, sources: [i1040gi-draft, p915-2026]}
+  second_amount: {mfj: 12000, other: 9000, sources: [i1040gi-draft, p915-2026]}
+  repayment_deduction_floor: {value: 3000, sources: [i1040gi-draft, p915-2026]}
+  first_rate: {rate: 0.50}
+  second_rate: {rate: 0.85}
+
+# Layer 7: Schedule 1-A (line 13a). Each amount must appear in both documents.
+schedule_1a:
+  tips_max: {value: 25000, sources: [f1040s1a-2026, i1040gi-draft]}
+  tips_overtime_threshold: {mfj: 300000, other: 150000, sources: [f1040s1a-2026, i1040gi-draft]}
+  overtime_max: {mfj: 25000, other: 12500, sources: [f1040s1a-2026, i1040gi-draft]}
+  car_max: {value: 10000, sources: [f1040s1a-2026, i1040gi-draft]}
+  car_threshold: {mfj: 200000, other: 100000, sources: [f1040s1a-2026, i1040gi-draft]}
+  senior_amount: {value: 6000, sources: [f1040s1a-2026, i1040gi-draft]}
+  senior_threshold: {mfj: 150000, other: 75000, sources: [f1040s1a-2026, i1040gi-draft]}
+  step: {value: 1000, sources: [f1040s1a-2026]}
+  tips_overtime_reduction: {value: 100, sources: [f1040s1a-2026]}
+  car_reduction: {value: 200, sources: [f1040s1a-2026]}
+  senior_rate: {rate: 0.06}
+
+# Layer 8: Form 8606 (nondeductible IRA basis and Roth conversions). Each amount must appear in both documents.
+ira:
+  contribution_limit: {value: 7500, age50: 8600, sources: [i8606-2026, i1040gi-draft]}
+
+# Layer 9: self-employment (Schedule C, Schedule SE, Form 8959 Part IV). Dollar amounts must appear in both
+# documents; rates and cents-per-mile are checked next to their line text in tools/check_params.py.
+self_employment:
+  ss_wage_base: {value: 184500, sources: [f1040sse-2026, i1040sse-2026]}
+  minimum_net_earnings: {value: 400, sources: [f1040sse-2026, i1040sse-2026]}
+  net_earnings_rate: {rate: 0.9235}
+  ss_rate: {rate: 0.124}
+  medicare_rate: {rate: 0.029}
+  deduction_rate: {rate: 0.5}
+schedule_c:
+  mileage_rate: {jan_jun: 0.725, jul_dec: 0.76}
+  meals_rate: {rate: 0.5}
+  home_office: {rate: 5, max_sqft: 300}
+  excess_business_loss: {mfj: 512000, other: 256000, sources: [i461-draft]}
+
+# Layer 10: gambling losses and section 1256 contracts (prediction markets). Checked next to the line text.
+gambling:
+  loss_rate: {rate: 0.9, sources: [i1040sca-draft, p529]}
+section_1256:
+  short_rate: {rate: 0.4, sources: [f6781-2026]}
+  long_rate: {rate: 0.6, sources: [f6781-2026]}
+
+# Layer 11: family credits. Dollar amounts must appear in both named documents; the EIC table amounts
+# are also checked against each other (max = rate x earned income amount; completed = threshold + max / phase-out
+# rate) and against every row of the EIC Table in the 1040 instructions (tests/eic_table.test.mjs).
+family:
+  qualifying_relative_income: {value: 5300, sources: [rp-25-32, i1040gi-draft]}
+  ctc: {per_child: 2200, refundable_per_child: 1700, sources: [f1040s8812-draft, i1040s8812-draft]}
+  odc: {per_dependent: 500, sources: [f1040s8812-draft, i1040s8812-draft]}
+  ctc_phaseout: {mfj: 400000, other: 200000, sources: [f1040s8812-draft, i1040s8812-draft]}
+  ctc_phaseout_rate: {rate: 0.05}
+  ctc_age: {under: 17}
+  actc_earned_floor: {value: 2500, sources: [f1040s8812-draft, i1040s8812-draft]}
+  actc_rate: {rate: 0.15}
+  actc_three_children: {value: 5100, sources: [f1040s8812-draft, i1040s8812-draft]}
+eic:
+  # index = number of qualifying children (0, 1, 2, 3 or more)
+  earned_amount: [8680, 13020, 18290, 18290]
+  max_credit: [664, 4427, 7316, 8231]
+  threshold_mfj: [18140, 31160, 31160, 31160]
+  completed_mfj: [26820, 58863, 65899, 70244]
+  threshold_other: [10860, 23890, 23890, 23890]
+  completed_other: [19540, 51593, 58629, 62974]
+  credit_rate: [0.0765, 0.34, 0.40, 0.45]
+  phaseout_rate: [0.0765, 0.1598, 0.2106, 0.2106]
+  investment_income_limit: {value: 12200, sources: [rp-25-32, i1040gi-draft]}
+  childless_age: {min: 25, max: 65}
+  sources: [rp-25-32, i1040gi-draft]
+dependent_care:
+  expense_limit: {one: 3000, two: 6000, sources: [f2441-draft, i2441-draft]}
+  benefit_exclusion: {value: 7500, mfs: 3750, sources: [f2441-draft, i2441-draft]}
+  # Line 8 decimal: start rate up to the first threshold, down 1 point per step (or part) to the middle rate,
+  # then from the second threshold down 1 point per step (or part) to the floor. Checked row by row against the table.
+  rate: {start: 0.50, middle: 0.35, floor: 0.20, first_threshold: 15000, first_step: 2000,
+         second_threshold: {mfj: 150000, other: 75000}, second_step: {mfj: 4000, other: 2000}}
+
+# Layer 12: Form 1099-K, Form 1099-MISC, HSAs. Checked by tools/check_params_layer12.py next to the text that uses them.
+hsa:
+  limit: {self_only: 4400, family: 8750, sources: [i8889-draft, p969-draft]}
+  catch_up: {value: 1000, age: 55, sources: [i8889-draft, p969-draft]}
+  additional_tax_rate: {rate: 0.20}
+form1099k:
+  threshold: {amount: 20000, transactions: 200, sources: [i1040gi-draft]}
+
+# Layer 13: QBI deduction (Form 8995). Checked by tools/check_params_layer13.py next to the text that uses them.
+qbi:
+  # Form 8995 only at or below this taxable income before the QBI deduction; above it Form 8995-A (a stop).
+  # MFS is $25 above "all other" in 2026, printed that way in every source.
+  threshold: {mfj: 403500, mfs: 201775, other: 201750, sources: [rp-25-32, i8995-draft, f8995-draft]}
+  component_rate: {rate: 0.20}
+  # New for 2026: $400 when active QBI is at least $1,000 (section 199A(i)).
+  minimum_deduction: {value: 400, active_qbi_floor: 1000, sources: [i8995-draft, rp-25-32]}
+
+# Layer 14: Form 8960 (NIIT) and Form 6251 (AMT). Checked by tools/check_params_layer14.py: every amount
+# printed in every listed source. The NIIT threshold stays in thresholds.niit.
+niit_form:
+  rate: {rate: 0.038, sources: [f8960-2026, i8960-draft]}
+  section68_threshold: {mfj: 768700, qss: 768700, single: 640600, hoh: 640600, mfs: 384350, sources: [i8960-draft,
+    rp-25-32]}
+  section68_rate: {rate: 0.054, sources: [i8960-draft]}
+amt:
+  exemption: {single: 90100, hoh: 90100, mfj: 140200, qss: 140200, mfs: 70100, sources: [f6251-draft,
+    i6251-draft, rp-25-32]}
+  phaseout_start: {single: 500000, hoh: 500000, mfj: 1000000, qss: 1000000, mfs: 500000, sources: [
+    f6251-draft, i6251-draft, rp-25-32]}
+  phaseout_complete: {single: 680200, hoh: 680200, mfj: 1280400, qss: 1280400, mfs: 640200, sources: [
+    i6251-draft, rp-25-32]}
+  phaseout_rate: {rate: 0.5, sources: [i6251-draft]}
+  rate_breakpoint: {value: 244500, mfs: 122250, sources: [f6251-draft, i6251-draft, rp-25-32]}
+  rate_subtraction: {value: 4890, mfs: 2445, sources: [f6251-draft, i6251-draft]}
+  rates: {low: 0.26, high: 0.28, sources: [f6251-draft]}
+  mfs_line4_start: {value: 640200, sources: [f6251-draft, i6251-draft]}
+  mfs_line4_addition: {full_at: 780400, max: 70100, rate: 0.5, sources: [i6251-draft]}
+  part3_zero_rate_max: {single: 49450, mfs: 49450, mfj: 98900, qss: 98900, hoh: 66200, sources: [f6251-draft,
+    rp-25-32]}
+  part3_fifteen_rate_max: {single: 545500, mfs: 306850, mfj: 613700, qss: 613700, hoh: 579600, sources: [f6251-draft,
+    rp-25-32]}
+
+# Layer 15: education credits (Form 8863) and student loan interest. Checked by tools/check_params_layer15.py.
+education:
+  aotc_expense_cap: {value: 4000, sources: [f8863-2026, i8863-draft]}
+  aotc_full_rate_part: {value: 2000, sources: [f8863-2026, i8863-draft]}
+  aotc_second_rate: {rate: 0.25, sources: [f8863-2026, i8863-draft]}
+  aotc_max_per_student: {value: 2500, sources: [i8863-draft, p970-2025]}
+  aotc_refundable_rate: {rate: 0.4, sources: [f8863-2026, i8863-draft]}
+  llc_expense_cap: {value: 10000, sources: [f8863-2026, i8863-draft]}
+  llc_rate: {rate: 0.2, sources: [f8863-2026, i8863-draft]}
+  llc_max_per_return: {value: 2000, sources: [i8863-draft, p970-2025]}
+  magi_limit: {mfj: 180000, other: 90000, sources: [f8863-2026, i8863-draft]}
+  magi_range: {mfj: 20000, other: 10000, sources: [f8863-2026, f8863-2026]}
+  magi_phaseout_start: {mfj: 160000, other: 80000, sources: [i8863-draft, p970-2025]}
+  under24_age: {value: 24, sources: [f8863-2026, i8863-draft]}
+  prior_aotc_years_max: {value: 4, sources: [f8863-2026, i8863-draft]}
+  prepaid_months_next_year: {value: 3, sources: [i8863-draft, f1098t-2026]}
+student_loan_interest:
+  max_deduction: {value: 2500, sources: [i1040gi-draft, rp-25-32]}
+  phaseout_start: {mfj: 175000, other: 85000, sources: [i1040gi-draft, rp-25-32]}
+  phaseout_end: {mfj: 205000, other: 100000, sources: [i1040gi-draft, rp-25-32]}
+  phaseout_range: {mfj: 30000, other: 15000, sources: [i1040gi-draft]}
+  form1098e_threshold: {value: 600, sources: [f1098e-2026, i1098et-2026]}
+# Layer 16: underpayment penalty (Form 2210) and next year's estimated tax (Form 1040-ES). Checked by tools/check_params_layer16.py.
+# The 2026 Form 2210 instructions are not out (the 2025 ones give the same fixed numbers; these are set by IRC 6654, not indexed).
+estimated_tax:
+  min_owed: {value: 1000, sources: [f2210-draft, p505-2026]}
+  current_year_rate: {rate: 0.9, sources: [f2210-draft, p505-2026]}
+  high_income_agi: {other: 150000, mfs: 75000, sources: [i2210-2025, p505-2026]}
+  high_income_rate: {rate: 1.1, sources: [i2210-2025, p505-2026]}
+  installment_share: {rate: 0.25, sources: [f2210-draft, i2210-2025]}
+  due_dates: {dates: ['2026-04-15', '2026-06-15', '2026-09-15', '2027-01-15'], sources: [f2210-draft, p505-2026]}
+  return_due: {date: '2027-04-15'}
+  january_rule_date: {date: '2027-01-31'}
+  # each quarter's underpayment rate, from the Revenue Ruling that set it
+  rate_periods:
+  - {start: '2026-04-16', end: '2026-06-30', rate: 0.06, source: irb26-08, quarter: 'April 1, 2026'}
+  - {start: '2026-07-01', end: '2026-09-30', rate: 0.07, source: irb26-22, quarter: 'July 1, 2026'}
+  - {start: '2026-10-01', end: '2026-12-31', rate: 0.07, source: irb26-36, quarter: 'October 1, 2026'}
+  - {start: '2027-01-01', end: '2027-04-15', rate: 0.08, source: rr-26-25, quarter: 'January 1, 2027'}
+  # 2027 estimated tax due dates: the 2027 Form 1040-ES is not out yet. Jan. 15, 2028 is a Saturday and Jan. 17, 2028 is
+  # Martin Luther King Jr. Day, so the fourth payment moves to Jan. 18, 2028 (Saturday, Sunday, holiday rule; Pub. 505).
+  next_year_due_dates: {dates: ['2027-04-15', '2027-06-15', '2027-09-15', '2028-01-18'], sources: []}

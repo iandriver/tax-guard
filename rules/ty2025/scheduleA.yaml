@@ -1,0 +1,296 @@
+# Tax year 2025 port of rules/scheduleA.yaml (tools/port_rules_2025.py). Quotes checked against final 2025 documents.
+
+- id: std.amount
+  statement: The 2025 basic standard deduction is $15,750 (single or married filing separately), $23,625
+    (head of household) and $31,500 (married filing jointly or qualifying surviving spouse). Each box
+    checked for age 65+ or blindness adds $1,600, or $2,000 if single or head of household.
+  kind: exact
+  facts:
+  - /standardDeduction
+  sources:
+  - doc: rp-25-32
+    quote: For taxable years beginning in 2026, the standard deduction amounts under § 63(c)(2) are as
+      follows
+    page: 18
+    sha256: e9ada115fb43a4af5ea326ca91edd40ab0bf29b9be01d2c13d7b8fa96214635b
+  - doc: i1040gi-2025
+    quote: If born before January 2, 1961, or blind, multiply the number on line 1 by $1,600 ($2,000 if
+      single or head of
+    page: 35
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  port: auto
+- id: std.spouse_itemizes
+  statement: If filing separately and the spouse itemizes, the standard deduction is not available, so
+    this filer must itemize too.
+  kind: exact
+  facts:
+  - /standardDeduction
+  sources:
+  - doc: i1040gi-2025
+    quote: You also can’t take the standard deduction if your spouse itemizes deductions.
+    page: 14
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  port: auto
+- id: std.dependent
+  statement: Someone who can be claimed as a dependent figures a smaller standard deduction on a worksheet.
+    Not encoded; stop.
+  kind: stop
+  facts:
+  - /canBeClaimedAsDependent
+  - /stopsDependentStandardDeduction
+  sources:
+  - doc: i1040gi-2025
+    quote: If you checked a box on line 12a, use the Standard Deduction Worksheet for Dependents to figure
+      your standard deduction.
+    page: 34
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  port: auto
+- id: std.choose
+  statement: Take the larger of the standard deduction or itemized deductions. (The deduction for non-itemizers'
+    charitable gifts starts in 2026.)
+  kind: exact
+  facts:
+  - /itemizes
+  - /form1040Line12e
+  sources:
+  - doc: i1040gi-2025
+    quote: In most cases, your federal income tax will be less if you take the larger of your standard
+      deduction or itemized deductions.
+    page: 34
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  port: manual
+- id: std.nonitemizer_charity
+  statement: No deduction for non-itemizers' charitable gifts in 2025; Form 1040 line 12f for it starts
+    in 2026.
+  kind: judgment
+  facts:
+  - /cashGiftsEligibleForLine12f
+  - /form1040Line12f
+  sources:
+  - doc: f1040-2025
+    quote: Add lines 12e, 13a, and 13b
+    page: 2
+    sha256: 3d31c226df0d189ced80e039d01cf0f8820c1019681a0f0ca6264de277b7e982
+  port: manual
+- id: schedA.medical
+  statement: Medical and dental expenses (not reimbursed) count only above 7.5% of AGI.
+  kind: exact
+  facts:
+  - /scheduleALine4
+  sources:
+  - doc: i1040sca-2025
+    quote: You can deduct only the part of your medical and dental expenses that exceeds 7.5% of the amount
+      of your adjusted gross income on Form 1040 or 1040-SR, line 11b.
+    page: 1
+    sha256: b0999b12d9dc4b13868501a9c1879011c00d2fc035f13a1391251d355a6242c8
+  port: auto
+- id: schedA.salt_cap
+  statement: State and local income (or sales) and property taxes are capped at $40,000 ($20,000 married
+    filing separately). Above $500,000 of income ($250,000 MFS) the cap shrinks by 30% of the excess,
+    but not below $10,000 ($5,000 MFS).
+  kind: exact
+  facts:
+  - /scheduleALine5e
+  - /saltWorksheetLine9
+  sources:
+  - doc: i1040sca-2025
+    quote: The overall limit on the deduction for state and local income, sales, and property taxes has
+      increased to $40,000 ($20,000 if married filing separately). The overall limit is reduced if your
+      modified adjusted gross income is more than $500,000 ($250,000 if married filing separately) but
+      will not be reduced below $10,000
+    page: 1
+    sha256: b0999b12d9dc4b13868501a9c1879011c00d2fc035f13a1391251d355a6242c8
+  - doc: f1040sa-2025
+    quote: Enter the smaller of line 5d or $40,000 ($20,000 if married filing separately).
+    page: 1
+    sha256: c14acf3478f4c33f27ac6e8ecd9f94b6fb25b16745b341728bd27847d2ef56bb
+  port: auto
+- id: schedA.salt_income_or_sales
+  statement: Line 5a takes state and local income taxes or general sales taxes, not both.
+  kind: exact
+  facts:
+  - /scheduleALine5a
+  sources:
+  - doc: f1040sa-2025
+    quote: You may include either income taxes or general sales taxes on line 5a, but not both.
+    page: 1
+    sha256: c14acf3478f4c33f27ac6e8ecd9f94b6fb25b16745b341728bd27847d2ef56bb
+  port: auto
+- id: schedA.salt_foreign_exclusion
+  statement: Filers with Form 2555, Form 4563 or excluded Puerto Rico income use extra worksheet lines.
+    Not encoded; stop.
+  kind: stop
+  facts:
+  - /hasExcludedForeignIncome
+  - /stopsExcludedForeignIncome
+  sources:
+  - doc: f1040sa-2025
+    quote: or if you completed Form 2555, Form 4563, or excluded income from Puerto Rico, see instructions
+    page: 1
+    sha256: c14acf3478f4c33f27ac6e8ecd9f94b6fb25b16745b341728bd27847d2ef56bb
+  port: auto
+- id: schedA.mortgage_interest
+  statement: Mortgage interest (Form 1098 box 1) and points (box 6) go on line 8a unless a limit applies.
+  kind: exact
+  facts:
+  - /scheduleALine8a
+  sources:
+  - doc: i1040sca-2025
+    quote: Enter on line 8a mortgage interest and points reported to you on Form 1098 unless one or more
+      of the limits on home mortgage interest apply to you.
+    page: 8
+    sha256: b0999b12d9dc4b13868501a9c1879011c00d2fc035f13a1391251d355a6242c8
+  - doc: f1098
+    quote: Box 6 shows points you or the seller paid this year for the purchase of your principal residence
+      that are required to be reported to you.
+    page: 4
+    sha256: 304da9c0f67a46ff04ba831359185dc13dde335199cbf7c413dc879e5410dd87
+  port: auto
+- id: schedA.mortgage_limits
+  statement: Interest is deductible on up to $750,000 of home debt ($375,000 MFS), or $1 million for debt
+    from before December 16, 2017, and only for loans used to buy, build or improve the home. Over the
+    limit, or with other uses or other borrowers, the Pub. 936 worksheet is needed. Not encoded; stop.
+  kind: stop
+  facts:
+  - /stopsMortgageLimit
+  - /mortgageSpecialSituations
+  sources:
+  - doc: p936-2025
+    quote: You can deduct home mortgage interest on the first $750,000 ($375,000 if married filing separately)
+      of indebtedness.
+    page: 1
+    sha256: a4ef802b92ddd40ce2d00331b5012834dd274fd6ce74624586a1ea7dc31c32de
+  - doc: i1040sca-2025
+    quote: Interest paid on home mortgage proceeds used for other purposes isn’t deductible on lines 8a
+      or 8b.
+    page: 8
+    sha256: b0999b12d9dc4b13868501a9c1879011c00d2fc035f13a1391251d355a6242c8
+  port: auto
+- id: schedA.mortgage_refund
+  statement: A refund of overpaid interest (Form 1098 box 4) does not reduce this year's deduction; it
+    may be income on Schedule 1.
+  kind: exact
+  facts:
+  - /flagsMortgageInterestRefund
+  sources:
+  - doc: f1098
+    quote: Box 4. Do not deduct this amount. It is a refund (or credit) for overpayment(s) of interest
+      you made in a prior year or years.
+    page: 4
+    sha256: 304da9c0f67a46ff04ba831359185dc13dde335199cbf7c413dc879e5410dd87
+  port: auto
+- id: schedA.mortgage_insurance
+  statement: Mortgage insurance premiums (Form 1098 box 5) are not deductible for 2025; Schedule A line
+    8d is reserved. The tool leaves them out and flags them.
+  kind: exact
+  facts:
+  - /scheduleALine8d
+  sources:
+  - doc: i1040sca-2025
+    quote: Line 8d Reserved for future use
+    page: 9
+    sha256: b0999b12d9dc4b13868501a9c1879011c00d2fc035f13a1391251d355a6242c8
+  port: manual
+- id: schedA.investment_interest
+  statement: Investment interest (line 9) usually needs Form 4952. Not encoded; stop.
+  kind: stop
+  facts:
+  - /stopsInvestmentInterest
+  sources:
+  - doc: f1040sa-2025
+    quote: Investment interest. Attach Form 4952 if required.
+    page: 1
+    sha256: c14acf3478f4c33f27ac6e8ecd9f94b6fb25b16745b341728bd27847d2ef56bb
+  port: auto
+- id: schedA.charity_floor
+  statement: For 2025 there is no 0.5%-of-AGI floor on itemized charitable gifts; line 14 adds the gifts
+    (lines 11 through 13), subject to the Pub. 526 percentage limits (a stop when they could apply).
+  kind: exact
+  facts:
+  - /scheduleALine15
+  sources:
+  - doc: f1040sa-2025
+    quote: Add lines 11 through 13
+    page: 1
+    sha256: c14acf3478f4c33f27ac6e8ecd9f94b6fb25b16745b341728bd27847d2ef56bb
+  port: manual
+- id: schedA.charity_limits
+  statement: Gifts over 30% of AGI (cash or ordinary property), gifts of appreciated property, and carryovers
+    from earlier years follow Pub. 526 limits. Not encoded; stop.
+  kind: stop
+  facts:
+  - /stopsCharityLimits
+  - /giftsOfAppreciatedProperty
+  sources:
+  - doc: i1040sca-2025
+    quote: Your cash contributions or contributions of ordinary income property are more than 30% of the
+      amount on Form 1040 or 1040-SR, line 11b.
+    page: 10
+    sha256: b0999b12d9dc4b13868501a9c1879011c00d2fc035f13a1391251d355a6242c8
+  - doc: i1040sca-2025
+    quote: You gave gifts of property that increased in value or gave gifts of the use of property.
+    page: 10
+    sha256: b0999b12d9dc4b13868501a9c1879011c00d2fc035f13a1391251d355a6242c8
+  port: auto
+- id: schedA.charity_records
+  statement: Gifts of $250 or more need a written acknowledgment from the charity; noncash gifts over
+    $500 need Form 8283.
+  kind: exact
+  facts:
+  - /flagsForm8283
+  sources:
+  - doc: f1040sa-2025
+    quote: You must attach Form 8283 if over $500
+    page: 1
+    sha256: c14acf3478f4c33f27ac6e8ecd9f94b6fb25b16745b341728bd27847d2ef56bb
+  - doc: i1040sca-2025
+    quote: You can deduct a gift of $250 or more only if you have a contemporaneous written acknowledgment
+      from the charitable organization
+    page: 9
+    sha256: b0999b12d9dc4b13868501a9c1879011c00d2fc035f13a1391251d355a6242c8
+  port: auto
+- id: schedA.other_items
+  statement: Casualty and theft losses (line 15) and other itemized deductions (line 16, such as gambling
+    losses) are not encoded; stop.
+  kind: stop
+  facts:
+  - /hasOtherItemizedDeductions
+  - /stopsOtherItemizedDeductions
+  sources:
+  - doc: f1040sa-2025
+    quote: Casualty and theft loss(es) from a federally declared disaster (other than net qualified disaster
+      losses).
+    page: 1
+    sha256: c14acf3478f4c33f27ac6e8ecd9f94b6fb25b16745b341728bd27847d2ef56bb
+  - doc: i1040sca-2025
+    quote: Only the expenses listed next can be deducted on line 16.
+    page: 11
+    sha256: b0999b12d9dc4b13868501a9c1879011c00d2fc035f13a1391251d355a6242c8
+  port: manual
+- id: schedA.limit_top_bracket
+  statement: No 5.4% reduction of itemized deductions for 2025; line 17 is the total of lines 4 through
+    16.
+  kind: exact
+  facts:
+  - /scheduleALine18
+  sources:
+  - doc: f1040sa-2025
+    quote: Add the amounts in the far right column for lines 4 through 16.
+    page: 1
+    sha256: c14acf3478f4c33f27ac6e8ecd9f94b6fb25b16745b341728bd27847d2ef56bb
+  port: manual
+- id: schedA.total
+  statement: Total itemized deductions (2025 Schedule A line 17) add the far right column of lines 4 through
+    16. 2025 has no top-bracket trim of itemized deductions, so the total goes to Form 1040 line 12e as
+    is. Lines 15 (casualty) and 16 (other) are not figured by this checker; claims there stop it.
+  kind: exact
+  facts:
+  - /scheduleALine18
+  - /itemizedWorksheetLine1
+  sources:
+  - doc: f1040sa-2025
+    quote: Add the amounts in the far right column for lines 4 through 16. Also, enter this amount on
+      Form 1040 or 1040-SR, line 12e
+    page: 1
+    sha256: c14acf3478f4c33f27ac6e8ecd9f94b6fb25b16745b341728bd27847d2ef56bb
+  port: manual

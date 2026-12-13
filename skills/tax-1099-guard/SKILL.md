@@ -37,7 +37,13 @@ If those tools are not available, say so and do not compute the lines yourself.
 0b. **Out-of-date rules.** If a result carries `rules_out_of_date`, tell the
    filer its warning in plain words before any numbers: the rules were checked
    on that date, the IRS has likely published newer documents, and they should
-   look for an updated version of this tool.
+   look for an updated version of this tool. If it carries
+   `based_on_draft_irs_forms`, say that 2026 figures rest partly on draft IRS
+   forms and may change before filing season.
+0c. **`complete: false` means not done.** Read `not_complete_because` to the
+   filer. A flag with `blocking: true` means a number is missing or wrong (for
+   example 1099-NEC income above Schedule C receipts). Never call the return
+   finished, and never present credits as final, while one is on.
 1. **Never do the tax arithmetic yourself.** Not line totals, not the tax, not
    "roughly". Every number you state comes from `tax1099_prepare` or
    `tax1099_check_answer`.
@@ -114,7 +120,8 @@ disagree for that reason alone. Amending (Form 1040-X) is the filer's decision.
    `questions` is empty.
 5. Report:
    - each line with its value and one-line reason with the quoted source;
-   - any `flags` (AMT credit, NIIT line 9b, Form 8995, scholarship choice, a student left out) as "check this";
+   - any `flags` (AMT credit, NIIT line 9b, Form 8995, scholarship choice, a student left out) as "check this", and any `blocking` flag as "must fix first";
+   - any `input_checks.unusual` (including the same form entered twice) for the filer to compare with the paper form;
    - any `stops`, as in rule 3;
    - lines that are still `null`, as unknown.
 6. Line 15 (taxable income) and line 16 (tax) are figured once AGI and the

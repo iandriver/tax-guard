@@ -686,6 +686,8 @@ const SCHED_D_LINES = [
   ...['1a', '1b', '2', '3'].map(l => [l, 'dEgh']), ['4', null], ['6', null], ['7', null],
   ...['8a', '8b', '9', '10'].map(l => [l, 'dEgh']), ['11', null], ['13', null], ['14', null], ['15', null], ['16', null], ['21', null],
 ]
+export const BLOCKING_FLAGS = new Set(['/flagsNecMoreThanReceipts', '/flagsNecMoreThanReceiptsYou', '/flagsNecMoreThanReceiptsSpouse',
+  '/flagsAgiMismatch', '/flagsIraContributionOverLimit', '/flagsIraContributionOverLimitYou', '/flagsIraContributionOverLimitSpouse'])
 const FLAGS_ALL = [['/flagsEducationNo1098T', 'A student was left out of the education credits: no Form 1098-T (and no exception) or no ID number in time'],
   ['/flagsEducationScholarshipChoice', 'Scholarships cut the education credit: including part of a scholarship in the student\'s income can raise the credit (Pub. 970); the tool does not choose'],
   ['/flagsEducationNotAllowed', 'No education credit: married filing separately, someone can claim you as a dependent, modified AGI at or over the limit, or no valid ID number'],
@@ -730,7 +732,10 @@ export function evaluate(input) {
   })
   const stops = STOPS.map(p => ({ fact: p, value: value(graph, p) }))
     .filter(s => s.value === true).map(s => ({ ...s, reason: FACT_META[s.fact].description, citations: cite(FACT_META[s.fact].rules) }))
-  const flags = FLAGS.map(([p, label]) => ({ fact: p, label, value: value(graph, p) })).filter(f => f.value === true)
+  // Flags that mean a number on the return is missing or wrong (not just advice). While one is on, the
+  // return is not complete and the form filler refuses: an agent reading complete: true as "done" would
+  // otherwise file a return the IRS's own copy of a 1099 contradicts.
+  const flags = FLAGS.map(([p, label]) => ({ fact: p, label, value: value(graph, p), ...(BLOCKING_FLAGS.has(p) ? { blocking: true } : {}) })).filter(f => f.value === true)
     .map(f => ({ ...f, citations: cite(FACT_META[f.fact].rules) }))
   const worksheet = []
   for (let i = 1; i <= 25; i++) { const p = `/qdcgtLine${i}`; if (FACT_META[p]) worksheet.push({ line: i, value: value(graph, p), what: FACT_META[p].description }) }
@@ -856,7 +861,9 @@ export function evaluate(input) {
   const usedRules = new Set(lines.filter(l => l.value !== null && l.value !== false && l.value !== 0).flatMap(l => l.rules))
   const result = {
     tax_year: YEAR,
-    complete: uniqQ.length === 0 && stops.length === 0,
+    complete: uniqQ.length === 0 && stops.length === 0 && !flags.some(f => f.blocking),
+    not_complete_because: [uniqQ.length ? `${uniqQ.length} open question(s)` : null, stops.length ? `${stops.length} situation(s) outside what this tool covers` : null,
+      ...flags.filter(f => f.blocking).map(f => `Fix first: ${f.label}`)].filter(Boolean),
     stops, questions: uniqQ, optional_inputs: needsForTax, flags,
     lines: lines.map(({ rules, ...l }) => ({ ...l, rules })),
     scheduleDRequired: value(graph, '/scheduleDRequired'),

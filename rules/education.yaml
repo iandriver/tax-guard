@@ -1,0 +1,760 @@
+# Layer 15: education credits (Form 8863: American opportunity and lifetime learning credits, Credit Limit Worksheet),
+# Form 1098-T, Form 1098-E and the student loan interest deduction (Schedule 1 line 21), tax year 2026.
+# Format: see rules/1099int.yaml. 2025 differences: rules/ty2025/overrides.yml. No 2026 Pub. 970 exists yet.
+
+- id: edu.who_cannot_claim
+  statement: No education credit if you can be claimed as a dependent on someone else's return or if you
+    file married filing separately. A nonresident alien for part of the year who didn't elect resident
+    status is in the special-cases question (a yes is a stop). The MAGI ceiling is in edu.magi.
+  kind: exact
+  facts:
+  - /educationFilerMayClaim
+  - /stopsEducationSpecialCases
+  sources:
+  - doc: i8863-draft
+    quote: You cannot claim an education credit on a 2026 tax return if any of the following apply. ...
+      You're claimed as a dependent on another person's tax return, such as your parent's return. ...
+      Your filing status is married filing separately. ... You (or your spouse) were a nonresident alien
+      for any part of 2026 and didn't elect to be treated as a resident alien for tax purposes.
+    page: 4
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+- id: edu.ssn
+  statement: New for 2026, you need an SSN valid for work issued by the return's due date (including extensions)
+    to take either credit; on a joint return one spouse's is enough. A student who is your dependent (not
+    you or your spouse) also needs one. Asked once for the filer and once per dependent student; a student
+    without one is left out.
+  kind: exact
+  facts:
+  - /educationFilerIdOk
+  - /students/*/idOk
+  sources:
+  - doc: i8863-draft
+    quote: Beginning in tax year 2026, you must have a valid social security number (SSN) to claim the
+      American opportunity credit or the lifetime learning credit. If you are filing a joint return, only
+      one spouse must have a valid SSN.
+    page: 2
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+  - doc: i8863-draft
+    quote: If the student for whom expenses were paid is a dependent (not you or your spouse), the student
+      must also have a valid SSN issued before the due date of your 2026 return (including extensions).
+    page: 3
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+  - doc: f8863-2026
+    quote: A valid social security number (SSN) is now required to claim an education credit.
+    page: 1
+    sha256: 290771de5dbbbede2de9e7cb2ba8a7d51a08aa10e89b4ed74cfdbdb631af167f
+- id: edu.who_claims_student
+  statement: If the student is claimed as a dependent on another person's return, only that person can
+    claim a credit for the student, and expenses the student (or a third party) paid count as paid by
+    that person. If the student isn't claimed as anyone's dependent, only the student can claim it. A
+    student may be you, your spouse or a dependent on this return; anyone else is not eligible.
+  kind: exact
+  facts:
+  - /students/*/isDependent
+  sources:
+  - doc: i8863-draft
+    quote: If a student is claimed as a dependent on another person's tax return, all qualified education
+      expenses of the student are treated as having been paid by that person. Therefore, only that person
+      can claim an education credit for the student. If a student isn't claimed as a dependent on another
+      person's tax return, only the student can claim the credit.
+    page: 4
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+  - doc: i8863-draft
+    quote: you, your spouse, or a dependent you claim on your tax return was a student enrolled at or
+      attending an eligible educational institution
+    page: 3
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+- id: edu.1098t_required
+  statement: The student must have a 2026 Form 1098-T from the school (Part III line 22a(2)), unless the
+    school isn't required to furnish one or the student asked for it and didn't get it. The filer answers;
+    a "no" (no form and no exception) leaves the student out, with a flag.
+  kind: judgment
+  facts:
+  - /students/*/received1098T
+  - /flagsEducationNo1098T
+  sources:
+  - doc: i8863-draft
+    quote: To be eligible to claim the American opportunity credit or the lifetime learning credit, the
+      law requires a taxpayer (or a dependent) to have received Form 1098-T, Tuition Statement, from an
+      eligible educational institution, whether domestic or foreign.
+    page: 2
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+  - doc: f8863-2026
+    quote: Did the student receive Form 1098-T from this institution for 2026?
+    page: 2
+    sha256: 290771de5dbbbede2de9e7cb2ba8a7d51a08aa10e89b4ed74cfdbdb631af167f
+- id: edu.ein
+  statement: 'The American opportunity credit needs the school''s EIN on line 22a(4) (from Form 1098-T
+    or the school). The lifetime learning credit needs it only if a 1098-T was received. The tool never
+    fills the EIN: the filer copies it onto the form.'
+  kind: exact
+  facts:
+  - /form8863Needed
+  sources:
+  - doc: f8863-2026
+    quote: Enter the institution's employer identification number (EIN) if you're claiming the American
+      opportunity credit or if you checked "Yes" in (2) or (3).
+    page: 2
+    sha256: 290771de5dbbbede2de9e7cb2ba8a7d51a08aa10e89b4ed74cfdbdb631af167f
+  - doc: i8863-draft
+    quote: To claim the American opportunity credit, you must provide the educational institution's employer
+      identification number (EIN) on your Form 8863.
+    page: 2
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+- id: t.box1
+  statement: 1098-T box 1 is what the school received in 2026 for qualified tuition and related expenses,
+    net of 2026 refunds. It may differ from what was actually paid; Form 8863 uses amounts actually paid
+    (or treated as paid) in 2026, so box 1 is a starting value the filer confirms, not the answer. Expenses
+    paid but not in box 1 count if substantiated.
+  kind: exact
+  facts:
+  - /students/*/tuitionPaid
+  sources:
+  - doc: f1098t-2026
+    quote: Box 1. Shows the total payments received by an eligible educational institution in 2026 from
+      any source for qualified tuition and related expenses less any reimbursements or refunds made during
+      2026 that relate to those payments received during 2026.
+    page: 4
+    sha256: f461d17ce14de4efb4d95936c8639434861dbf174da250ac777f50cd1883c692
+  - doc: i8863-draft
+    quote: the amount in box 1 of Form 1098-T may be different from the amount you paid (or are treated
+      as having paid). In completing Form 8863, use only the amounts you actually paid (plus any amounts
+      you're treated as having paid) in 2026
+    page: 5
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+  - doc: i8863-draft
+    quote: You may include qualified tuition and related expenses that are not reported on Form 1098-T
+      when claiming one of the related credits if you can substantiate payment of these expenses.
+    page: 2
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+- id: t.box4
+  statement: 1098-T box 4 is an adjustment to tuition reported for a prior year. It can reduce a credit
+    claimed for that year (recapture, added to this year's tax). Not encoded. Asked in the filer's special-cases
+    question; a yes is a stop.
+  kind: stop
+  facts:
+  - /stopsEducationSpecialCases
+  sources:
+  - doc: f1098t-2026
+    quote: Box 4. Shows any adjustment made by an eligible educational institution for a prior year for
+      qualified tuition and related expenses that were reported on a prior year Form 1098-T. This amount
+      may reduce any allowable education credit that you claimed for the prior year
+    page: 4
+    sha256: f461d17ce14de4efb4d95936c8639434861dbf174da250ac777f50cd1883c692
+- id: t.box5
+  statement: 1098-T box 5 is scholarships and grants the school administered. Tax-free scholarships (including
+    Pell grants), tax-free employer assistance, veterans' assistance and other tax-free educational assistance
+    reduce qualified expenses; scholarships not reported by the school count too. Gifts, inheritances,
+    loans and personal savings do not.
+  kind: exact
+  facts:
+  - /students/*/taxFreeAssistance
+  sources:
+  - doc: f1098t-2026
+    quote: Box 5. Shows the total of all scholarships or grants administered and processed by the eligible
+      educational institution. The amount of scholarships or grants for the calendar year (including those
+      not reported by the institution) may reduce the amount of the education credit you claim for the
+      year.
+    page: 4
+    sha256: f461d17ce14de4efb4d95936c8639434861dbf174da250ac777f50cd1883c692
+  - doc: i8863-draft
+    quote: Tax-free educational assistance includes ... The tax-free part of any scholarship or fellowship
+      grant (including Pell grants); ... The tax-free part of any employer-provided educational assistance;
+      ... Veterans' educational assistance; and ... Any other educational assistance that is excludable
+      from gross income (tax free), other than as a gift, bequest, devise, or inheritance.
+    page: 6
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+- id: t.scholarship_in_income
+  statement: A scholarship that by its terms may be used for non-qualified costs (such as room and board)
+    reduces expenses only to the extent the student leaves it out of income. If the student includes part
+    of it in gross income, that part doesn't reduce expenses (and raises the student's income). The tool
+    takes the tax-free amount after any such choice and flags the trade-off; it never chooses the split.
+  kind: judgment
+  facts:
+  - /students/*/taxFreeAssistance
+  - /flagsEducationScholarshipChoice
+  sources:
+  - doc: i8863-draft
+    quote: a scholarship or fellowship grant isn't treated as tax-free educational assistance to the extent
+      the student includes it in gross income (the student may or may not be required to file a tax return)
+      for the year the scholarship or fellowship grant is received
+    page: 6
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+  - doc: i8863-draft
+    quote: 'Caution: A student cannot choose to include in income a scholarship or fellowship grant provided
+      by an Indian tribal government'
+    page: 6
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+- id: t.box6
+  statement: 1098-T box 6 is a reduction or increase of scholarships for a prior year; it may change the
+    prior year's credit and require an amended return. Not encoded. Asked in the filer's special-cases
+    question; a yes is a stop.
+  kind: stop
+  facts:
+  - /stopsEducationSpecialCases
+  sources:
+  - doc: f1098t-2026
+    quote: Box 6. Shows adjustments to scholarships or grants for a prior year. This amount may affect
+      the amount of any allowable tuition and fees deduction or education credit that you claimed for
+      the prior year. You may have to file an amended income tax return (Form 1040-X) for the prior year.
+    page: 4
+    sha256: f461d17ce14de4efb4d95936c8639434861dbf174da250ac777f50cd1883c692
+- id: t.box7
+  statement: 1098-T box 7 checked means box 1 includes payments for an academic period beginning January-March
+    2027. Those 2026 payments count for 2026 only (and make the period count as begun in 2026 for the
+    half-time test); payments made in 2025 or 2027 never count for 2026.
+  kind: exact
+  facts:
+  - /students/*/tuitionPaid
+  sources:
+  - doc: f1098t-2026
+    quote: Box 7. Shows whether the amount in box 1 includes amounts for an academic period beginning
+      January-March 2027.
+    page: 4
+    sha256: f461d17ce14de4efb4d95936c8639434861dbf174da250ac777f50cd1883c692
+  - doc: i8863-draft
+    quote: Qualified education expenses paid in 2026 for an academic period that begins in the first 3
+      months of 2027 can be used in figuring an education credit for 2026 only.
+    page: 5
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+  - doc: i8863-draft
+    quote: You cannot use any amount you paid in 2025 or 2027 to figure the qualified education expenses
+      you use to figure your 2026 education credit(s).
+    page: 6
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+- id: t.box8
+  statement: 1098-T box 8 checked means the school considers the student at least half-time. It is the
+    default answer to Part III line 24 (half-time in a degree or credential program), which the filer
+    confirms.
+  kind: judgment
+  facts:
+  - /students/*/halfTimeDegree
+  sources:
+  - doc: f1098t-2026
+    quote: Box 8. Shows whether you are considered to be carrying at least one-half the normal full-time
+      workload for your course of study at the reporting institution.
+    page: 4
+    sha256: f461d17ce14de4efb4d95936c8639434861dbf174da250ac777f50cd1883c692
+- id: t.box9
+  statement: 1098-T box 9 checked means a graduate program. It is a strong hint that the first 4 years
+    of postsecondary education were completed before 2026 (line 25 "Yes", so only the lifetime learning
+    credit), but the line 25 answer is the filer's; the question mentions box 9.
+  kind: judgment
+  facts:
+  - /students/*/firstFourYearsDone
+  sources:
+  - doc: f1098t-2026
+    quote: Box 9. Shows whether you are considered to be enrolled in a program leading to a graduate degree,
+      graduate-level certificate, or other recognized graduate-level educational credential.
+    page: 4
+    sha256: f461d17ce14de4efb4d95936c8639434861dbf174da250ac777f50cd1883c692
+- id: t.box10
+  statement: 1098-T box 10 is reimbursements or refunds of tuition paid by an insurer; for 2026 they reduce
+    the 2026 qualified expenses (Adjusted Qualified Education Expenses Worksheet line 2c).
+  kind: exact
+  facts:
+  - /students/*/refunds
+  sources:
+  - doc: f1098t-2026
+    quote: Box 10. Shows the total amount of reimbursements or refunds of qualified tuition and related
+      expenses made by an insurer. The amount of reimbursements or refunds for the calendar year may reduce
+      the amount of any education credit you can claim for the year
+    page: 4
+    sha256: f461d17ce14de4efb4d95936c8639434861dbf174da250ac777f50cd1883c692
+- id: edu.qualified_expenses
+  statement: Qualified expenses are tuition and fees required for enrollment paid in 2026. For the American
+    opportunity credit, books, supplies and equipment needed for a course count wherever bought; for the
+    lifetime learning credit, only if they must be paid to the school as a condition of enrollment. Room
+    and board, insurance, medical costs (including student health fees) and transportation never count.
+  kind: exact
+  facts:
+  - /students/*/tuitionPaid
+  - /students/*/courseMaterials
+  sources:
+  - doc: i8863-draft
+    quote: Generally, qualified education expenses are amounts paid in 2026 for tuition and fees required
+      for the student's enrollment or attendance at an eligible educational institution.
+    page: 5
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+  - doc: i8863-draft
+    quote: 'American opportunity credit: Qualified education expenses include amounts paid for tuition,
+      fees, and course materials, which include books, supplies, and equipment needed for a course of
+      study, whether or ... not the materials are purchased from the educational institution as a condition
+      of enrollment or attendance. ... Lifetime learning credit: Qualified education expenses include
+      amounts paid for books, supplies, and equipment only if required to be paid to the institution as
+      a condition of enrollment or attendance.'
+    page: 5
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+  - doc: i8863-draft
+    quote: Personal expenses. This means room and board, insurance, medical expenses (including student
+      health fees), transportation, and other similar personal, living, or family expenses.
+    page: 5
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+- id: edu.adjusted_expenses
+  statement: Per student, adjusted qualified expenses = expenses paid in 2026 minus tax-free educational
+    assistance received in 2026 (or in 2027 before filing) allocable to the period, minus refunds received
+    in 2026 or in 2027 before filing; not below zero.
+  kind: exact
+  facts:
+  - /students/*/adjustedAotc
+  - /students/*/adjustedLlc
+  sources:
+  - doc: i8863-draft
+    quote: Tax-free educational assistance received in 2026 allocable to the academic period ... Tax-free
+      educational assistance received in 2027 (and before you file your 2026 tax return) allocable to
+      the academic period ... Refunds of qualified education expenses paid in 2026 if the refund is received
+      in 2026 or in 2027 before you file your 2026 tax return ... Adjusted qualified education expenses.
+      Subtract line 3 from line 1. If zero or less, enter -0-
+    page: 10
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+- id: edu.no_double_benefit
+  statement: Expenses used for an education credit can't also be used to make a 529 plan or Coverdell
+    ESA distribution tax free, and can't be ones deducted elsewhere (for example on Schedule C). The tool
+    asks for 529/ESA-paid expenses and subtracts them from the expenses entered (a 529/ESA payout is not
+    a scholarship and does not go in box 5).
+  kind: exact
+  facts:
+  - /students/*/paidWith529
+  sources:
+  - doc: i8863-draft
+    quote: Any qualified expenses used to figure the education credits cannot be taken into account in
+      determining the amount of a distribution from a Coverdell education savings account (ESA) or a qualified
+      tuition program (QTP) (section 529 plan) that is excluded from gross income.
+    page: 5
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+  - doc: i8863-draft
+    quote: If you or the student takes a deduction for higher education expenses, such as on Schedule
+      C (Form 1040), you cannot use those same expenses in your qualified education expenses when figuring
+      your education credits.
+    page: 5
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+  - doc: i8863-draft
+    quote: An education credit can be claimed in the same year the beneficiary takes a tax-free distribution
+      from a Coverdell ESA or QTP, as long as the same expenses aren't used for both benefits.
+    page: 7
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+- id: edu.recapture
+  statement: A refund or tax-free assistance for 2026 expenses received after the 2026 return is filed
+    means refiguring the 2026 credit and adding the difference to the tax for the year received. Prior-year
+    recapture is not encoded. Asked in the filer's special-cases question; a yes is a stop.
+  kind: stop
+  facts:
+  - /stopsEducationSpecialCases
+  sources:
+  - doc: i8863-draft
+    quote: is received after you file your 2026 income tax return, you must recapture (repay) any excess
+      credit.
+    page: 7
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+- id: aotc.student_questions
+  statement: 'Per student, the American opportunity credit needs: line 23 "No" (not already claimed for
+    any 4 prior tax years), line 24 "Yes" (at least half-time for one academic period beginning in 2026
+    in a degree or credential program), line 25 "No" (first 4 years of postsecondary education not completed
+    before 2026), line 26 "No" (no felony drug conviction by the end of 2026). Any other answer sends
+    the student to line 31 (lifetime learning credit only).'
+  kind: exact
+  facts:
+  - /students/*/aotcEligible
+  sources:
+  - doc: f8863-2026
+    quote: Has the American opportunity credit been claimed for this student for any 4 prior tax years?
+      ... Was the student enrolled at least half-time for at least 1 academic period that began or is
+      treated as having begun in 2026 at an eligible educational institution in a program leading toward
+      a postsecondary degree, certificate, or other recognized postsecondary educational credential? ...
+      Did the student complete the first 4 years of postsecondary education before 2026? ... Was the student
+      convicted, before the end of 2026, of a felony for possession or distribution of a controlled substance?
+    page: 2
+    sha256: 290771de5dbbbede2de9e7cb2ba8a7d51a08aa10e89b4ed74cfdbdb631af167f
+  - doc: i8863-draft
+    quote: The American opportunity credit has not been claimed (by you or anyone else) for this student
+      for any 4 tax years before 2026.
+    page: 4
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+  - doc: i8863-draft
+    quote: Disregard any academic credit awarded solely on the basis of the student's performance on proficiency
+      examinations.
+    page: 10
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+- id: aotc.or_llc
+  statement: One student, one credit per year. If a student qualifies for the American opportunity credit,
+    the tool uses it (it is always the larger) and leaves line 31 blank for that student.
+  kind: exact
+  facts:
+  - /students/*/line30
+  - /students/*/line31
+  sources:
+  - doc: f8863-2026
+    quote: You can't take the American opportunity credit and the lifetime learning credit for the same
+      student in the same year. If you complete lines 27 through 30 for this student, don't complete line
+      31.
+    page: 2
+    sha256: 290771de5dbbbede2de9e7cb2ba8a7d51a08aa10e89b4ed74cfdbdb631af167f
+  - doc: i8863-draft
+    quote: the American opportunity credit will always be greater than the lifetime learning credit.
+    page: 4
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+- id: aotc.lines27_30
+  statement: Line 27 is the student's adjusted qualified expenses, at most $4,000; line 28 is line 27
+    less $2,000 (not below zero); line 29 is 25% of line 28; line 30 is line 27 if line 28 is zero, else
+    line 29 plus $2,000. At most $2,500 per student.
+  kind: exact
+  facts:
+  - /students/*/line27
+  - /students/*/line28
+  - /students/*/line29
+  - /students/*/line30
+  sources:
+  - doc: f8863-2026
+    quote: Adjusted qualified education expenses (see instructions). Don't enter more than $4,000 ...
+      Subtract $2,000 from line 27. If zero or less, enter -0- ... Multiply line 28 by 25% (0.25) ...
+      If line 28 is zero, enter the amount from line 27. Otherwise, add $2,000 to the amount on line 29
+      and enter the result.
+    page: 2
+    sha256: 290771de5dbbbede2de9e7cb2ba8a7d51a08aa10e89b4ed74cfdbdb631af167f
+  - doc: i8863-draft
+    quote: This credit equals 100% of the first $2,000 and 25% of the next $2,000 of adjusted qualified
+      education expenses paid for each eligible student.
+    page: 4
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+- id: edu.magi
+  statement: MAGI is Form 1040 line 11a. With Form 2555 or 4563, or excluded Puerto Rico income, MAGI
+    adds back the excluded income (Pub. 970). Not encoded. Asked in the filer's special-cases question;
+    a yes is a stop.
+  kind: exact
+  facts:
+  - /form8863Line3
+  - /form8863Line14
+  - /stopsEducationSpecialCases
+  sources:
+  - doc: f8863-2026
+    quote: Enter the amount from Form 1040 or 1040-SR, line 11a. But if you're filing Form 2555 or 4563,
+      or you're excluding income from Puerto Rico, see Pub. 970 for the amount to enter instead
+    page: 1
+    sha256: 290771de5dbbbede2de9e7cb2ba8a7d51a08aa10e89b4ed74cfdbdb631af167f
+- id: aotc.phaseout
+  statement: 'Part I: line 1 is the total of the students'' line 30; line 2 is $180,000 (MFJ) or $90,000
+    (single, HOH, QSS); line 4 = line 2 - MAGI, and if zero or less no education credit at all; line 5
+    is $20,000 (MFJ) or $10,000; line 6 = line 4 / line 5 as a decimal of at least three places, at most
+    1.000; line 7 = line 1 x line 6.'
+  kind: exact
+  facts:
+  - /form8863Line1
+  - /form8863Line4
+  - /form8863Line6Times1000
+  - /form8863Line7
+  sources:
+  - doc: f8863-2026
+    quote: Enter $180,000 if married filing jointly; or $90,000 if single, head of household, or qualifying
+      surviving spouse ... Subtract line 3 from line 2. If zero or less, stop; you can't take any education
+      credit ... Enter $20,000 if married filing jointly; or $10,000 if single, head of household, or
+      qualifying surviving spouse ... Equal to or more than line 5, enter 1.000 on line 6; or ... Less
+      than line 5, divide line 4 by line 5. Enter the result as a decimal (rounded to at least three places).
+    page: 1
+    sha256: 290771de5dbbbede2de9e7cb2ba8a7d51a08aa10e89b4ed74cfdbdb631af167f
+  - doc: i8863-draft
+    quote: The amount of your credit is gradually reduced (phased out) if your MAGI is between $80,000
+      and $90,000 ($160,000 and $180,000 if you file a joint return).
+    page: 4
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+- id: aotc.refundable
+  statement: Line 8, the refundable American opportunity credit, is 40% of line 7 and goes on Form 1040
+    line 29; line 9 (line 7 less line 8) is the nonrefundable part.
+  kind: exact
+  facts:
+  - /form8863Line8
+  - /form8863Line9
+  - /form1040Line29
+  sources:
+  - doc: f8863-2026
+    quote: Refundable American opportunity credit. Multiply line 7 by 40% (0.40). Enter the amount here
+      and on Form 1040 or 1040-SR, line 29.
+    page: 1
+    sha256: 290771de5dbbbede2de9e7cb2ba8a7d51a08aa10e89b4ed74cfdbdb631af167f
+  - doc: f8863-2026
+    quote: Subtract line 8 from line 7. Enter here and on line 2 of the Credit Limit Worksheet.
+    page: 1
+    sha256: 290771de5dbbbede2de9e7cb2ba8a7d51a08aa10e89b4ed74cfdbdb631af167f
+  - doc: f1040-2026
+    quote: Refundable American opportunity credit from Form 8863, line 8
+    page: 2
+    sha256: b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef
+- id: aotc.under24
+  statement: 'No refundable part (line 7 box checked, line 8 skipped, line 9 = line 7) when all of: (1)
+    the filer was under 18 at year end, or 18 with earned income under half of support, or 19-23 and a
+    full-time student with earned income under half of support; (2) at least one parent was alive at year
+    end; (3) not filing jointly. Asked as one question listing these tests, only when line 7 is over zero
+    and the return isn''t joint; the support comparison is the filer''s answer.'
+  kind: exact
+  facts:
+  - /aotcRefundNotAllowed
+  sources:
+  - doc: i8863-draft
+    quote: You don't qualify for a refundable American opportunity credit if 1 (a, b, or c), 2, and 3
+      below apply to you. ... Under age 18 at the end of 2026, or ... Age 18 at the end of 2026 and your
+      earned income (defined later) was less than one-half of your support (defined later), or ... Over
+      age 18 and under age 24 at the end of 2026 and a full-time student (defined later) and your earned
+      income (defined later) was less than one-half of your support (defined later). ... At least one
+      of your parents was alive at the end of 2026. ... You're not filing a joint return for 2026.
+    page: 8
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+  - doc: f8863-2026
+    quote: If you were under age 24 at the end of the year and meet the conditions described in the instructions,
+      you can't take the refundable American opportunity credit; skip line 8, enter the amount from line
+      7 on line 9, and check this box
+    page: 1
+    sha256: 290771de5dbbbede2de9e7cb2ba8a7d51a08aa10e89b4ed74cfdbdb631af167f
+- id: aotc.public_benefit
+  statement: New for 2026, a refundable American opportunity credit on line 29 means Schedule 3-A (federal
+    public benefit, PRWORA status) must be completed. As with the EIC and ACTC (rule refund.public_benefit),
+    Schedule 3-A is not encoded; the status question is asked when line 29 is over zero, and a "no" is
+    a stop.
+  kind: stop
+  facts:
+  - /publicBenefitEligible
+  - /stopsPublicBenefitNotEligible
+  sources:
+  - doc: i1040gi-draft
+    quote: If you are claiming one or more of these credits, you must complete Schedule 3-A.
+    page: 7
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: Complete Schedule 3-A only if you have on Form 1040 ... line 29 for refundable American opportunity
+      credit (AOTC)
+    page: 123
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: aotc.prior_denial
+  statement: Form 8862 is required if the American opportunity credit was denied or reduced (not for a
+    math or clerical error) for a year after 2015, and claims are banned for 2 years (reckless) or 10
+    years (fraud) after a final determination. Asked in the filer's special-cases question; a yes is a
+    stop.
+  kind: stop
+  facts:
+  - /stopsEducationSpecialCases
+  sources:
+  - doc: i8863-draft
+    quote: If your American opportunity credit was denied or reduced for any reason other than a math
+      or clerical error for any tax year beginning after 2015, you must attach a completed Form 8862
+    page: 2
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+- id: llc.lines10_12
+  statement: 'Part II: line 10 is the total of every lifetime-learning student''s line 31; line 11 is
+    the smaller of line 10 or $10,000 (per return, not per student); line 12 is 20% of line 11.'
+  kind: exact
+  facts:
+  - /form8863Line10
+  - /form8863Line11
+  - /form8863Line12
+  sources:
+  - doc: f8863-2026
+    quote: Enter the smaller of line 10 or $10,000 ... Multiply line 11 by 20% (0.20)
+    page: 1
+    sha256: 290771de5dbbbede2de9e7cb2ba8a7d51a08aa10e89b4ed74cfdbdb631af167f
+  - doc: i8863-draft
+    quote: The lifetime learning credit equals 20% of adjusted qualified education expenses (defined later),
+      up to a maximum of $10,000 of adjusted qualified education expenses per return.
+    page: 5
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+- id: llc.phaseout
+  statement: Lines 13-18 repeat the Part I phase-out for the lifetime learning credit (line 15 zero or
+    less means line 18 is zero); line 18 = line 12 x line 17.
+  kind: exact
+  facts:
+  - /form8863Line15
+  - /form8863Line17Times1000
+  - /form8863Line18
+  sources:
+  - doc: f8863-2026
+    quote: Subtract line 14 from line 13. If zero or less, skip lines 16 and 17, enter -0- on line 18,
+      and go to line 19 ... Less than line 16, divide line 15 by line 16. Enter the result as a decimal
+      (rounded to at least three places). ... Multiply line 12 by line 17. Enter here and on line 1 of
+      the Credit Limit Worksheet.
+    page: 1
+    sha256: 290771de5dbbbede2de9e7cb2ba8a7d51a08aa10e89b4ed74cfdbdb631af167f
+- id: edu.credit_limit
+  statement: 'Credit Limit Worksheet: line 3 = Form 8863 line 18 + line 9; line 6 = Form 1040 line 18
+    minus Schedule 3 lines 1, 2, 6d and 6l; line 7 (= Form 8863 line 19 = Schedule 3 line 3) is the smaller
+    of lines 3 and 6. Credits on Schedule 3 lines 6d (Schedule R) and 6l go through the other-credits
+    question (a yes is a stop), so they are 0 here.'
+  kind: exact
+  facts:
+  - /form8863Line19
+  - /schedule3Line3
+  sources:
+  - doc: i8863-draft
+    quote: Enter the amount from Form 8863, line 18 ... Enter the amount from Form 8863, line 9 ... Add
+      lines 1 and 2 ... Enter the amount from Form 1040 or 1040-SR, line 18 ... Enter the total of your
+      credits from Schedule 3 (Form 1040), lines 1, 2, 6d, and 6l ... Subtract line 5 from line 4 ...
+      Enter the smaller of line 3 or line 6 here and on Form 8863, line 19
+    page: 9
+    sha256: 9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745
+  - doc: f1040s3-2026
+    quote: Education credits from Form 8863, line 19
+    page: 1
+    sha256: 86c6d0c15c80a287c61cbc01fa9c15690aaa4bec6f4d5a918eef2c3b1703f92c
+- id: edu.order_with_ctc
+  statement: The education credit is figured before the child tax credit. Schedule 8812 Credit Limit Worksheet
+    A subtracts Schedule 3 line 3 (with lines 1, 2, 4, 6d, 6f, 6l, 6m) from Form 1040 line 18, so the
+    education credit comes out of the tax first and the CTC/ODC gets what is left (any unused CTC may
+    become ACTC). Here worksheet A subtracts lines 1, 2 and 3; the others stop.
+  kind: exact
+  facts:
+  - /schedule8812Line13
+  sources:
+  - doc: i1040s8812-draft
+    quote: Enter the amount from line 18 of your Form 1040, 1040-SR, or 1040-NR ... Schedule 3, line 1
+      ... Schedule 3, line 2 ... Schedule 3, line 3 ... Schedule 3, line 4 ... Schedule 3, line 6d
+    page: 5
+    sha256: d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335
+- id: sli.who
+  statement: 'The student loan interest deduction (Schedule 1 line 21) needs all of: interest paid in
+    2026 on a qualified student loan, any filing status except married filing separately, MAGI under the
+    limit, and neither you nor your spouse claimed as a dependent on someone else''s return. The loan
+    and dependent tests are one question (it can''t wait for the dependent question, which needs AGI).'
+  kind: exact
+  facts:
+  - /studentLoanQualifies
+  - /studentLoanLine1
+  sources:
+  - doc: i1040gi-draft
+    quote: You can take this deduction only if all of the following apply. ... You paid interest in 2026
+      on a qualified student loan (defined later). ... Your filing status is any status except married
+      filing separately.
+    page: 103
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: You, or your spouse if filing jointly, aren't claimed as a dependent on someone else's (such
+      as your parent's) 2026 tax return.
+    page: 103
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: sli.qualified_loan
+  statement: A qualified student loan paid qualified higher education expenses (which, unlike the credits,
+    include room and board) for you, your spouse, or your dependent when the loan was taken out. Not qualified
+    if any proceeds went to other purposes or the lender is a related person or an employer plan. The
+    filer answers.
+  kind: judgment
+  facts:
+  - /studentLoanQualifies
+  sources:
+  - doc: i1040gi-draft
+    quote: A qualified student loan is any loan you took out to pay the qualified higher education expenses
+      for any of the following individuals who were eligible students.
+    page: 103
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: However, a loan isn't a qualified student loan if (a) any of the proceeds were used for other
+      purposes, or (b) the loan was from either a related person or a person who borrowed the proceeds
+      under a qualified employer plan or a contract purchased under such a plan.
+    page: 104
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: Qualified higher education expenses generally include tuition, fees, room and board, and related
+      expenses such as books and supplies.
+    page: 104
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: e.box1
+  statement: '1098-E box 1 is interest the lender received in 2026 (including capitalized interest and
+    loan origination fees for loans made on or after September 1, 2004). The deduction is for interest
+    you actually paid, so box 1 is the default the filer confirms; interest on a loan with no 1098-E (under
+    $600) can be entered. Box 2 checked means pre-September-2004 loan fees aren''t in box 1: the filer
+    adds any deductible part.'
+  kind: exact
+  facts:
+  - /studentLoanInterestPaid
+  sources:
+  - doc: f1098e-2026
+    quote: Box 1. Shows the interest received by the lender during the year on one or more student loans
+      made to you. For loans made on or after September 1, 2004, box 1 must include loan origination fees
+      and capitalized interest received in 2026.
+    page: 4
+    sha256: bffb9b5ec4f06d47391a5fa7b773d1c4197c587428ace03a96914a9038389602
+  - doc: f1098e-2026
+    quote: You may be able to deduct student loan interest that you actually paid in 2026 on your income
+      tax return. However, you may not be able to deduct the full amount of interest reported on this
+      statement.
+    page: 4
+    sha256: bffb9b5ec4f06d47391a5fa7b773d1c4197c587428ace03a96914a9038389602
+  - doc: i1098et-2026
+    quote: Check this box if loan origination fees and/or capitalized interest are not reported in box
+      1 for loans made before September 1, 2004.
+    page: 2
+    sha256: a06256fece2bfc5352e8647856b3c1aca0a4c96a79a5a5dd1324f4049c2f5655
+- id: sli.qtp_earnings
+  statement: Interest paid with tax-free 529 plan earnings can't also be deducted; the tool asks for that
+    amount and subtracts it.
+  kind: exact
+  facts:
+  - /studentLoanPaidFrom529Earnings
+  sources:
+  - doc: i1040gi-draft
+    quote: Don't include any amount paid from a distribution of earnings made from a qualified tuition
+      program (QTP) after 2018 to the extent the earnings are treated as tax free because they were used
+      to pay student loan interest.
+    page: 103
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: sli.worksheet
+  statement: 'Worksheet: line 1 = interest paid, at most $2,500 (per return); MAGI (line 4) = Form 1040
+    line 9 minus Schedule 1 lines 11-20, 23 and 25; line 5 = $85,000 (single, HOH, QSS) or $175,000 (MFJ);
+    line 7 = (line 4 - line 5) / $15,000 ($30,000 MFJ), at least three decimals, at most 1.000; line 9
+    = line 1 - line 1 x line 7, to Schedule 1 line 21. Fully phased out at $100,000 / $205,000.'
+  kind: exact
+  facts:
+  - /studentLoanLine1
+  - /studentLoanLine4
+  - /studentLoanLine7Times1000
+  - /schedule1Line21
+  sources:
+  - doc: i1040gi-draft
+    quote: Enter the total interest you paid in 2026 on qualified student loans (see the instructions
+      for line 21). Don't enter more than $2,500
+    page: 104
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: Enter the amount from Form 1040 or 1040-SR, line 9 ... Enter the total of the amounts from
+      Schedule 1, lines 11 through 20, and 23 and 25 ... Subtract line 3 from line 2
+    page: 104
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: Single, head of household, or qualifying surviving spouse-$85,000 ... Married filing jointly-$175,000
+    page: 104
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: Divide line 6 by $15,000 ($30,000 if married filing jointly). Enter the result as a decimal
+      (rounded to at least three places). If the result is 1.000 or more, enter 1.000
+    page: 104
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: rp-25-32
+    quote: For taxable years beginning in 2026, the $2,500 maximum deduction for interest paid on qualified
+      education loans under § 221 begins to phase out under § 221(b)(2)(B), as adjusted for inflation,
+      for taxpayers with modified adjusted gross income in excess of $85,000 ($175,000 for joint returns),
+      and is completely phased out for taxpayers with modified adjusted gross income of $100,000 or more
+      ($205,000 or more for joint returns).
+    page: 23
+    sha256: e9ada115fb43a4af5ea326ca91edd40ab0bf29b9be01d2c13d7b8fa96214635b
+- id: sli.magi_exclusions
+  statement: With Form 2555 or 4563 or excluded Puerto Rico income, the deduction is figured in Pub. 970
+    instead. Not encoded. Asked in the filer's special-cases question; a yes is a stop.
+  kind: stop
+  facts:
+  - /stopsEducationSpecialCases
+  sources:
+  - doc: i1040gi-draft
+    quote: Use Pub. 970 instead of the worksheet in these instructions to figure your student loan interest
+      deduction if you file Form 2555 or 4563, or you exclude income from sources within Puerto Rico.
+    page: 103
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: sli.line21
+  statement: The worksheet's line 9 goes on Schedule 1 line 21 and is not deducted anywhere else.
+  kind: exact
+  facts:
+  - /schedule1Line21
+  - /form1040Line10
+  sources:
+  - doc: f1040s1-2026
+    quote: Student loan interest deduction
+    page: 2
+    sha256: 975a0829bf951d2fd8e9120a7e24b795eed4d7651b0fd5969cca2c7188cb62c7
+  - doc: i1040gi-draft
+    quote: Student loan interest deduction. Subtract line 8 from line 1. Enter the result here and on
+      Schedule 1, line 21.
+    page: 104
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f

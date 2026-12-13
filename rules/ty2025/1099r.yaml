@@ -1,0 +1,227 @@
+# Tax year 2025 port of rules/1099r.yaml (tools/port_rules_2025.py). Quotes checked against final 2025 documents.
+
+- id: r.ira_or_pension
+  statement: A 1099-R goes on lines 4a/4b (IRA) when the IRA/SEP/SIMPLE box next to box 7 is checked or
+    the code is J, Q or T (Roth IRA). Everything else, including 401(k), 403(b) and governmental 457(b)
+    plans, goes on lines 5a/5b (pensions and annuities).
+  kind: exact
+  facts:
+  - /form1099Rs/*/isIra
+  - /form1040Line4b
+  - /form1040Line5b
+  sources:
+  - doc: f1099r-2025
+    quote: If the IRA/SEP/SIMPLE box is checked, you've received a traditional IRA, SEP, or SIMPLE distribution.
+    page: 9
+    sha256: d6b7be486a4d7419968df8a7c8cc36284b672d5fe66cff12359255eb56d31f7a
+  - doc: i1040gi-2025
+    quote: an IRA includes a traditional IRA (which includes a traditional IRA that receives contributions
+      from a simplified employee pension (SEP) arrangement), Roth IRA
+    page: 26
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  - doc: i1040gi-2025
+    quote: Pension and annuity payments include distributions from 401(k), 403(b), and governmental 457(b)
+      plans.
+    page: 28
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  port: manual
+- id: r.ira_taxable
+  statement: A traditional IRA payout is fully taxable (box 1) unless part was rolled over, given to charity
+    as a QCD, or the IRA holds after-tax money (Form 8606). Fully taxable payouts go on line 4b only;
+    with an exception, box 1 goes on 4a and the taxable part on 4b.
+  kind: exact
+  facts:
+  - /form1099Rs/*/taxable
+  - /form1040Line4a
+  - /form1040Line4b
+  sources:
+  - doc: i1040gi-2025
+    quote: If the distribution from your IRA is fully taxable, enter the total distribution on line 4b;
+      don’t make an entry on line 4a.
+    page: 27
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  - doc: f1099r-2025
+    quote: For distributions from a traditional individual retirement arrangement (IRA) or a traditional
+      SIMPLE IRA, generally the payer isn’t required to compute the taxable amount.
+    page: 5
+    sha256: d6b7be486a4d7419968df8a7c8cc36284b672d5fe66cff12359255eb56d31f7a
+  port: auto
+- id: r.ira_basis
+  statement: If the filer ever made nondeductible (after-tax) contributions to a traditional IRA, or converted
+    to a Roth IRA in 2025, part of the payout may be tax free, and Form 8606 decides how much. On yes
+    the tool asks for the Form 8606 numbers and figures lines 4a and 4b from it (rules f8606.*).
+  kind: judgment
+  facts:
+  - /iraBasisOrConversion
+  sources:
+  - doc: i1040gi-2025
+    quote: You received a distribution from an IRA (other than a Roth IRA) and you made nondeductible
+      contributions to any of your traditional IRAs for 2025 or an earlier year.
+    page: 27
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  - doc: i1040gi-2025
+    quote: You converted part or all of a traditional IRA or traditional SIMPLE IRA to a Roth IRA in 2025.
+    page: 27
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  port: auto
+- id: r.roth_ira
+  statement: A Roth IRA payout with code Q is not taxable (line 4b is 0). Code T is not taxable if the
+    first Roth IRA contribution or conversion was for 2020 or earlier; otherwise, and for code J, Form
+    8606 is needed (stop).
+  kind: judgment
+  facts:
+  - /form1099Rs/*/rothFiveYearsMet
+  - /stopsForm8606
+  sources:
+  - doc: i1040gi-2025
+    quote: Distribution code T is shown in box 7 of Form 1099-R and you made a contribution (including
+      a conversion) to a Roth IRA for 2020 or an earlier year.
+    page: 27
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  - doc: i1040gi-2025
+    quote: b. Distribution code Q is shown in box 7 of Form 1099-R.
+    page: 27
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  port: manual
+- id: r.rollover
+  statement: Money deposited into another IRA or plan within 60 days is a rollover and not taxable. Direct
+    rollovers (code G) show the taxable part, usually 0, in box 2a; code H (designated Roth to Roth IRA)
+    is not taxable. A rollover into a Roth IRA is generally taxable. The tool asks how much was rolled
+    over for every other payout.
+  kind: judgment
+  facts:
+  - /form1099Rs/*/rolledOver
+  - /form1099Rs/*/taxable
+  sources:
+  - doc: i1040gi-2025
+    quote: Enter the total distribution on line 4a if you rolled over part or all of the distribution
+      from one
+    page: 27
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  - doc: i1040gi-2025
+    quote: Generally, a rollover must be made within 60 days after the day you received the distribution.
+    page: 27
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  - doc: i1040gi-2025
+    quote: From that result, subtract the amount of the rollover. Enter the remaining amount on line 5b.
+    page: 30
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  - doc: f1099r-2025
+    quote: G—Direct rollover of a distribution to a qualified plan, a section 403(b) plan, a governmental
+      section 457(b) plan, or an IRA.
+    page: 9
+    sha256: d6b7be486a4d7419968df8a7c8cc36284b672d5fe66cff12359255eb56d31f7a
+  port: auto
+- id: r.qcd
+  statement: A qualified charitable distribution (paid straight from an IRA to a charity when the owner
+    was at least 70½) is not taxable, up to $108,000 per person. It cannot also be deducted as a gift
+    on Schedule A. Over the limit, the tool stops.
+  kind: judgment
+  facts:
+  - /form1099Rs/*/qcd
+  - /stopsQcdOverLimit
+  sources:
+  - doc: i1040gi-2025
+    quote: If all or part of the distribution is a qualified charitable distribution (QCD), enter the
+      total distribution on line 4a. If the total amount distributed is a QCD, enter -0- on line 4b.
+    page: 27
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  - doc: i1040gi-2025
+    quote: You must have been at least age 70 1/2 when the distribution was made. Generally, your total
+      QCDs for the year can't be more than $108,000.
+    page: 27
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  - doc: p590b-2025
+    quote: The maximum annual exclusion for QCDs is $108,000.
+    page: 14
+    sha256: d18a592e55ce56d43953dc338272ece3984565792d6dca06989a6ca8121f7360
+  port: manual
+- id: r.pension_taxable
+  statement: For a pension or annuity, the taxable part is box 2a, less any rollover. If box 2a is blank
+    because the payer couldn't figure it (box 2b first box), the Simplified Method or General Rule is
+    needed. Not encoded; stop.
+  kind: exact
+  facts:
+  - /form1099Rs/*/taxable
+  - /form1040Line5a
+  - /form1040Line5b
+  - /stopsPensionTaxableUnknown
+  sources:
+  - doc: i1040gi-2025
+    quote: If your Form 1099-R doesn’t show the taxable amount, you must use the General Rule explained
+      in Pub. 939 to figure the taxable part to enter on line 5b.
+    page: 28
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  - doc: f1099r-2025
+    quote: If the first box is checked, the payer was unable to determine the taxable amount and box 2a
+      should be blank, except for a traditional IRA or traditional SIMPLE IRA.
+    page: 7
+    sha256: d6b7be486a4d7419968df8a7c8cc36284b672d5fe66cff12359255eb56d31f7a
+  port: auto
+- id: r.withholding
+  statement: Federal income tax withheld on a 1099-R (box 4) goes on line 25b.
+  kind: exact
+  facts:
+  - /form1099Rs/*/box4
+  - /form1040Line25b
+  sources:
+  - doc: i1040gi-2025
+    quote: Include on line 25b any federal income tax withheld on your Form(s) 1099-R.
+    page: 39
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  - doc: f1099r-2025
+    quote: Box 4. Shows federal income tax withheld. Include this amount on your income tax return as
+      tax withheld.
+    page: 7
+    sha256: d6b7be486a4d7419968df8a7c8cc36284b672d5fe66cff12359255eb56d31f7a
+  port: auto
+- id: r.early_distribution
+  statement: Code 1 means an early payout with no known exception. If no exception applies, the additional
+    tax is 10% of the taxable amount, on Schedule 2 line 8, without Form 5329. If the filer qualifies
+    for an exception (medical costs, education, first home, disability, separation at 55 or older and
+    others), Form 5329 is needed (stop). Code S (SIMPLE IRA, first 2 years) is 25% on Form 5329 (stop).
+  kind: judgment
+  facts:
+  - /form1099Rs/*/earlyExceptionClaimed
+  - /schedule2Line5
+  - /stopsEarlyDistributionForm5329
+  sources:
+  - doc: i1040gi-2025
+    quote: If only item (1) applies and distribution code 1 is correctly shown in box 7 of all your Forms
+      1099-R, you don't have to file Form 5329. Instead, multiply the taxable amount of the distribution
+      by 10% (0.10) and enter the result on line 8.
+    page: 112
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  - doc: i1040gi-2025
+    quote: But you must file Form 5329 if distribution code 1 is incorrectly shown in box 7 of Form 1099-R
+      or you qualify for an exception
+    page: 112
+    sha256: 482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a
+  - doc: i5329-2025
+    quote: you must multiply that amount by 25% instead of 10%.
+    page: 5
+    sha256: aec3d325edb26a0d20d3b81030feb97cf62ecc97fa90c9abd91d83dd22749146
+  port: manual
+- id: r.special_codes
+  statement: Codes 5, 6, 8, 9, A, C, D, E, F, K, L, M, N, P, R, U and W (prohibited transactions, exchanges,
+    excess contributions, insurance costs, 10-year averaging, death benefits, nonqualified annuities,
+    EPCRS, charitable gift annuities, hard-to-value assets, loans, loan offsets, recharacterizations,
+    ESOP dividends, long-term care) or a capital gain in box 3 each need rules not encoded. Stop.
+  kind: stop
+  facts:
+  - /stopsRetirementSpecialCase
+  sources:
+  - doc: f1099r-2025
+    quote: 5—Prohibited transaction.
+    page: 7
+    sha256: d6b7be486a4d7419968df8a7c8cc36284b672d5fe66cff12359255eb56d31f7a
+  - doc: f1099r-2025
+    quote: L—Loans treated as distributions.
+    page: 9
+    sha256: d6b7be486a4d7419968df8a7c8cc36284b672d5fe66cff12359255eb56d31f7a
+  - doc: f1099r-2025
+    quote: If you received a lump-sum distribution from a qualified plan and were born before January
+      2, 1936
+    page: 7
+    sha256: d6b7be486a4d7419968df8a7c8cc36284b672d5fe66cff12359255eb56d31f7a
+  port: manual

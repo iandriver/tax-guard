@@ -311,7 +311,7 @@ const Input = {
     adjustedGrossIncome: money.optional().describe('Form 1040 line 11a. Give it only when the filer has income or adjustments this tool does not add up (answers.hasOtherIncomeOrAdjustments true). Otherwise the tool adds it up and flags a typed value that disagrees.'),
     canBeClaimedAsDependent: z.boolean().optional(),
     spouseItemizes: z.boolean().optional().describe('Married filing separately only'),
-    agedBlindBoxes: z.number().int().min(0).max(4).optional().describe('Count of: born before Jan 2 1962; blind; spouse born before Jan 2 1962; spouse blind'),
+    agedBlindBoxes: z.number().int().min(0).max(4).optional().describe('Count of: born before Jan 2 1962; blind; spouse born before Jan 2 1962; spouse blind (2025: Jan 2 1961). Left blank, it counts the age boxes the youBornBefore/spouseBornBefore answers imply; type it when anyone is blind'),
     medicalExpenses: money.optional().describe('Unreimbursed medical and dental expenses'),
     stateLocalIncomeOrSalesTax: money.optional().describe('State and local income taxes paid in 2026 (or general sales taxes instead, not both). Leave out to use the W-2 boxes 17 and 19 total.'),
     realEstateTax: money.optional(),
@@ -367,6 +367,10 @@ const Input = {
     schedule1AOtherItems: z.boolean().optional().describe('With other income: tips or overtime on 1099-NEC/MISC/K or Form 4137, or excluded Puerto Rico income, Form 2555 or 4563'),
     taxableIncome: money.optional().describe('Form 1040 line 15. Optional: the tool figures it; a typed value that disagrees is flagged.'),
     otherIncomeIncludesEarnedIncome: z.boolean().optional().describe('With other income: does it include earned income (tips not on a W-2, household wages without a W-2, Medicaid waiver payments, disability pension before minimum retirement age)? true stops the family credits.'),
+    hohConsideredUnmarried: z.boolean().optional().describe('Head of household only: unmarried, or considered unmarried, at year end (see the question text). Ask; false stops.'),
+    hohHomeAndQualifyingPerson: z.boolean().optional().describe('Head of household only: paid over half the cost of a home shared over half the year with a qualifying person (or a dependent parent\'s home all year). Ask; false stops.'),
+    qssSpouseDiedInTime: z.boolean().optional().describe('Qualifying surviving spouse only: spouse died in one of the two prior years and no remarriage. Ask; false stops.'),
+    qssOtherConditions: z.boolean().optional().describe('Qualifying surviving spouse only: dependent child or stepchild lived in the home all year, paid over half its cost, could have filed jointly the year the spouse died. Ask; false stops.'),
     owesScheduleTwoPartOne: z.boolean().optional().describe('Must repay excess advance premium tax credit (Form 8962) or owes another Schedule 2 line 1 amount. AMT is figured, not asked. Asked when credits apply; true stops.'),
     hasOtherNonrefundableCredits: z.boolean().optional().describe('Claims another nonrefundable credit (education, saver\'s, energy, adoption, mortgage interest certificate, elderly or disabled). true stops.'),
     ctcFilerSsn: z.boolean().optional().describe('The filer (or one spouse on a joint return) has an SSN valid for work issued by the due date; the other has an SSN or ITIN'),
@@ -483,16 +487,73 @@ tool('tax_import_prior_return',
   }))
 
 tool('tax_fill_forms',
-  'Fill the 2025 IRS PDF forms (Form 1040 and Schedules 1, 1-A, 2, 3, A, B, D, SE, Forms 8949, 8606, 8959) from the same input tax1099_prepare takes, and write them to outDir with a "how each line was figured" page. Fills only lines the checker figured; every other line stays blank and the page says why. Never fills names, SSNs, addresses, bank numbers or signatures: afterwards, tax_add_identity lets the filer add those on a private local page you never see. Refuses while tax1099_prepare still has questions. The filer must review, complete and sign: this does not e-file. taxYear must be 2025 for now.',
+  'Fill the 2025 IRS PDF forms (Form 1040 and Schedules 1, 1-A, 2, 3, A, B, D, SE, Forms 8949, 8606, 8959) from the same input tax1099_prepare takes, and write them to outDir with a "how each line was figured" page. Fills only lines the checker figured; every other line stays blank and the page says why. Never fills names, SSNs, addresses, bank numbers or signatures: afterwards, tax_add_identity lets the filer add those on a private local page you never see. Refuses while tax1099_prepare still has questions, and (on the filer\'s own computer) until the filer has checked every yes/no answer on the private page from tax_confirm_answers. The filer must review, complete and sign: this does not e-file. taxYear must be 2025 for now.',
   { ...Input, outDir: z.string().describe('Absolute path of a folder to write the filled PDFs into (created if missing, owner-only). Synced folders (iCloud Drive, Desktop/Documents on a Mac, Dropbox, OneDrive, Google Drive, Box) are refused.'),
-    allowSyncedFolder: z.boolean().optional().describe('Only when the FILER, told that the folder copies their forms to a cloud service, says to write there anyway. Never set it on your own.') },
-  guard(async ({ taxYear = 2025, outDir, allowSyncedFolder, ...args }) => {
+    allowSyncedFolder: z.boolean().optional().describe('Only when the FILER, told that the folder copies their forms to a cloud service, says to write there anyway. Never set it on your own.'),
+    answersConfirmation: z.string().optional().describe('answers_confirmation from tax_confirm_answers_status, after the filer checked every yes/no answer on the private page. Required on the filer\'s own computer; you cannot make one yourself.') },
+  guard(async ({ taxYear = 2025, outDir, allowSyncedFolder, answersConfirmation, ...args }) => {
     if (!path.isAbsolute(outDir)) throw new Error('outDir must be an absolute path')
+    const { checkConfirmation } = await import('./confirm_answers.mjs')
+    const { remoteSession } = await import('./identity.mjs')
+    const remote = remoteSession()
+    if (!remote) { const why = checkConfirmation(args, answersConfirmation, describeFor(taxYear)); if (why) throw new Error(`Not filled: ${why}. The filer must check every yes/no answer themselves on the private page.`) }
     const { fillForms, writeFilled } = await import('./fill_forms.mjs')
-    const r = await fillForms(args, { taxYear })
+    const { answersToConfirm } = await import('./confirm_answers.mjs')
+    const r = await fillForms(args, { taxYear, answers: answersToConfirm(args, describeFor(taxYear)) })
     const wrote = writeFilled(outDir, r, args, { taxYear, allowSyncedFolder })
     return text({ wrote, folder: outDir, where_numbers_came_from: r.sources, filled: r.filled.length, left_blank: r.blanks, stops: r.stops.map(s => s.reason), flags: r.flags.map(f => f.label),
+      answers_checked_by_filer: !remote, ...(remote ? { answers_not_checked: `${remote}, so the private answer check page could not be used. The page "how each line was figured" lists every yes/no answer: the filer must read each one before signing.` } : {}),
       how_to_use: 'Tell the filer these are drafts: they must read every line against their documents, fill the blanks listed in left_blank (including names, SSNs and signatures), and sign. Do not describe the forms as complete or ready to file while left_blank or stops are non-empty.' })
+  }))
+
+// The answer check page (mcp/confirm_answers.mjs): the filer confirms every yes/no answer, the filing status and
+// each unusual number marked as checked, on a 127.0.0.1 page. tax_fill_forms asks for the confirmation it returns.
+const unwrap = s => { while (s && ['ZodOptional', 'ZodNullable', 'ZodDefault', 'ZodEffects'].includes(s._def?.typeName)) s = s._def.innerType || s._def.schema; return s }
+function zodDescription(p) {
+  let s = z.object(Input), d = null
+  for (const part of p.replace(/\[\d+\]/g, '.[]').split('.').filter(Boolean)) {
+    s = unwrap(s)
+    if (part === '[]') { if (s?._def?.typeName === 'ZodArray') s = s._def.type; continue }
+    const t = s?._def?.typeName
+    s = t === 'ZodObject' ? s.shape[part] : t === 'ZodRecord' ? s._def.valueType : undefined
+    if (!s) return null
+    d = s.description || unwrap(s)?.description || null
+  }
+  return d
+}
+const LIST_NAMES = { w2s: 'W-2', forms1099R: '1099-R', sales: 'sale', dependents: 'dependent', students: 'student', businesses: 'business', rentals: 'rental property', hsa: 'HSA' }
+const describeFor = taxYear => p => {
+  const z0 = zodDescription(p)
+  // zod descriptions talk to the assistant; drop those asides for the filer
+  const q = eng(taxYear).answerQuestion(p) || (z0 && z0.replace(/\s*(Ask[^.]*|Never [^.]*|[Tt]rue stops[^.]*|[Ff]alse stops[^.]*|[Yy]es stops[^.]*)(\.|$)/g, '').trim())
+  const where = [...p.matchAll(/([A-Za-z0-9_]+)\[(\d+)\]/g)].map(([, l, i]) => `${LIST_NAMES[l] || l} #${Number(i) + 1}`).join(', ')
+  return q ? (where ? `${where}: ${q}` : q) : null
+}
+tool('tax_confirm_answers',
+  'Before tax_fill_forms: open a private one-time page on the filer\'s own computer listing, in plain words, every yes/no answer in the input, the filing status, and each unusual number marked as checked. The filer marks each Right or Wrong. Only that page can produce the answers_confirmation that tax_fill_forms needs, and changing any answer afterwards voids it. Never mark answers yourself or guess them to get past a question: ask the filer. The page binds to 127.0.0.1, works once, and closes after 15 minutes. Not available in cloud or remote sessions (there, go through each answer with the filer in the chat).',
+  { ...Input },
+  guard(async ({ taxYear = 2025, ...args }) => {
+    const { startConfirm } = await import('./confirm_answers.mjs')
+    const pg = await startConfirm(args, { describe: describeFor(taxYear) })
+    const caps = server.server.getClientCapabilities?.() || {}
+    if (caps.elicitation?.url) {
+      const res = await server.server.elicitInput({ mode: 'url', elicitationId: crypto.randomUUID(), url: pg.url,
+        message: `Open a private page on this computer to check the ${pg.count} answers your assistant will use for your tax forms.` })
+      if (res.action !== 'accept') { pg.state.close(); return text({ state: res.action === 'decline' ? 'declined' : 'cancelled', how_to_use: 'The filer did not open the page. Nothing was confirmed, so tax_fill_forms will refuse. Ask whether they want to try again.' }) }
+      return text({ state: 'waiting', answers_to_check: pg.count, how_to_use: 'When the filer says they sent the page, call tax_confirm_answers_status.' })
+    }
+    const opened = openInBrowser(pg.url)
+    return text({ state: 'waiting', answers_to_check: pg.count, opened_in_browser: opened,
+      ...(opened ? {} : { link: pg.url, link_note: 'Give this link to the filer to open in a browser on THIS computer. It works once, for 15 minutes.' }),
+      how_to_use: 'Ask the filer to read each answer on the page and mark it Right or Wrong themselves. When they say they sent it, call tax_confirm_answers_status.' })
+  }))
+tool('tax_confirm_answers_status',
+  'Whether the answer check page from tax_confirm_answers is waiting, confirmed, rejected (with the answers the filer marked wrong), expired or closed. When confirmed, returns answers_confirmation for tax_fill_forms.',
+  {},
+  guard(async () => {
+    const { confirmStatus } = await import('./confirm_answers.mjs')
+    const s = confirmStatus()
+    return text({ ...s, how_to_use: s.state === 'confirmed' ? 'Pass answers_confirmation to tax_fill_forms together with exactly the same input.' : s.state === 'rejected' ? 'Ask the filer about each answer in wrong, in plain words, fix the input, run tax1099_prepare again, then open a new check with tax_confirm_answers.' : s.state === 'waiting' ? 'Still waiting for the filer.' : 'Nothing was confirmed. Call tax_confirm_answers again when the filer is ready.' })
   }))
 
 // The private identity page (mcp/identity.mjs): SSNs, names, address and bank numbers are typed on a page served by

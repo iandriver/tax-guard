@@ -130,9 +130,19 @@ disagree for that reason alone. Amending (Form 1040-X) is the filer's decision.
    loan. Ask the filer about a new-vehicle loan yourself (Form 1098-VLI); the tool
    can't know about one it isn't given. Line 13b (QBI) is typed.
 
-7. Filling the forms (2025 only, for now). Once `questions` is empty, you can call
-   `tax_fill_forms` with the same input, `taxYear: 2025` and an `outDir` the filer
-   chooses (not a shared or synced folder). It writes draft PDFs and a page that
+7. Filling the forms (2025 only, for now). Once `questions` is empty, first call
+   `tax_confirm_answers` with the same input. It opens a private page on the filer's
+   computer that lists every yes/no answer, the filing status and each unusual number
+   marked as checked, in plain words; the filer marks each one Right or Wrong. Never
+   answer those questions yourself to get past them. When the filer says they sent the
+   page, call `tax_confirm_answers_status`. If it says `rejected`, ask about each
+   answer in `wrong`, fix the input and open a new check. If it says `confirmed`, call
+   `tax_fill_forms` with `answersConfirmation` set to `answers_confirmation` and the same input, `taxYear: 2025` and an `outDir` the filer
+   chooses (not a shared or synced folder). Changing any answer voids the
+   confirmation. In a cloud or remote session the page can't open: go through each
+   answer with the filer in the chat instead; the filler then fills, says
+   `answers_checked_by_filer: false`, and its explanation page lists every answer for
+   the filer to read before signing. It writes draft PDFs and a page that
    says how each line was figured. Tell the filer plainly: these are drafts. They
    must check each line against their documents, fill every line in `left_blank`
    (names, SSNs, credits, other income and the rest), and sign. Never call the

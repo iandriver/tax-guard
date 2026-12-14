@@ -13,7 +13,7 @@
 
 import crypto from 'node:crypto'
 
-export const TOOL = { name: 'tax-guard', version: '0.26.0' }
+export const TOOL = { name: 'tax-guard', version: '0.27.0' }
 
 const KEY = crypto.randomBytes(32)
 export const SESSION = crypto.createHash('sha256').update(KEY).digest('hex').slice(0, 12)   // names the key without revealing it

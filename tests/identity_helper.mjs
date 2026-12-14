@@ -17,3 +17,13 @@ export async function submitPage(url, fields = FILER) {
   const nonce = /name="nonce" value="([^"]+)"/.exec(g.body)?.[1]
   return req(url, 'POST', new URLSearchParams({ ...fields, nonce }).toString())
 }
+
+// Plays the filer on the answer check page: mark every answer Right (or the listed rows Wrong).
+export async function confirmPage(url, { wrongRows = [] } = {}) {
+  const g = await req(url, 'GET')
+  const nonce = /name="nonce" value="([^"]+)"/.exec(g.body)?.[1]
+  const rows = [...g.body.matchAll(/name="a(\d+)" value="ok"/g)].map(m => Number(m[1]))
+  const f = { nonce }; for (const i of rows) f[`a${i}`] = wrongRows.includes(i) ? 'wrong' : 'ok'
+  const r = await req(url, 'POST', new URLSearchParams(f).toString())
+  return { ...r, page: g.body, rows: rows.length }
+}

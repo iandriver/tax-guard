@@ -9,7 +9,7 @@ import path from 'node:path'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { ElicitRequestSchema, ElicitationCompleteNotificationSchema } from '@modelcontextprotocol/sdk/types.js'
-import { submitPage, SECRETS } from './identity_helper.mjs'
+import { submitPage, confirmPage, SECRETS } from './identity_helper.mjs'
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const server = path.resolve(process.argv[2] || path.join(ROOT, 'mcp', 'server.mjs'))
 const tmp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'idmcp-')))
@@ -36,7 +36,19 @@ async function connect(caps) {
 {
   const { c, call, stderr } = await connect({})
   const drafts = path.join(tmp, 'drafts'), final = path.join(tmp, 'final')
-  ok(!(await call('tax_fill_forms', { ...input, taxYear: 2025, outDir: drafts })).r.isError, 'drafts filled')
+  const refused = await call('tax_fill_forms', { ...input, taxYear: 2025, outDir: drafts })
+  ok(refused.r.isError && /has not confirmed/.test(refused.t) && !fs.existsSync(drafts), 'no fill before the filer checks the answers')
+  const ca = await call('tax_confirm_answers', { ...input, taxYear: 2025 })
+  ok(ca.j?.link?.startsWith('http://127.0.0.1:') && ca.j.answers_to_check > 3, 'answer check page link comes back: ' + ca.t.slice(0, 200))
+  ok((await confirmPage(ca.j.link)).status === 200, 'filer marks every answer right')
+  const cs = await call('tax_confirm_answers_status', {})
+  ok(cs.j?.state === 'confirmed' && cs.j.answers_confirmation, 'status: confirmed')
+  const flipped = structuredClone(input); flipped.answers.hasForeignAccountOrTrust = !flipped.answers.hasForeignAccountOrTrust
+  const v1 = await call('tax_fill_forms', { ...flipped, taxYear: 2025, outDir: drafts, answersConfirmation: cs.j.answers_confirmation })
+  ok(v1.r.isError && /changed since/.test(v1.t), 'a changed answer voids the confirmation')
+  const filledOk = await call('tax_fill_forms', { ...input, taxYear: 2025, outDir: drafts, answersConfirmation: cs.j.answers_confirmation })
+  ok(!filledOk.r.isError && filledOk.j?.answers_checked_by_filer === true, 'drafts filled ' + filledOk.t.slice(0, 200))
+  ok(/## Your answers/.test(fs.readFileSync(path.join(drafts, 'how_each_line_was_figured.md'), 'utf8')), 'explain page lists the answers')
   const a = await call('tax_add_identity', { folder: drafts, finalDir: final })
   ok(!a.r.isError && a.j?.link?.startsWith('http://127.0.0.1:') && a.j.opened_in_browser === false, 'no elicitation, no browser: the link comes back ' + a.t.slice(0, 200))
   ok((await call('tax_add_identity_status', {})).j?.state === 'waiting', 'status: waiting')
@@ -58,7 +70,13 @@ async function connect(caps) {
   c.setRequestHandler(ElicitRequestSchema, async req => { shown = req.params; setTimeout(() => submitPage(req.params.url), 50); return { action: 'accept' } })
   c.setNotificationHandler(ElicitationCompleteNotificationSchema, nt => { completed = nt.params.elicitationId })
   const drafts = path.join(tmp, 'drafts2'), final = path.join(tmp, 'final2')
-  await call('tax_fill_forms', { ...input, taxYear: 2025, outDir: drafts })
+  c.setRequestHandler(ElicitRequestSchema, async req => { shown = req.params; setTimeout(() => confirmPage(req.params.url), 50); return { action: 'accept' } })
+  const ca = await call('tax_confirm_answers', { ...input, taxYear: 2025 })
+  ok(ca.j?.state === 'waiting' && !/127\.0\.0\.1/.test(ca.t), 'answer check: link went to the app, not the answer')
+  let cs; for (let i = 0; i < 40 && (cs = await call('tax_confirm_answers_status', {})).j?.state === 'waiting'; i++) await new Promise(r => setTimeout(r, 50))
+  ok(cs.j?.state === 'confirmed', 'answer check confirmed through the app')
+  c.setRequestHandler(ElicitRequestSchema, async req => { shown = req.params; setTimeout(() => submitPage(req.params.url), 50); return { action: 'accept' } })
+  await call('tax_fill_forms', { ...input, taxYear: 2025, outDir: drafts, answersConfirmation: cs.j.answers_confirmation })
   const a = await call('tax_add_identity', { folder: drafts, finalDir: final })
   ok(shown?.mode === 'url' && shown.url.startsWith('http://127.0.0.1:'), 'the app was handed the link')
   ok(a.j?.state === 'done' && !a.t.includes(shown?.url) && !/127\.0\.0\.1/.test(a.t), 'tool answer says done and never shows the link')

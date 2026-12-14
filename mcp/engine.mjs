@@ -90,6 +90,11 @@ const FILER_ANSWERS = {
   tipsQualify: ['/writableTipsQualify', bool],
   schedule1AOtherItems: ['/writableSchedule1AOtherItems', bool],
   iraSpecialCases: ['/writableIraSpecialCases', bool],
+  // filing status checks (asked only for head of household or qualifying surviving spouse)
+  hohConsideredUnmarried: ['/writableHohConsideredUnmarried', bool],
+  hohHomeAndQualifyingPerson: ['/writableHohHomeAndQualifyingPerson', bool],
+  qssSpouseDiedInTime: ['/writableQssSpouseDiedInTime', bool],
+  qssOtherConditions: ['/writableQssOtherConditions', bool],
   // layer 11: family credits (asked only when they matter)
   otherIncomeIncludesEarnedIncome: ['/writableOtherIncomeIncludesEarnedIncome', bool],
   owesScheduleTwoPartOne: ['/writableOwesScheduleTwoPartOne', bool],
@@ -768,6 +773,7 @@ const FLAGS_ALL = [['/flagsEducationNo1098T', 'A student was left out of the edu
   ['/flagsForm8889', 'W-2 box 12 code W: file Form 8889 for the HSA'],
   ['/flagsStockOptionIncome', 'W-2 box 12 code V: option income is already in wages; add it to the basis of those shares when sold'],
   ['/flagsSchedule1AMarriedSeparate', 'Married filing separately: the tips, overtime and senior deductions are not allowed (they would be on a joint return)'],
+  ['/flagsAgeBoxesBelowAnswers', 'deductions.agedBlindBoxes counts fewer boxes than the birth-date answers imply: each filer 65 or older gets the extra standard deduction'],
   ['/flagsSeniorAgeBoxUnchecked', 'Born before January 2, 1962 but no age 65 box checked: the senior deduction is in addition to the extra standard deduction for age 65'],
   ['/flagsAdditionalMedicareRefund', 'Additional Medicare Tax was withheld but is not owed: line 25c returns it'],
   ['/flagsQcdNotACharityDeduction', 'A qualified charitable distribution is already left out of income: do not also deduct it on Schedule A'],
@@ -826,6 +832,7 @@ export function evaluate(input) {
     return { where, answerKey: Y25 ? key.replace(/^prior2025/, 'priorYear').replace(/^form1040Line13b$/, 'qbiDeduction').replace(/BornBefore1962$/, 'BornBefore1961') : key, question: m.description, rules: m.rules }
   }
   const questions = [
+    ...['hohConsideredUnmarried', 'hohHomeAndQualifyingPerson', 'qssSpouseDiedInTime', 'qssOtherConditions'].map(k => ask('answers', k, `/${k}`, FILER_ANSWERS[k][0])),
     ask('answers', 'hasForeignAccountOrTrust', '/hasForeignAccountOrTrust', '/hasForeignAccountOrTrust'),
       ask('answers', 'hasOutOfScopeInterestItems', '/hasOutOfScopeInterestItems', '/hasOutOfScopeInterestItems'),
     ask('answers', 'claimsSavingsBondEducationExclusion', '/claimsSavingsBondEducationExclusion', '/writableClaimsSavingsBondEducationExclusion'),
@@ -1137,4 +1144,16 @@ function form8863Out(graph, studentIds, input) {
       creditLimitWorksheetLine6: value(graph, '/form8863LimitLine6'), line19: L('19') },
     toForm1040Line29: L('8'), toSchedule3Line3: L('19'),
     note: 'The American opportunity credit is used whenever a student qualifies (it is always the larger). Lines 22a(4) EIN and student names/SSNs are yours to copy from Form 1098-T.' }
+}
+
+/** The filer-facing question behind an input path such as answers.k, deductions.k or dependents[0].k, in this year's words (for the answer check page). */
+export function answerQuestion(p) {
+  const parts = p.replace(/\[\d+\]/g, '/*').split(/[./]/).filter(Boolean)
+  const k = parts[parts.length - 1], cap = k[0].toUpperCase() + k.slice(1)
+  const tries = []
+  if (parts.length === 2 && parts[0] === 'answers') tries.push(FILER_ANSWERS[k]?.[0], `/${k}`)
+  else if (parts.length === 2 && parts[0] === 'deductions') tries.push(DED_ANSWERS[k]?.[0], `/${k}`)
+  else if (parts.length >= 3 && parts[1] === '*') for (const l of [parts[0], parts[0] + 's']) tries.push(`/${l}/*/writable${cap}`, `/${l}/*/${k}`)
+  for (const t of tries) { const d = t && FACT_META[t]?.description; if (d) return d.replace(/\s*\(only asked when relevant\)/, '') }
+  return null
 }

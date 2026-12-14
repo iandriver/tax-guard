@@ -1,6 +1,6 @@
 {
   "name": "tax-guard",
-  "version": "0.25.0",
+  "version": "0.26.0",
   "mcpName": "io.github.iandriver/tax-guard",
   "description": "Checked federal tax rules (2025, 2026) for AI assistants, served over MCP. Runs locally; not tax advice.",
   "type": "module",

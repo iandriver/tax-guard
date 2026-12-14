@@ -9,7 +9,7 @@ import { inputsFromRecord, rollForward, takeFromConversions, checkRecord } from 
 const E = { 2025: await import('../mcp/engine.mjs?year=2025'), 2026: await import('../mcp/engine.mjs?year=2026') }
 const c2 = x => Math.round(x * 100) / 100
 const answers = y => ({ hasForeignAccountOrTrust: false, hasOutOfScopeInterestItems: false, hasOtherScheduleDItems: false, hasCapitalLossCarryover: false,
-  hasOtherIncomeOrAdjustments: false, iraSpecialCases: false, niitOtherItems: false, amtOtherItems: false,
+  hasOtherIncomeOrAdjustments: false, iraSpecialCases: false, niitOtherItems: false, amtOtherItems: false, form5329OtherParts: false,
   [`youBornBefore${y === 2026 ? 1962 : 1961}`]: false, [`spouseBornBefore${y === 2026 ? 1962 : 1961}`]: false })
 const DED = { canBeClaimedAsDependent: false, hasOtherItemizedDeductions: false, form1040Line13b: 0 }
 let checks = 0

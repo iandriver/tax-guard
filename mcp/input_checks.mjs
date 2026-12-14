@@ -74,7 +74,7 @@ export function checkInputs(input, taxYear = 2026) {
 
   ;(input.sales || []).forEach((s, i) => {
     const at = `sales[${i}]`
-    neg(at, s, ['proceeds', 'basis', 'washSale', 'marketDiscount', 'withholding'])
+    neg(at, s, ['proceeds', 'basis', 'washSale', 'washSaleFound', 'washBasisAdded', 'marketDiscount', 'withholding'])
   })
 
   // Layer 12: 1099-MISC, 1099-K, 1099-SA, HSAs

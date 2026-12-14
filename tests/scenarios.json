@@ -2922,42 +2922,6 @@
   }
  },
  {
-  "name": "Early payout with an exception stops (Form 5329)",
-  "mistake": "Agent drops the 10% tax without filing Form 5329.",
-  "input": {
-   "filingStatus": "single",
-   "retirement": [
-    {
-     "payer": "IRA",
-     "box1": 20000,
-     "ira": true,
-     "codes": "1",
-     "rolledOver": 0,
-     "earlyExceptionClaimed": true
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "iraBasisOrConversion": false,
-    "youBornBefore1962": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "form1040Line13b": 0
-   }
-  },
-  "expect": {
-   "stops": [
-    "/stopsEarlyDistributionForm5329"
-   ]
-  }
- },
- {
   "name": "Code 2: exception already applies, no 10% tax",
   "mistake": "Agent charges the 10% tax on a code 2 payout.",
   "input": {
@@ -3272,41 +3236,6 @@
   "expect": {
    "stops": [
     "/stopsRetirementSpecialCase"
-   ]
-  }
- },
- {
-  "name": "SIMPLE IRA in its first two years (code S) stops",
-  "mistake": "Agent uses 10% instead of 25%.",
-  "input": {
-   "filingStatus": "single",
-   "retirement": [
-    {
-     "payer": "SIMPLE",
-     "box1": 5000,
-     "ira": true,
-     "codes": "S",
-     "rolledOver": 0
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "iraBasisOrConversion": false,
-    "youBornBefore1962": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "form1040Line13b": 0
-   }
-  },
-  "expect": {
-   "stops": [
-    "/stopsEarlyDistributionForm5329"
    ]
   }
  },
@@ -7430,1179 +7359,6 @@
   }
  },
  {
-  "name": "Layer 12: HSA: contributions you made are deducted; the employer's (code W) reduce the limit",
-  "mistake": "Agent deducts the payroll HSA money too, or forgets it counts toward the limit.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870,
-     "box12": {
-      "W": 1000
-     }
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1962": false,
-    "spouseBornBefore1962": false,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "form1040Line13b": 0
-   },
-   "hsa": [
-    {
-     "age55OrOlder": false,
-     "testingPeriodFailure": false,
-     "contributions": 3000,
-     "monthsSelfOnly": 12,
-     "monthsFamily": 0,
-     "employerTimingIssue": false
-    }
-   ]
-  },
-  "expect": {
-   "stops": [],
-   "f8889.0.line3": 4400,
-   "f8889.0.line9": 1000,
-   "f8889.0.line12": 3400,
-   "f8889.0.line13": 3000,
-   "/schedule1Line13": 3000,
-   "/form1040Line10": 3000,
-   "/form1040Line11a": 57000
-  }
- },
- {
-  "name": "Layer 12: HSA: pre-tax payroll contributions are not deducted again",
-  "mistake": "Agent puts W-2 code W on Schedule 1 line 13 although it was never in box 1.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870,
-     "box12": {
-      "W": 2500
-     }
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1962": false,
-    "spouseBornBefore1962": false,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "form1040Line13b": 0
-   },
-   "hsa": [
-    {
-     "age55OrOlder": false,
-     "testingPeriodFailure": false,
-     "monthsSelfOnly": 12,
-     "monthsFamily": 0,
-     "employerTimingIssue": false
-    }
-   ]
-  },
-  "expect": {
-   "stops": [],
-   "f8889.0.line2": 0,
-   "f8889.0.line13": 0,
-   "/schedule1Line13": 0,
-   "/form1040Line11a": 60000
-  }
- },
- {
-  "name": "Layer 12: HSA: a person with code W but no HSA entered stops",
-  "mistake": "Agent ignores code W and skips Form 8889.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870,
-     "box12": {
-      "W": 1200
-     }
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1962": false,
-    "spouseBornBefore1962": false,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "form1040Line13b": 0
-   }
-  },
-  "expect": {
-   "stops": [
-    "/stopsHsaMissing"
-   ]
-  }
- },
- {
-  "name": "Layer 12: HSA: Medicare from July, 55 or older: six months of $5,400 / 12",
-  "mistake": "Agent allows the full-year limit after Medicare starts.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1962": false,
-    "spouseBornBefore1962": false,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "form1040Line13b": 0
-   },
-   "hsa": [
-    {
-     "age55OrOlder": true,
-     "testingPeriodFailure": false,
-     "contributions": 10000,
-     "monthsSelfOnly": 6,
-     "monthsFamily": 0,
-     "eligibleOnDecember1": false,
-     "excessWithdrawn": true
-    }
-   ]
-  },
-  "expect": {
-   "stops": [],
-   "f8889.0.line3": 2700.0,
-   "f8889.0.line13": 2700.0,
-   "flags": [
-    "/flagsHsaExcessWithdrawn"
-   ]
-  }
- },
- {
-  "name": "Layer 12: HSA: married, 55 or older, family coverage all year: catch-up on line 7",
-  "mistake": "Agent adds the $1,000 to line 3 for a married filer with family coverage.",
-  "input": {
-   "filingStatus": "mfj",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 90000,
-     "box2": 9000,
-     "box3": 90000,
-     "box4": 5580,
-     "box5": 90000,
-     "box6": 1305,
-     "isSpouse": false
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1962": false,
-    "spouseBornBefore1962": false,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "form1040Line13b": 0
-   },
-   "hsa": [
-    {
-     "age55OrOlder": true,
-     "testingPeriodFailure": false,
-     "isSpouse": false,
-     "contributions": 9750,
-     "monthsSelfOnly": 0,
-     "monthsFamily": 12,
-     "spouseHasSeparateHsa": false
-    }
-   ]
-  },
-  "expect": {
-   "stops": [],
-   "f8889.0.line3": 8750,
-   "f8889.0.line7": 1000,
-   "f8889.0.line8": 9750,
-   "f8889.0.line13": 9750
-  }
- },
- {
-  "name": "Layer 12: HSA: unmarried, 55 or older, family coverage: catch-up in line 3",
-  "mistake": "Agent leaves out the $1,000 for an unmarried filer over 55.",
-  "input": {
-   "filingStatus": "hoh",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1962": false,
-    "spouseBornBefore1962": false,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "form1040Line13b": 0
-   },
-   "hsa": [
-    {
-     "age55OrOlder": true,
-     "testingPeriodFailure": false,
-     "contributions": 9750,
-     "monthsSelfOnly": 0,
-     "monthsFamily": 12
-    }
-   ]
-  },
-  "expect": {
-   "stops": [],
-   "f8889.0.line3": 9750,
-   "f8889.0.line7": 0,
-   "f8889.0.line13": 9750
-  }
- },
- {
-  "name": "Layer 12: HSA: spouses with separate HSAs split the family limit",
-  "mistake": "Agent gives each spouse the whole family limit.",
-  "input": {
-   "filingStatus": "mfj",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 90000,
-     "box2": 9000,
-     "box3": 90000,
-     "box4": 5580,
-     "box5": 90000,
-     "box6": 1305,
-     "isSpouse": false
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1962": false,
-    "spouseBornBefore1962": false,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "form1040Line13b": 0
-   },
-   "hsa": [
-    {
-     "age55OrOlder": false,
-     "testingPeriodFailure": false,
-     "isSpouse": false,
-     "contributions": 4375.0,
-     "monthsSelfOnly": 0,
-     "monthsFamily": 12,
-     "spouseHasSeparateHsa": true
-    },
-    {
-     "age55OrOlder": false,
-     "testingPeriodFailure": false,
-     "isSpouse": true,
-     "contributions": 3000,
-     "monthsSelfOnly": 0,
-     "monthsFamily": 12,
-     "spouseHasSeparateHsa": true
-    }
-   ]
-  },
-  "expect": {
-   "stops": [],
-   "f8889.0.line6": 4375.0,
-   "f8889.1.line6": 4375.0,
-   "f8889.0.line13": 4375.0,
-   "f8889.1.line13": 3000,
-   "/schedule1Line13": 7375
-  }
- },
- {
-  "name": "Layer 12: HSA: contributions over the limit left in the account stop for Form 5329",
-  "mistake": "Agent deducts only the limit and says nothing about the 6% tax.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1962": false,
-    "spouseBornBefore1962": false,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "form1040Line13b": 0
-   },
-   "hsa": [
-    {
-     "age55OrOlder": false,
-     "testingPeriodFailure": false,
-     "contributions": 4900,
-     "monthsSelfOnly": 12,
-     "monthsFamily": 0,
-     "excessWithdrawn": false
-    }
-   ]
-  },
-  "expect": {
-   "stops": [
-    "/stopsHsaExcess"
-   ],
-   "f8889.0.line13": 4400
-  }
- },
- {
-  "name": "Layer 12: HSA: payouts not spent on medical care are taxed, plus 20%",
-  "mistake": "Agent treats every HSA payout as tax free.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1962": false,
-    "spouseBornBefore1962": false,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "form1040Line13b": 0
-   },
-   "sa1099": [
-    {
-     "payer": "T",
-     "box1": 2000,
-     "code": "1"
-    }
-   ],
-   "hsa": [
-    {
-     "age55OrOlder": false,
-     "testingPeriodFailure": false,
-     "qualifiedMedicalExpenses": 1500,
-     "exceptedAmount": 0
-    }
-   ]
-  },
-  "expect": {
-   "stops": [],
-   "f8889.0.line14a": 2000,
-   "f8889.0.line16": 500,
-   "f8889.0.line17b": 100,
-   "/schedule1Line8f": 500,
-   "/schedule2Line13c": 100,
-   "/form1040Line11a": 60500
-  }
- },
- {
-  "name": "Layer 12: HSA: after 65, taxable payouts skip the 20% tax",
-  "mistake": "Agent adds the 20% tax for a filer over 65.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1962": false,
-    "spouseBornBefore1962": false,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "form1040Line13b": 0
-   },
-   "sa1099": [
-    {
-     "payer": "T",
-     "box1": 2000,
-     "code": "1"
-    }
-   ],
-   "hsa": [
-    {
-     "age55OrOlder": false,
-     "testingPeriodFailure": false,
-     "qualifiedMedicalExpenses": 0,
-     "exceptedAmount": 2000
-    }
-   ]
-  },
-  "expect": {
-   "stops": [],
-   "f8889.0.line16": 2000,
-   "f8889.0.line17a": true,
-   "f8889.0.line17b": 0,
-   "/schedule1Line8f": 2000,
-   "/schedule2Line13c": 0
-  }
- },
- {
-  "name": "Layer 12: HSA: excess taken out (code 2): not taxed as a payout, earnings are other income",
-  "mistake": "Agent taxes the returned excess, or misses the earnings.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1962": false,
-    "spouseBornBefore1962": false,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "form1040Line13b": 0
-   },
-   "sa1099": [
-    {
-     "payer": "T",
-     "box1": 650,
-     "box2": 50,
-     "code": "2"
-    }
-   ],
-   "hsa": [
-    {
-     "age55OrOlder": false,
-     "testingPeriodFailure": false,
-     "qualifiedMedicalExpenses": 0
-    }
-   ]
-  },
-  "expect": {
-   "stops": [],
-   "f8889.0.line14b": 650,
-   "f8889.0.line16": 0,
-   "/schedule1Line8z": 50,
-   "/form1040Line11a": 60050
-  }
- },
- {
-  "name": "Layer 12: 1099-K: personal things sold at a loss are not income",
-  "mistake": "Agent adds the whole 1099-K to income.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1962": false,
-    "spouseBornBefore1962": false,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "form1040Line13b": 0
-   },
-   "k1099": [
-    {
-     "filer": "App",
-     "box1a": 3000,
-     "allBusiness": false,
-     "personalLossPart": 2400,
-     "errorPart": 600
-    }
-   ]
-  },
-  "expect": {
-   "stops": [],
-   "/schedule1Form1099KEntry": 3000,
-   "/form1040Line11a": 60000,
-   "flags": [
-    "/flagsForm1099KEntry"
-   ]
-  }
- },
- {
-  "name": "Layer 12: 1099-K: business income needs a Schedule C",
-  "mistake": "Agent puts business 1099-K income on Schedule 1 line 8z.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1962": false,
-    "spouseBornBefore1962": false,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "form1040Line13b": 0
-   },
-   "k1099": [
-    {
-     "filer": "App",
-     "box1a": 5000,
-     "allBusiness": true
-    }
-   ]
-  },
-  "expect": {
-   "stops": [
-    "/stopsNecWithoutBusiness"
-   ]
-  }
- },
- {
-  "name": "Layer 12: 1099-K: business part must be in Schedule C line 1",
-  "mistake": "Agent reports less than the 1099-K business amount.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1962": false,
-    "spouseBornBefore1962": false,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "form1040Line13b": 0
-   },
-   "k1099": [
-    {
-     "filer": "App",
-     "box1a": 5000,
-     "allBusiness": false,
-     "errorPart": 1000
-    }
-   ],
-   "businesses": [
-    {
-     "name": "Crafts",
-     "forProfit": true,
-     "specialCases": false,
-     "grossReceipts": 3000
-    }
-   ]
-  },
-  "expect": {
-   "stops": [],
-   "k.0.business": 4000,
-   "/schedule1Form1099KEntry": 1000,
-   "flags": [
-    "/flagsNecMoreThanReceipts"
-   ]
-  }
- },
- {
-  "name": "Layer 12: 1099-K: not all business but no split stops",
-  "mistake": "Agent guesses the split.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1962": false,
-    "spouseBornBefore1962": false,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "form1040Line13b": 0
-   },
-   "k1099": [
-    {
-     "filer": "App",
-     "box1a": 800,
-     "allBusiness": false
-    }
-   ]
-  },
-  "expect": {
-   "stops": [
-    "/stopsForm1099KSplitMissing"
-   ]
-  }
- },
- {
-  "name": "Layer 12: 1099-K: personal items sold at a gain must be entered as sales",
-  "mistake": "Agent puts the gain in the Schedule 1 entry space.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1962": false,
-    "spouseBornBefore1962": false,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "form1040Line13b": 0
-   },
-   "k1099": [
-    {
-     "filer": "App",
-     "box1a": 1200,
-     "allBusiness": false,
-     "personalGainPart": 1200,
-     "gainSalesEntered": false
-    }
-   ]
-  },
-  "expect": {
-   "stops": [
-    "/stopsForm1099KGainSales"
-   ],
-   "/schedule1Form1099KEntry": 0
-  }
- },
- {
-  "name": "Layer 12: 1099-MISC: a prize goes on line 8i and its withholding on line 25b",
-  "mistake": "Agent skips 1099-MISC box 4 withholding.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1962": false,
-    "spouseBornBefore1962": false,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "form1040Line13b": 0
-   },
-   "misc": [
-    {
-     "payer": "Contest",
-     "box3": 1200,
-     "box4": 240,
-     "box3Business": false,
-     "box3PrizeOrAward": true
-    }
-   ]
-  },
-  "expect": {
-   "stops": [],
-   "/schedule1Line8i": 1200,
-   "/form1040Line8": 1200,
-   "/form1040Line25b": 240,
-   "/form1040Line11a": 61200
-  }
- },
- {
-  "name": "Layer 12: 1099-MISC: substitute payments are other income, not dividends",
-  "mistake": "Agent treats box 8 as qualified dividends.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1962": false,
-    "spouseBornBefore1962": false,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "form1040Line13b": 0
-   },
-   "misc": [
-    {
-     "payer": "Broker",
-     "box8": 300
-    }
-   ]
-  },
-  "expect": {
-   "stops": [],
-   "/schedule1Line8z": 300,
-   "/form1040Line3a": 0,
-   "/form1040Line11a": 60300
-  }
- },
- {
-  "name": "Layer 12: 1099-MISC: rents stop (Schedule E)",
-  "mistake": "Agent puts rent on Schedule 1 line 8z.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1962": false,
-    "spouseBornBefore1962": false,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "form1040Line13b": 0
-   },
-   "misc": [
-    {
-     "payer": "Tenant",
-     "box1": 12000
-    }
-   ]
-  },
-  "expect": {
-   "stops": [
-    "/stopsMiscRentsRoyalties"
-   ]
-  }
- },
- {
-  "name": "Layer 12: 1099-MISC: box 3 business income needs a Schedule C",
-  "mistake": "Agent puts business income on line 8z and skips SE tax.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1962": false,
-    "spouseBornBefore1962": false,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "form1040Line13b": 0
-   },
-   "misc": [
-    {
-     "payer": "Client",
-     "box3": 4000,
-     "box3Business": true
-    }
-   ]
-  },
-  "expect": {
-   "stops": [
-    "/stopsNecWithoutBusiness"
-   ]
-  }
- },
- {
-  "name": "Layer 12: HSA: Pub. 969 Example 2, self-only then family from November: December's family limit",
-  "mistake": "Agent prorates the limit although coverage was family on December 1.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1962": false,
-    "spouseBornBefore1962": false,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "form1040Line13b": 0
-   },
-   "hsa": [
-    {
-     "age55OrOlder": false,
-     "testingPeriodFailure": false,
-     "contributions": 8750,
-     "monthsSelfOnly": 10,
-     "monthsFamily": 2,
-     "familyOnDecember1": true
-    }
-   ]
-  },
-  "expect": {
-   "stops": [],
-   "f8889.0.line1": "family",
-   "f8889.0.line3": 8750,
-   "f8889.0.line13": 8750,
-   "flags": [
-    "/flagsHsaLastMonthRule"
-   ]
-  }
- },
- {
-  "name": "Layer 12: 1099-MISC: tips in box 13a stop (Schedule 1-A for 1099 tips not encoded)",
-  "mistake": "Agent deducts 1099 tips like W-2 tips.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1962": false,
-    "spouseBornBefore1962": false,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "form1040Line13b": 0
-   },
-   "misc": [
-    {
-     "payer": "Salon",
-     "box3": 3000,
-     "box13a": 3000,
-     "box3Business": true
-    }
-   ]
-  },
-  "expect": {
-   "stops": [
-    "/stopsMiscTipsOvertime",
-    "/stopsNecWithoutBusiness"
-   ]
-  }
- },
- {
   "name": "Layer 13: QBI: 20% of Schedule C profit after the SE tax deduction",
   "mistake": "Agent takes 20% of the full Schedule C profit, ignoring the SE tax deduction.",
   "input": {
@@ -11368,6 +10124,1184 @@
   }
  },
  {
+  "name": "Layer 12: HSA: contributions you made are deducted; the employer's (code W) reduce the limit",
+  "mistake": "Agent deducts the payroll HSA money too, or forgets it counts toward the limit.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870,
+     "box12": {
+      "W": 1000
+     }
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "hsa": [
+    {
+     "age55OrOlder": false,
+     "testingPeriodFailure": false,
+     "contributions": 3000,
+     "monthsSelfOnly": 12,
+     "monthsFamily": 0,
+     "employerTimingIssue": false
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "f8889.0.line3": 4400,
+   "f8889.0.line9": 1000,
+   "f8889.0.line12": 3400,
+   "f8889.0.line13": 3000,
+   "/schedule1Line13": 3000,
+   "/form1040Line10": 3000,
+   "/form1040Line11a": 57000
+  }
+ },
+ {
+  "name": "Layer 12: HSA: pre-tax payroll contributions are not deducted again",
+  "mistake": "Agent puts W-2 code W on Schedule 1 line 13 although it was never in box 1.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870,
+     "box12": {
+      "W": 2500
+     }
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "hsa": [
+    {
+     "age55OrOlder": false,
+     "testingPeriodFailure": false,
+     "monthsSelfOnly": 12,
+     "monthsFamily": 0,
+     "employerTimingIssue": false
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "f8889.0.line2": 0,
+   "f8889.0.line13": 0,
+   "/schedule1Line13": 0,
+   "/form1040Line11a": 60000
+  }
+ },
+ {
+  "name": "Layer 12: HSA: a person with code W but no HSA entered stops",
+  "mistake": "Agent ignores code W and skips Form 8889.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870,
+     "box12": {
+      "W": 1200
+     }
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   }
+  },
+  "expect": {
+   "stops": [
+    "/stopsHsaMissing"
+   ]
+  }
+ },
+ {
+  "name": "Layer 12: HSA: Medicare from July, 55 or older: six months of $5,400 / 12",
+  "mistake": "Agent allows the full-year limit after Medicare starts.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "hsa": [
+    {
+     "age55OrOlder": true,
+     "testingPeriodFailure": false,
+     "contributions": 10000,
+     "monthsSelfOnly": 6,
+     "monthsFamily": 0,
+     "eligibleOnDecember1": false,
+     "excessWithdrawn": true
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "f8889.0.line3": 2700.0,
+   "f8889.0.line13": 2700.0,
+   "flags": [
+    "/flagsHsaExcessWithdrawn"
+   ]
+  }
+ },
+ {
+  "name": "Layer 12: HSA: married, 55 or older, family coverage all year: catch-up on line 7",
+  "mistake": "Agent adds the $1,000 to line 3 for a married filer with family coverage.",
+  "input": {
+   "filingStatus": "mfj",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 90000,
+     "box2": 9000,
+     "box3": 90000,
+     "box4": 5580,
+     "box5": 90000,
+     "box6": 1305,
+     "isSpouse": false
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "hsa": [
+    {
+     "age55OrOlder": true,
+     "testingPeriodFailure": false,
+     "isSpouse": false,
+     "contributions": 9750,
+     "monthsSelfOnly": 0,
+     "monthsFamily": 12,
+     "spouseHasSeparateHsa": false
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "f8889.0.line3": 8750,
+   "f8889.0.line7": 1000,
+   "f8889.0.line8": 9750,
+   "f8889.0.line13": 9750
+  }
+ },
+ {
+  "name": "Layer 12: HSA: unmarried, 55 or older, family coverage: catch-up in line 3",
+  "mistake": "Agent leaves out the $1,000 for an unmarried filer over 55.",
+  "input": {
+   "filingStatus": "hoh",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "hsa": [
+    {
+     "age55OrOlder": true,
+     "testingPeriodFailure": false,
+     "contributions": 9750,
+     "monthsSelfOnly": 0,
+     "monthsFamily": 12
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "f8889.0.line3": 9750,
+   "f8889.0.line7": 0,
+   "f8889.0.line13": 9750
+  }
+ },
+ {
+  "name": "Layer 12: HSA: spouses with separate HSAs split the family limit",
+  "mistake": "Agent gives each spouse the whole family limit.",
+  "input": {
+   "filingStatus": "mfj",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 90000,
+     "box2": 9000,
+     "box3": 90000,
+     "box4": 5580,
+     "box5": 90000,
+     "box6": 1305,
+     "isSpouse": false
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "hsa": [
+    {
+     "age55OrOlder": false,
+     "testingPeriodFailure": false,
+     "isSpouse": false,
+     "contributions": 4375.0,
+     "monthsSelfOnly": 0,
+     "monthsFamily": 12,
+     "spouseHasSeparateHsa": true
+    },
+    {
+     "age55OrOlder": false,
+     "testingPeriodFailure": false,
+     "isSpouse": true,
+     "contributions": 3000,
+     "monthsSelfOnly": 0,
+     "monthsFamily": 12,
+     "spouseHasSeparateHsa": true
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "f8889.0.line6": 4375.0,
+   "f8889.1.line6": 4375.0,
+   "f8889.0.line13": 4375.0,
+   "f8889.1.line13": 3000,
+   "/schedule1Line13": 7375
+  }
+ },
+ {
+  "name": "Layer 12: HSA: contributions over the limit left in the account owe the 6% tax (Form 5329)",
+  "mistake": "Agent deducts only the limit and says nothing about the 6% tax.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "hsa": [
+    {
+     "age55OrOlder": false,
+     "testingPeriodFailure": false,
+     "contributions": 4900,
+     "monthsSelfOnly": 12,
+     "monthsFamily": 0,
+     "excessWithdrawn": false
+    }
+   ],
+   "form5329": {
+    "you": {
+     "hsaValue": 10000
+    }
+   }
+  },
+  "expect": {
+   "stops": [],
+   "f8889.0.line13": 4400,
+   "/form5329YouLine47": 500,
+   "/form5329YouLine49": 30
+  }
+ },
+ {
+  "name": "Layer 12: HSA: payouts not spent on medical care are taxed, plus 20%",
+  "mistake": "Agent treats every HSA payout as tax free.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "sa1099": [
+    {
+     "payer": "T",
+     "box1": 2000,
+     "code": "1"
+    }
+   ],
+   "hsa": [
+    {
+     "age55OrOlder": false,
+     "testingPeriodFailure": false,
+     "qualifiedMedicalExpenses": 1500,
+     "exceptedAmount": 0
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "f8889.0.line14a": 2000,
+   "f8889.0.line16": 500,
+   "f8889.0.line17b": 100,
+   "/schedule1Line8f": 500,
+   "/schedule2Line13c": 100,
+   "/form1040Line11a": 60500
+  }
+ },
+ {
+  "name": "Layer 12: HSA: after 65, taxable payouts skip the 20% tax",
+  "mistake": "Agent adds the 20% tax for a filer over 65.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "sa1099": [
+    {
+     "payer": "T",
+     "box1": 2000,
+     "code": "1"
+    }
+   ],
+   "hsa": [
+    {
+     "age55OrOlder": false,
+     "testingPeriodFailure": false,
+     "qualifiedMedicalExpenses": 0,
+     "exceptedAmount": 2000
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "f8889.0.line16": 2000,
+   "f8889.0.line17a": true,
+   "f8889.0.line17b": 0,
+   "/schedule1Line8f": 2000,
+   "/schedule2Line13c": 0
+  }
+ },
+ {
+  "name": "Layer 12: HSA: excess taken out (code 2): not taxed as a payout, earnings are other income",
+  "mistake": "Agent taxes the returned excess, or misses the earnings.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "sa1099": [
+    {
+     "payer": "T",
+     "box1": 650,
+     "box2": 50,
+     "code": "2"
+    }
+   ],
+   "hsa": [
+    {
+     "age55OrOlder": false,
+     "testingPeriodFailure": false,
+     "qualifiedMedicalExpenses": 0
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "f8889.0.line14b": 650,
+   "f8889.0.line16": 0,
+   "/schedule1Line8z": 50,
+   "/form1040Line11a": 60050
+  }
+ },
+ {
+  "name": "Layer 12: 1099-K: personal things sold at a loss are not income",
+  "mistake": "Agent adds the whole 1099-K to income.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "k1099": [
+    {
+     "filer": "App",
+     "box1a": 3000,
+     "allBusiness": false,
+     "personalLossPart": 2400,
+     "errorPart": 600
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "/schedule1Form1099KEntry": 3000,
+   "/form1040Line11a": 60000,
+   "flags": [
+    "/flagsForm1099KEntry"
+   ]
+  }
+ },
+ {
+  "name": "Layer 12: 1099-K: business income needs a Schedule C",
+  "mistake": "Agent puts business 1099-K income on Schedule 1 line 8z.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "k1099": [
+    {
+     "filer": "App",
+     "box1a": 5000,
+     "allBusiness": true
+    }
+   ]
+  },
+  "expect": {
+   "stops": [
+    "/stopsNecWithoutBusiness"
+   ]
+  }
+ },
+ {
+  "name": "Layer 12: 1099-K: business part must be in Schedule C line 1",
+  "mistake": "Agent reports less than the 1099-K business amount.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "k1099": [
+    {
+     "filer": "App",
+     "box1a": 5000,
+     "allBusiness": false,
+     "errorPart": 1000
+    }
+   ],
+   "businesses": [
+    {
+     "name": "Crafts",
+     "forProfit": true,
+     "specialCases": false,
+     "grossReceipts": 3000
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "k.0.business": 4000,
+   "/schedule1Form1099KEntry": 1000,
+   "flags": [
+    "/flagsNecMoreThanReceipts"
+   ]
+  }
+ },
+ {
+  "name": "Layer 12: 1099-K: not all business but no split stops",
+  "mistake": "Agent guesses the split.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "k1099": [
+    {
+     "filer": "App",
+     "box1a": 800,
+     "allBusiness": false
+    }
+   ]
+  },
+  "expect": {
+   "stops": [
+    "/stopsForm1099KSplitMissing"
+   ]
+  }
+ },
+ {
+  "name": "Layer 12: 1099-K: personal items sold at a gain must be entered as sales",
+  "mistake": "Agent puts the gain in the Schedule 1 entry space.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "k1099": [
+    {
+     "filer": "App",
+     "box1a": 1200,
+     "allBusiness": false,
+     "personalGainPart": 1200,
+     "gainSalesEntered": false
+    }
+   ]
+  },
+  "expect": {
+   "stops": [
+    "/stopsForm1099KGainSales"
+   ],
+   "/schedule1Form1099KEntry": 0
+  }
+ },
+ {
+  "name": "Layer 12: 1099-MISC: a prize goes on line 8i and its withholding on line 25b",
+  "mistake": "Agent skips 1099-MISC box 4 withholding.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "misc": [
+    {
+     "payer": "Contest",
+     "box3": 1200,
+     "box4": 240,
+     "box3Business": false,
+     "box3PrizeOrAward": true
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "/schedule1Line8i": 1200,
+   "/form1040Line8": 1200,
+   "/form1040Line25b": 240,
+   "/form1040Line11a": 61200
+  }
+ },
+ {
+  "name": "Layer 12: 1099-MISC: substitute payments are other income, not dividends",
+  "mistake": "Agent treats box 8 as qualified dividends.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "misc": [
+    {
+     "payer": "Broker",
+     "box8": 300
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "/schedule1Line8z": 300,
+   "/form1040Line3a": 0,
+   "/form1040Line11a": 60300
+  }
+ },
+ {
+  "name": "Layer 12: 1099-MISC: rents stop (Schedule E)",
+  "mistake": "Agent puts rent on Schedule 1 line 8z.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "misc": [
+    {
+     "payer": "Tenant",
+     "box1": 12000
+    }
+   ]
+  },
+  "expect": {
+   "stops": [
+    "/stopsMiscRentsRoyalties"
+   ]
+  }
+ },
+ {
+  "name": "Layer 12: 1099-MISC: box 3 business income needs a Schedule C",
+  "mistake": "Agent puts business income on line 8z and skips SE tax.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "misc": [
+    {
+     "payer": "Client",
+     "box3": 4000,
+     "box3Business": true
+    }
+   ]
+  },
+  "expect": {
+   "stops": [
+    "/stopsNecWithoutBusiness"
+   ]
+  }
+ },
+ {
+  "name": "Layer 12: HSA: Pub. 969 Example 2, self-only then family from November: December's family limit",
+  "mistake": "Agent prorates the limit although coverage was family on December 1.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "hsa": [
+    {
+     "age55OrOlder": false,
+     "testingPeriodFailure": false,
+     "contributions": 8750,
+     "monthsSelfOnly": 10,
+     "monthsFamily": 2,
+     "familyOnDecember1": true
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "f8889.0.line1": "family",
+   "f8889.0.line3": 8750,
+   "f8889.0.line13": 8750,
+   "flags": [
+    "/flagsHsaLastMonthRule"
+   ]
+  }
+ },
+ {
+  "name": "Layer 12: 1099-MISC: tips in box 13a stop (Schedule 1-A for 1099 tips not encoded)",
+  "mistake": "Agent deducts 1099 tips like W-2 tips.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "misc": [
+    {
+     "payer": "Salon",
+     "box3": 3000,
+     "box13a": 3000,
+     "box3Business": true
+    }
+   ]
+  },
+  "expect": {
+   "stops": [
+    "/stopsMiscTipsOvertime",
+    "/stopsNecWithoutBusiness"
+   ]
+  }
+ },
+ {
   "name": "Layer 16: Form 5329 example: early payout falls on recent conversions (recapture)",
   "mistake": "Agent sees $0 on Form 8606 line 25a and charges no 10% tax.",
   "work": "Contributions 4,000 (line 22); conversions 2022 20,000 (15,000 taxed, 5,000 not) and 2023 10,000 (7,000 / 3,000), so line 24 = 30,000. Payout 33,000: line 23 = 29,000, line 25a = 0. Order: 4,000 contributions, 15,000 taxed + 5,000 untaxed of the first conversion, 7,000 taxed + 2,000 untaxed of the second. Recapture = 15,000 + 7,000 = 22,000 (Form 5329 line 1); 10% = 2,200.",
@@ -11384,7 +11318,8 @@
     "iraSpecialCases": false,
     "iraBasisOrConversion": false,
     "niitOtherItems": false,
-    "amtOtherItems": false
+    "amtOtherItems": false,
+    "form5329OtherParts": false
    },
    "deductions": {
     "canBeClaimedAsDependent": false,
@@ -11447,7 +11382,8 @@
     "iraSpecialCases": false,
     "iraBasisOrConversion": false,
     "niitOtherItems": false,
-    "amtOtherItems": false
+    "amtOtherItems": false,
+    "form5329OtherParts": false
    },
    "deductions": {
     "canBeClaimedAsDependent": false,
@@ -11498,7 +11434,8 @@
     "iraSpecialCases": false,
     "iraBasisOrConversion": false,
     "niitOtherItems": false,
-    "amtOtherItems": false
+    "amtOtherItems": false,
+    "form5329OtherParts": false
    },
    "deductions": {
     "canBeClaimedAsDependent": false,
@@ -11549,7 +11486,8 @@
     "iraSpecialCases": false,
     "iraBasisOrConversion": false,
     "niitOtherItems": false,
-    "amtOtherItems": false
+    "amtOtherItems": false,
+    "form5329OtherParts": false
    },
    "deductions": {
     "canBeClaimedAsDependent": false,
@@ -11599,7 +11537,8 @@
     "iraSpecialCases": false,
     "iraBasisOrConversion": true,
     "niitOtherItems": false,
-    "amtOtherItems": false
+    "amtOtherItems": false,
+    "form5329OtherParts": false
    },
    "deductions": {
     "canBeClaimedAsDependent": false,
@@ -11663,7 +11602,8 @@
     "iraSpecialCases": false,
     "iraBasisOrConversion": true,
     "niitOtherItems": false,
-    "amtOtherItems": false
+    "amtOtherItems": false,
+    "form5329OtherParts": false
    },
    "deductions": {
     "canBeClaimedAsDependent": false,
@@ -11710,9 +11650,9 @@
   }
  },
  {
-  "name": "Layer 16: Early Roth payout with an exception claimed stops (Form 5329 exceptions)",
-  "mistake": "Agent picks an exception number for the filer.",
-  "work": "Yes to the exception question: Form 5329 line 2 is not encoded.",
+  "name": "Layer 16: Early Roth payout with an exception: Form 5329 line 2 takes it out of the 10% tax",
+  "mistake": "Agent picks an exception number for the filer, or charges 10% anyway.",
+  "work": "Line 19 30,000; line 22 10,000; line 25c 20,000 = Form 5329 line 1. The filer's exception 03 (disability) covers 20,000: line 2 20,000, line 3 0, line 4 0.",
   "input": {
    "filingStatus": "single",
    "answers": {
@@ -11726,7 +11666,8 @@
     "iraSpecialCases": false,
     "iraBasisOrConversion": false,
     "niitOtherItems": false,
-    "amtOtherItems": false
+    "amtOtherItems": false,
+    "form5329OtherParts": false
    },
    "deductions": {
     "canBeClaimedAsDependent": false,
@@ -11740,7 +11681,9 @@
      "box2a": 0,
      "codes": "J",
      "rolledOver": 0,
-     "earlyExceptionClaimed": true
+     "earlyExceptionClaimed": true,
+     "earlyExceptionAmount": 20000,
+     "earlyExceptionNumber": 3
     }
    ],
    "form8606": {
@@ -11751,9 +11694,12 @@
    }
   },
   "expect": {
-   "stops": [
-    "/stopsEarlyDistributionForm5329"
-   ]
+   "stops": [],
+   "/form8606YouLine25c": 20000,
+   "/form5329YouLine1": 20000,
+   "/form5329YouLine2": 20000,
+   "/form5329YouLine4": 0,
+   "/schedule2Line5": 0
   }
  },
  {
@@ -11773,7 +11719,8 @@
     "iraSpecialCases": false,
     "iraBasisOrConversion": false,
     "niitOtherItems": false,
-    "amtOtherItems": false
+    "amtOtherItems": false,
+    "form5329OtherParts": false
    },
    "deductions": {
     "canBeClaimedAsDependent": false,
@@ -11829,7 +11776,8 @@
     "iraSpecialCases": false,
     "iraBasisOrConversion": false,
     "niitOtherItems": false,
-    "amtOtherItems": false
+    "amtOtherItems": false,
+    "form5329OtherParts": false
    },
    "deductions": {
     "canBeClaimedAsDependent": false,
@@ -11863,6 +11811,1375 @@
    "stops": [
     "/stopsRothRecentConversionsOverBasis"
    ]
+  }
+ },
+ {
+  "name": "Layers 17-19: Form 8801: AMT from last year's ISO exercise comes back as a credit",
+  "mistake": "Agent never asks about last year's AMT, or credits all of it.",
+  "work": "Line 1 200,000; line 2 15,750 (last year's standard deduction); line 4 215,750; exemption 88,100 (no phase-out); line 10 127,650; line 11 26% = 33,189; line 14 37,000 is larger, so line 15 = 0 (none of last year's AMT came from exclusion items). Line 18 8,000 + carryforward 1,000 = line 21 9,000. This year: tax 24,734, tentative minimum tax 15,574, room 9,160; credit = 9,000, carried forward 0.",
+  "input": {
+   "filingStatus": "single",
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "iraSpecialCases": false,
+    "iraBasisOrConversion": false,
+    "niitOtherItems": false,
+    "amtOtherItems": false,
+    "rentalSpecialCases": false,
+    "form5329OtherParts": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 150000,
+     "box2": 22500,
+     "box3": 150000,
+     "box4": 9300.0,
+     "box5": 150000,
+     "box6": 2175.0
+    }
+   ],
+   "amtCredit": {
+    "priorFilingStatus": "single",
+    "prior6251Line1": 200000,
+    "prior6251Line2a": 15750,
+    "prior6251Line10": 37000,
+    "prior6251Line11": 8000,
+    "priorCarryforward": 1000,
+    "specialCases": false
+   }
+  },
+  "expect": {
+   "stops": [],
+   "/form8801Line4": 215750,
+   "/form8801Line10": 127650,
+   "/form8801Line11": 33189,
+   "/form8801Line15": 0,
+   "/form8801Line21": 9000,
+   "/form1040Line16": 24734,
+   "/form6251Line9": 15574,
+   "/form8801Line24": 9160,
+   "/form8801Line25": 9000,
+   "/form8801Line26": 0,
+   "/schedule3Line6b": 9000,
+   "/form1040Line22": 15734
+  }
+ },
+ {
+  "name": "Layers 17-19: Form 8801 Part III: last year's capital gain rates",
+  "mistake": "Agent uses 26% on all of line 10 when last year had qualified dividends.",
+  "work": "QDCGT line 4 20,000, line 5 107,650. Line 32 107,650 at 26% = 27,989; 0% room 48,350 - 107,650 = 0; 15% on 20,000 = 3,000; line 53 30,989 < line 54 33,189, so line 11 = 30,989.",
+  "input": {
+   "filingStatus": "single",
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "iraSpecialCases": false,
+    "iraBasisOrConversion": false,
+    "niitOtherItems": false,
+    "amtOtherItems": false,
+    "rentalSpecialCases": false,
+    "form5329OtherParts": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 150000,
+     "box2": 22500,
+     "box3": 150000,
+     "box4": 9300.0,
+     "box5": 150000,
+     "box6": 2175.0
+    }
+   ],
+   "amtCredit": {
+    "priorFilingStatus": "single",
+    "prior6251Line1": 200000,
+    "prior6251Line2a": 15750,
+    "prior6251Line10": 37000,
+    "prior6251Line11": 8000,
+    "priorCarryforward": 1000,
+    "specialCases": false,
+    "priorQdcgtLine4": 20000,
+    "priorQdcgtLine5": 107650
+   }
+  },
+  "expect": {
+   "stops": [],
+   "/form8801Line32": 107650,
+   "/form8801Line45": 20000,
+   "/form8801Line53": 30989,
+   "/form8801Line54": 33189,
+   "/form8801Line11": 30989
+  }
+ },
+ {
+  "name": "Layers 17-19: Form 8801: AMT again this year leaves no room; the whole credit carries forward",
+  "mistake": "Agent takes the credit in a year the filer owes AMT.",
+  "work": "A 200,000 ISO spread this year puts the tentative minimum tax above the regular tax: line 24 = 0, line 25 = 0, line 26 = line 21 = 9,000.",
+  "input": {
+   "filingStatus": "single",
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "iraSpecialCases": false,
+    "iraBasisOrConversion": false,
+    "niitOtherItems": false,
+    "amtOtherItems": false,
+    "rentalSpecialCases": false,
+    "form5329OtherParts": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 150000,
+     "box2": 22500,
+     "box3": 150000,
+     "box4": 9300.0,
+     "box5": 150000,
+     "box6": 2175.0
+    }
+   ],
+   "amtCredit": {
+    "priorFilingStatus": "single",
+    "prior6251Line1": 200000,
+    "prior6251Line2a": 15750,
+    "prior6251Line10": 37000,
+    "prior6251Line11": 8000,
+    "priorCarryforward": 1000,
+    "specialCases": false
+   },
+   "iso": [
+    {
+     "shares": 1000,
+     "exercisePrice": 10,
+     "fmvAtExercise": 210,
+     "soldSameYear": false,
+     "vestedAtExercise": true
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "/form8801Line24": 0,
+   "/form8801Line25": 0,
+   "/form8801Line26": 9000,
+   "flags": [
+    "/flagsAmtCreditNoRoomThisYear",
+    "/flagsAmtCreditCarryforward"
+   ]
+  }
+ },
+ {
+  "name": "Layers 17-19: Form 8801 with a prior-year special case stops",
+  "mistake": "Agent figures the credit after selling ISO shares whose AMT basis differs.",
+  "work": "specialCases yes (for example a net operating loss or AMT capital gains that differed).",
+  "input": {
+   "filingStatus": "single",
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "iraSpecialCases": false,
+    "iraBasisOrConversion": false,
+    "niitOtherItems": false,
+    "amtOtherItems": false,
+    "rentalSpecialCases": false,
+    "form5329OtherParts": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 150000,
+     "box2": 22500,
+     "box3": 150000,
+     "box4": 9300.0,
+     "box5": 150000,
+     "box6": 2175.0
+    }
+   ],
+   "amtCredit": {
+    "priorFilingStatus": "single",
+    "prior6251Line1": 200000,
+    "prior6251Line2a": 15750,
+    "prior6251Line10": 37000,
+    "prior6251Line11": 8000,
+    "priorCarryforward": 1000,
+    "specialCases": true
+   }
+  },
+  "expect": {
+   "stops": [
+    "/stopsForm8801SpecialCase"
+   ]
+  }
+ },
+ {
+  "name": "Layers 17-19: Form 5329: early IRA payout with a medical-cost exception",
+  "mistake": "Agent drops the 10% tax on all of it, or on none of it.",
+  "work": "Line 1 20,000 (code 1, taxable); exception 05 covers 8,000 (line 2); line 3 12,000; line 4 10% = 1,200 on Schedule 2.",
+  "input": {
+   "filingStatus": "single",
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "iraSpecialCases": false,
+    "iraBasisOrConversion": false,
+    "niitOtherItems": false,
+    "amtOtherItems": false,
+    "rentalSpecialCases": false,
+    "form5329OtherParts": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "retirement": [
+    {
+     "payer": "IRA",
+     "ira": true,
+     "codes": "1",
+     "box1": 20000,
+     "box2a": 20000,
+     "rolledOver": 0,
+     "qcd": 0,
+     "earlyExceptionClaimed": true,
+     "earlyExceptionAmount": 8000,
+     "earlyExceptionNumber": 5
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "/form5329YouLine1": 20000,
+   "/form5329YouLine2": 8000,
+   "/form5329YouLine3": 12000,
+   "/form5329YouLine4": 1200,
+   "/schedule2Line5": 1200
+  }
+ },
+ {
+  "name": "Layers 17-19: Form 5329: SIMPLE IRA in its first two years is 25%",
+  "mistake": "Agent uses 10% instead of 25%.",
+  "work": "Code S, 5,000 taxable, no exception: line 3 5,000, all of it SIMPLE: 10% + 15% = 1,250.",
+  "input": {
+   "filingStatus": "single",
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "iraSpecialCases": false,
+    "iraBasisOrConversion": false,
+    "niitOtherItems": false,
+    "amtOtherItems": false,
+    "rentalSpecialCases": false,
+    "form5329OtherParts": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "retirement": [
+    {
+     "payer": "IRA",
+     "ira": true,
+     "codes": "S",
+     "box1": 5000,
+     "box2a": 5000,
+     "rolledOver": 0,
+     "qcd": 0,
+     "earlyExceptionClaimed": false
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "/form5329YouLine1": 5000,
+   "/form5329YouLine4": 1250,
+   "/schedule2Line5": 1250
+  }
+ },
+ {
+  "name": "Layers 17-19: Form 5329: exception 01 doesn't apply to an IRA",
+  "mistake": "Agent uses the age-55 separation exception on an IRA payout.",
+  "work": "Exception 01 is for workplace plans only.",
+  "input": {
+   "filingStatus": "single",
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "iraSpecialCases": false,
+    "iraBasisOrConversion": false,
+    "niitOtherItems": false,
+    "amtOtherItems": false,
+    "rentalSpecialCases": false,
+    "form5329OtherParts": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "retirement": [
+    {
+     "payer": "IRA",
+     "ira": true,
+     "codes": "1",
+     "box1": 20000,
+     "box2a": 20000,
+     "rolledOver": 0,
+     "qcd": 0,
+     "earlyExceptionClaimed": true,
+     "earlyExceptionAmount": 20000,
+     "earlyExceptionNumber": 1
+    }
+   ]
+  },
+  "expect": {
+   "stops": [
+    "/stopsForm5329ExceptionNotForIra"
+   ]
+  }
+ },
+ {
+  "name": "Layers 17-19: Form 5329: Roth contribution with income over the limit owes 6% a year",
+  "mistake": "Agent lets a high earner contribute to a Roth IRA directly.",
+  "work": "Modified AGI 170,000 is at or above the end of the range, so the Roth limit is 0: all 7,500 is excess; 6% of 7,500 = 450.",
+  "input": {
+   "filingStatus": "single",
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "iraSpecialCases": false,
+    "iraBasisOrConversion": false,
+    "niitOtherItems": false,
+    "amtOtherItems": false,
+    "rentalSpecialCases": false,
+    "form5329OtherParts": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 170000,
+     "box2": 25500,
+     "box3": 170000,
+     "box4": 10540.0,
+     "box5": 170000,
+     "box6": 2465.0
+    }
+   ],
+   "form5329": {
+    "you": {
+     "rothContributions": 7500,
+     "age50": false,
+     "taxableCompensation": 170000,
+     "rothValue": 9000
+    }
+   }
+  },
+  "expect": {
+   "stops": [],
+   "/form5329YouRothLimit": 0,
+   "/form5329YouLine23": 7500,
+   "/form5329YouLine25": 450,
+   "/schedule2Line18": 450
+  }
+ },
+ {
+  "name": "Layers 17-19: Form 5329: Roth limit cut inside the income range (Worksheet 2-2)",
+  "mistake": "Agent allows the full Roth contribution, or none.",
+  "work": "Line 3 7,000 / 15,000 = 0.467; line 7 7,500 x that = 3,502.50; line 8 rounded up to $10 = 4,000.0. Contributed 7,500: excess 3,500.0; 6% = 210.00.",
+  "input": {
+   "filingStatus": "single",
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "iraSpecialCases": false,
+    "iraBasisOrConversion": false,
+    "niitOtherItems": false,
+    "amtOtherItems": false,
+    "rentalSpecialCases": false,
+    "form5329OtherParts": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 160000,
+     "box2": 24000,
+     "box3": 160000,
+     "box4": 9920.0,
+     "box5": 160000,
+     "box6": 2320.0
+    }
+   ],
+   "form5329": {
+    "you": {
+     "rothContributions": 7500,
+     "age50": false,
+     "taxableCompensation": 160000,
+     "rothValue": 20000
+    }
+   }
+  },
+  "expect": {
+   "stops": [],
+   "/form5329YouRothWsLine5Times1000": 467,
+   "/form5329YouRothLimit": 4000.0,
+   "/form5329YouLine23": 3500.0,
+   "/form5329YouLine25": 210.0
+  }
+ },
+ {
+  "name": "Layers 17-19: Form 5329: missed required minimum distribution is 25% of the shortfall",
+  "mistake": "Agent says a missed RMD costs 50% (the old rate) or nothing.",
+  "work": "Required 10,000, taken 4,000: shortfall 6,000 x 25% = 1,500 (line 54b, line 55).",
+  "input": {
+   "filingStatus": "single",
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "iraSpecialCases": false,
+    "iraBasisOrConversion": false,
+    "niitOtherItems": false,
+    "amtOtherItems": false,
+    "rentalSpecialCases": false,
+    "form5329OtherParts": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 40000,
+     "box2": 6000,
+     "box3": 40000,
+     "box4": 2480.0,
+     "box5": 40000,
+     "box6": 580.0
+    }
+   ],
+   "form5329": {
+    "you": {
+     "rmdRequired": 10000,
+     "rmdTaken": 4000,
+     "rmdCorrected": false,
+     "rmdWaiver": false
+    }
+   }
+  },
+  "expect": {
+   "stops": [],
+   "/form5329YouLine54b": 1500,
+   "/form5329YouLine55": 1500,
+   "/schedule2Line18": 1500
+  }
+ },
+ {
+  "name": "Layers 17-19: Form 5329: missed RMD fixed in the correction window is 10%",
+  "mistake": "Agent charges 25% after the filer fixed it in time.",
+  "work": "Same shortfall taken out in the correction window: 6,000 x 10% = 600 (line 54a).",
+  "input": {
+   "filingStatus": "single",
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "iraSpecialCases": false,
+    "iraBasisOrConversion": false,
+    "niitOtherItems": false,
+    "amtOtherItems": false,
+    "rentalSpecialCases": false,
+    "form5329OtherParts": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 40000,
+     "box2": 6000,
+     "box3": 40000,
+     "box4": 2480.0,
+     "box5": 40000,
+     "box6": 580.0
+    }
+   ],
+   "form5329": {
+    "you": {
+     "rmdRequired": 10000,
+     "rmdTaken": 4000,
+     "rmdCorrected": true,
+     "rmdWaiver": false
+    }
+   }
+  },
+  "expect": {
+   "stops": [],
+   "/form5329YouLine54a": 600,
+   "/form5329YouLine55": 600
+  }
+ },
+ {
+  "name": "Layers 17-19: Schedule E: a rental with a profit goes on Schedule 1 line 5",
+  "mistake": "Agent leaves out depreciation or puts rent on line 8z.",
+  "work": "Rents 24,000; expenses 9,000 + 3,000 + 1,200 + 800 + 7,000 depreciation = 21,000; line 21 3,000 = line 26 = Schedule 1 line 5. AGI 83,000.",
+  "input": {
+   "filingStatus": "single",
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "iraSpecialCases": false,
+    "iraBasisOrConversion": false,
+    "niitOtherItems": false,
+    "amtOtherItems": false,
+    "rentalSpecialCases": false,
+    "form5329OtherParts": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 80000,
+     "box2": 12000,
+     "box3": 80000,
+     "box4": 4960.0,
+     "box5": 80000,
+     "box6": 1160.0
+    }
+   ],
+   "rentals": [
+    {
+     "propertyType": "single_family",
+     "fairRentalDays": 365,
+     "personalUseDays": 0,
+     "activelyParticipated": true,
+     "allAtRisk": true,
+     "rents": 24000,
+     "mortgageInterest": 9000,
+     "taxes": 3000,
+     "insurance": 1200,
+     "repairs": 800,
+     "depreciation": 7000
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "/scheduleELine24": 3000,
+   "/scheduleELine26": 3000,
+   "/schedule1Line5": 3000,
+   "/form1040Line11a": 83000
+  }
+ },
+ {
+  "name": "Layers 17-19: Schedule E: rental loss under the $25,000 allowance is allowed in full",
+  "mistake": "Agent says rental losses are never deductible against wages.",
+  "work": "Line 21 -12,000; MAGI 100,000: line 7 50,000, line 8 25,000, line 9 12,000. All allowed: line 22 -12,000; AGI 88,000.",
+  "input": {
+   "filingStatus": "single",
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "iraSpecialCases": false,
+    "iraBasisOrConversion": false,
+    "niitOtherItems": false,
+    "amtOtherItems": false,
+    "rentalSpecialCases": false,
+    "form5329OtherParts": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 100000,
+     "box2": 15000,
+     "box3": 100000,
+     "box4": 6200.0,
+     "box5": 100000,
+     "box6": 1450.0
+    }
+   ],
+   "rentals": [
+    {
+     "propertyType": "single_family",
+     "fairRentalDays": 365,
+     "personalUseDays": 0,
+     "activelyParticipated": true,
+     "allAtRisk": true,
+     "rents": 18000,
+     "mortgageInterest": 12000,
+     "taxes": 4000,
+     "depreciation": 10000,
+     "repairs": 4000
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "/form8582Line6": 100000,
+   "/form8582Line9": 12000,
+   "/scheduleELine26": -12000,
+   "/form1040Line11a": 88000
+  }
+ },
+ {
+  "name": "Layers 17-19: Schedule E: the allowance phases out above $100,000 of MAGI",
+  "mistake": "Agent deducts the whole loss at 130,000 of income.",
+  "work": "MAGI 130,000: line 7 20,000, line 8 10,000, line 9 10,000; 2,000 unallowed carries to next year. AGI 120,000.",
+  "input": {
+   "filingStatus": "single",
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "iraSpecialCases": false,
+    "iraBasisOrConversion": false,
+    "niitOtherItems": false,
+    "amtOtherItems": false,
+    "rentalSpecialCases": false,
+    "form5329OtherParts": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 130000,
+     "box2": 19500,
+     "box3": 130000,
+     "box4": 8060.0,
+     "box5": 130000,
+     "box6": 1885.0
+    }
+   ],
+   "rentals": [
+    {
+     "propertyType": "single_family",
+     "fairRentalDays": 365,
+     "personalUseDays": 0,
+     "activelyParticipated": true,
+     "allAtRisk": true,
+     "rents": 18000,
+     "mortgageInterest": 12000,
+     "taxes": 4000,
+     "depreciation": 10000,
+     "repairs": 4000
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "/form8582Line9": 10000,
+   "/scheduleELine26": -10000,
+   "/scheduleECarryforward": 2000,
+   "/form1040Line11a": 120000,
+   "flags": [
+    "/flagsRentalLossCarryforward"
+   ]
+  }
+ },
+ {
+  "name": "Layers 17-19: Form 8582: the allowance is split between two rentals by their losses",
+  "mistake": "Agent applies the allowance to one property only.",
+  "work": "Losses 9,000 and 3,000; MAGI 140,000 gives line 9 5,000. Part VI: 5,000 x 9/12 = 3,750 and 1,250. Part VII: unallowed 5,250 and 1,750.",
+  "input": {
+   "filingStatus": "single",
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "iraSpecialCases": false,
+    "iraBasisOrConversion": false,
+    "niitOtherItems": false,
+    "amtOtherItems": false,
+    "rentalSpecialCases": false,
+    "form5329OtherParts": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 140000,
+     "box2": 21000,
+     "box3": 140000,
+     "box4": 8680.0,
+     "box5": 140000,
+     "box6": 2030.0
+    }
+   ],
+   "rentals": [
+    {
+     "propertyType": "single_family",
+     "fairRentalDays": 365,
+     "personalUseDays": 0,
+     "activelyParticipated": true,
+     "allAtRisk": true,
+     "name": "A",
+     "rents": 10000,
+     "otherExpenses": 19000
+    },
+    {
+     "propertyType": "single_family",
+     "fairRentalDays": 365,
+     "personalUseDays": 0,
+     "activelyParticipated": true,
+     "allAtRisk": true,
+     "name": "B",
+     "rents": 5000,
+     "otherExpenses": 8000
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "/form8582Line9": 5000,
+   "/scheduleELine25": -5000,
+   "/scheduleECarryforward": 7000,
+   "/scheduleELine26": -5000
+  }
+ },
+ {
+  "name": "Layers 17-19: Form 8582: income this year frees last year's unallowed loss",
+  "mistake": "Agent forgets the prior-year loss carried on Form 8582.",
+  "work": "Line 21 +4,000 with a 6,000 prior-year loss: overall -2,000, within the allowance; line 22 -6,000; line 24 4,000, line 25 -6,000, line 26 -2,000.",
+  "input": {
+   "filingStatus": "single",
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "iraSpecialCases": false,
+    "iraBasisOrConversion": false,
+    "niitOtherItems": false,
+    "amtOtherItems": false,
+    "rentalSpecialCases": false,
+    "form5329OtherParts": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 100000,
+     "box2": 15000,
+     "box3": 100000,
+     "box4": 6200.0,
+     "box5": 100000,
+     "box6": 1450.0
+    }
+   ],
+   "rentals": [
+    {
+     "propertyType": "single_family",
+     "fairRentalDays": 365,
+     "personalUseDays": 0,
+     "activelyParticipated": true,
+     "allAtRisk": true,
+     "rents": 10000,
+     "otherExpenses": 6000,
+     "priorUnallowedLoss": 6000
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "/form8582Line1d": -2000,
+   "/form8582Line9": 2000,
+   "/scheduleELine24": 4000,
+   "/scheduleELine25": -6000,
+   "/scheduleELine26": -2000
+  }
+ },
+ {
+  "name": "Layers 17-19: Schedule E: married filing separately and living together: no allowance",
+  "mistake": "Agent gives a separate filer the $25,000 allowance.",
+  "work": "Lived with the spouse during the year: Part II is skipped, line 9 = 0; the whole 12,000 loss carries forward.",
+  "input": {
+   "filingStatus": "mfs",
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "iraSpecialCases": false,
+    "iraBasisOrConversion": false,
+    "niitOtherItems": false,
+    "amtOtherItems": false,
+    "rentalSpecialCases": false,
+    "form5329OtherParts": false,
+    "mfsLivedWithSpouse": true
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0,
+    "spouseItemizes": false
+   },
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 9000,
+     "box3": 60000,
+     "box4": 3720.0,
+     "box5": 60000,
+     "box6": 870.0
+    }
+   ],
+   "rentals": [
+    {
+     "propertyType": "single_family",
+     "fairRentalDays": 365,
+     "personalUseDays": 0,
+     "activelyParticipated": true,
+     "allAtRisk": true,
+     "rents": 18000,
+     "mortgageInterest": 12000,
+     "taxes": 4000,
+     "depreciation": 10000,
+     "repairs": 4000
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "/form8582Line9": 0,
+   "/scheduleELine26": 0,
+   "/scheduleECarryforward": 12000
+  }
+ },
+ {
+  "name": "Layers 17-19: Schedule E: royalties are not passive",
+  "mistake": "Agent runs royalties through Form 8582.",
+  "work": "Royalties 2,000 less 300 expenses: line 21 1,700, straight to line 24 and 26.",
+  "input": {
+   "filingStatus": "single",
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "iraSpecialCases": false,
+    "iraBasisOrConversion": false,
+    "niitOtherItems": false,
+    "amtOtherItems": false,
+    "rentalSpecialCases": false,
+    "form5329OtherParts": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 50000,
+     "box2": 7500,
+     "box3": 50000,
+     "box4": 3100.0,
+     "box5": 50000,
+     "box6": 725.0
+    }
+   ],
+   "rentals": [
+    {
+     "propertyType": "royalties",
+     "royalties": 2000,
+     "otherExpenses": 300
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "/scheduleELine23b": 2000,
+   "/scheduleELine26": 1700,
+   "/schedule1Line5": 1700
+  }
+ },
+ {
+  "name": "Layers 17-19: Schedule E: a home rented under 15 days is left off",
+  "mistake": "Agent reports two weeks of rent from the filer's own home.",
+  "work": "Personal use 30 days and 10 rental days: used as a home and rented under 15 days, so no rent and no rental expenses.",
+  "input": {
+   "filingStatus": "single",
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "iraSpecialCases": false,
+    "iraBasisOrConversion": false,
+    "niitOtherItems": false,
+    "amtOtherItems": false,
+    "rentalSpecialCases": false,
+    "form5329OtherParts": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 50000,
+     "box2": 7500,
+     "box3": 50000,
+     "box4": 3100.0,
+     "box5": 50000,
+     "box6": 725.0
+    }
+   ],
+   "rentals": [
+    {
+     "propertyType": "single_family",
+     "fairRentalDays": 10,
+     "personalUseDays": 30,
+     "activelyParticipated": true,
+     "allAtRisk": true,
+     "rents": 5000,
+     "utilities": 200
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "/scheduleELine26": 0,
+   "flags": [
+    "/flagsRentalExcluded"
+   ]
+  }
+ },
+ {
+  "name": "Layers 17-19: Schedule E: a vacation home used as a home and rented 15+ days stops",
+  "mistake": "Agent deducts all expenses of a vacation home.",
+  "work": "Personal use 30 days is more than 14 days and 10% of 20 rental days; rented 20 days: Pub. 527's limit applies.",
+  "input": {
+   "filingStatus": "single",
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "iraSpecialCases": false,
+    "iraBasisOrConversion": false,
+    "niitOtherItems": false,
+    "amtOtherItems": false,
+    "rentalSpecialCases": false,
+    "form5329OtherParts": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 50000,
+     "box2": 7500,
+     "box3": 50000,
+     "box4": 3100.0,
+     "box5": 50000,
+     "box6": 725.0
+    }
+   ],
+   "rentals": [
+    {
+     "propertyType": "single_family",
+     "fairRentalDays": 20,
+     "personalUseDays": 30,
+     "activelyParticipated": true,
+     "allAtRisk": true,
+     "rents": 5000,
+     "utilities": 200
+    }
+   ]
+  },
+  "expect": {
+   "stops": [
+    "/stopsRentalUsedAsHome"
+   ]
+  }
+ },
+ {
+  "name": "Layers 17-19: Form 8960: rental income is net investment income",
+  "mistake": "Agent leaves rent out of the 3.8% tax.",
+  "work": "AGI 210,000 is 10,000 over 200,000; net investment income is the 20,000 rental profit: 3.8% of 10,000 = 380.",
+  "input": {
+   "filingStatus": "single",
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "iraSpecialCases": false,
+    "iraBasisOrConversion": false,
+    "niitOtherItems": false,
+    "amtOtherItems": false,
+    "rentalSpecialCases": false,
+    "form5329OtherParts": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 190000,
+     "box2": 28500,
+     "box3": 176100,
+     "box4": 10918.2,
+     "box5": 190000,
+     "box6": 2755.0
+    }
+   ],
+   "rentals": [
+    {
+     "propertyType": "single_family",
+     "fairRentalDays": 365,
+     "personalUseDays": 0,
+     "activelyParticipated": true,
+     "allAtRisk": true,
+     "rents": 30000,
+     "otherExpenses": 10000
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "/form8960Line4a": 20000,
+   "/form8960Line16": 10000,
+   "/schedule2Line6": 380
+  }
+ },
+ {
+  "name": "Layers 17-19: Wash sale bought back in an IRA: the broker's 1099-B shows none",
+  "mistake": "Agent deducts the loss because box 1g is blank.",
+  "work": "Sold for 1,500 with basis 2,000 (loss 500); the same stock was bought in a Roth IRA 15 days later. washSaleFound 500: column (g) +500 code W, gain 0; nothing deducted on line 7a.",
+  "input": {
+   "filingStatus": "single",
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "iraSpecialCases": false,
+    "iraBasisOrConversion": false,
+    "niitOtherItems": false,
+    "amtOtherItems": false,
+    "rentalSpecialCases": false,
+    "form5329OtherParts": false,
+    "hasUnreportedWashSale": false,
+    "anyEmployerStockSales": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 9000,
+     "box3": 60000,
+     "box4": 3720.0,
+     "box5": 60000,
+     "box6": 870.0
+    }
+   ],
+   "sales": [
+    {
+     "description": "10 sh ABC",
+     "form": "1099b",
+     "term": "short",
+     "proceeds": 1500,
+     "basis": 2000,
+     "basisReportedToIrs": true,
+     "washSale": 0,
+     "washSaleFound": 500
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "sales[0].g_adjustment": 500,
+   "sales[0].g_codes": "W",
+   "sales[0].h_gain_or_loss": 0,
+   "/form1040Line7a": 0
+  }
+ },
+ {
+  "name": "Layers 17-19: Wash sale loss carried into the replacement shares' basis (basis reported to the IRS)",
+  "mistake": "Agent uses the broker's basis, which leaves out the 1,000 wash sale loss from the spouse's account.",
+  "work": "Broker basis 2,100 stays in column (e); washBasisAdded 1,000 goes in column (g) as -1,000 code B: proceeds 2,600 - 2,100 - 1,000 = -500.",
+  "input": {
+   "filingStatus": "single",
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "iraSpecialCases": false,
+    "iraBasisOrConversion": false,
+    "niitOtherItems": false,
+    "amtOtherItems": false,
+    "rentalSpecialCases": false,
+    "form5329OtherParts": false,
+    "hasUnreportedWashSale": false,
+    "anyEmployerStockSales": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 9000,
+     "box3": 60000,
+     "box4": 3720.0,
+     "box5": 60000,
+     "box6": 870.0
+    }
+   ],
+   "sales": [
+    {
+     "description": "10 sh ABC",
+     "form": "1099b",
+     "term": "long",
+     "proceeds": 2600,
+     "basis": 2100,
+     "basisReportedToIrs": true,
+     "washBasisAdded": 1000
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "sales[0].e_basis": 2100,
+   "sales[0].g_adjustment": -1000,
+   "sales[0].g_codes": "B",
+   "sales[0].h_gain_or_loss": -500,
+   "/form1040Line7a": -500
+  }
+ },
+ {
+  "name": "Layers 17-19: Wash sale loss carried into basis (basis not reported to the IRS)",
+  "mistake": "Agent puts the correction in column (g) for a box B/E sale.",
+  "work": "Basis not reported to the IRS: the corrected basis 2,100 + 1,000 = 3,100 goes in column (e), column (g) is 0, code B: gain -500.",
+  "input": {
+   "filingStatus": "single",
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": false,
+    "spouseBornBefore1962": false,
+    "iraSpecialCases": false,
+    "iraBasisOrConversion": false,
+    "niitOtherItems": false,
+    "amtOtherItems": false,
+    "rentalSpecialCases": false,
+    "form5329OtherParts": false,
+    "hasUnreportedWashSale": false,
+    "anyEmployerStockSales": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 9000,
+     "box3": 60000,
+     "box4": 3720.0,
+     "box5": 60000,
+     "box6": 870.0
+    }
+   ],
+   "sales": [
+    {
+     "description": "10 sh ABC",
+     "form": "1099b",
+     "term": "long",
+     "proceeds": 2600,
+     "basis": 2100,
+     "basisReportedToIrs": false,
+     "washBasisAdded": 1000
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "sales[0].e_basis": 3100,
+   "sales[0].g_adjustment": 0,
+   "sales[0].g_codes": "B",
+   "sales[0].h_gain_or_loss": -500,
+   "sales[0].route": "Form 8949 box E"
   }
  }
 ]

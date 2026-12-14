@@ -245,3 +245,38 @@ estimated_tax:
   # 2027 estimated tax due dates: the 2027 Form 1040-ES is not out yet. Jan. 15, 2028 is a Saturday and Jan. 17, 2028 is
   # Martin Luther King Jr. Day, so the fourth payment moves to Jan. 18, 2028 (Saturday, Sunday, holiday rule; Pub. 505).
   next_year_due_dates: {dates: ['2027-04-15', '2027-06-15', '2027-09-15', '2028-01-18'], sources: []}
+# Layer 17: credit for prior-year minimum tax (Form 8801). These are the PRIOR year's (2025) AMT amounts, as the 2026
+# Form 8801 prints them for "2025" filing statuses. Checked by tools/check_params_layer17.py (and the prior-year params file:
+# each must equal the same amount in params/ty2025.yaml amt/capital_gains). Left out of tools/year2025.py's amount swaps.
+amt_credit:
+  exemption: {single: 88100, hoh: 88100, mfj: 137000, qss: 137000, mfs: 68500, sources: [f8801-2026, i6251-2025]}
+  phaseout_start: {single: 626350, hoh: 626350, mfs: 626350, mfj: 1252700, qss: 1252700, sources: [f8801-2026, i6251-2025]}
+  phaseout_rate: {rate: 0.25, sources: [f8801-2026, i6251-2025]}
+  rate_breakpoint: {value: 239100, mfs: 119550, sources: [f8801-2026, i6251-2025]}
+  rate_subtraction: {value: 4782, mfs: 2391, sources: [f8801-2026, i6251-2025]}
+  mfs_line4_limit: {value: 900350, sources: [f8801-2026, i6251-2025]}
+  zero_rate_max: {single: 48350, mfs: 48350, mfj: 96700, qss: 96700, hoh: 64750, sources: [f8801-2026, rp-24-40]}
+  fifteen_rate_max: {single: 533400, mfs: 300000, mfj: 600050, qss: 600050, hoh: 566700, sources: [f8801-2026, rp-24-40]}
+# Layer 18: Form 5329 (early payouts with exceptions, excess IRA/Roth/HSA contributions, missed RMDs). Checked by
+# tools/check_params_layer18.py. Roth income ranges: Notice 2025-67 and Pub. 590-A (2026 draft).
+form5329:
+  ira_limit: {value: 7500, age50: 8600, sources: [i5329-2026, p590a-draft, n-25-67]}
+  roth_phaseout_start: {joint: 242000, other: 153000, mfs_together: 0, sources: [p590a-draft, n-25-67]}
+  roth_phaseout_range: {joint: 10000, other: 15000, sources: [p590a-draft]}
+  roth_phaseout_end: {joint: 252000, other: 168000, mfs_together: 10000, sources: [p590a-draft, n-25-67]}
+  roth_min_limit: {value: 200, sources: [p590a-draft]}
+  early_rate: {rate: 0.10, ctx: of line 3., sources: [f5329-2026, i5329-2026]}
+  simple_rate: {rate: 0.25, sources: [f5329-2026, i5329-2026]}
+  excess_rate: {rate: 0.06, ctx: of the smaller of line 16, sources: [f5329-2026, i5329-2026]}
+  rmd_rate: {rate: 0.25, sources: [f5329-2026, i5329-2026]}
+  rmd_corrected_rate: {rate: 0.10, sources: [f5329-2026, i5329-2026]}
+  first_home_max: {value: 10000, sources: [i5329-2026, p590a-draft]}
+  birth_adoption_max: {value: 5000, sources: [i5329-2026]}
+# Layer 19: Schedule E Part I and Form 8582 (rental real estate with active participation). Fixed by law (section 469(i)),
+# not indexed. Checked by tools/check_params_layer19.py.
+rental:
+  special_allowance: {value: 25000, mfs_apart: 12500, sources: [i8582-draft, p925-2025]}
+  allowance_phaseout_start: {value: 150000, mfs_apart: 75000, sources: [i8582-draft, p925-2025]}
+  allowance_phaseout_rate: {rate: 0.5, sources: [f8582-2026]}
+  personal_use_days: {value: 14, rate: 0.10, sources: [p527-2025]}
+  minimal_rental_days: {value: 15, sources: [p527-2025]}

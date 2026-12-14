@@ -30,6 +30,9 @@ const second = await call('tax1099_prepare', base)
 ok(second.j?.privacy && !second.j.privacy_notice, 'later answers carry the short reminder only')
 ok((await call('tax_privacy', {})).j?.check_your_settings, 'tax_privacy')
 ok((await call('tax_estimated_tax', { ...base, priorYear: { tax: 9000, agi: 80000 }, estimatedPayments: [{ date: '2026-09-20', amount: 2000 }] })).j?.form2210, 'tax_estimated_tax')
+ok((await call('tax_check_sales', { trades: [{ id: 'b', date: '2026-01-05', action: 'buy', symbol: 'ABC', shares: 10, amount: 2000 }, { date: '2026-06-10', action: 'sell', symbol: 'ABC', shares: 10, amount: 1500, lot: 'b', reportedWash: 0 },
+  { date: '2026-06-20', action: 'buy', symbol: 'ABC', shares: 10, amount: 1500, accountType: 'roth_ira' }] })).j?.totals?.washSaleFound === 500, 'tax_check_sales')
+ok((await call('tax_what_if', { ...base, scenarios: [{ name: 'raise', patch: { w2s: [{ box1: 65000, box2: 4500, box3: 65000, box5: 65000 }] } }] })).j?.scenarios?.[0]?.vsBase, 'tax_what_if')
 ok((await call('tax_ira_basis', { mode: 'start', record: { year: 2025, people: { you: { traditionalBasis: 6000 } } } })).j?.form8606, 'tax_ira_basis')
 ok(!(await call('tax1099_box_rule', { form: '1099-INT', box: '1' })).r.isError, 'tax1099_box_rule')
 ok(!(await call('tax1099_get_rule', { id: 'est.penalty' })).r.isError, 'tax1099_get_rule')
@@ -65,7 +68,7 @@ ok(synced.r.isError && /Refusing/.test(synced.t) && !fs.existsSync(path.join(tmp
 const elsewhere = await call('tax_fill_forms', { ...s25.input, taxYear: 2025, outDir: path.join(os.homedir(), 'nonet-should-not-exist') })
 ok(elsewhere.r.isError, 'writing outside the allowed folder is blocked by the permission model')
 ok(!/NETWORK ATTEMPT/.test(stderr), 'no network attempt: ' + stderr.slice(0, 300))
-const called = ['tax1099_check_answer', 'tax_import_pm_statement', 'tax_import_prior_return', 'tax1099_prepare', 'tax_privacy', 'tax_estimated_tax', 'tax_ira_basis', 'tax1099_box_rule', 'tax1099_get_rule', 'tax1099_coverage', 'tax_prediction_markets', 'tax_import_forms', 'tax_fill_forms', 'tax_verify_filled_forms', 'tax_add_identity', 'tax_add_identity_status']
+const called = ['tax1099_check_answer', 'tax_import_pm_statement', 'tax_import_prior_return', 'tax1099_prepare', 'tax_privacy', 'tax_estimated_tax', 'tax_ira_basis', 'tax1099_box_rule', 'tax1099_get_rule', 'tax1099_coverage', 'tax_prediction_markets', 'tax_import_forms', 'tax_fill_forms', 'tax_verify_filled_forms', 'tax_add_identity', 'tax_add_identity_status', 'tax_check_sales', 'tax_what_if']
 const skipped = tools.filter(t => !called.includes(t))
 await c.close()
 fs.rmSync(tmp, { recursive: true, force: true })

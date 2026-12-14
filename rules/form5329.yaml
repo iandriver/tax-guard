@@ -1,0 +1,546 @@
+# Layer 18: Form 5329 (exceptions, SIMPLE 25%, excess IRA/Roth/HSA contributions, missed RMDs), tax year 2026. Format: see rules/1099int.yaml.
+# 2025 differences: rules/ty2025/overrides.yml.
+
+- id: f5329.per_person
+  statement: Form 5329 is per person. On a joint return each spouse who owes one of its taxes files their
+    own; the taxes are added on Schedule 2.
+  kind: exact
+  facts:
+  - /form1099Rs/*/isSpouse5329
+  - /form5329You/needed
+  - /form5329Spouse/needed
+  sources:
+  - doc: i5329-2026
+    quote: Joint returns. If both you and your spouse are required to file Form 5329, complete a separate
+      form for each of you. Include the combined tax on Schedule 2 (Form 1040), line 5 or line 18, as
+      appropriate.
+    page: 3
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+- id: f5329.who_files
+  statement: File Form 5329 to claim an exception to the 10% tax, for a SIMPLE IRA payout in its first
+    2 years, for excess IRA, Roth or HSA contributions, or for a missed required minimum distribution.
+    Code 1 payouts with no exception can go straight to Schedule 2 line 5.
+  kind: exact
+  facts:
+  - /form5329/needed
+  sources:
+  - doc: i5329-2026
+    quote: 'Caution: In general, you must file Form 5329 to report an exception to the 10% additional
+      tax on an early distribution from a qualified retirement plan, including an IRA.'
+    page: 1
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+  - doc: f5329-2026
+    quote: If you only owe the additional 10% tax on the full amount of the early distributions, you may
+      be able to report this tax directly on Schedule 2 (Form 1040), line 5, without filing Form 5329.
+    page: 1
+    sha256: ebc438f7a940285815d43980a59c6cd5fed3ac76c4aab0e85ce0895df53fca2e
+- id: f5329.line1
+  statement: 'Line 1: early payouts included in income (code 1 with an exception claimed, code S, and
+    the Roth part from Form 8606 line 25c plus the recapture amount).'
+  kind: exact
+  facts:
+  - /form5329You/line1
+  - /form1099Rs/*/on5329
+  sources:
+  - doc: f5329-2026
+    quote: Early distributions includible in income (see instructions). For Roth IRA distributions, see
+      instructions
+    page: 1
+    sha256: ebc438f7a940285815d43980a59c6cd5fed3ac76c4aab0e85ce0895df53fca2e
+  - doc: i5329-2026
+    quote: 'Line 1 Enter the amount of early distributions includible in income (other than qualified
+      disaster recovery distributions) that you received from: • A qualified retirement plan'
+    page: 3
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+- id: f5329.line2
+  statement: Line 2 is the part covered by an exception, with the exception number (01-24, or 99 for more
+    than one). The filer picks the exception; the tool never does.
+  kind: judgment
+  facts:
+  - /form1099Rs/*/earlyExceptionAmount
+  - /form1099Rs/*/earlyExceptionNumber
+  - /form5329You/line2
+  sources:
+  - doc: f5329-2026
+    quote: Early distributions included on line 1 that are not subject to the additional tax (see instructions).
+    page: 1
+    sha256: ebc438f7a940285815d43980a59c6cd5fed3ac76c4aab0e85ce0895df53fca2e
+  - doc: i5329-2026
+    quote: In the space provided, enter the applicable exception number (01-24). If more than one exception
+      applies, enter 99.
+    page: 4
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+- id: f5329.ira_only
+  statement: Exceptions 01 (separation from service at 55) and 06 (QDRO) don't apply to IRAs, and 13 is
+    for governmental 457 plans; 07, 08 and 09 (health insurance while unemployed, college costs, first
+    home) apply only to IRAs.
+  kind: stop
+  facts:
+  - /stops/form5329ExceptionNotForIra
+  - /stops/form5329ExceptionIraOnly
+  sources:
+  - doc: i5329-2026
+    quote: Qualified retirement plan distributions (doesn't apply to IRAs) you received after separation
+      from service
+    page: 4
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+  - doc: i5329-2026
+    quote: Qualified retirement plan distributions made to an alternate payee under a qualified domestic
+      relations order (doesn't apply to IRAs). IRA distributions made to certain unemployed individuals
+      for health insurance premiums. IRA distributions made for qualified higher education expenses. IRA
+      distributions made for the purchase of a first home, up to $10,000.
+    page: 4
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+  - doc: i5329-2026
+    quote: Distributions from an eligible governmental section 457 plan
+    page: 4
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+- id: f5329.first_home
+  statement: Exception 09, a first home, covers at most $10,000.
+  kind: stop
+  facts:
+  - /stops/form5329FirstHomeOverLimit
+  sources:
+  - doc: i5329-2026
+    quote: IRA distributions made for the purchase of a first home, up to $10,000.
+    page: 4
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+- id: f5329.birth_adoption
+  statement: Exception 19, birth or adoption, covers up to $5,000 per child, within a year of the birth
+    or adoption.
+  kind: judgment
+  facts:
+  - /flags/form5329BirthOver5000
+  sources:
+  - doc: i5329-2026
+    quote: A qualified distribution from an applicable eligible retirement plan for the birth or adoption
+      of a child is a distribution of up to $5,000 if made during the 1-year period beginning on the date
+      your child was born or adopted.
+    page: 5
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+- id: f5329.line3
+  statement: Line 3 is line 1 less line 2.
+  kind: exact
+  facts:
+  - /form5329You/line3
+  sources:
+  - doc: f5329-2026
+    quote: Amount subject to additional tax. Subtract line 2 from line 1
+    page: 1
+    sha256: ebc438f7a940285815d43980a59c6cd5fed3ac76c4aab0e85ce0895df53fca2e
+- id: f5329.line4
+  statement: Line 4 is 10% of line 3, on Schedule 2 line 5.
+  kind: exact
+  facts:
+  - /form5329You/line4
+  sources:
+  - doc: f5329-2026
+    quote: Additional tax. Enter 10% (0.10) of line 3. Include this amount on Schedule 2 (Form 1040),
+      line 5
+    page: 1
+    sha256: ebc438f7a940285815d43980a59c6cd5fed3ac76c4aab0e85ce0895df53fca2e
+- id: f5329.simple
+  statement: A SIMPLE IRA payout within 2 years of first joining the plan (code S) is taxed at 25%, not
+    10%.
+  kind: exact
+  facts:
+  - /form1099Rs/*/simplePart
+  - /form5329You/simpleSubject
+  sources:
+  - doc: f5329-2026
+    quote: 'Caution: If any part of the amount on line 3 was a distribution from a SIMPLE IRA, you may
+      have to include 25% of that amount on line 4 instead of 10%.'
+    page: 1
+    sha256: ebc438f7a940285815d43980a59c6cd5fed3ac76c4aab0e85ce0895df53fca2e
+  - doc: i5329-2026
+    quote: received within 2 years from the date you first participated in the SIMPLE IRA plan, you must
+      multiply that amount by 25% instead of 10%. These distributions are included in boxes 1 and 2a of
+      Form 1099-R and are designated with code S in box 7a.
+    page: 5
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+- id: f5329.limit
+  statement: The traditional IRA limit is $7,500 ($8,600 at 50 or older) or taxable compensation if smaller;
+    Roth contributions share the same limit.
+  kind: exact
+  facts:
+  - /form5329You/traditionalLimit
+  sources:
+  - doc: i5329-2026
+    quote: If you aren't married filing jointly, your contribution limit for traditional IRAs is the smaller
+      of your taxable compensation or $7,500 ($8,600 if age 50 or older at the end of 2026).
+    page: 5
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+- id: f5329.compensation
+  statement: On a joint return each spouse's limit is $7,500 ($8,600 at 50+), but not more than the couple's
+    combined taxable compensation less the other spouse's IRA contributions.
+  kind: exact
+  facts:
+  - /form5329You/compensationLimit
+  sources:
+  - doc: i5329-2026
+    quote: If you are married filing jointly, your contribution limit is generally $7,500 ($8,600 if age
+      50 or older at the end of 2026) and your spouse's contribution limit is $7,500 ($8,600 if age 50
+      or older at the end of 2026). But if the combined taxable compensation
+    page: 5
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+- id: f5329.line9
+  statement: 'Lines 9-14: last year''s excess traditional contributions (line 16, only if last year''s
+    line 17 was more than 0) are used up by this year''s unused limit, taxable IRA payouts and excess
+    returned; what is left is still excess.'
+  kind: exact
+  facts:
+  - /form5329You/line9
+  - /form5329You/line13
+  - /form5329You/line14
+  sources:
+  - doc: i5329-2026
+    quote: Enter the amount from line 16 of your 2025 Form 5329 only if the amount on line 17 of your
+      2025 Form 5329 is more than zero.
+    page: 5
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+  - doc: f5329-2026
+    quote: Add lines 10, 11, and 12
+    page: 1
+    sha256: ebc438f7a940285815d43980a59c6cd5fed3ac76c4aab0e85ce0895df53fca2e
+- id: f5329.line10
+  statement: 'Line 10: the traditional limit less traditional and Roth contributions.'
+  kind: exact
+  facts:
+  - /form5329You/line10
+  sources:
+  - doc: i5329-2026
+    quote: Enter the difference, if any, of your contribution limit for traditional IRAs less your contributions
+      to traditional IRAs and Roth IRAs for 2026.
+    page: 5
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+- id: f5329.line11
+  statement: 'Line 11: traditional IRA payouts included in income.'
+  kind: exact
+  facts:
+  - /form5329You/line11
+  sources:
+  - doc: i5329-2026
+    quote: Enter on line 11 any withdrawals from your traditional IRAs that are included in your income.
+    page: 5
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+- id: f5329.line12
+  statement: 'Line 12: earlier excess contributions returned this year (when they were never deducted);
+    the filer types it.'
+  kind: judgment
+  facts:
+  - /form5329You/line12
+  sources:
+  - doc: i5329-2026
+    quote: Enter on line 12 any amounts included on line 9 that are excess contributions to your traditional
+      IRAs for 1976 through 2024 that you had returned to you in 2026
+    page: 6
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+- id: f5329.line15
+  statement: 'Line 15: this year''s traditional contributions over the limit, unless taken out with earnings
+    by the due date. Rollovers don''t count.'
+  kind: exact
+  facts:
+  - /form5329You/line15
+  - /form5329You/line16
+  sources:
+  - doc: i5329-2026
+    quote: Enter the excess of your contributions to traditional IRAs for 2026 (unless withdrawn-discussed
+      next) over your contribution limit for traditional IRAs.
+    page: 6
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+  - doc: i5329-2026
+    quote: Don't include rollovers in figuring your excess contributions.
+    page: 6
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+- id: f5329.withdrawn
+  statement: An excess taken out (with its earnings) by the due date of the return counts as never contributed;
+    the earnings are income.
+  kind: exact
+  facts:
+  - /form5329You/traditionalExcessWithdrawn
+  - /form5329You/rothExcessWithdrawn
+  sources:
+  - doc: i5329-2026
+    quote: 'You can withdraw some or all of your excess contributions for 2026 and they will be treated
+      as not having been contributed if: • You make the withdrawal by the due date, including extensions,
+      of your 2026 tax return; and • You withdraw any earnings on the withdrawn contributions and include
+      the earnings'
+    page: 7
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+- id: f5329.line17
+  statement: 'Line 17: 6% of the smaller of total excess (line 16) or the year-end value of the traditional
+    IRAs, on Schedule 2 line 18.'
+  kind: exact
+  facts:
+  - /form5329You/line17
+  sources:
+  - doc: f5329-2026
+    quote: Additional tax. Enter 6% (0.06) of the smaller of line 16 or the value of your traditional
+      IRAs on December 31, 2026 (including 2026 contributions made in 2027). Include this amount on Schedule
+      2 (Form 1040), line 18
+    page: 1
+    sha256: ebc438f7a940285815d43980a59c6cd5fed3ac76c4aab0e85ce0895df53fca2e
+- id: f5329.line18
+  statement: 'Lines 18-22: last year''s excess Roth contributions (line 24, only if last year''s line
+    25 was more than 0) are used up by this year''s unused Roth limit and Roth payouts.'
+  kind: exact
+  facts:
+  - /form5329You/line18
+  - /form5329You/line21
+  - /form5329You/line22
+  sources:
+  - doc: f5329-2026
+    quote: Enter your excess contributions from line 24 of your 2025 Form 5329.
+    page: 1
+    sha256: ebc438f7a940285815d43980a59c6cd5fed3ac76c4aab0e85ce0895df53fca2e
+  - doc: f5329-2026
+    quote: Prior-year excess contributions. Subtract line 21 from line 18. If zero or less, enter -0-.
+    page: 1
+    sha256: ebc438f7a940285815d43980a59c6cd5fed3ac76c4aab0e85ce0895df53fca2e
+- id: f5329.roth_limit
+  statement: The Roth limit is the traditional limit less traditional contributions, reduced inside the
+    income range by Pub. 590-A Worksheet 2-2 (rounded up to $10, at least $200) and gone at the top of
+    the range.
+  kind: exact
+  facts:
+  - /form5329You/rothLimit
+  - /form5329You/rothWsLine8
+  sources:
+  - doc: i5329-2026
+    quote: 'Your contribution limit for Roth IRAs is generally your contribution limit for traditional
+      IRAs (see the instructions for line 10, earlier) reduced by the amount you contributed to traditional
+      IRAs. But your contribution limit for Roth IRAs may be further reduced or eliminated if your modified
+      AGI for Roth IRA purposes is over: • $242,000 if married filing jointly or qualifying surviving
+      spouse; • $153,000 if single, head of household, or married filing separately and you didn''t live
+      with your spouse at any time in 2026; or • $0 if married filing separately and you lived with your
+      spouse at any time in 2026.'
+    page: 7
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+  - doc: p590a-draft
+    quote: 'Enter: • $10,000 if filing a joint return or qualifying surviving spouse or married filing
+      a separate return and you lived with your spouse at any time during the year, or • $15,000 for all
+      others'
+    page: 45
+    sha256: b8f1818c8c17b82c636080d036fb56a977975e82b0d7f149f7b4e9aec265ca57
+  - doc: p590a-draft
+    quote: Divide line 3 by line 4 and enter the result as a decimal (rounded to at least three places).
+      If the result is 1.000 or more, enter 1.000
+    page: 45
+    sha256: b8f1818c8c17b82c636080d036fb56a977975e82b0d7f149f7b4e9aec265ca57
+  - doc: p590a-draft
+    quote: Subtract line 7 from line 6. Round the result up to the nearest $10. If the result is less
+      than $200, enter $200
+    page: 45
+    sha256: b8f1818c8c17b82c636080d036fb56a977975e82b0d7f149f7b4e9aec265ca57
+  - doc: p590a-draft
+    quote: Enter the lesser of line 8 or line 10. This is your reduced Roth IRA contribution limit
+    page: 45
+    sha256: b8f1818c8c17b82c636080d036fb56a977975e82b0d7f149f7b4e9aec265ca57
+- id: f5329.roth_magi
+  statement: Modified AGI for Roth purposes is AGI less conversion and plan-to-Roth income, plus the student
+    loan interest deduction (the other add-backs are outside this tool).
+  kind: exact
+  facts:
+  - /rothMagi
+  sources:
+  - doc: p590a-draft
+    quote: Enter any income resulting from the conversion of an IRA (other than a Roth IRA) to a Roth
+      IRA
+    page: 43
+    sha256: b8f1818c8c17b82c636080d036fb56a977975e82b0d7f149f7b4e9aec265ca57
+  - doc: p590a-draft
+    quote: Enter any student loan interest deduction from Schedule 1 (Form 1040), line 21
+    page: 17
+    sha256: b8f1818c8c17b82c636080d036fb56a977975e82b0d7f149f7b4e9aec265ca57
+- id: f5329.line19
+  statement: 'Line 19: the Roth limit less Roth contributions.'
+  kind: exact
+  facts:
+  - /form5329You/line19
+  sources:
+  - doc: i5329-2026
+    quote: If you contributed less to your Roth IRAs for 2026 than your contribution limit for Roth IRAs,
+      enter the difference.
+    page: 7
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+- id: f5329.line20
+  statement: 'Line 20: Roth payouts (Form 8606 line 19 plus qualified payouts).'
+  kind: exact
+  facts:
+  - /form5329You/line20
+  sources:
+  - doc: i5329-2026
+    quote: Generally, enter the amount from Form 8606, line 19, plus any qualified distributions.
+    page: 7
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+- id: f5329.line23
+  statement: 'Line 23: this year''s Roth contributions over the Roth limit, unless taken out by the due
+    date.'
+  kind: exact
+  facts:
+  - /form5329You/line23
+  - /form5329You/line24
+  sources:
+  - doc: i5329-2026
+    quote: Enter the excess of your contributions to Roth IRAs for 2026 (unless withdrawn-discussed below)
+      over your contribution limit for Roth IRAs.
+    page: 7
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+- id: f5329.line25
+  statement: 'Line 25: 6% of the smaller of total Roth excess or the year-end Roth value, on Schedule
+    2 line 18.'
+  kind: exact
+  facts:
+  - /form5329You/line25
+  sources:
+  - doc: f5329-2026
+    quote: Additional tax. Enter 6% (0.06) of the smaller of line 24 or the value of your Roth IRAs on
+      December 31, 2026 (including 2026 contributions made in 2027). Include this amount on Schedule 2
+      (Form 1040), line 18
+    page: 1
+    sha256: ebc438f7a940285815d43980a59c6cd5fed3ac76c4aab0e85ce0895df53fca2e
+- id: f5329.line42
+  statement: 'Lines 42-46: last year''s HSA excess (line 48, only if last year''s line 49 was more than
+    0) is used up by this year''s unused HSA limit and taxable HSA payouts.'
+  kind: exact
+  facts:
+  - /form5329You/line42
+  - /form5329You/line46
+  sources:
+  - doc: i5329-2026
+    quote: Enter the amount from line 48 of your 2025 Form 5329 only if the amount on line 49 of your
+      2025 Form 5329 is more than zero.
+    page: 8
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+  - doc: f5329-2026
+    quote: Prior-year excess contributions. Subtract line 45 from line 42. If zero or less, enter -0-.
+    page: 2
+    sha256: ebc438f7a940285815d43980a59c6cd5fed3ac76c4aab0e85ce0895df53fca2e
+- id: f5329.line43
+  statement: 'Line 43: Form 8889 line 12 (the limit) less line 2 (contributions), if positive.'
+  kind: exact
+  facts:
+  - /form5329You/line43
+  sources:
+  - doc: i5329-2026
+    quote: If contributions to your HSAs for 2026 (line 2 of Form 8889, Health Savings Accounts (HSAs))
+      were less than your contribution limit for HSAs, enter the difference on line 43. Your contribution
+      limit for HSAs is the amount on line 12 of Form 8889.
+    page: 8
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+- id: f5329.line44
+  statement: 'Line 44: taxable HSA payouts from Form 8889 line 16.'
+  kind: exact
+  facts:
+  - /form5329You/line44
+  sources:
+  - doc: f5329-2026
+    quote: 2026 distributions from your HSAs from Form 8889, line 16
+    page: 2
+    sha256: ebc438f7a940285815d43980a59c6cd5fed3ac76c4aab0e85ce0895df53fca2e
+- id: f5329.line47
+  statement: 'Line 47: this year''s HSA contributions over the Form 8889 limit, unless taken out by the
+    due date. Employer excess also goes here (a stop: it also changes W-2 income).'
+  kind: exact
+  facts:
+  - /form5329You/line47
+  - /form5329You/line48
+  sources:
+  - doc: i5329-2026
+    quote: Enter the excess of your contributions (made by you or on your behalf) to your HSAs for 2026
+      from Form 8889, line 2 (unless withdrawn-discussed next), over your contribution limit (Form 8889,
+      line 12). Also include on line 47 any excess contributions your employer made.
+    page: 8
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+- id: f5329.line49
+  statement: 'Line 49: 6% of the smaller of total HSA excess or the year-end HSA value, on Schedule 2
+    line 18.'
+  kind: exact
+  facts:
+  - /form5329You/line49
+  sources:
+  - doc: f5329-2026
+    quote: Additional tax. Enter 6% (0.06) of the smaller of line 48 or the value of your HSAs on December
+      31, 2026 (including 2026 contributions made in 2027). Include this amount on Schedule 2 (Form 1040),
+      line 18
+    page: 2
+    sha256: ebc438f7a940285815d43980a59c6cd5fed3ac76c4aab0e85ce0895df53fca2e
+- id: f5329.part9
+  statement: 'Part IX: a required minimum distribution not taken is taxed at 25% of the shortfall, or
+    10% for a shortfall fixed in the correction window.'
+  kind: exact
+  facts:
+  - /form5329You/line54a
+  - /form5329You/line54b
+  - /form5329You/line55
+  sources:
+  - doc: f5329-2026
+    quote: Subtract line 53a from line 52a and multiply the result by 10% (0.10). If zero or less, enter
+      -0-
+    page: 3
+    sha256: ebc438f7a940285815d43980a59c6cd5fed3ac76c4aab0e85ce0895df53fca2e
+  - doc: f5329-2026
+    quote: Subtract line 53b from line 52b and multiply the result by 25% (0.25). If zero or less, enter
+      -0-
+    page: 3
+    sha256: ebc438f7a940285815d43980a59c6cd5fed3ac76c4aab0e85ce0895df53fca2e
+  - doc: f5329-2026
+    quote: Add lines 54a and 54b. Include the total on Schedule 2 (Form 1040), line 18
+    page: 3
+    sha256: ebc438f7a940285815d43980a59c6cd5fed3ac76c4aab0e85ce0895df53fca2e
+- id: f5329.rmd_corrected
+  statement: The 10% rate needs the shortfall taken out of the same plan, and a return reporting the tax,
+    within the correction window. Whether that happened is the filer's answer.
+  kind: judgment
+  facts:
+  - /form5329You/rmdCorrected
+  sources:
+  - doc: i5329-2026
+    quote: 'You may be eligible for a reduced tax rate of 10% if, during the correction window, you: 1.
+      Receive a distribution of the amount that resulted in the excess accumulation from the plan for
+      which the tax was imposed; and 2. Submit a return reflecting the additional tax.'
+    page: 9
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+- id: f5329.rmd_waiver
+  statement: 'A waiver request for a missed distribution needs an RC entry and a statement: a stop.'
+  kind: stop
+  facts:
+  - /stops/rmdWaiver
+  sources:
+  - doc: i5329-2026
+    quote: Enter "RC" and the amount of the shortfall you want waived in parentheses on the dotted line
+      next to line(s) 54a and/or 54b, as applicable.
+    page: 10
+    sha256: 09905a3e2255c90cfc16f9b216d4e9041c6ced48a610dfac5031cd23813bd3e9
+- id: f5329.other_parts
+  statement: 'Parts II, V, VI, VIII, X and XI (education accounts, ABLE, Archer MSAs, Trump accounts)
+    and the IRA deduction are not encoded: a stop.'
+  kind: stop
+  facts:
+  - /stops/form5329OtherParts
+  sources:
+  - doc: f5329-2026
+    quote: Additional Tax on Certain Distributions From Education Accounts and ABLE Accounts.
+    page: 1
+    sha256: ebc438f7a940285815d43980a59c6cd5fed3ac76c4aab0e85ce0895df53fca2e
+  - doc: f5329-2026
+    quote: Additional Tax on Excess Contributions to Coverdell ESAs.
+    page: 2
+    sha256: ebc438f7a940285815d43980a59c6cd5fed3ac76c4aab0e85ce0895df53fca2e
+- id: f5329.schedule2
+  statement: For 2026, Part I's tax (line 4) goes on Schedule 2 line 5 and the excess-contribution and
+    missed-distribution taxes (lines 17, 25, 49, 55) on line 18.
+  kind: exact
+  facts:
+  - /schedule2/line5
+  - /schedule2/line18
+  sources:
+  - doc: f1040s2-2026
+    quote: Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required.
+    page: 1
+    sha256: f77ecdf5d4cd5096e544e4f93c3263bbb0bd444f4dc20b08c627b6d01190ae88
+  - doc: f1040s2-2026
+    quote: Additional tax on excess contributions or accumulations in IRAs or other tax-favored accounts.
+      Attach Form 5329
+    page: 2
+    sha256: f77ecdf5d4cd5096e544e4f93c3263bbb0bd444f4dc20b08c627b6d01190ae88

@@ -276,6 +276,8 @@ fact(f"{S}/term", el("Enum", optionsPath="/saleTermOptions"), ["sale.holding_per
 for box, rules, desc in [
     ("proceeds", ["sale.gain"], "Proceeds (1099-B box 1d / 1099-DA box 1f)"),
     ("washSale", ["sale.wash_sale", "sale.wash_sale_digital"], "Wash sale loss disallowed (1099-B box 1g / 1099-DA box 1i)"),
+    ("washSaleFound", ["sale.wash_found"], "Wash sale loss disallowed that is NOT in box 1g/1i: found across accounts, a spouse's account or an IRA (tax_check_sales figures it)"),
+    ("washBasisAdded", ["sale.wash_basis"], "Disallowed wash sale loss from an earlier sale that belongs in these shares' basis and is not in the basis the broker or you entered (tax_check_sales figures it)"),
     ("marketDiscount", ["sale.special_boxes"], "Accrued market discount (1099-B box 1f / 1099-DA box 1h)"),
     ("withholding", ["sale.withholding"], "Federal income tax withheld (box 4 on both forms)"),
 ]:
@@ -302,12 +304,17 @@ asked_if(f"{S}/correctBasis", D("../isEmployerStock"), ["sale.employer_stock_bas
          "Your correct basis: what you paid plus the income already counted on your W-2 for these shares (from the broker's supplemental statement or your plan records)", typ="Dollar", default=dollar(0))
 asked_if(f"{S}/ownBasis", all_(not_(D("../hasReportedBasis")), not_(D("../isEmployerStock"))), ["sale.missing_basis"],
          "The form shows no basis. What did you pay, including fees (from your own records)?", typ="Dollar", default=dollar(0))
-fact(f"{S}/basisForColumnE", switch((D("../hasReportedBasis"), D("../writableReportedBasis")), (D("../isEmployerStock"), D("../correctBasis")), (TRUE, D("../ownBasis"))),
-     ["sale.missing_basis", "sale.employer_stock_basis"], "Form 8949 column (e): the broker's basis if shown (even if wrong), otherwise yours")
+fact(f"{S}/basisToIrsShown", all_(D("../hasReportedBasis"), D("../basisReportedToIrs")), ["sale.wash_basis"], "Basis shown and reported to the IRS (box A, D, G or J): corrections go in column (g)")
+fact(f"{S}/basisForColumnE", switch((D("../basisToIrsShown"), D("../writableReportedBasis")), (D("../hasReportedBasis"), add(D("../writableReportedBasis"), D("../washBasisAdded"))),
+                                    (D("../isEmployerStock"), add(D("../correctBasis"), D("../washBasisAdded"))), (TRUE, add(D("../ownBasis"), D("../washBasisAdded")))),
+     ["sale.missing_basis", "sale.employer_stock_basis", "sale.wash_basis"],
+     "Form 8949 column (e): the broker's basis if shown (even if wrong), otherwise yours; a carried-in wash sale loss is added here when the basis was not reported to the IRS")
+fact(f"{S}/washBasisCorrection", switch((D("../basisToIrsShown"), sub(dollar(0), D("../washBasisAdded"))), (TRUE, dollar(0))), ["sale.wash_basis"],
+     "Code B adjustment in column (g) for a carried-in wash sale loss the broker left out of a basis it reported to the IRS (negative)")
 fact(f"{S}/basisCorrection", switch((all_(D("../isEmployerStock"), D("../hasReportedBasis")), sub(D("../writableReportedBasis"), D("../correctBasis"))), (TRUE, dollar(0))),
      ["sale.employer_stock_basis"], "Code B adjustment in column (g): reported basis minus correct basis (negative when the broker left out W-2 income)")
-fact(f"{S}/washSaleDisallowed", D("../washSale"), ["sale.wash_sale", "sale.wash_sale_digital"], "Code W adjustment in column (g)")
-fact(f"{S}/adjustment", add(D("../washSaleDisallowed"), D("../basisCorrection")), ["sale.wash_sale", "sale.employer_stock_basis"], "Form 8949 column (g)")
+fact(f"{S}/washSaleDisallowed", add(D("../washSale"), D("../washSaleFound")), ["sale.wash_sale", "sale.wash_sale_digital", "sale.wash_found"], "Code W adjustment in column (g)")
+fact(f"{S}/adjustment", add(D("../washSaleDisallowed"), D("../basisCorrection"), D("../washBasisCorrection")), ["sale.wash_sale", "sale.employer_stock_basis", "sale.wash_basis"], "Form 8949 column (g)")
 fact(f"{S}/gainOrLoss", add(sub(D("../proceeds"), D("../basisForColumnE")), D("../adjustment")), ["sale.gain"], "Form 8949 column (h)")
 fact(f"{S}/needsSpecialHandling", any_(D("../ordinaryBox"), D("../collectiblesOrQofBox"), D("../lossNotAllowedBox"), gt(D("../marketDiscount"), dollar(0))),
      ["sale.special_boxes"], "Ordinary, collectibles, QOF, loss-not-allowed or market discount: not encoded")
@@ -350,7 +357,7 @@ anyOf = lambda f: gt(el("Count", D(f"{S}/{f}")), el("Int", "0"))
 asked_if("/anyEmployerStockSales", anyOf("isForm1099b"), ["sale.employer_stock_basis"],
          "Did you sell any shares you got through an employer stock plan (RSUs, stock options, or ESPP)?")
 asked_if("/hasUnreportedWashSale", gt(el("CollectionSize", D("/sales")), el("Int", "0")), ["sale.unreported_wash_sale"],
-         "Did you sell any stock or securities at a loss and buy the same or substantially identical ones within 30 days before or after, in another account or an IRA, where the broker did not report a wash sale? (Ordinary crypto doesn't count.)")
+         "Did you sell any stock or securities at a loss and buy the same or substantially identical ones within 30 days before or after (in another account, your spouse's account or an IRA) where the broker did not report a wash sale, and the amount is not already entered as washSaleFound / washBasisAdded? (tax_check_sales finds these from your trade list. Ordinary crypto doesn't count.)")
 fact("/hasOtherScheduleDItems", el("Boolean"), ["schedD.other_items"],
      "Do you have capital gains or losses from a K-1 (partnership, S corp, estate, trust), Form 4797, 2439, 6252, 4684 or 8824, or are you excluding section 1202 small business stock gain? (Form 6781 section 1256 amounts are entered separately, as section1256NetGain.)", kind="Writable")
 fact("/hasCapitalLossCarryover", el("Boolean"), ["schedD.carryover_in"],
@@ -483,7 +490,7 @@ fact("/writableAdjustedGrossIncome", el("Dollar"), ["agi.other_income"],
      "Form 1040 line 11a adjusted gross income, typed by the filer. Needed only if you have income or adjustments this tool doesn't add up", kind="Writable")
 asked_if("/hasOtherIncomeOrAdjustments", TRUE, ["agi.other_income"],
          "Besides the W-2s, 1099-R, SSA-1099/RRB-1099, 1099-INT, 1099-DIV, 1099-B/1099-DA, 1099-NEC, 1099-MISC, 1099-K and 1099-SA forms, HSAs and Schedule C businesses entered here, do you have any other income or adjustments? "
-         "For example: tips not on a W-2, household wages without a W-2, unemployment, rental income, "
+         "For example: tips not on a W-2, household wages without a W-2, unemployment, rental income not entered under rentals, "
          "K-1s, alimony, an IRA deduction, self-employed health insurance, or SEP/SIMPLE/solo 401(k) contributions. "
          "Gambling winnings, Form 6781 amounts and student loan interest are entered separately and don't count here")
 fact("/form1040/line1z", add(D("/form1040/line1a"), D("/form1040/line1e")), ["agi.lines", "care.benefits"], "Form 1040 line 1z: lines 1a and 1e (lines 1b-1d and 1f-1h are covered by the other-income question)")
@@ -554,8 +561,8 @@ asked_if(f"{RR}/qcd", all_(D("../isTraditionalIra"), any_(C("7"), C("Y"))), ["r.
          "How much of this IRA payout went directly from the IRA to a charity while you were 70½ or older (a qualified charitable distribution)? Enter 0 if none",
          typ="Dollar", default=dollar(0))
 asked_if(f"{RR}/rothFiveYearsMet", C("T"), ["r.roth_ira"], "Did you first contribute to (or convert to) any Roth IRA for 2021 or earlier?")
-asked_if(f"{RR}/earlyExceptionClaimed", any_(C("1"), C("J")), ["r.early_distribution", "f5329.exceptions"],
-         "Code 1 or J means an early payout (before age 59½). Do you qualify for an exception to the 10% additional tax (for example: unreimbursed medical costs over 7.5% of AGI, college costs, first home up to $10,000, birth or adoption, disability, leaving the employer in or after the year you turned 55, or IRS levy)?")
+asked_if(f"{RR}/earlyExceptionClaimed", any_(C("1"), C("J"), C("S")), ["r.early_distribution", "f5329.exceptions"],
+         "Code 1, J or S means an early payout (before age 59½). Do you qualify for an exception to the 10% additional tax (for example: unreimbursed medical costs over 7.5% of AGI, college costs, first home up to $10,000, birth or adoption, disability, leaving the employer in or after the year you turned 55, or IRS levy)?")
 fact(f"{RR}/taxableBase", switch((D("../isTraditionalIra"), D("../box1")), (TRUE, D("../box2a"))), ["r.ira_taxable", "r.pension_taxable"],
      "Taxable before exceptions: box 1 for a traditional IRA, box 2a otherwise")
 fact(f"{RR}/taxable", switch((D("../use8606"), dollar(0)), (D("../rothPart3"), dollar(0)), (C("Q"), dollar(0)), (C("H"), dollar(0)), (all_(C("T"), D("../rothFiveYearsMet")), dollar(0)),
@@ -573,8 +580,6 @@ fact("/form1040/line4b", rnd(add(csum(f"{RR}/taxableIra"), D("/form8606You/line1
      ["r.ira_taxable", "r.ira_or_pension", "f8606.line4", "f8606.taxable", "f8606.roth_part3"], "Form 1040 line 4b taxable IRA distributions (traditional IRAs with basis or a conversion, and nonqualified Roth payouts: from Form 8606)")
 fact("/form1040/line5a", rnd(csum(f"{RR}/grossPensionIfException")), ["r.pension_taxable"], "Form 1040 line 5a pensions and annuities (only when part isn't taxable)")
 fact("/form1040/line5b", rnd(csum(f"{RR}/taxablePension")), ["r.pension_taxable", "r.ira_or_pension"], "Form 1040 line 5b taxable pensions and annuities")
-fact("/schedule2/line5", rnd(mul(add(csum(f"{RR}/earlyTaxable"), D("/form5329You/line1"), D("/form5329Spouse/line1")), rational(P["retirement"]["early_distribution_rate"]["rate"]))),
-     ["r.early_distribution", "f5329.roth_early"], "Schedule 2 line 5: 10% additional tax on early payouts (code 1 with no exception, and early Roth payouts from Form 5329)")
 fact("/retirementWithholding", csum(f"{RR}/box4"), ["r.withholding"], "1099-R box 4 total")
 asked_if("/iraBasisOrConversion", gt(csum(f"{RR}/taxableBaseIfTraditional"), dollar(0)), ["r.ira_basis"],
          "Have you ever made nondeductible (after-tax) contributions to a traditional, SEP or SIMPLE IRA, or did you convert any IRA to a Roth IRA in 2026?")
@@ -587,12 +592,10 @@ fact(f"{RR}/pensionUnknown", all_(not_(D("../isTraditionalIra")), not_(D("../isR
      "Pension with no taxable amount in box 2a")
 fact("/stops/pensionTaxableUnknown", gt(el("Count", D(f"{RR}/pensionUnknown")), el("Int", "0")), ["r.pension_taxable"],
      "Pension or annuity with no taxable amount shown: Simplified Method or General Rule not encoded")
-fact("/stops/earlyDistributionForm5329", any_(gt(el("Count", D(f"{RR}/earlyExceptionClaimed")), el("Int", "0")), gt(el("Count", D(f"{RR}/codeS")), el("Int", "0"))),
-     ["r.early_distribution"], "Early payout with an exception, or a SIMPLE IRA code S payout: Form 5329 not encoded")
 fact("/stops/retirementSpecialCase", any_(gt(el("Count", D(f"{RR}/codeOther")), el("Int", "0")), gt(csum(f"{RR}/box3"), zero),
                                           gt(el("Count", D(f"{RR}/box7cTrump")), el("Int", "0"))), ["r.special_codes"],
      "1099-R with a special code, a box 3 capital gain, or a Trump account: not encoded")
-STOPS += ["qcdOverLimit", "pensionTaxableUnknown", "earlyDistributionForm5329", "retirementSpecialCase"]
+STOPS += ["qcdOverLimit", "pensionTaxableUnknown", "retirementSpecialCase"]
 
 # ---------- Form 8606 Parts I and II: IRA basis, payouts with basis, Roth conversions ----------
 fact(f"{RR}/use8606", all_(D("../isTraditionalIra"), D("/iraBasisOrConversion")), ["f8606.line4"], "Traditional IRA payout figured on Form 8606")
@@ -704,9 +707,8 @@ for who, is_sp in (("You", False), ("Spouse", True)):
         fact(f"/form8606{who}/recaptureLeft{k + 1}", greater(sub(D(f"/form8606{who}/recaptureLeft{k}"), t, n), dollar(0)), RC, f"Early payout left after the {{Y{k - 5:+d}}} conversions")
     fact(f"/form8606{who}/recapture", switch((hasJ, add(*[D(f"/form8606{who}/recapture{k}") for k in range(1, 6)])), (TRUE, dollar(0))), RC,
          "Recapture amount: early Roth payout that falls on the taxed part of a {Y-4}-{Y+0} conversion or plan rollover")
-    fact(f"/form5329{who}/line1", switch((all_(hasJ, not_(hasT)), add(D(B + "25c"), D(f"/form8606{who}/recapture"))), (TRUE, dollar(0))), ["f5329.roth_early", "f5329.recapture"],
+    fact(f"/form5329{who}/line1Roth", switch((all_(hasJ, not_(hasT)), add(D(B + "25c"), D(f"/form8606{who}/recapture"))), (TRUE, dollar(0))), ["f5329.roth_early", "f5329.recapture"],
          "Form 5329 line 1 (Roth part): early Roth payouts included in income (Form 8606 line 25c) plus the recapture amount")
-    fact(f"/form5329{who}/line4", mul(D(f"/form5329{who}/line1"), rational(P["retirement"]["early_distribution_rate"]["rate"])), ["f5329.roth_early"], "Form 5329 line 4: 10% of line 3 (Roth part)")
 fact("/flags/iraContributionOverLimit", any_(D("/flags/iraContributionOverLimitYou"), D("/flags/iraContributionOverLimitSpouse")), ["f8606.contribution_limit"],
      "Nondeductible IRA contributions over $8,600 for one person: the 2026 limit is $7,500 ($8,600 at 50+), counting Roth contributions too; an excess owes a 6% tax (Form 5329)")
 fact("/stops/form8606ContributionAndPayout", any_(D("/form8606You/contributionAndPayout"), D("/form8606Spouse/contributionAndPayout")), ["f8606.contribution_and_payout"],
@@ -749,7 +751,7 @@ asked_if("/ssLumpSumForEarlierYear", has_ss, ["ssa.lump_sum"],
          "Does your SSA-1099 or RRB-1099 show a lump-sum (back) payment for an earlier year? (box 3 description lists it by year)")
 fact("/form1040/writableLine8", el("Dollar"), ["ssa.other_income_parts"],
      "Your other additional income on Schedule 1 (rental, unemployment and so on), not counting the Schedule C businesses, gambling winnings, 1099-MISC income or HSA distributions entered here. Enter 0 if none", kind="Writable")
-fact("/form1040/line8", add(D("/schedule1/line3"), D("/schedule1/line8b"), D("/schedule1/line8f"), D("/schedule1/line8i"), D("/schedule1/line8z"), switch((not_(D("/hasOtherIncomeOrAdjustments")), dollar(0)), (has_ss, D("/form1040/writableLine8")))), ["ssa.other_income_parts", "agi.lines", "sc.to_schedules", "hsa.distributions", "misc.prizes", "s1.line8z"],
+fact("/form1040/line8", add(D("/schedule1/line3"), D("/schedule1/line5"), D("/schedule1/line8b"), D("/schedule1/line8f"), D("/schedule1/line8i"), D("/schedule1/line8z"), switch((not_(D("/hasOtherIncomeOrAdjustments")), dollar(0)), (has_ss, D("/form1040/writableLine8")))), ["ssa.other_income_parts", "agi.lines", "sc.to_schedules", "hsa.distributions", "misc.prizes", "s1.line8z"],
      "Form 1040 line 8: Schedule 1 line 3 (businesses here), 8b (gambling), 8f (HSA), 8i and 8z (1099-MISC, HSA excess earnings) plus other Schedule 1 income (0 with no other income; asked when there are benefits too; otherwise unknown here and AGI is typed)")
 asked_if("/ssOtherAdjustments", other_ss, ["ssa.other_income_parts"],
          "The total of Schedule 1 lines 11 through 20, 23 and 25 (educator expenses, self-employed health insurance and retirement plans, alimony paid, "
@@ -1473,7 +1475,7 @@ fact("/schedule2/line13c", rnd(csum(f"{H}/line17b")), ["hsa.additional_tax"], "S
 
 some = lambda p: gt(cnt(p), I(0))
 for name, cond, rules, desc in [
-    ("miscRentsRoyalties", some(f"{M}/rentsRoyalties"), ["misc.rents_royalties"], "1099-MISC box 1 rents or box 2 royalties: Schedule E is not encoded"),
+    ("miscRentsRoyalties", all_(some(f"{M}/rentsRoyalties"), eq(el("CollectionSize", D("/rentals")), I(0))), ["misc.rents_royalties", "se1.part1"], "1099-MISC box 1 rents or box 2 royalties with no rentals entered: enter each property or royalty under rentals (Schedule E)"),
     ("miscOtherBoxes", some(f"{M}/otherBoxes"), ["misc.other_boxes"],
      "1099-MISC box 9 (crop insurance), 10 (attorney proceeds), 11 (fish for resale) or 15 (nonqualified deferred compensation): not encoded"),
     *([] if Y25 else [("miscTipsOvertime", gt(add(csum(f"{M}/box13a"), csum(f"{M}/box14")), z), ["misc.tips_overtime"],
@@ -1492,8 +1494,8 @@ for name, cond, rules, desc in [
     ("hsaMonthsInvalid", some(f"{H}/monthsInvalid"), ["hsa.limit"], "HSA months add up to more than 12"),
     ("hsaEmployerTiming", some(f"{H}/employerTimingIssue"), ["hsa.employer"], "Employer HSA money for another year: the Employer Contribution Worksheet is not encoded"),
     ("hsaFundingDistribution", gt(csum(f"{H}/fundingDistribution"), z), ["hsa.funding"], "IRA-to-HSA funding distribution (line 10): not encoded"),
-    ("hsaExcess", any_(some(f"{H}/excessNotWithdrawn"), some(f"{H}/excessEmployer")), ["hsa.excess"],
-     "HSA contributions over the limit left in the account, or employer contributions over the limit: Form 5329 and the excess rules are not encoded"),
+    ("hsaExcess", some(f"{H}/excessEmployer"), ["hsa.excess"],
+     "Employer HSA contributions over the limit: the excess goes in income (W-2 box 1 correction), not encoded"),
     ("hsaFamilySplitPartYear", some(f"{H}/familySplitPartYear"), ["hsa.spouses"], "Family HSA limit split between spouses for part of the year: not encoded"),
     ("hsaCatchUpCoverageChange", some(f"{H}/catchUpCoverageChange"), ["hsa.catch_up"], "Married, 55 or older, with both self-only and family coverage during the year: not encoded"),
     ("hsaTestingPeriod", some(f"{H}/testingPeriodFailure"), ["hsa.part3"], "Failed an HSA testing period: Form 8889 Part III is not encoded"),
@@ -1616,7 +1618,7 @@ fact(N8 + "15", greater(sub(D(N8 + "13"), D(N8 + "14")), z), RN, "Line 15: line 
 fact("/form8960/needed", gt(D(N8 + "13"), D(N8 + "14")), ["niit.who_must_file"], "Form 8960 is attached: modified AGI is over the threshold")
 asked_if("/niitOtherItems", D("/form8960/needed"),
          ["niit.line13.stop_foreign", "niit.line1.business_interest", "niit.line2.esop_alaska", "niit.line4a.stop", "niit.line5b.stop", "niit.nonresident.stop"],
-         "Your income is over the net investment income tax threshold. Do any of these apply: a rental, royalty, partnership, S corporation, estate or trust "
+         "Your income is over the net investment income tax threshold. Do any of these apply: rental or royalty income not entered under rentals; partnership, S corporation, estate or trust "
          "(K-1) income; a trading business or a business you don't work in (passive); a sale of business property, a partnership or S corporation interest, "
          "or employer stock with net unrealized appreciation; interest or dividends earned in a business, ESOP dividends, or Alaska Permanent Fund dividends; "
          "a controlled foreign corporation or PFIC; a spouse who is a nonresident alien?")
@@ -1625,9 +1627,11 @@ fact("/stops/niitOtherItems", D("/niitOtherItems"), ["niit.line4a.stop", "niit.l
 STOPS.append("niitOtherItems")
 fact(N8 + "1", D("/form1040/line2b"), ["niit.line1"], "Line 1: taxable interest (Form 1040 line 2b)")
 fact(N8 + "2", D("/form1040/line3b"), ["niit.line2"], "Line 2: ordinary dividends (Form 1040 line 3b)")
+fact(N8 + "4a", D("/scheduleE/line26"), ["niit.line4a"], "Line 4a: rental real estate and royalties (Schedule E line 26, from Schedule 1 line 5)")
+fact(N8 + "4c", D(N8 + "4a"), ["niit.line4a"], "Line 4c: line 4a (4b is 0: no rental here is a trade or business; that is a stop)")
 fact(N8 + "5a", D("/form1040/line7a"), ["niit.line5a"], "Line 5a: net gain or loss (Form 1040 line 7a)")
 fact(N8 + "5d", D(N8 + "5a"), ["niit.line5a"], "Line 5d: lines 5a-5c (5b and 5c are 0 here)")
-fact(N8 + "8", add(D(N8 + "1"), D(N8 + "2"), D(N8 + "5d")), ["niit.line8", "niit.excluded_income"], "Line 8: total investment income (lines 1, 2 and 5d)")
+fact(N8 + "8", add(D(N8 + "1"), D(N8 + "2"), D(N8 + "4c"), D(N8 + "5d")), ["niit.line8", "niit.excluded_income"], "Line 8: total investment income (lines 1, 2, 4c and 5d)")
 fact(N8 + "9b", z, ["niit.line9b"], "Line 9b: state and local income tax allocable to investment income (0 here; an allocation can only lower the tax)")
 fact(N8 + "11", D(N8 + "9b"), ["niit.line9a.stop", "niit.line9c"], "Line 11: total deductions (9a is a stop, 9c is 0)")
 fact(N8 + "12", greater(sub(D(N8 + "8"), D(N8 + "11")), z), ["niit.line12"], "Line 12: net investment income")
@@ -1719,11 +1723,12 @@ fact("/form6251/figured", all_(complete(D("/form1040/line14")), complete(D("/for
      "AMT can be figured: Form 1040 lines 14 and 16 are figured here (not typed)")
 fact("/form6251/needed", all_(D("/form6251/figured"), gt(D(A6 + "7"), D(A6 + "10"))), ["amt.who_must_file"], "Form 6251 is attached: line 7 is more than line 10")
 asked_if("/amtOtherItems", all_(D("/form6251/figured"), gt(D(A6 + "6"), z),
-                                any_(D("/hasOtherIncomeOrAdjustments"), D("/scheduleD/required"), D("/itemizes"), D("/form8995/hasBusiness"), D("/form6251/anyIso"))),
+                                any_(D("/hasOtherIncomeOrAdjustments"), D("/scheduleD/required"), D("/itemizes"), D("/form8995/hasBusiness"), D("/form6251/anyIso"),
+                                     gt(el("CollectionSize", D("/rentals")), I(0)))),
          ["amt.lines2_3.stop", "amt.line2b", "amt.iso_basis", "amt.part3.stop_amt_gain_differs", "amt.line2a.disaster_stop"],
          "Alternative minimum tax check: do any of these apply? You sold shares from incentive stock options exercised in an earlier year (or other property "
-         "whose AMT basis differs); a taxable state or local tax refund; a net operating loss; depreciation or depletion on a business or rental; passive "
-         "activity or at-risk losses; a K-1 from an estate or trust with AMT items; qualified small business stock; mortgage interest on a home that isn't a "
+         "whose AMT basis differs); a taxable state or local tax refund; a net operating loss; depreciation or depletion on a business, or on a rental placed in service before 1999 or not depreciated by the straight-line method; passive "
+         "activity or at-risk losses that differ for the AMT; a K-1 from an estate or trust with AMT items; qualified small business stock; mortgage interest on a home that isn't a "
          "house, condo or similar dwelling (such as a boat or RV); a qualified disaster loss; any other Form 6251 line 2b-2t or 3 item")
 fact("/stops/amtOtherItems", D("/amtOtherItems"), ["amt.lines2_3.stop", "amt.iso_basis", "amt.part3.stop_amt_gain_differs"],
      "AMT items beyond taxes, the standard deduction, private activity bond interest and ISO exercises: Form 6251 lines 2b-3 are not encoded")
@@ -1737,8 +1742,8 @@ fact("/flags/checkAmt", all_(not_(D("/form6251/figured")), complete(D("/taxableI
      "AMT not figured (taxable income was typed): private activity bond interest or ISO exercises can cause it, so check Form 6251")
 fact("/flags/amtCreditLater", all_(gt(D(A6 + "11"), z), gt(D(A6 + "2i"), z)), ["amt.credit_8801", "amt.iso_basis"],
      "AMT from ISO exercises: keep this Form 6251 and each exercise's AMT basis; part of this AMT can come back as a Form 8801 credit in later years")
-fact("/flags/amtCreditFromEarlierYears", D("/form6251/anyIso"), ["amt.credit_8801"],
-     "If you paid AMT in an earlier year (often from ISOs), Form 8801 may give you a credit this year: not figured here")
+fact("/flags/amtCreditFromEarlierYears", all_(D("/form6251/anyIso"), not_(D("/form8801/entered"))), ["amt.credit_8801"],
+     "If you paid AMT in an earlier year (often from ISOs), Form 8801 may give you a credit this year: enter last year's Form 6251 numbers (amtCredit) to figure it")
 fact("/flags/amtConsiderItemizing", all_(gt(D(A6 + "11"), z), not_(D("/itemizes"))), ["amt.itemize_tip"],
      "You owe AMT with the standard deduction: itemizing can lower the total even when itemized deductions are smaller")
 
@@ -2126,7 +2131,7 @@ fact(S8 + "27", switch((D(S8 + "partIIB"), lesser(D(S8 + "17"), D(S8 + "26"))), 
 # EIC
 E = "/eic/"
 fact(E + "children", cnt(f"{DP}/eicChild"), ["eic.qualifying_child"], "EIC qualifying children with valid SSNs")
-fact(E + "investmentIncome", add(D("/form1040/line2a"), D("/form1040/line2b"), D("/form1040/line3b"), greater(D("/form1040/line7a"), dollar(0))),
+fact(E + "investmentIncome", add(D("/form1040/line2a"), D("/form1040/line2b"), D("/form1040/line3b"), greater(D("/form1040/line7a"), dollar(0)), D("/scheduleE/eicRoyalty"), D("/scheduleE/eicPassive")),
      ["eic.investment_income"], "Investment income: Form 1040 lines 2a, 2b, 3b and 7a (a loss counts as 0)")
 def by_n(f):   # f(n) -> expression; picks by number of EIC children (3 means 3 or more)
     n = D(E + "children")
@@ -2178,7 +2183,7 @@ fact("/flags/eicChildWithoutSsn", all_(lt(D("/adjustedGrossIncome"), dollar(EMAX
 
 # Form 1040 lines 19-22, 28
 fact("/form1040/line19", D(S8 + "14"), ["ctc.limit"], "Form 1040 line 19: child tax credit and credit for other dependents (Schedule 8812 line 14)")
-fact("/schedule3/line8", add(D("/schedule3/line1"), D("/schedule3/line2"), D("/schedule3/line3")), ["tax.credits_lines", "edu.credit_limit"], "Schedule 3 line 8: lines 1, 2 and 3 (other credits stop)")
+fact("/schedule3/line8", add(D("/schedule3/line1"), D("/schedule3/line2"), D("/schedule3/line3"), D("/schedule3/line6b")), ["tax.credits_lines", "edu.credit_limit", "mtc.line25"], "Schedule 3 line 8: lines 1, 2 and 3, plus line 7 (only line 6b, the prior-year minimum tax credit; other credits stop)")
 fact("/form1040/line20", D("/schedule3/line8"), ["tax.credits_lines"], "Form 1040 line 20: Schedule 3 line 8")
 fact("/form1040/line21", add(D("/form1040/line19"), D("/form1040/line20")), ["tax.credits_lines"], "Form 1040 line 21: lines 19 and 20")
 fact("/form1040/line22", greater(sub(D("/form1040/line18"), D("/form1040/line21")), dollar(0)), ["tax.credits_lines"], "Form 1040 line 22: line 18 less line 21")
@@ -2192,6 +2197,7 @@ if not Y25:   # Schedule 3-A is new for 2026
              default=TRUE)
     fact("/stops/publicBenefitNotEligible", not_(D("/publicBenefitEligible")), ["refund.public_benefit", "aotc.public_benefit"], "Schedule 3-A (no qualified status for the refundable credits) is not encoded")
     STOPS += ["publicBenefitNotEligible"]
+exec((ROOT / "tools" / "graph_layers_17_19.py").read_text())
 fact("/stops/any", any_(*[D(f"/stops/{s}") for s in STOPS]), [], "Any situation outside what this graph encodes")
 
 # ---------- write ----------

@@ -6,7 +6,7 @@ export const STALE_AFTER_DAYS = 60
 // IRS documents still expected after RULES_CHECKED. Dates are when they usually appear; a later release of this
 // tool that includes them removes the entry.
 export const PENDING_IRS = [
-  { after: '2027-01-20', what: 'Final 2026 Form 1040 instructions and the forms still in draft on 2026-12-12 (Schedules A, D, 8812; Forms 2210, 2441, 6251, 8949, 8995 and their instructions; Pubs. 525, 550, 590-B, 936, 969)' },
+  { after: '2027-01-20', what: 'Final 2026 Form 1040 instructions and the forms still in draft on 2026-12-12 (Schedules A, D, 8812; Forms 2210, 2441, 6251, 8949, 8995 and their instructions; instructions for Forms 8582, 8801 and 8960; Pubs. 525, 550, 590-A, 590-B, 936, 969)' },
   { after: '2027-02-15', what: '2026 Form 2210 instructions and 2027 Form 1040-ES (the underpayment and estimated-tax figures for 2026 use drafts and prior-year forms)' },
 ]
 const day = 86400000

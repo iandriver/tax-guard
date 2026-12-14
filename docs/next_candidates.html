@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>tax-guard v0.25.0: what's new</title>
+<meta name="claude:search" content="An explainer for five additions to a tax rules checker: Roth conversion what-if sweeps, wash sales across accounts, rental passive loss limits, the prior-year AMT credit and IRA penalty taxes. Shows a bar chart of the tax rate on each slice of a Roth conversion, a 61-day wash sale timeline and the rental loss allowance by income.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111,#eee);--mut:light-dark(#555,#aaa);--acc:#ff4f00;--bar:light-dark(#111,#ddd);--line:light-dark(#c9cbcf,#2c2e31);--card:light-dark(#f6f6f7,#1c1d20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:28px 18px 60px}
+h1{font-weight:600;font-size:clamp(28px,4.4vw,46px);line-height:1.06;margin:0 0 12px;max-width:20ch}
+h2{font-weight:600;font-size:24px;line-height:1.15;margin:46px 0 8px}
+p{max-width:68ch;margin:8px 0}.mut{color:var(--mut);font-size:14px}
+.chart{margin:22px 0 6px;display:grid;grid-template-columns:5.5em minmax(0,1fr) 4em;gap:5px 10px;align-items:center;font-size:14px}
+.chart .b{height:18px;background:var(--bar);border-radius:2px}.chart .b.hot{background:var(--acc)}
+.chart .v{font-variant-numeric:tabular-nums;text-align:right}
+.keys{display:flex;flex-wrap:wrap;gap:12px 36px;margin:20px 0}.keys b{display:block;font-size:30px;font-weight:600;line-height:1.1}.keys b.a{color:var(--acc)}
+.tl{position:relative;height:150px;margin:30px 0 10px;border-top:2px solid var(--bar)}
+.tl .tick{position:absolute;top:-6px;width:2px;height:10px;background:var(--bar)}
+.tl .win{position:absolute;top:-2px;height:6px;background:var(--acc);opacity:.35}
+.tl .ev{position:absolute;top:14px;transform:translateX(-50%);width:13em;font-size:13px;text-align:center}
+.tl .ev::before{content:"";display:block;width:12px;height:12px;border-radius:50%;margin:-27px auto 10px;background:var(--bar)}
+.tl .ev.hot::before{background:var(--acc)}
+.tl .lab{position:absolute;top:-28px;font-size:12px;color:var(--mut);transform:translateX(-50%)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:16px}
+.grid div{background:var(--card);padding:14px 16px;border-radius:6px}.grid h3{margin:0 0 4px;font-size:17px;font-weight:600}
+.grid p{font-size:15px;margin:0}
+</style></head><body><main>
+<h1>Converting $20,000 to $50,000 to a Roth costs this couple 18.5% to 22%, not the 12% bracket rate</h1>
+<p>Each extra dollar of IRA income here also makes up to 85 cents of Social Security taxable, so the 12% bracket acts like 22.2% (12% × 1.85). Once 85% of the benefits are taxed, the rate drops back to 12%, then climbs to 22% in the next bracket. <code>tax_what_if</code> finds this by running the real return once per amount.</p>
+<div class="keys"><div><b>0%</b><span class="mut">first $10,000</span></div><div><b class="a">22.2%</b><span class="mut">$40,000 to $50,000</span></div><div><b>12%</b><span class="mut">$60,000 to $80,000</span></div><div><b>22%</b><span class="mut">$90,000 and up</span></div></div>
+<div class="chart" id="sweep"></div>
+<p class="mut">Sample household (made up): married filing jointly, both under 65, $50,000 of Social Security, $4,000 of interest, $600,000 in traditional IRAs, no after-tax basis, 2026 rules. Bars: extra federal tax on each $10,000 slice, divided by $10,000. Not counted: state tax, Medicare premiums two years later (IRMAA), later years.</p>
+
+<h2>A wash sale your broker can't see: buying back in an IRA</h2>
+<p>A loss sale is a wash sale if the same stock is bought within 30 days before or after, in any account you or your spouse own, IRAs included. Brokers only report buy-backs in the same account. <code>tax_check_sales</code> reads every trade, matches shares earliest-first, and returns the amounts to enter.</p>
+<div class="tl" id="tl"></div>
+<p class="mut">Here the $500 loss is disallowed, and because the replacement shares are in a Roth IRA, it is not added to any basis: it is lost for good (Pub. 550, item 4 and "except in (4) above"). In a taxable account it would move into the new shares' basis instead.</p>
+
+<h2>Rental losses: up to $25,000 a year, shrinking from $100,000 of income</h2>
+<p>Form 8582 lets an active landlord deduct up to $25,000 of rental losses. The allowance falls by 50 cents per dollar of modified AGI over $100,000 and is gone at $150,000. What's left carries to next year, property by property.</p>
+<div class="chart" id="pal"></div>
+
+<h2>What else is in v0.25.0</h2>
+<div class="grid">
+<div><h3>Form 8801</h3><p>Credit for AMT paid in an earlier year (often from ISOs), from last year's Form 6251 numbers, with what carries forward.</p></div>
+<div><h3>Form 5329</h3><p>Early payouts with an exception, 6% on excess IRA and HSA contributions (with the Roth limit worksheet), 25% or 10% on a missed RMD.</p></div>
+<div><h3>How it's checked</h3><p>Every rule quotes a pinned IRS file. 600 of 600 random households match independent reference code each year; 950 of 950 random trade lists match a share-by-share wash sale reference.</p></div>
+</div>
+</main>
+<script>{
+const sw=[[10,0],[20,2.06],[30,18.52],[40,21.35],[50,22.2],[60,20.1],[70,12],[80,12],[90,15.47],[100,22],[110,22],[120,22],[130,22],[140,22],[150,22]];
+document.getElementById('sweep').innerHTML=sw.map(([k,r])=>`<span>$${k-10}k–${k}k</span><div><div class="b${r>18&&r<23&&k<=60?' hot':''}" style="width:${r/25*100}%"></div></div><span class="v">${r.toFixed(1)}%</span>`).join('');
+const pos=d=>(d+40)/80*100;
+const ev=[[-25,'Jan 20: buy 10 ABC in brokerage A','' ],[0,'Feb 14: sell them for a $500 loss (box 1g blank)','hot'],[15,'Mar 1: buy 10 ABC in your Roth IRA','hot']];
+document.getElementById('tl').innerHTML=`<div class="win" style="left:${pos(-30)}%;width:${pos(30)-pos(-30)}%"></div>`+[-30,0,30].map(d=>`<span class="tick" style="left:${pos(d)}%"></span><span class="lab" style="left:${pos(d)}%">${d===0?'sale':(d>0?'+':'')+d+' days'}</span>`).join('')+ev.map(([d,t,c])=>`<div class="ev ${c}" style="left:${Math.min(Math.max(pos(d),14),86)}%">${t}</div>`).join('');
+const pal=[90,100,110,120,130,140,150,160].map(m=>[m,Math.max(0,Math.min(25,(150-m)/2))]);
+document.getElementById('pal').innerHTML=pal.map(([m,a])=>`<span>$${m}k</span><div><div class="b${a<25&&a>0?' hot':''}" style="width:${a/25*100}%"></div></div><span class="v">$${a}k</span>`).join('');
+}</script></body></html>

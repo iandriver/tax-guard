@@ -218,3 +218,35 @@ estimated_tax:
   - {start: '2025-10-01', end: '2025-12-31', rate: 0.07, source: i2210-2025, quarter: 'October 1, 2025-December 31, 2025'}
   - {start: '2026-01-01', end: '2026-04-15', rate: 0.07, source: i2210-2025, quarter: 'January 1, 2026-April 15, 2026'}
   next_year_due_dates: {dates: ['2026-04-15', '2026-06-15', '2026-09-15', '2027-01-15'], sources: [f1040es-2026, p505-2026]}
+# Layer 17: credit for prior-year minimum tax (Form 8801). The PRIOR year's (2024) AMT amounts as the 2025 Form 8801
+# prints them. Checked by tools/check_params_layer17.py.
+amt_credit:
+  exemption: {single: 85700, hoh: 85700, mfj: 133300, qss: 133300, mfs: 66650, sources: [f8801-2025, rp-23-34]}
+  phaseout_start: {single: 609350, hoh: 609350, mfs: 609350, mfj: 1218700, qss: 1218700, sources: [f8801-2025, rp-23-34]}
+  phaseout_rate: {rate: 0.25, sources: [f8801-2025]}
+  rate_breakpoint: {value: 232600, mfs: 116300, sources: [f8801-2025, rp-23-34]}
+  rate_subtraction: {value: 4652, mfs: 2326, sources: [f8801-2025]}
+  mfs_line4_limit: {value: 875950, sources: [f8801-2025]}
+  zero_rate_max: {single: 47025, mfs: 47025, mfj: 94050, qss: 94050, hoh: 63000, sources: [f8801-2025, rp-23-34]}
+  fifteen_rate_max: {single: 518900, mfs: 291850, mfj: 583750, qss: 583750, hoh: 551350, sources: [f8801-2025, rp-23-34]}
+# Layer 18: Form 5329. Roth income ranges: Notice 2024-80 and Pub. 590-A (2025).
+form5329:
+  ira_limit: {value: 7000, age50: 8000, sources: [i5329-2025, p590a-2025, n-24-80]}
+  roth_phaseout_start: {joint: 236000, other: 150000, mfs_together: 0, sources: [p590a-2025, n-24-80]}
+  roth_phaseout_range: {joint: 10000, other: 15000, sources: [p590a-2025]}
+  roth_phaseout_end: {joint: 246000, other: 165000, mfs_together: 10000, sources: [p590a-2025, n-24-80]}
+  roth_min_limit: {value: 200, sources: [p590a-2025]}
+  early_rate: {rate: 0.10, ctx: of line 3., sources: [f5329-2025, i5329-2025]}
+  simple_rate: {rate: 0.25, sources: [f5329-2025, i5329-2025]}
+  excess_rate: {rate: 0.06, ctx: of the smaller of line 16, sources: [f5329-2025]}
+  rmd_rate: {rate: 0.25, sources: [f5329-2025, i5329-2025]}
+  rmd_corrected_rate: {rate: 0.10, sources: [f5329-2025, i5329-2025]}
+  first_home_max: {value: 10000, sources: [i5329-2025, p590a-2025]}
+  birth_adoption_max: {value: 5000, sources: [i5329-2025]}
+# Layer 19: Schedule E Part I and Form 8582.
+rental:
+  special_allowance: {value: 25000, mfs_apart: 12500, sources: [i8582-2025, p925-2025]}
+  allowance_phaseout_start: {value: 150000, mfs_apart: 75000, sources: [i8582-2025, p925-2025]}
+  allowance_phaseout_rate: {rate: 0.5, sources: [f8582-2025]}
+  personal_use_days: {value: 14, rate: 0.10, sources: [p527-2025]}
+  minimal_rental_days: {value: 15, sources: [p527-2025]}

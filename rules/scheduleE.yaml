@@ -1,0 +1,497 @@
+# Layer 19: Schedule E Part I (rentals and royalties) and Form 8582 (passive loss limit, $25,000 special allowance), tax year 2026. Format: see rules/1099int.yaml.
+# 2025 differences: rules/ty2025/overrides.yml.
+
+- id: se1.part1
+  statement: Schedule E Part I reports rental real estate and royalties, one column per property. Each
+    item in rentals is one property or royalty source. 1099-MISC box 1 rents and box 2 royalties belong
+    here.
+  kind: exact
+  facts:
+  - /rentals
+  sources:
+  - doc: i1040se-2026
+    quote: Use Part I to report the following. • Income and expenses from rental real estate (including
+      personal property leased with real estate). • Royalty income and expenses.
+    page: 5
+    sha256: 35e59e2ba83f5b2c74f78451eda447a70c61cbd87ea1a72a18ef6d3cc6bc67a7
+  - doc: i1040se-2026
+    quote: If you own a part interest in a rental real estate property, report only your part of the income
+      and expenses on Schedule E.
+    page: 5
+    sha256: 35e59e2ba83f5b2c74f78451eda447a70c61cbd87ea1a72a18ef6d3cc6bc67a7
+- id: se1.type
+  statement: 'Line 1b property type: 1 single family, 2 multi-family, 3 vacation/short-term, 4 commercial,
+    5 land, 6 royalties, 7 self-rental, 8 other.'
+  kind: exact
+  facts:
+  - /rentals/*/propertyType
+  sources:
+  - doc: f1040se-2026
+    quote: 'Type of Property: 1 Single family residence 3 Vacation/Short-term rental 5 Land 7 Self-rental
+      2 Multi-family residence 4 Commercial 6 Royalties 8 Other (describe)'
+    page: 1
+    sha256: e42733cb9e7e8de228a0d8d98a0194600d62d344db5e41c77fe3f8b66e64dafa
+  - doc: i1040se-2026
+    quote: For royalty property, enter code "6" on line 1b and leave lines 1a and 2 blank for that property.
+    page: 5
+    sha256: 35e59e2ba83f5b2c74f78451eda447a70c61cbd87ea1a72a18ef6d3cc6bc67a7
+- id: se1.days
+  statement: 'Line 2: days rented at a fair rental price and days of personal use, for each rental property.'
+  kind: exact
+  facts:
+  - /rentals/*/fairRentalDays
+  - /rentals/*/personalUseDays
+  sources:
+  - doc: f1040se-2026
+    quote: For each rental real estate property listed Fair rental Personal use QJV (from list below)
+      days days above, report the number of fair rental and personal use days.
+    page: 1
+    sha256: e42733cb9e7e8de228a0d8d98a0194600d62d344db5e41c77fe3f8b66e64dafa
+- id: se1.home_use
+  statement: A unit is used as a home when personal use is more than the greater of 14 days or 10% of
+    fair rental days. Then the expense limit in Pub. 527 applies (a stop here, unless it was rented fewer
+    than 15 days).
+  kind: stop
+  facts:
+  - /rentals/*/usedAsHome
+  - /stops/rentalUsedAsHome
+  sources:
+  - doc: i1040se-2026
+    quote: 'You used the unit as a home if your personal use of the unit was more than the greater of:
+      • 14 days, or • 10% of the total days it was rented to others at a fair rental price.'
+    page: 6
+    sha256: 35e59e2ba83f5b2c74f78451eda447a70c61cbd87ea1a72a18ef6d3cc6bc67a7
+  - doc: i1040se-2026
+    quote: If you did use the unit as a home and rented the unit out for 15 or more days in 2026, you
+      may not be able to deduct all your rental expenses. See Pub. 527 for more information.
+    page: 6
+    sha256: 35e59e2ba83f5b2c74f78451eda447a70c61cbd87ea1a72a18ef6d3cc6bc67a7
+- id: se1.minimal_rental
+  statement: 'A home rented out fewer than 15 days: the rent is not reported and the expenses are not
+    rental expenses (interest and taxes can still be itemized).'
+  kind: exact
+  facts:
+  - /rentals/*/excluded
+  - /flags/rentalExcluded
+  sources:
+  - doc: i1040se-2026
+    quote: If you did use the unit as a home and rented the unit out for fewer than 15 days in 2026, do
+      not report the rental income and do not deduct any rental expenses. If you itemize deductions on
+      Schedule A, you can deduct allowable interest, taxes, and casualty losses.
+    page: 6
+    sha256: 35e59e2ba83f5b2c74f78451eda447a70c61cbd87ea1a72a18ef6d3cc6bc67a7
+- id: se1.divide_expenses
+  statement: With any personal use, only the rental share of expenses goes on Schedule E (divided by days).
+    The tool takes the expenses as entered and asks whether they are already the rental share.
+  kind: judgment
+  facts:
+  - /rentals/*/expensesAreRentalShare
+  - /stops/rentalExpensesNotDivided
+  sources:
+  - doc: i1040se-2026
+    quote: Regardless of whether you used the unit as a home, expenses related to days of personal use
+      CAUTION do not qualify as rental expenses. You must allocate your expenses based on the number of
+      days of personal use to total use of the property.
+    page: 6
+    sha256: 35e59e2ba83f5b2c74f78451eda447a70c61cbd87ea1a72a18ef6d3cc6bc67a7
+- id: se1.short_term
+  statement: 'A rental whose average customer stay is 7 days or less (or 30 days or less with significant
+    services) is not a rental activity for the passive rules: a stop.'
+  kind: stop
+  facts:
+  - /rentals/*/averageStayShort
+  - /stops/rentalShortStay
+  sources:
+  - doc: i8582-draft
+    quote: 'An activity is not a rental activity if any of the following apply. 1. The average period
+      of customer use is: a. 7 days or less, or b. 30 days or less and significant personal services were
+      provided'
+    page: 4
+    sha256: 16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074
+- id: se1.lines
+  statement: 'Lines 3-20: rents, royalties and expenses by type; line 20 adds lines 5 through 19.'
+  kind: exact
+  facts:
+  - /rentals/*/line3
+  - /rentals/*/line20
+  sources:
+  - doc: f1040se-2026
+    quote: 3 Rents received . . . . . . . . . . . . . . 4 Royalties received
+    page: 1
+    sha256: e42733cb9e7e8de228a0d8d98a0194600d62d344db5e41c77fe3f8b66e64dafa
+  - doc: f1040se-2026
+    quote: 20 Total expenses. Add lines 5 through 19
+    page: 1
+    sha256: e42733cb9e7e8de228a0d8d98a0194600d62d344db5e41c77fe3f8b66e64dafa
+- id: se1.depreciation
+  statement: Line 18 depreciation is typed (figured on Form 4562 or a depreciation record); land is not
+    depreciable. Depreciation allowed or allowable lowers basis when you sell.
+  kind: judgment
+  facts:
+  - /rentals/*/depreciation
+  - /flags/rentalDepreciation
+  - /flags/rentalNoDepreciation
+  sources:
+  - doc: i1040se-2026
+    quote: Depreciation is the annual deduction you must take to recover the cost or other basis of business
+      or investment property having a useful life substantially beyond the tax year. Land is not depreciable.
+    page: 9
+    sha256: 35e59e2ba83f5b2c74f78451eda447a70c61cbd87ea1a72a18ef6d3cc6bc67a7
+- id: se1.line21
+  statement: 'Line 21: rents and royalties less total expenses.'
+  kind: exact
+  facts:
+  - /rentals/*/line21
+  sources:
+  - doc: f1040se-2026
+    quote: Subtract line 20 from line 3 (rents) and/or 4 (royalties).
+    page: 1
+    sha256: e42733cb9e7e8de228a0d8d98a0194600d62d344db5e41c77fe3f8b66e64dafa
+- id: se1.at_risk
+  statement: 'A loss with amounts not at risk (such as nonrecourse loans) needs Form 6198: a stop.'
+  kind: stop
+  facts:
+  - /rentals/*/allAtRisk
+  - /stops/rentalAtRisk
+  sources:
+  - doc: i1040se-2026
+    quote: If you have amounts for which you are not at risk, use Form 6198 to determine the amount of
+      your deductible loss.
+    page: 9
+    sha256: 35e59e2ba83f5b2c74f78451eda447a70c61cbd87ea1a72a18ef6d3cc6bc67a7
+- id: se1.line22
+  statement: 'Line 22: the rental real estate loss allowed after Form 8582 (including prior-year losses
+    freed this year). Royalties never go on line 22.'
+  kind: exact
+  facts:
+  - /rentals/*/line22
+  sources:
+  - doc: i1040se-2026
+    quote: Do not complete line 22 if the amount on line 21 is from royalty properties.
+    page: 9
+    sha256: 35e59e2ba83f5b2c74f78451eda447a70c61cbd87ea1a72a18ef6d3cc6bc67a7
+  - doc: i1040se-2026
+    quote: If you have an unallowed rental real estate loss from a prior year that after completing Form
+      8582 you can include this year, include that loss on line 22.
+    page: 9
+    sha256: 35e59e2ba83f5b2c74f78451eda447a70c61cbd87ea1a72a18ef6d3cc6bc67a7
+- id: se1.line23
+  statement: 'Lines 23a-23e: totals of rents, royalties, mortgage interest, depreciation and total expenses
+    across properties.'
+  kind: exact
+  facts:
+  - /scheduleE/line23a
+  - /scheduleE/line23e
+  sources:
+  - doc: f1040se-2026
+    quote: 23a Total of all amounts reported on line 3 for all rental properties . 23b Total of all amounts
+      reported on line 4 for all royalty properties
+    page: 1
+    sha256: e42733cb9e7e8de228a0d8d98a0194600d62d344db5e41c77fe3f8b66e64dafa
+- id: se1.line24
+  statement: Line 24 adds the positive amounts on line 21.
+  kind: exact
+  facts:
+  - /scheduleE/line24
+  sources:
+  - doc: f1040se-2026
+    quote: Income. Add positive amounts shown on line 21. Do not include any losses
+    page: 2
+    sha256: e42733cb9e7e8de228a0d8d98a0194600d62d344db5e41c77fe3f8b66e64dafa
+- id: se1.line25
+  statement: Line 25 adds royalty losses from line 21 and rental losses from line 22.
+  kind: exact
+  facts:
+  - /scheduleE/line25
+  sources:
+  - doc: f1040se-2026
+    quote: Losses. Add royalty losses from line 21 and rental real estate losses from line 22. Enter total
+      losses here
+    page: 2
+    sha256: e42733cb9e7e8de228a0d8d98a0194600d62d344db5e41c77fe3f8b66e64dafa
+- id: se1.line26
+  statement: Line 26 combines lines 24 and 25 and goes on Schedule 1 line 5 (then Form 1040 line 8).
+  kind: exact
+  facts:
+  - /scheduleE/line26
+  - /schedule1/line5
+  sources:
+  - doc: f1040se-2026
+    quote: Total rental real estate and royalty income or (loss). Combine lines 24 and 25. Enter the result
+      here. If Parts II, III, and IV, and line 40 on page 3 do not apply to you, also enter this amount
+      on Schedule 1 (Form 1040), line 5.
+    page: 2
+    sha256: e42733cb9e7e8de228a0d8d98a0194600d62d344db5e41c77fe3f8b66e64dafa
+  - doc: f1040s1-2026
+    quote: Rental real estate, royalties, partnerships, S corporations, trusts, etc. Attach Schedule E
+    page: 1
+    sha256: 975a0829bf951d2fd8e9120a7e24b795eed4d7651b0fd5969cca2c7188cb62c7
+- id: se1.qbi
+  statement: 'Treating a rental as a trade or business for the QBI deduction, and real estate professional
+    status, change the result: both are stops.'
+  kind: stop
+  facts:
+  - /stops/rentalSpecialCases
+  sources:
+  - doc: i1040se-2026
+    quote: Income you report on Schedule E may be TIP qualified business income and entitle you to a deduction
+      on Form 1040, 1040-SR, or 1040-NR.
+    page: 6
+    sha256: 35e59e2ba83f5b2c74f78451eda447a70c61cbd87ea1a72a18ef6d3cc6bc67a7
+  - doc: i1040se-2026
+    quote: If you were a real estate professional for 2026, any rental real estate 4 activity in which
+      you materially participated is not a passive activity.
+    page: 4
+    sha256: 35e59e2ba83f5b2c74f78451eda447a70c61cbd87ea1a72a18ef6d3cc6bc67a7
+- id: pal.rental
+  statement: Rental activities are passive whatever your participation; royalties not from a business
+    are not passive.
+  kind: exact
+  facts:
+  - /rentals/*/isRental
+  sources:
+  - doc: i8582-draft
+    quote: Generally, passive activities include the following. • Trade or business activities in which
+      you did not materially participate for the tax year. • Rental activities, regardless of your participation.
+    page: 2
+    sha256: 16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074
+  - doc: i1040se-2026
+    quote: Royalty income not derived in the ordinary course of a trade or business reported on Schedule
+      E in most cases is not considered income from a passive activity.
+    page: 4
+    sha256: 35e59e2ba83f5b2c74f78451eda447a70c61cbd87ea1a72a18ef6d3cc6bc67a7
+- id: pal.part4
+  statement: 'Part IV, one row per rental: (a) net income, (b) net loss, (c) prior-year unallowed loss;
+    (d)/(e) the overall gain or loss.'
+  kind: exact
+  facts:
+  - /rentals/*/colA
+  - /rentals/*/colB
+  - /rentals/*/colC
+  - /rentals/*/colE
+  sources:
+  - doc: i8582-draft
+    quote: Column (c). Enter the prior-year unallowed losses for each activity.
+    page: 11
+    sha256: 16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074
+  - doc: i8582-draft
+    quote: Columns (d) and (e). Combine income and losses in columns (a) through (c) for each activity
+    page: 11
+    sha256: 16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074
+- id: pal.part1
+  statement: Part I lines 1a-1d total Part IV for rentals with active participation.
+  kind: exact
+  facts:
+  - /form8582/line1a
+  - /form8582/line1b
+  - /form8582/line1c
+  - /form8582/line1d
+  sources:
+  - doc: f8582-2026
+    quote: Activities with net income (enter the amount from Part IV, column (a)) . . Activities with
+      net loss (enter the amount from Part IV, column (b)) . . . Prior-years' unallowed losses (enter
+      the amount from Part IV, column (c)) . Combine lines 1a, 1b, and 1c
+    page: 1
+    sha256: 0eb48cf44c2631dfba8fcbc750b4bee620a79235da0f3901630647924deb97cc
+- id: pal.line3
+  statement: 'Line 3: zero or more means every loss is allowed, including prior-year losses.'
+  kind: exact
+  facts:
+  - /form8582/line3
+  - /form8582/hasLoss
+  sources:
+  - doc: f8582-2026
+    quote: If this line is zero or more, stop here and include this form with your return; all losses
+      are allowed, including any prior-year unallowed losses entered on line 1c or 2c.
+    page: 1
+    sha256: 0eb48cf44c2631dfba8fcbc750b4bee620a79235da0f3901630647924deb97cc
+- id: pal.prior_unallowed
+  statement: Prior-year unallowed losses come from last year's Form 8582 (Part VII column (c)); the filer
+    types them per property.
+  kind: judgment
+  facts:
+  - /rentals/*/priorUnallowedLoss
+  sources:
+  - doc: i8582-draft
+    quote: You find these amounts on your 2025 Form 8582 in column (c) of Part VII.
+    page: 11
+    sha256: 16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074
+- id: pal.part2
+  statement: 'Part II, the special allowance: line 4 is the loss, as a positive number.'
+  kind: exact
+  facts:
+  - /form8582/line4
+  - /form8582/line9
+  sources:
+  - doc: f8582-2026
+    quote: Enter all numbers in Part II as positive amounts.
+    page: 1
+    sha256: 0eb48cf44c2631dfba8fcbc750b4bee620a79235da0f3901630647924deb97cc
+- id: pal.line5
+  statement: 'Line 5 is $150,000, or $75,000 married filing separately and apart all year. Married filing
+    separately and living together at any time: no special allowance.'
+  kind: exact
+  facts:
+  - /form8582/line5
+  - /form8582/line9
+  sources:
+  - doc: i8582-draft
+    quote: Married persons filing separate returns who lived apart from their spouses at all times during
+      the year must enter $75,000 on line 5 instead of $150,000.
+    page: 12
+    sha256: 16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074
+  - doc: f8582-2026
+    quote: 'Caution: If your filing status is married filing separately and you lived with your spouse
+      at any time during the year, do not complete Part II.'
+    page: 1
+    sha256: 0eb48cf44c2631dfba8fcbc750b4bee620a79235da0f3901630647924deb97cc
+- id: pal.line6
+  statement: Line 6, modified AGI, is AGI without passive losses, taxable social security, IRA deductions
+    or the student loan interest deduction. With other income the filer types it.
+  kind: exact
+  facts:
+  - /form8582/line6
+  - /form8582/magiTyped
+  sources:
+  - doc: i8582-draft
+    quote: 'To figure MAGI, combine all the amounts used to figure adjusted gross income (AGI), except
+      don''t take into account: • Any passive activity loss as defined in section 469(d) (1),'
+    page: 12
+    sha256: 16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074
+  - doc: i8582-draft
+    quote: The taxable amount of social security and tier 1 railroad retirement benefits, • Deductible
+      contributions to traditional individual retirement accounts (IRAs)
+    page: 12
+    sha256: 16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074
+  - doc: i8582-draft
+    quote: The student loan interest deduction
+    page: 12
+    sha256: 16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074
+- id: pal.line8
+  statement: 'Line 8: 50% of $150,000 less MAGI, at most $25,000 ($12,500 married filing separately and
+    apart).'
+  kind: exact
+  facts:
+  - /form8582/line7
+  - /form8582/line8
+  sources:
+  - doc: f8582-2026
+    quote: Multiply line 7 by 50% (0.50). Do not enter more than $25,000. If married filing separately,
+      see instructions
+    page: 1
+    sha256: 0eb48cf44c2631dfba8fcbc750b4bee620a79235da0f3901630647924deb97cc
+- id: pal.active_participation
+  statement: 'The special allowance needs active participation: at least 10% ownership and taking part
+    in management decisions. A loss without it needs Part V: a stop.'
+  kind: stop
+  facts:
+  - /rentals/*/activelyParticipated
+  - /stops/rentalNotActive
+  sources:
+  - doc: i8582-draft
+    quote: If you actively participated in a passive rental real estate activity, you may be able to deduct
+      up to $25,000 of loss from the activity from your nonpassive income.
+    page: 5
+    sha256: 16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074
+  - doc: i8582-draft
+    quote: your interest (including your spouse's interest) in the activity was less than 10% (by value)
+      of all interests in the activity.
+    page: 5
+    sha256: 16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074
+- id: pal.part3
+  statement: 'Lines 10-11: total losses allowed are the special allowance plus passive income.'
+  kind: exact
+  facts:
+  - /form8582/line10
+  - /form8582/line11
+  sources:
+  - doc: f8582-2026
+    quote: Add the income, if any, on lines 1a and 2a and enter the total
+    page: 1
+    sha256: 0eb48cf44c2631dfba8fcbc750b4bee620a79235da0f3901630647924deb97cc
+- id: pal.part6
+  statement: Part VI spreads the special allowance over the rentals with an overall loss, by each one's
+    share of those losses (figured here to the cent).
+  kind: exact
+  facts:
+  - /rentals/*/specialShare
+  sources:
+  - doc: i8582-draft
+    quote: Divide each of the individual losses shown in column (a) by the total of all the losses in
+      column (a), and enter this ratio for each activity in column (b).
+    page: 13
+    sha256: 16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074
+  - doc: i8582-draft
+    quote: Multiply each ratio in column (b) by the amount on Form 8582, Part II, line 9
+    page: 13
+    sha256: 16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074
+- id: pal.part7
+  statement: Part VII spreads the unallowed loss the same way, over each loss left after Part VI.
+  kind: exact
+  facts:
+  - /rentals/*/unallowed
+  - /form8582/unallowedTotal
+  sources:
+  - doc: i8582-draft
+    quote: Subtract column (c) from column (a) and enter the results in column (d). Also enter the amounts
+      from column (d) of Part VI in column (a) of Part VII.
+    page: 14
+    sha256: 16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074
+- id: pal.part8
+  statement: 'Part VIII: each property''s allowed loss is its loss (this year''s and prior years'') less
+    its unallowed part.'
+  kind: exact
+  facts:
+  - /rentals/*/allowedLoss
+  sources:
+  - doc: i8582-draft
+    quote: Use Part VIII for any activity listed in Part VII if all the loss from that activity is reported
+      on one form or schedule
+    page: 14
+    sha256: 16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074
+- id: pal.carryforward
+  statement: Unallowed losses carry to next year by property, and are freed when the property is sold.
+  kind: exact
+  facts:
+  - /scheduleE/carryforward
+  - /flags/rentalLossCarryforward
+  sources:
+  - doc: i8582-draft
+    quote: Use Form 8582, Parts IV through IX, and the related instructions to figure the unallowed loss
+      to be carried forward
+    page: 13
+    sha256: 16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074
+- id: pal.not_encoded
+  statement: Self-rentals (to a business you work in), land rentals with income, real estate professionals,
+    dispositions and other passive activities are stops.
+  kind: stop
+  facts:
+  - /stops/rentalSelfRental
+  - /stops/rentalSpecialCases
+  sources:
+  - doc: i8582-draft
+    quote: Rental of property if less than 30% of the unadjusted basis of the property is subject to depreciation.
+    page: 9
+    sha256: 16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074
+  - doc: i8582-draft
+    quote: Rental of property to a nonpassive activity.
+    page: 9
+    sha256: 16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074
+- id: niit.line4a
+  statement: Form 8960 line 4a takes Schedule 1 line 5 (rentals and royalties); line 4c is 4a here (4b
+    adjustments for a rental trade or business are a stop).
+  kind: exact
+  facts:
+  - /form8960/line4a
+  - /form8960/line4c
+  sources:
+  - doc: f8960-2026
+    quote: 4a Rental real estate, royalties, partnerships, S corporations, trusts, trades or businesses,
+      etc. (see instructions)
+    page: 1
+    sha256: 1f830ecfc27b7500bb3057fd9a8836f521f27532d9d5d2e3a0360cc801b2c42b
+  - doc: i8960-draft
+    quote: Enter the applicable amounts from your return. • Schedule 1 (Form 1040), line 3. • Schedule
+      1 (Form 1040), line 5.
+    page: 9
+    sha256: e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40

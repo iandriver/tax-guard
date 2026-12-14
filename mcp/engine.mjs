@@ -116,7 +116,13 @@ const FILER_ANSWERS = {
   educationFilerIdOk: ['/writableEducationFilerIdOk', bool],
   aotcRefundNotAllowed: ['/writableAotcRefundNotAllowed', bool],
   studentLoanQualifies: ['/writableStudentLoanQualifies', bool],
+  // layer 18: Form 5329; layer 19: Schedule E and Form 8582
+  form5329OtherParts: ['/writableForm5329OtherParts', bool],
+  mfsLivedWithSpouse: ['/writableMfsLivedWithSpouse', bool],
+  rentalSpecialCases: ['/writableRentalSpecialCases', bool],
+  rentalModifiedAgi: ['/form8582WritableMagiTyped', money],
 }
+export const LAYER17_19_ANSWERS = ['form5329OtherParts', 'mfsLivedWithSpouse', 'rentalSpecialCases']
 export const NIIT_AMT_ANSWERS = ['niitOtherItems', 'amtOtherItems']
 export const EDUCATION_ANSWERS = ['educationSpecialCases', 'educationFilerIdOk', 'aotcRefundNotAllowed', 'studentLoanQualifies']
 export const QBI_ANSWERS = ['qbiOtherSources', 'qbiHasCarryforward', 'qbiLossCarryforward', 'qbiReitLossCarryforward']
@@ -167,6 +173,8 @@ const SALE_FIELDS = {
   basis: ['writableReportedBasis', money],
   basisReportedToIrs: ['writableBasisReportedToIrs', bool],
   washSale: ['writableWashSale', money],
+  washSaleFound: ['writableWashSaleFound', money],
+  washBasisAdded: ['writableWashBasisAdded', money],
   marketDiscount: ['writableMarketDiscount', money],
   withholding: ['writableWithholding', money],
   ordinaryBox: ['writableOrdinaryBox', bool],
@@ -209,6 +217,10 @@ const R_FIELDS = {
   box2bNotDetermined: ['writableBox2bNotDetermined', bool], ira: ['writableBox7bIra', bool], trumpAccount: ['writableBox7cTrump', bool],
   rolledOver: ['writableRolledOver', money], qcd: ['writableQcd', money], rothFiveYearsMet: ['writableRothFiveYearsMet', bool],
   earlyExceptionClaimed: ['writableEarlyExceptionClaimed', bool],
+  // layer 18 (Form 5329 Part I): the exception amount and number, and whose payout it is on a joint return
+  earlyExceptionAmount: ['writableEarlyExceptionAmount', money],
+  earlyExceptionNumber: ['writableEarlyExceptionNumber', v => { const n = Number(v); if (!Number.isInteger(n) || n < 1 || (n > 24 && n !== 99)) throw new Error('earlyExceptionNumber must be a Form 5329 exception number, 1 to 24 or 99'); return { $type: W('Int'), item: n } }],
+  isSpouse5329: ['writableIsSpouse5329', bool],
   convertedToRoth: ['writableConvertedToRoth', money], isSpouse8606: ['writableIsSpouse8606', bool],
 }
 export const R_FIELD_NAMES = [...Object.keys(R_FIELDS), 'codes']
@@ -281,6 +293,27 @@ export const STUDENT_QUESTIONS = ['isDependent', 'received1098T', 'idOk', 'aotcC
 const STUDENT_FIELDS = { name: ['name', v => ({ $type: W('String'), item: String(v) })], ...boxMap(STUDENT_MONEY),
   ...Object.fromEntries(STUDENT_QUESTIONS.map(k => [k, [`writable${cap(k)}`, bool]])) }
 export const STUDENT_FIELD_NAMES = Object.keys(STUDENT_FIELDS)
+// Layer 17: Form 8801 (input.amtCredit): last year's numbers. priorFilingStatus defaults to this year's.
+const AMT_CREDIT_MONEY = ['prior6251Line1', 'prior6251Line2a', 'prior6251Line2b', 'prior6251Line2c', 'prior6251Line2d', 'prior6251Line2e', 'prior6251Line2g', 'prior6251Line2h',
+  'prior6251Line10', 'prior6251Line11', 'priorForeignTaxCredit', 'priorCarryforward', 'priorQdcgtLine4', 'priorQdcgtLine5', 'priorScheduleDLine19']
+export const AMT_CREDIT_FIELD_NAMES = ['priorFilingStatus', ...AMT_CREDIT_MONEY, 'specialCases']
+// Layer 18: Form 5329 per person (input.form5329.you / .spouse)
+const F5329_MONEY = ['traditionalContributions', 'rothContributions', 'traditionalExcessWithdrawn', 'rothExcessWithdrawn', 'priorTraditionalExcess', 'traditionalDistributions',
+  'priorExcessReturned', 'priorRothExcess', 'priorHsaExcess', 'rmdRequired', 'rmdTaken', 'rothDistributionsTyped']
+export const F5329_QUESTIONS = ['age50', 'taxableCompensation', 'traditionalValue', 'rothValue', 'hsaValue', 'rmdCorrected', 'rmdWaiver']
+const F5329_Q_MONEY = ['taxableCompensation', 'traditionalValue', 'rothValue', 'hsaValue']
+export const F5329_FIELD_NAMES = [...F5329_MONEY, ...F5329_QUESTIONS]
+// Layer 19: rentals (Schedule E Part I), one item per property or royalty source
+export const RENTAL_TYPES = { single_family: 1, multi_family: 2, vacation_short_term: 3, commercial: 4, land: 5, royalties: 6, self_rental: 7, other: 8 }
+const RENTAL_EXPENSES = ['advertising', 'autoTravel', 'cleaningMaintenance', 'commissions', 'insurance', 'legalProfessional', 'managementFees', 'mortgageInterest',
+  'vehicleLoanInterest', 'otherInterest', 'repairs', 'supplies', 'taxes', 'utilities', 'depreciation', 'otherExpenses']
+export const RENTAL_QUESTIONS = ['expensesAreRentalShare', 'averageStayShort', 'activelyParticipated', 'allAtRisk']
+const days = name => v => { const n = Number(v); if (!Number.isInteger(n) || n < 0 || n > 366) throw new Error(`${name} must be a whole number of days, 0 to 366`); return { $type: W('Int'), item: n } }
+const RENTAL_FIELDS = { name: ['name', v => ({ $type: W('String'), item: String(v) })],
+  propertyType: ['propertyType', v => { const n = RENTAL_TYPES[v] ?? Number(v); if (!Number.isInteger(n) || n < 1 || n > 8) throw new Error(`rentals propertyType must be one of ${Object.keys(RENTAL_TYPES).join(', ')} (or 1-8, Schedule E line 1b)`); return { $type: W('Int'), item: n } }],
+  fairRentalDays: ['writableFairRentalDays', days('rentals fairRentalDays')], personalUseDays: ['writablePersonalUseDays', days('rentals personalUseDays')],
+  ...boxMap(['rents', 'royalties', ...RENTAL_EXPENSES, 'priorUnallowedLoss']), ...Object.fromEntries(RENTAL_QUESTIONS.map(k => [k, [`writable${cap(k)}`, bool]])) }
+export const RENTAL_FIELD_NAMES = Object.keys(RENTAL_FIELDS)
 const F8606_FIELDS = { nondeductibleContributions: 'Line1', priorBasis: 'Line2', contributionsMadeNextYear: 'Line4', yearEndValue: 'Line6',
   // Part III (Roth IRA payouts): basis carried by the IRA basis record (mcp/ira_ledger.mjs)
   rothContributionBasis: 'Line22', rothConversionBasisPrior: 'Line24Prior' }
@@ -480,6 +513,34 @@ export function toFactGraphJson(input) {
   const hsaIds = items('hsa', '/hsas', HSA_FIELDS)
   const isoIds = items('iso', '/isoExercises', ISO_FIELDS)
   const studentIds = items('students', '/students', STUDENT_FIELDS)
+  const rentalIds = items('rentals', '/rentals', RENTAL_FIELDS)
+  ;(input.rentals || []).forEach((r, i) => { if (r.propertyType === undefined) throw new Error(`rentals[${i}] needs propertyType (${Object.keys(RENTAL_TYPES).join(', ')})`) })
+  if (input.amtCredit) {
+    facts['/form8801WritableEntered'] = bool(true)
+    for (const [k, v] of Object.entries(input.amtCredit)) {
+      if (v === undefined || v === null || v === '') continue
+      if (k === 'priorFilingStatus') {
+        if (!STATUS[v]) throw new Error(`amtCredit.priorFilingStatus must be one of ${Object.keys(STATUS).join(', ')}`)
+        facts['/form8801WritablePriorMfj'] = bool(v === 'mfj' || v === 'qss'); facts['/form8801WritablePriorMfs'] = bool(v === 'mfs'); facts['/form8801WritablePriorHoh'] = bool(v === 'hoh')
+      } else if (k === 'specialCases') facts['/form8801WritableSpecialCases'] = bool(v)
+      else if (AMT_CREDIT_MONEY.includes(k)) facts[`/form8801Writable${cap(k)}`] = money(v)
+      else throw new Error(`amtCredit has a field this graph does not know: ${k}. Known: ${AMT_CREDIT_FIELD_NAMES.join(', ')}`)
+    }
+    if (input.amtCredit.priorFilingStatus === undefined && input.filingStatus) {
+      const v = input.filingStatus
+      facts['/form8801WritablePriorMfj'] = bool(v === 'mfj' || v === 'qss'); facts['/form8801WritablePriorMfs'] = bool(v === 'mfs'); facts['/form8801WritablePriorHoh'] = bool(v === 'hoh')
+    }
+  }
+  for (const [who, nums] of Object.entries(input.form5329 || {})) {
+    const P = { you: 'You', spouse: 'Spouse' }[who]
+    if (!P) throw new Error(`form5329 has a person this graph does not know: ${who}. Known: you, spouse`)
+    for (const [k, v] of Object.entries(nums || {})) {
+      if (v === undefined || v === null || v === '') continue
+      if (F5329_MONEY.includes(k) || F5329_Q_MONEY.includes(k)) facts[`/form5329${P}Writable${cap(k)}`] = money(v)
+      else if (F5329_QUESTIONS.includes(k)) facts[`/form5329${P}Writable${cap(k)}`] = bool(v)
+      else throw new Error(`form5329.${who} has a field this graph does not know: ${k}. Known: ${F5329_FIELD_NAMES.join(', ')}`)
+    }
+  }
   ;(input.iso || []).forEach((r, i) => { for (const k of ['shares', 'exercisePrice', 'fmvAtExercise']) if (r[k] === undefined || r[k] === null || r[k] === '') throw new Error(`iso[${i}] needs ${k} (Form 3921 boxes 5, 3 and 4)`) })
   for (const [who, nums] of Object.entries(input.form8606 || {})) {
     const W8606 = { you: 'You', spouse: 'Spouse' }[who]
@@ -536,7 +597,7 @@ export function toFactGraphJson(input) {
     if (born && born[1] !== String(YEAR - 64)) throw new Error(`answers.${k} is the wrong year's age question: for ${YEAR} use ${k.replace(born[1], YEAR - 64)} (born before January 2, ${YEAR - 64})`)
     const [p, f] = FILER_ANSWERS[k]; facts[p] = f(v)
   }
-  return { facts, intIds, divIds, saleIds, w2Ids, rIds, ssIds, vlIds, necIds, bizIds, depIds, miscIds, kIds, saIds, hsaIds, isoIds, studentIds }
+  return { facts, intIds, divIds, saleIds, w2Ids, rIds, ssIds, vlIds, necIds, bizIds, depIds, miscIds, kIds, saIds, hsaIds, isoIds, studentIds, rentalIds }
 }
 
 function value(graph, p) {
@@ -581,8 +642,10 @@ const OUTPUT_LINES_ALL = [
   ['/form8606SpouseLine14', 'Form 8606 (spouse) line 14, basis carried to 2027 (keep this number)'],
   ['/form8606YouLine25c', 'Form 8606 (you) line 25c, taxable part of nonqualified Roth IRA payouts'],
   ['/form8606SpouseLine25c', 'Form 8606 (spouse) line 25c, taxable part of nonqualified Roth IRA payouts'],
-  ['/form5329YouLine1', 'Form 5329 (you) line 1, early Roth IRA payouts subject to the 10% tax (line 25c plus recapture)'],
-  ['/form5329SpouseLine1', 'Form 5329 (spouse) line 1, early Roth IRA payouts subject to the 10% tax (line 25c plus recapture)'],
+  ['/form5329YouLine1', 'Form 5329 (you) line 1, early payouts included in income (code 1 with an exception, code S, early Roth payouts and recapture)'],
+  ['/form5329YouLine4', 'Form 5329 (you) line 4, additional tax on early payouts (10%; 25% on the SIMPLE IRA part)'],
+  ['/form5329SpouseLine1', 'Form 5329 (spouse) line 1, early payouts included in income (code 1 with an exception, code S, early Roth payouts and recapture)'],
+  ['/form5329SpouseLine4', 'Form 5329 (spouse) line 4, additional tax on early payouts (10%; 25% on the SIMPLE IRA part)'],
   ['/form1040Line5a', 'Form 1040 line 5a, pensions and annuities (only when part is not taxable)'],
   ['/form1040Line5b', 'Form 1040 line 5b, taxable pensions and annuities'],
   ['/form1040Line6a', 'Form 1040 line 6a, social security benefits (total of box 5)'],
@@ -592,6 +655,7 @@ const OUTPUT_LINES_ALL = [
   ['/form1040Line7bScheduleDNotRequired', 'Form 1040 line 7b, check "Schedule D not required"'],
   ['/form1040Line8', 'Form 1040 line 8, additional income from Schedule 1 (typed; 0 when there is no other income)'],
   ['/schedule1Line3', 'Schedule 1 line 3, business income or (loss) from Schedule C'],
+  ['/schedule1Line5', 'Schedule 1 line 5, rental real estate and royalties (Schedule E line 26)'],
   ['/schedule1Line8b', 'Schedule 1 line 8b, gambling winnings (in full)'],
   ['/form6781Line8', 'Form 6781 line 8, section 1256 short-term part (40%)'],
   ['/form6781Line9', 'Form 6781 line 9, section 1256 long-term part (60%)'],
@@ -605,7 +669,8 @@ const OUTPUT_LINES_ALL = [
   ['/form1040Line25a', 'Form 1040 line 25a, withholding from W-2s'],
   ['/form1040Line25b', 'Form 1040 line 25b, withholding from these 1099s'],
   ['/form1040Line25c', 'Form 1040 line 25c, Additional Medicare Tax withheld (Form 8959 line 24)'],
-  ['/schedule2Line5', 'Schedule 2 line 5, 10% additional tax on early retirement payouts (code 1)'],
+  ['/schedule2Line5', 'Schedule 2 line 5, additional tax on early retirement payouts (code 1 with no exception, plus Form 5329 line 4)'],
+  ['/schedule2Line18', 'Schedule 2 line 18, additional tax on excess contributions or missed required distributions (Form 5329)'],
   ['/schedule2Line4', 'Schedule 2 line 4, self-employment tax (Schedule SE line 12, both spouses)'],
   ['/schedule2Line11', 'Schedule 2 line 11, Additional Medicare Tax on self-employment income (Form 8959 line 18)'],
   ['/schedule2Line17b', 'Schedule 2 line 17b, Additional Medicare Tax (Form 8959)'],
@@ -615,7 +680,8 @@ const OUTPUT_LINES_ALL = [
   ['/scheduleBAbpAdjustment', 'Schedule B ABP Adjustment (subtract)'],
   ['/scheduleBPartIIIRequired', 'Schedule B Part III (foreign accounts) must be answered'],
   ['/schedule3Line1', 'Schedule 3 line 1, foreign tax credit without Form 1116'],
-  ['/form8960Line8', 'Form 8960 line 8, total investment income (interest, dividends, capital gain or loss)'],
+  ['/form8960Line4a', 'Form 8960 line 4a, rental real estate and royalties (Schedule 1 line 5)'],
+  ['/form8960Line8', 'Form 8960 line 8, total investment income (interest, dividends, rentals and royalties, capital gain or loss)'],
   ['/form8960Line12', 'Form 8960 line 12, net investment income'],
   ['/form8960Line15', 'Form 8960 line 15, modified AGI over the threshold'],
   ['/form8960Line17', 'Form 8960 line 17, net investment income tax (3.8% of the smaller of line 12 or 15)'],
@@ -656,7 +722,8 @@ const OUTPUT_LINES_ALL = [
   ['/schedule2Line13c', 'Schedule 2 line 13c, additional 20% tax on HSA distributions (Form 8889 line 17b)'],
   ['/form8863Line19', 'Form 8863 line 19, nonrefundable education credits (after the Credit Limit Worksheet)'],
   ['/schedule3Line3', 'Schedule 3 line 3, education credits (Form 8863 line 19)'],
-  ['/schedule3Line8', 'Schedule 3 line 8, nonrefundable credits (lines 1, 2 and 3)'],
+  ['/schedule3Line6b', 'Schedule 3 line 6b, credit for prior-year minimum tax (Form 8801 line 25)'],
+  ['/schedule3Line8', 'Schedule 3 line 8, nonrefundable credits (lines 1, 2 and 3, and line 6b)'],
   ['/form1040Line20', 'Form 1040 line 20, Schedule 3 line 8'],
   ['/form1040Line21', 'Form 1040 line 21, lines 19 and 20'],
   ['/form1040Line22', 'Form 1040 line 22, line 18 less line 21'],
@@ -691,7 +758,7 @@ export const BLOCKING_FLAGS = new Set(['/flagsNecMoreThanReceipts', '/flagsNecMo
 const FLAGS_ALL = [['/flagsEducationNo1098T', 'A student was left out of the education credits: no Form 1098-T (and no exception) or no ID number in time'],
   ['/flagsEducationScholarshipChoice', 'Scholarships cut the education credit: including part of a scholarship in the student\'s income can raise the credit (Pub. 970); the tool does not choose'],
   ['/flagsEducationNotAllowed', 'No education credit: married filing separately, someone can claim you as a dependent, modified AGI at or over the limit, or no valid ID number'],
-  ['/flagsStudentLoanInTypedAgi', 'Student loan interest entered but AGI is typed: figure Schedule 1 line 21 yourself and include it in the AGI you typed'], ['/flagsTipsOverWageBase', 'A W-2 with tips has box 5 over $176,100: box 7 may understate tips; your Forms 4070 total may be more accurate (w2s[].qualifiedTips)'], ['/flagsMortgageInsuranceNotDeductible', 'A 1098 shows mortgage insurance premiums (box 5): not deductible for 2025, so they were left out'], ['/flagsMortgageInterestRefund', 'Form 1098 box 4 refund: may be income on Schedule 1 line 8z'], ['/flagsForm8283', 'Noncash charitable gifts over $500: attach Form 8283'], ['/flagsCheckAmt', 'AMT not figured because taxable income was typed: check Form 6251 (private activity bond interest or ISOs)'], ['/flagsAmtCreditLater', 'AMT from ISO exercises: keep Form 6251 and each AMT basis; a Form 8801 credit can come back in later years'], ['/flagsAmtCreditFromEarlierYears', 'ISO holder: a Form 8801 credit from AMT paid in an earlier year is not figured here'], ['/flagsAmtConsiderItemizing', 'You owe AMT with the standard deduction: itemizing can lower the total'], ['/flagsNiitStateTaxNotAllocated', 'Form 8960 line 9b is 0: allocating state and local income tax to investment income can lower the NIIT'], ['/flagsQbiTyped', 'The QBI deduction (line 13b) was typed, not figured: Form 8995-A or K-1 amounts'], ['/flagsQbiCarryforward', 'Form 8995 loss carryforward: keep it for next year'],
+  ['/flagsStudentLoanInTypedAgi', 'Student loan interest entered but AGI is typed: figure Schedule 1 line 21 yourself and include it in the AGI you typed'], ['/flagsTipsOverWageBase', 'A W-2 with tips has box 5 over $176,100: box 7 may understate tips; your Forms 4070 total may be more accurate (w2s[].qualifiedTips)'], ['/flagsMortgageInsuranceNotDeductible', 'A 1098 shows mortgage insurance premiums (box 5): not deductible for 2025, so they were left out'], ['/flagsMortgageInterestRefund', 'Form 1098 box 4 refund: may be income on Schedule 1 line 8z'], ['/flagsForm8283', 'Noncash charitable gifts over $500: attach Form 8283'], ['/flagsCheckAmt', 'AMT not figured because taxable income was typed: check Form 6251 (private activity bond interest or ISOs)'], ['/flagsAmtCreditLater', 'AMT from ISO exercises: keep Form 6251 and each AMT basis; a Form 8801 credit can come back in later years'], ['/flagsAmtCreditFromEarlierYears', 'ISO holder: a Form 8801 credit from AMT paid in an earlier year can lower this year\'s tax; enter amtCredit to figure it'], ['/flagsAmtConsiderItemizing', 'You owe AMT with the standard deduction: itemizing can lower the total'], ['/flagsNiitStateTaxNotAllocated', 'Form 8960 line 9b is 0: allocating state and local income tax to investment income can lower the NIIT'], ['/flagsQbiTyped', 'The QBI deduction (line 13b) was typed, not figured: Form 8995-A or K-1 amounts'], ['/flagsQbiCarryforward', 'Form 8995 loss carryforward: keep it for next year'],
   ['/flagsAgiTyped', 'AGI was typed because of other income: only the parts from these forms were checked'],
   ['/flagsGamblingLossesLostToStandardDeduction', 'Gambling losses only count if you itemize: with the standard deduction, all of the gambling winnings are taxed'],
   ['/flagsSection1256Disclosure', 'Form 6781 amounts entered: if these are prediction-market contracts, section 1256 treatment is not settled; consider disclosing on Form 8275'],
@@ -718,13 +785,23 @@ const FLAGS_ALL = [['/flagsEducationNo1098T', 'A student was left out of the edu
   ['/flagsHsaLastMonthRule', 'HSA last-month rule used: stay eligible through the end of next year, or the extra becomes income plus a 10% tax'],
   ['/flagsHsaExcessWithdrawn', 'Take the HSA excess and its earnings out by the filing deadline; the earnings are income in the year you take them out'],
   ['/flagsHsaMedicalNotOnScheduleA', 'Medical expenses paid from the HSA (Form 8889 line 15) can\'t also be deducted on Schedule A'],
-  ['/flagsStateTaxBelowW2', 'Schedule A line 5a typed is less than the state and local tax your W-2s show withheld']]
+  ['/flagsStateTaxBelowW2', 'Schedule A line 5a typed is less than the state and local tax your W-2s show withheld'],
+  ['/flagsAmtCreditCarryforward', 'Form 8801 line 26 is more than 0: keep it; it is next year\'s Form 8801 line 19'],
+  ['/flagsAmtCreditNoRoomThisYear', 'A prior-year minimum tax credit exists, but this year\'s tentative minimum tax is at or above the regular tax: it all carries forward'],
+  ['/flagsForm5329BirthOver5000', 'A birth or adoption exception over $5,000 on one payout: the limit is $5,000 per child'],
+  ['/flagsForm5329ExceptionOverTaxable', 'A Form 5329 exception amount is larger than the payout\'s taxable part: only the taxable part was used'],
+  ['/flagsIraDeductionNotFigured', 'Traditional IRA contributions entered: whether they are deductible (Schedule 1 line 20) is not figured; a deductible one means AGI has to be typed'],
+  ['/flagsRentalExcluded', 'A home rented fewer than 15 days: that rent is not income and its expenses are not rental expenses'],
+  ['/flagsRentalLossCarryforward', 'Part of the rental loss is not allowed this year: keep each property\'s unallowed amount for next year'],
+  ['/flagsRentalDepreciation', 'Depreciation on Schedule E: Form 4562 for property placed in service this year; keep the depreciation record'],
+  ['/flagsRentalNoDepreciation', 'Rental income with no depreciation: depreciation you could have taken still lowers your basis when you sell'],
+  ['/flagsMiscRentsNotOnScheduleE', '1099-MISC rents or royalties are more than the rents and royalties entered on Schedule E']]
 const FLAGS = FLAGS_ALL.filter(([p]) => FACT_META[p]).map(([p, l]) => [p, label(p, l)])
 const STOPS = Object.keys(FACT_META).filter(p => p.startsWith('/stops') && p !== '/stopsAny')
 
 /** Evaluate. Returns lines, worksheet, open questions, stops and flags, each with citations. */
 export function evaluate(input) {
-  const { facts, intIds, divIds, saleIds, w2Ids, rIds, ssIds, vlIds, necIds, bizIds, depIds, miscIds, kIds, saIds, hsaIds, isoIds, studentIds } = toFactGraphJson(input)
+  const { facts, intIds, divIds, saleIds, w2Ids, rIds, ssIds, vlIds, necIds, bizIds, depIds, miscIds, kIds, saIds, hsaIds, isoIds, studentIds, rentalIds } = toFactGraphJson(input)
   const graph = fg.GraphFactory.fromJSON(dictionary, JSON.stringify(facts))
   const lines = OUTPUT_LINES.map(([p, label]) => {
     const v = value(graph, p)
@@ -783,7 +860,7 @@ export function evaluate(input) {
       ask(`nec[${i}]`, k, `/form1099Necs/#${id}/${k}`, `/form1099Necs/#${id}/writable${k[0].toUpperCase() + k.slice(1)}`))),
     ...bizIds.flatMap((id, i) => ['isSpouse', 'forProfit', 'specialCases', 'materiallyParticipated', 'allAtRisk', 'qbiOtherAdjustments'].map(k =>
       ask(`businesses[${i}]`, k, `/businesses/#${id}/${k}`, `/businesses/#${id}/writable${k[0].toUpperCase() + k.slice(1)}`))),
-    ...rIds.flatMap((id, i) => ['rolledOver', 'qcd', 'rothFiveYearsMet', 'earlyExceptionClaimed', 'convertedToRoth', 'isSpouse8606'].map(k =>
+    ...rIds.flatMap((id, i) => ['rolledOver', 'qcd', 'rothFiveYearsMet', 'earlyExceptionClaimed', 'earlyExceptionAmount', 'earlyExceptionNumber', 'isSpouse5329', 'convertedToRoth', 'isSpouse8606'].map(k =>
       ask(`retirement[${i}]`, k, `/form1099Rs/#${id}/${k}`, `/form1099Rs/#${id}/writable${k[0].toUpperCase() + k.slice(1)}`))),
     ...w2Ids.flatMap((id, i) => [
       ask(`w2s[${i}]`, 'isSpouse', `/w2s/#${id}/isSpouse`, `/w2s/#${id}/writableIsSpouse`),
@@ -802,9 +879,13 @@ export function evaluate(input) {
     ...QBI_ANSWERS.map(k => ask('answers', k, `/${k}`, FILER_ANSWERS[k][0])),
     ...NIIT_AMT_ANSWERS.map(k => ask('answers', k, `/${k}`, FILER_ANSWERS[k][0])),
     ...EDUCATION_ANSWERS.map(k => ask('answers', k, `/${k}`, FILER_ANSWERS[k][0])),
+    ...LAYER17_19_ANSWERS.map(k => ask('answers', k, `/${k}`, FILER_ANSWERS[k][0])),
+    ask('answers', 'rentalModifiedAgi', '/form8582MagiTyped', '/form8582WritableMagiTyped'),
+    ask('amtCredit', 'specialCases', '/form8801SpecialCases', '/form8801WritableSpecialCases'),
+    ...['You', 'Spouse'].flatMap(P => F5329_QUESTIONS.map(k => ask(`form5329.${P.toLowerCase()}`, k, `/form5329${P}${cap(k)}`, `/form5329${P}Writable${cap(k)}`))),
     ...[['misc', '/form1099Miscs', miscIds, ['isSpouse', 'box3Business', 'box3PrizeOrAward']], ['k1099', '/form1099Ks', kIds, ['isSpouse', 'allBusiness', 'gainSalesEntered']],
         ['sa1099', '/form1099Sas', saIds, ['isSpouse']], ['hsa', '/hsas', hsaIds, HSA_QUESTIONS], ['iso', '/isoExercises', isoIds, ISO_QUESTIONS],
-        ['students', '/students', studentIds, STUDENT_QUESTIONS]].flatMap(([key, root, ids, ks]) =>
+        ['students', '/students', studentIds, STUDENT_QUESTIONS], ['rentals', '/rentals', rentalIds, RENTAL_QUESTIONS]].flatMap(([key, root, ids, ks]) =>
       ids.flatMap((id, i) => ks.map(k => ask(`${key}[${i}]`, k, `${root}/#${id}/${k}`, `${root}/#${id}/writable${cap(k)}`)))),
     value(graph, '/filingStatus') === null ? { where: 'filingStatus', answerKey: 'filingStatus', question: 'Filing status (single, mfj, mfs, hoh, qss)', rules: [] } : null,
   ].filter(Boolean)
@@ -838,7 +919,7 @@ export function evaluate(input) {
       form8949_box: value(graph, `${b}/form8949Box`),
       route: direct === null ? null : direct ? `Schedule D line ${value(graph, `${b}/isShort`) ? '1a' : '8a'} (no Form 8949 needed)` : `Form 8949 box ${value(graph, `${b}/form8949Box`)}`,
       d_proceeds: value(graph, `${b}/proceeds`), e_basis: value(graph, `${b}/basisForColumnE`), g_adjustment: value(graph, `${b}/adjustment`),
-      g_codes: [value(graph, `${b}/washSale`) > 0 ? 'W' : null, value(graph, `${b}/basisCorrection`) ? 'B' : null].filter(Boolean).join('') || null,
+      g_codes: [value(graph, `${b}/washSaleDisallowed`) > 0 ? 'W' : null, (value(graph, `${b}/basisCorrection`) || value(graph, `${b}/washBasisAdded`) > 0) ? 'B' : null].filter(Boolean).join('') || null,
       h_gain_or_loss: value(graph, `${b}/gainOrLoss`) }
   })
   const schedD = value(graph, '/scheduleDRequired') ? SCHED_D_LINES.map(([l, cols]) => cols
@@ -849,6 +930,8 @@ export function evaluate(input) {
   const active = []
   if (saleRows.some(r => r.g_codes?.includes('B'))) active.push('sale.employer_stock_basis')
   if (saleRows.some(r => r.g_codes?.includes('W'))) active.push('sale.wash_sale')
+  if (saleIds.some(id => value(graph, `/sales/#${id}/washSaleFound`) > 0)) active.push('sale.wash_found')
+  if (saleIds.some(id => value(graph, `/sales/#${id}/washBasisAdded`) > 0)) active.push('sale.wash_basis')
   if (saleIds.some(id => value(graph, `/sales/#${id}/hasReportedBasis`) === false)) active.push('sale.missing_basis')
   if (value(graph, '/scheduleDLine21') < 0 && value(graph, '/scheduleDLine16') < value(graph, '/scheduleDLine21')) active.push('schedD.loss_limit')
   if ((value(graph, '/scheduleDLine6') || 0) + (value(graph, '/scheduleDLine14') || 0) > 0) active.push('schedD.carryover_in')
@@ -899,6 +982,9 @@ export function evaluate(input) {
         amtBasis: value(graph, `/isoExercises/#${id}/amtBasis`), note: 'AMT basis = price paid + the line 2i amount. Keep it with Form 3921: it sets the AMT gain when you sell.' })) : undefined,
     } : undefined,
     form8863: studentIds.length ? form8863Out(graph, studentIds, input) : undefined,
+    form8801: input.amtCredit ? form8801Out(graph) : undefined,
+    form5329: value(graph, '/form5329Needed') ? form5329Out(graph) : undefined,
+    scheduleE: rentalIds.length ? scheduleEOut(graph, rentalIds, input) : undefined,
     studentLoanWorksheet: value(graph, '/studentLoanInterestPaid') > 0 ? { line1: value(graph, '/studentLoanLine1'), line4: value(graph, '/studentLoanLine4'),
       line6: value(graph, '/studentLoanLine6'), line7: thousandths(value(graph, '/studentLoanLine7Times1000')), line8: value(graph, '/studentLoanLine8'),
       line9: value(graph, '/schedule1Line21'), toSchedule1Line21: value(graph, '/schedule1Line21') } : undefined,
@@ -990,6 +1076,47 @@ function form8995Out(graph, bizIds, input) {
     .filter(l => FACT_META[`/form8995Line${l}`]).map(l => [`line${Y25 ? ({ 18: '16', 19: '17' }[l] ?? l) : l}`, L(l)]))
   return { line1, lines, deduction: value(graph, '/form8995Deduction'), toForm1040: Y25 ? 'line 13a' : 'line 13b',
     note: 'Line 1 splits each person\'s SE tax deduction over their profitable businesses in proportion to profit; only the total on line 2 is used.' }
+}
+
+// Layer 17: Form 8801 in form order (Part III only when last year used the QDCGT worksheet)
+function form8801Out(graph) {
+  const L = l => value(graph, `/form8801Line${l}`)
+  const part3 = value(graph, '/form8801PartIII')
+  return { lines: Object.fromEntries(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26'].map(l => [`line${l}`, L(l)])),
+    partIII: part3 ? Object.fromEntries(['27', '28', '30', '31', '32', '33', '34', '35', '36', '37', '38', '39', '40', '41', '42', '43', '44', '45', '46', '47', '48', '49', '53', '54', '55'].map(l => [`line${l}`, L(l)])) : undefined,
+    toSchedule3Line6b: value(graph, '/schedule3Line6b'), carryforwardToNextYear: L('26'),
+    note: 'Lines 1-21 use last year\'s numbers and last year\'s amounts; keep line 26 for next year\'s line 19.' }
+}
+// Layer 18: Form 5329 per person, only the parts that have numbers
+function form5329Out(graph) {
+  const out = {}
+  for (const W of ['You', 'Spouse']) {
+    if (!value(graph, `/form5329${W}Needed`)) continue
+    const L = l => value(graph, `/form5329${W}Line${l}`)
+    const part = ls => Object.fromEntries(ls.map(l => [`line${l}`, L(l)]))
+    out[W.toLowerCase()] = { partI: L('1') ? part(['1', '2', '3', '4']) : undefined,
+      partIII: L('16') || L('9') ? part(['9', '10', '11', '12', '13', '14', '15', '16', '17']) : undefined,
+      partIV: L('24') || L('18') ? part(['18', '19', '20', '21', '22', '23', '24', '25']) : undefined,
+      partVII: L('48') || L('42') ? part(['42', '43', '44', '45', '46', '47', '48', '49']) : undefined,
+      partIX: L('55') ? part(['52a', '52b', '53a', '53b', '54a', '54b', '55']) : undefined,
+      rothLimit: value(graph, `/form5329${W}RothLimit`) }
+  }
+  out.toSchedule2Line5 = value(graph, '/schedule2Line5'); out.toSchedule2Line18 = Y25 ? undefined : value(graph, '/schedule2Line18')
+  out.note = 'Exception numbers on line 2 are the filer\'s own; the tool checks the number fits the account type but never picks one.'
+  return out
+}
+// Layer 19: Schedule E Part I by property, the totals, and Form 8582 when a rental shows a loss
+function scheduleEOut(graph, rentalIds, input) {
+  const properties = rentalIds.map((id, i) => { const b = `/rentals/#${id}`
+    return { property: i, name: input.rentals[i].name ?? null, type: value(graph, `${b}/propertyType`), excluded: value(graph, `${b}/excluded`) || undefined,
+      line3: value(graph, `${b}/line3`), line4: value(graph, `${b}/line4`), line20: value(graph, `${b}/line20`), line21: value(graph, `${b}/line21`),
+      line22: value(graph, `${b}/isRental`) ? value(graph, `${b}/line22`) : undefined, unallowedCarriedForward: value(graph, `${b}/unallowed`) || undefined } })
+  const S = l => value(graph, `/scheduleELine${l}`)
+  const has8582 = value(graph, '/form8582Line1b') > 0 || value(graph, '/form8582Line1c') > 0
+  return { properties, line23a: S('23a'), line23b: S('23b'), line23c: S('23c'), line23d: S('23d'), line23e: S('23e'), line24: S('24'), line25: S('25'), line26: S('26'),
+    toSchedule1Line5: value(graph, '/schedule1Line5'),
+    form8582: has8582 ? Object.fromEntries(['1a', '1b', '1c', '1d', '3', '4', '5', '6', '7', '8', '9', '10', '11'].map(l => [`line${l}`, value(graph, `/form8582Line${l}`)])) : undefined,
+    carryforwardToNextYear: value(graph, '/scheduleECarryforward') || undefined }
 }
 
 const thousandths = v => v === null || v === undefined ? null : Math.round(v) / 1000

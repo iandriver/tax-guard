@@ -1,0 +1,140 @@
+# Tax year 2025 port of rules/wash_sales.yaml (tools/port_rules_2025.py). Quotes checked against final 2025 documents.
+
+- id: wash.window
+  statement: A loss sale is a wash sale when substantially identical stock or securities (or a contract
+    or option to buy them) are bought within 30 days before or after the sale, a 61-day window. The window
+    can cross the year end, so January trades matter for a December loss.
+  kind: exact
+  facts: []
+  sources:
+  - doc: p550
+    quote: A wash sale occurs when you sell or trade stock or securities at a loss and within 30 days
+      before or after the sale you
+    page: 86
+    sha256: 83552968a07e63d1c81e5b4f311fc0e54728b5ff9654b5a0d2ba6292c5574317
+  - doc: p550
+    quote: 3. Acquire a contract or option to buy substantially identical stock or securities, or
+    page: 86
+    sha256: 83552968a07e63d1c81e5b4f311fc0e54728b5ff9654b5a0d2ba6292c5574317
+  port: auto
+- id: wash.ira
+  statement: Buying the replacement shares in an IRA or Roth IRA also makes a wash sale, and the disallowed
+    loss is not added to any basis, so it is lost for good.
+  kind: exact
+  facts: []
+  sources:
+  - doc: p550
+    quote: 4. Acquire substantially identical stock for your individual retirement arrangement (IRA) or
+      Roth IRA.
+    page: 86
+    sha256: 83552968a07e63d1c81e5b4f311fc0e54728b5ff9654b5a0d2ba6292c5574317
+  - doc: p550
+    quote: add the disallowed loss to the cost of the new stock or securities (except in (4) above).
+    page: 86
+    sha256: 83552968a07e63d1c81e5b4f311fc0e54728b5ff9654b5a0d2ba6292c5574317
+  port: auto
+- id: wash.spouse
+  statement: A purchase by the filer's spouse (or a corporation the filer controls) counts as a replacement.
+  kind: exact
+  facts: []
+  sources:
+  - doc: p550
+    quote: If you sell stock and your spouse or a corporation you control buys substantially identical
+      stock, you also have a wash sale.
+    page: 86
+    sha256: 83552968a07e63d1c81e5b4f311fc0e54728b5ff9654b5a0d2ba6292c5574317
+  port: auto
+- id: wash.matching
+  statement: When the shares bought in the window are more or fewer than the shares sold, match them share
+    for share in the order bought, earliest first. Only the matched part of the loss is disallowed; each
+    purchase can replace a share only once.
+  kind: exact
+  facts: []
+  sources:
+  - doc: p550
+    quote: You do this by matching the shares bought with an equal number of the shares sold.
+    page: 87
+    sha256: 83552968a07e63d1c81e5b4f311fc0e54728b5ff9654b5a0d2ba6292c5574317
+  - doc: p550
+    quote: in the same order that you bought them, beginning with the first shares bought.
+    page: 87
+    sha256: 83552968a07e63d1c81e5b4f311fc0e54728b5ff9654b5a0d2ba6292c5574317
+  port: auto
+- id: wash.basis_holding
+  statement: The disallowed loss is added to the replacement shares' basis, and the holding period of
+    the shares sold is added to theirs (which can make a later sale long-term).
+  kind: exact
+  facts: []
+  sources:
+  - doc: p550
+    quote: add the disallowed loss to the cost of the new stock or securities (except in (4) above). The
+      result is your basis in the new stock or securities.
+    page: 86
+    sha256: 83552968a07e63d1c81e5b4f311fc0e54728b5ff9654b5a0d2ba6292c5574317
+  - doc: p550
+    quote: Your holding period for the new stock or securities includes the holding period of the stock
+      or securities sold.
+    page: 86
+    sha256: 83552968a07e63d1c81e5b4f311fc0e54728b5ff9654b5a0d2ba6292c5574317
+  port: auto
+- id: wash.substantially_identical
+  statement: Whether two securities are substantially identical depends on the facts. The checker treats
+    only the same symbol, or symbols the filer groups together, as identical; different companies ordinarily
+    are not. Funds tracking the same index, options, and convertible preferred stock are judgment calls
+    for the filer.
+  kind: judgment
+  facts: []
+  sources:
+  - doc: p550
+    quote: In determining whether stock or securities are substantially identical, you must consider all
+      the facts and circumstances in your particular case.
+    page: 87
+    sha256: 83552968a07e63d1c81e5b4f311fc0e54728b5ff9654b5a0d2ba6292c5574317
+  - doc: p550
+    quote: Ordinarily, stocks or securities of one corporation are not considered substantially identical
+      to stocks or securities of another corporation.
+    page: 87
+    sha256: 83552968a07e63d1c81e5b4f311fc0e54728b5ff9654b5a0d2ba6292c5574317
+  port: auto
+- id: wash.broker_scope
+  statement: Brokers report a wash sale in box 1g only for covered securities bought back with the same
+    CUSIP in the same account. Replacements in other accounts, a spouse's account or an IRA are the filer's
+    job to find, and the loss is still not deductible.
+  kind: exact
+  facts: []
+  sources:
+  - doc: p550
+    quote: The substantially identical stock or securities you bought had the same CUSIP numbers as the
+      stock or securities you sold and were bought in the same account as the stock or securities you
+      sold.
+    page: 88
+    sha256: 83552968a07e63d1c81e5b4f311fc0e54728b5ff9654b5a0d2ba6292c5574317
+  - doc: p550
+    quote: However, you cannot deduct a loss from a wash sale even if it is not reported on Form 1099-B.
+    page: 88
+    sha256: 83552968a07e63d1c81e5b4f311fc0e54728b5ff9654b5a0d2ba6292c5574317
+  port: auto
+- id: wash.same_day
+  statement: A wash sale loss on one block cannot be netted against gains on identical blocks sold the
+    same day; each lot is checked on its own.
+  kind: exact
+  facts: []
+  sources:
+  - doc: p550
+    quote: Loss from a wash sale of one block of stock or securities cannot be used to reduce any gains
+      on identical blocks sold the same day.
+    page: 87
+    sha256: 83552968a07e63d1c81e5b4f311fc0e54728b5ff9654b5a0d2ba6292c5574317
+  port: auto
+- id: wash.dealer
+  statement: The wash sale rules don't apply to a dealer's losses in the ordinary course of business.
+    The checker assumes the filer is not a dealer.
+  kind: exact
+  facts: []
+  sources:
+  - doc: p550
+    quote: The wash sale rules do not apply to a dealer in stock or securities if the loss is from a transaction
+      made in the ordinary course of business.
+    page: 87
+    sha256: 83552968a07e63d1c81e5b4f311fc0e54728b5ff9654b5a0d2ba6292c5574317
+  port: auto

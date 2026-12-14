@@ -45,6 +45,11 @@ Federal returns for tax years 2025 and 2026:
   (education credits), plus the student loan interest deduction
 - Dependents and the child tax, earned income and child care credits
 - Roth IRA payouts, and a year-to-year record of IRA basis and Roth conversions
+- Form 5329 (early payouts, excess IRA and HSA contributions, missed required payouts) and
+  Form 8801 (credit for AMT paid in earlier years)
+- Rentals and royalties: Schedule E Part I with the Form 8582 passive loss limits
+- Wash sales checked across all your accounts, your spouse's and IRAs, from a trade list
+- What-if comparisons, including a Roth conversion sweep with the marginal rate on each step
 - The underpayment penalty (Form 2210) and next year's quarterly estimated payments
 - Gambling winnings and losses, plus prediction-market contracts. The IRS hasn't
   said how to treat these contracts, so the plugin shows all three possible

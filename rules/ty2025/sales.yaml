@@ -114,7 +114,8 @@
 - id: sale.unreported_wash_sale
   statement: Brokers only report wash sales they can see. Buying the same or substantially identical stock
     within 30 days before or after a loss sale in another account or an IRA still makes it a wash sale.
-    Not encoded; stop.
+    The filer can enter those amounts as washSaleFound and washBasisAdded (tax_check_sales figures them
+    from a trade list); any left unentered stop.
   kind: stop
   facts:
   - /hasUnreportedWashSale
@@ -126,6 +127,53 @@
       or after the sale or disposition, you: 1. Buy substantially identical stock or securities,'
     page: 5
     sha256: 650643a686378b7573e4f4476ee4e7c9f9bab1384314dca32dc336f7b2276002
+  port: auto
+- id: sale.wash_found
+  statement: A wash sale loss is not deductible even when the broker did not report it (the replacement
+    shares were bought in another account, a spouse's account or an IRA). The filer enters the amount
+    as washSaleFound; it is added to box 1g in Form 8949 column (g) with code W.
+  kind: exact
+  facts:
+  - /sales/*/washSaleFound
+  - /sales/*/washSaleDisallowed
+  sources:
+  - doc: p550
+    quote: However, you cannot deduct a loss from a wash sale even if it is not reported on Form 1099-B.
+    page: 88
+    sha256: 83552968a07e63d1c81e5b4f311fc0e54728b5ff9654b5a0d2ba6292c5574317
+  - doc: i8949
+    quote: enter the correct amount of the nondeductible loss as a positive number in column (g).
+    page: 10
+    sha256: f077991c83b086810c46cbad3755e0f126cb8dfd88cf8bf8ab2d5605d6e7ab45
+  port: auto
+- id: sale.wash_basis
+  statement: A disallowed wash sale loss is added to the basis of the replacement shares (not for shares
+    bought in an IRA). When those shares are sold and the broker's basis leaves it out, the filer enters
+    it as washBasisAdded. If the broker reported the basis to the IRS (box A, D, G or J), the broker's
+    basis stays in column (e) and the correction goes in column (g) as a negative code B amount; otherwise
+    the corrected basis goes in column (e).
+  kind: exact
+  facts:
+  - /sales/*/washBasisAdded
+  - /sales/*/basisToIrsShown
+  - /sales/*/washBasisCorrection
+  - /sales/*/basisForColumnE
+  sources:
+  - doc: p550
+    quote: If your loss was disallowed because of the wash sale rules, add the disallowed loss to the
+      cost of the new stock or securities (except in (4) above). The result is your basis in the new stock
+      or securities.
+    page: 86
+    sha256: 83552968a07e63d1c81e5b4f311fc0e54728b5ff9654b5a0d2ba6292c5574317
+  - doc: i8949
+    quote: enter the correct basis in column (e), and enter -0- in column (g).
+    page: 8
+    sha256: f077991c83b086810c46cbad3755e0f126cb8dfd88cf8bf8ab2d5605d6e7ab45
+  - doc: i8949
+    quote: enter the basis shown on Form 1099-B or Form 1099-DA (or substitute statement) in column (e),
+      even though that basis is incorrect. Correct the error by entering an adjustment in column (g).
+    page: 8
+    sha256: f077991c83b086810c46cbad3755e0f126cb8dfd88cf8bf8ab2d5605d6e7ab45
   port: auto
 - id: sale.employer_stock_basis
   statement: For shares from employer stock options, RSUs or ESPP, the broker's basis usually leaves out

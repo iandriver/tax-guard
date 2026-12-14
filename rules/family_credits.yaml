@@ -341,10 +341,13 @@
     sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
 - id: eic.investment_income
   statement: No EIC if investment income (Form 1040 lines 2a, 2b, 3b and 7a, a loss counting as 0) is
-    over $12,200.
+    over $12,200. With Schedule E, Pub. 596 Worksheet 1 adds royalty income less its expenses (line 10)
+    and net passive rental income (line 13, not below 0).
   kind: exact
   facts:
   - /eic/investmentIncome
+  - /scheduleE/eicRoyalty
+  - /scheduleE/eicPassive
   sources:
   - doc: i1040gi-draft
     quote: Is your investment income more than $12,200?
@@ -359,6 +362,20 @@
       investment income exceeds $12,200.
     page: 15
     sha256: e9ada115fb43a4af5ea326ca91edd40ab0bf29b9be01d2c13d7b8fa96214635b
+  - doc: p596-2026
+    quote: Enter any royalty income from Schedule E (Form 1040), line 23b
+    page: 7
+    sha256: e3834ba44254b49098e7d42a21b4df464aa4091e077274e0c03b35bff1cdb262
+  - doc: p596-2026
+    quote: Subtract the amount on line 9 of this worksheet from the amount on line 8 of this worksheet.
+      (If the result is less than zero, enter -0-.)
+    page: 7
+    sha256: e3834ba44254b49098e7d42a21b4df464aa4091e077274e0c03b35bff1cdb262
+  - doc: p596-2026
+    quote: Enter the total of any net income from passive activities (such as income included on Schedule
+      E, line 26
+    page: 7
+    sha256: e3834ba44254b49098e7d42a21b4df464aa4091e077274e0c03b35bff1cdb262
 - id: eic.qualifying_child
   statement: An EIC qualifying child meets the relationship, age and joint-return tests and lived with
     you in the United States more than half the year. There is no support test and the child need not

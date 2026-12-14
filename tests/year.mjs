@@ -5,7 +5,7 @@ const engine = await import(`../mcp/engine.mjs?year=${YEAR}`)
 const rename = o => o && Object.fromEntries(Object.entries(o).map(([k, v]) => [YEAR === 2025 ? k.replace(/BornBefore1962$/, 'BornBefore1961') : k, v]))
 // Layer 14: tests aimed at other layers answer "no" to the NIIT and AMT other-items questions unless they say otherwise
 // (random_layer14 answers them itself). The NIIT and AMT are still figured.
-export const NIIT_AMT_NO = { niitOtherItems: false, amtOtherItems: false }
+export const NIIT_AMT_NO = { niitOtherItems: false, amtOtherItems: false, form5329OtherParts: false }   // layer 18: no Coverdell/529/ABLE parts
 export const evaluate = input => engine.evaluate({ ...input, answers: { ...NIIT_AMT_NO, ...rename(input.answers || {}) } })
 export const Y25 = YEAR === 2025
 export const evaluateAsIs = engine.evaluate   // no renaming (scenarios spell each year's names themselves)

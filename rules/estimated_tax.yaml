@@ -28,10 +28,11 @@
     sha256: d195d1eb96f53224cf37cd19c542d85365cf9d76be9e6479b404cbb66445aad2
 - id: est.current_tax
   statement: Form 2210 lines 1-4. Line 1 is Form 1040 line 22; line 2 adds the other taxes (self-employment
-    tax, the additional tax on early payouts, Additional Medicare Tax, net investment income tax, the
-    HSA additional tax, and others the filer types); line 3 subtracts refundable credits (earned income
-    credit, additional child tax credit, refundable American opportunity credit, and others the filer
-    types). Under $1,000 on line 4 means no penalty.
+    tax, the additional tax on early payouts (from Form 5329 only the tax on distributions, not the 6%
+    excess contribution or RMD taxes), Additional Medicare Tax, net investment income tax, the HSA additional
+    tax, and others the filer types); line 3 subtracts refundable credits (earned income credit, additional
+    child tax credit, refundable American opportunity credit, and others the filer types). Under $1,000
+    on line 4 means no penalty.
   kind: exact
   facts:
   - /form1040Line22
@@ -55,6 +56,10 @@
     quote: Include refundable credits and the refundable portions of other credits you took on your current
       year tax return here.
     page: 3
+    sha256: 7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d
+  - doc: i2210-2025
+    quote: Line 8 (additional tax on distributions only),
+    page: 2
     sha256: 7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d
 - id: est.withholding
   statement: Line 6 is withholding (Form 1040 line 25d plus Schedule 3 line 11). If tax less withholding

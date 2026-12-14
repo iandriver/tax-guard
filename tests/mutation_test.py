@@ -39,11 +39,12 @@ MUTANTS = [
     ("QBI minimum quote changed to $500", "rules/qbi.yaml", "Enter $400 if your active qualified business income is at least $1,000", "Enter $500 if your active qualified business income is at least $1,000", ["python3", "tools/check_quotes.py"]),
 ]
 R15 = ["node", "tests/random_layer15.test.mjs", "800"]
+R17 = ["node", "tests/random_layer17_19.test.mjs", "600"]
 GRAPH_MUTANTS = [
     ("box 1b added to box 1a in the graph", "tools/build_graph.py",
      'fact("/form1040/line3b", rnd(csum(f"{DIV}/box1a"))', 'fact("/form1040/line3b", rnd(add(csum(f"{DIV}/box1a"), csum(f"{DIV}/box1b")))', ["node", "tests/scenarios.test.mjs"]),
     ("wash sale subtracted instead of added back", "tools/build_graph.py",
-     'add(D("../washSaleDisallowed"), D("../basisCorrection"))', 'sub(D("../basisCorrection"), D("../washSaleDisallowed"))', ["node", "tests/scenarios.test.mjs"]),
+     'add(D("../washSaleDisallowed"), D("../basisCorrection"), D("../washBasisCorrection"))', 'sub(D("../basisCorrection"), D("../washSaleDisallowed"))', ["node", "tests/scenarios.test.mjs"]),
     ("carryover worksheet line 4 skips the 'smaller of'", "tools/build_graph.py",
      'lesser(D(C+"2"), D(C+"3"))', 'D(C+"2")', ["node", "tests/random_sales.test.mjs", "800"]),
     ("QDCGT line 3 takes Schedule D line 15 instead of the smaller of 15 and 16", "tools/build_graph.py",
@@ -137,6 +138,14 @@ GRAPH_MUTANTS = [
     ("Penalty: 110% rule skipped in the module", "mcp/estimated_tax.mjs", "(high ? P.high_income_rate.rate : 1))\n", "1)\n", ["node", "tests/random_layer16.test.mjs", "800"]),
     ("Penalty: late days counted from the start of the rate period", "mcp/estimated_tax.mjs", "const a = pc.from > addDays(rp.start, -1) ? pc.from : addDays(rp.start, -1)", "const a = addDays(rp.start, -1)", ["node", "tests/random_layer16.test.mjs", "800"]),
     ("Penalty: payment applied to its own quarter, not the oldest unpaid one", "mcp/estimated_tax.mjs", "for (let k = 0; k < 4 && amt > 0.000001; k++) {", "for (let k = Math.max(0, due.findIndex(d => p.date <= d)); k >= 0 && k < 4 && amt > 0.000001; k++) {", ["node", "tests/random_layer16.test.mjs", "800"]),
+    ("Form 8801: credit not limited by line 24", "tools/graph_layers_17_19.py", '(TRUE, lesser(D(K8 + "21"), D(K8 + "24")))), ["mtc.line25"]', '(TRUE, D(K8 + "21"))), ["mtc.line25"]', R17),
+    ("Form 8582: allowance phased out at 100% instead of 50%", "params/ty2026.yaml", "allowance_phaseout_rate: {rate: 0.5", "allowance_phaseout_rate: {rate: 1.0", ["python3", "tools/check_params.py"]),
+    ("Form 8582: married filing separately living together gets the allowance", "tools/graph_layers_17_19.py", '(mfsTogether, z), (TRUE, lesser(D(PA + "4"), D(PA + "8")))', '(TRUE, lesser(D(PA + "4"), D(PA + "8")))', R17),
+    ("Form 5329: 6% excess tax read as 10%", "params/ty2026.yaml", "excess_rate: {rate: 0.06", "excess_rate: {rate: 0.10", ["python3", "tools/check_params.py"]),
+    ("Form 5329: Roth limit ignores traditional contributions", "tools/graph_layers_17_19.py", 'lesser(D(B5 + "rothBase"), sub(D(W2 + "Line6"), trad))', 'D(B5 + "rothBase")', R17),
+    ("Wash sales: 31-day window", "mcp/wash_sales.mjs", "Math.abs(l.date - s.date) <= 30", "Math.abs(l.date - s.date) <= 31", ["node", "tests/random_wash_sales.test.mjs", "600"]),
+    ("Wash sales: IRA buy-back adds to basis", "mcp/wash_sales.mjs", "if (!ira) {", "if (true) {", ["node", "tests/wash_sales.test.mjs"]),
+    ("Wash sales: replacements matched latest purchase first", "mcp/wash_sales.mjs", ".sort((a, c) => a.seq - c.seq || lots.indexOf(a) - lots.indexOf(c))", ".sort((a, c) => c.seq - a.seq || lots.indexOf(a) - lots.indexOf(c))", ["node", "tests/random_wash_sales.test.mjs", "600"]),
     ("1040-ES: withholding not subtracted", "mcp/estimated_tax.mjs", "const line14a = c2(line12c - line13)", "const line14a = c2(line12c)", ["node", "tests/random_layer16.test.mjs", "800"]),
 ]
 # The 2025 build: the same kinds of planted mistakes in last year's amounts, quotes and graph.
@@ -168,7 +177,7 @@ for name, f, old, new, cmd in allm:
         p = dst / f; s = p.read_text()
         assert old in s, f"mutation anchor missing: {name}"
         p.write_text(s.replace(old, new, 1))
-        if f.endswith("build_graph.py") or f.endswith("ty2026.yaml"):
+        if f.endswith("build_graph.py") or f.endswith("graph_layers_17_19.py") or f.endswith("ty2026.yaml"):
             subprocess.run(["python3", "tools/build_graph.py"], cwd=dst, capture_output=True, check=True)
         if f.endswith("ty2025.yaml") or "/ty2025/" in f:
             subprocess.run(["env", "TY=2025", "python3", "tools/build_graph.py"], cwd=dst, capture_output=True, check=True)

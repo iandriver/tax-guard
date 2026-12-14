@@ -1,0 +1,368 @@
+# Layer 17: credit for prior-year minimum tax (Form 8801), tax year 2026. Format: see rules/1099int.yaml.
+# 2025 differences: rules/ty2025/overrides.yml.
+
+- id: mtc.who_files
+  statement: Form 8801 gives back AMT paid in an earlier year on deferral items (such as ISO exercises).
+    It is figured only when last year's numbers are entered (input amtCredit). File it only if line 21
+    is more than zero.
+  kind: exact
+  facts:
+  - /form8801/entered
+  sources:
+  - doc: i8801-draft
+    quote: 'Complete Form 8801 if you are an individual, estate, or trust that for 2025 had: • An AMT
+      liability and adjustments or preferences other than exclusion items, • A credit carryforward to
+      2026 (on 2025 Form 8801, line 26), or • An unallowed qualified electric vehicle credit'
+    page: 2
+    sha256: e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064
+  - doc: i8801-draft
+    quote: File Form 8801 only if line 21 is more than zero.
+    page: 2
+    sha256: e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064
+- id: mtc.prior_status
+  statement: Lines 5, 6, 11 and Part III use last year's filing status, not this year's (input amtCredit.priorFilingStatus;
+    defaults to this year's).
+  kind: exact
+  facts:
+  - /form8801/priorMfj
+  - /form8801/priorMfs
+  - /form8801/priorHoh
+  sources:
+  - doc: f8801-2026
+    quote: $137,000 if married filing jointly or qualifying surviving spouse for 2025; $88,100 if single
+      or head of household for 2025; or $68,500 if married filing separately for 2025.
+    page: 1
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
+- id: mtc.part1
+  statement: Part I refigures last year's tentative minimum tax using only exclusion items (the AMT items
+    that never reverse). Line 4 combines lines 1-3; line 10 is line 4 less the exemption.
+  kind: exact
+  facts:
+  - /form8801/line4
+  - /form8801/line10
+  - /form8801/line13
+  sources:
+  - doc: f8801-2026
+    quote: Combine lines 1, 2, and 3. If zero or less, enter -0- here and on line 15 and go to Part II.
+    page: 1
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
+  - doc: f8801-2026
+    quote: Subtract line 9 from line 4. If zero or less, enter -0- here and on line 15 and go to Part
+      II.
+    page: 1
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
+  - doc: f8801-2026
+    quote: Tentative minimum tax on exclusion items. Subtract line 12 from line 11
+    page: 1
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
+- id: mtc.line1
+  statement: Line 1 combines last year's Form 6251 line 1b and line 2e.
+  kind: exact
+  facts:
+  - /form8801/line1
+  sources:
+  - doc: f8801-2026
+    quote: Combine lines 1b and 2e of your 2025 Form 6251.
+    page: 1
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
+- id: mtc.line2
+  statement: 'Line 2 is the exclusion items: last year''s Form 6251 lines 2a, 2b, 2c, 2d, 2g and 2h (2a
+    holds the standard deduction if you didn''t itemize). Line 2j estate or trust items and exclusion
+    items on line 3 are a stop.'
+  kind: exact
+  facts:
+  - /form8801/line2
+  sources:
+  - doc: i8801-draft
+    quote: Combine lines 2a, 2b, 2c, 2d, 2g, and 2h of your 2025 Form 6251. Don't include any amount from
+      line 2j of the 2025 Form 6251.
+    page: 2
+    sha256: e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064
+  - doc: i8801-draft
+    quote: If you didn't file a Schedule A in 2025, include your 2025 standard deduction.
+    page: 2
+    sha256: e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064
+- id: mtc.line3
+  statement: 'Line 3, the minimum tax credit net operating loss deduction, is 0 here: any prior-year net
+    operating loss is a stop.'
+  kind: stop
+  facts:
+  - /form8801/line3
+  - /stops/form8801SpecialCase
+  - /stops/form8801PriorScheduleD
+  sources:
+  - doc: i8801-draft
+    quote: Your minimum tax credit net operating loss deduction (MTCNOLD) is the total of the minimum
+      tax credit net operating loss (MTCNOL) carryovers and carrybacks to 2025.
+    page: 2
+    sha256: e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064
+- id: mtc.exemption
+  statement: 'Lines 5-9: last year''s AMT exemption for last year''s filing status, reduced by 25% of
+    line 4 over the phase-out start.'
+  kind: exact
+  facts:
+  - /form8801/line5
+  - /form8801/line6
+  - /form8801/line7
+  - /form8801/line8
+  - /form8801/line9
+  sources:
+  - doc: f8801-2026
+    quote: 'Enter: $137,000 if married filing jointly or qualifying surviving spouse for 2025; $88,100
+      if single or head of household for 2025; or $68,500 if married filing separately for 2025.'
+    page: 1
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
+  - doc: f8801-2026
+    quote: 'Enter: $1,252,700 if married filing jointly or qualifying surviving spouse for 2025; $626,350
+      if single, head of household, or married filing separately for 2025.'
+    page: 1
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
+  - doc: f8801-2026
+    quote: Subtract line 6 from line 4. If zero or less, enter -0- here and on line 8 and go to line 9
+      8 Multiply line 7 by 25% (0.25)
+    page: 1
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
+  - doc: f8801-2026
+    quote: Subtract line 8 from line 5. If zero or less, enter -0-
+    page: 1
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
+- id: mtc.mfs_line4
+  statement: 'Married filing separately last year with line 4 over $900,350: the form adds 25% of the
+    excess (not encoded; a stop).'
+  kind: stop
+  facts:
+  - /stops/form8801MfsLimit
+  sources:
+  - doc: f8801-2026
+    quote: If more than $900,350 and you were married filing separately for 2025, see instructions
+    page: 1
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
+  - doc: i8801-draft
+    quote: include 25% of the excess of the amount on line 4 over $900,350.
+    page: 3
+    sha256: e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064
+- id: mtc.line11
+  statement: 'Line 11: 26% of line 10 up to last year''s break point, 28% above it less the subtraction
+    amount; or Part III line 55 when last year had qualified dividends or capital gain distributions taxed
+    at lower rates. Form 2555 last year is a stop.'
+  kind: exact
+  facts:
+  - /form8801/line11
+  sources:
+  - doc: f8801-2026
+    quote: complete Part III of Form 8801 and enter the amount from line 55 here.
+    page: 1
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
+  - doc: f8801-2026
+    quote: 'All others: If line 10 is $239,100 or less ($119,550 or less if married filing separately
+      for 2025), multiply line 10 by 26% (0.26). Otherwise, multiply line 10 by 28% (0.28) and subtract
+      $4,782 ($2,391 if married filing separately for 2025) from the result.'
+    page: 1
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
+- id: mtc.line11_2555
+  statement: 'Form 2555 (foreign earned income) last year needs a separate worksheet for line 11: a stop.'
+  kind: stop
+  facts:
+  - /stops/form8801SpecialCase
+  sources:
+  - doc: i8801-draft
+    quote: If for 2025 you claimed the foreign earned income exclusion, housing exclusion, or housing
+      deduction on Form 2555, you must use the Foreign Earned Income Tax Worksheet in these instructions
+      to figure the amount to enter on line 11.
+    page: 3
+    sha256: e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064
+- id: mtc.line12
+  statement: 'Line 12: if last year''s foreign tax credit was claimed without Form 1116, it is the Schedule
+    3 line 1 amount; a Form 1116 AMT foreign tax credit is a stop.'
+  kind: exact
+  facts:
+  - /form8801/line12
+  sources:
+  - doc: i8801-draft
+    quote: If you made an election to claim the foreign tax credit on your 2025 Form 1040, 1040-SR, or
+      1040-NR without filing Form 1116, your MTFTCE is the same as the foreign tax credit on your 2025
+      Schedule 3 (Form 1040), line 1. Enter that amount on Form 8801, line 12.
+    page: 3
+    sha256: e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064
+- id: mtc.line14
+  statement: Line 14 is last year's Form 6251 line 10.
+  kind: exact
+  facts:
+  - /form8801/line14
+  sources:
+  - doc: f8801-2026
+    quote: Enter the amount from your 2025 Form 6251, line 10
+    page: 1
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
+- id: mtc.line15
+  statement: 'Line 15, net minimum tax on exclusion items, is line 13 less line 14 (not below 0): the
+    part of last year''s AMT that never comes back.'
+  kind: exact
+  facts:
+  - /form8801/line15
+  sources:
+  - doc: f8801-2026
+    quote: Net minimum tax on exclusion items. Subtract line 14 from line 13. If zero or less, enter -0-
+    page: 1
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
+  - doc: i8801-draft
+    quote: The minimum tax credit is allowed only for the AMT caused by deferral items.
+    page: 2
+    sha256: e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064
+- id: mtc.line16
+  statement: Line 16 is last year's AMT (Form 6251 line 11).
+  kind: exact
+  facts:
+  - /form8801/line16
+  sources:
+  - doc: f8801-2026
+    quote: Enter the amount from your 2025 Form 6251, line 11
+    page: 2
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
+- id: mtc.part2
+  statement: 'Lines 17-21: last year''s AMT less the exclusion-item part, plus the carryforward. Zero
+    or less means no credit and no Form 8801.'
+  kind: exact
+  facts:
+  - /form8801/line18
+  - /form8801/line21
+  sources:
+  - doc: f8801-2026
+    quote: Subtract line 17 from line 16. If less than zero, enter as a negative amount
+    page: 2
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
+  - doc: f8801-2026
+    quote: Combine lines 18 through 20. If zero or less, stop here and see the instructions
+    page: 2
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
+  - doc: i8801-draft
+    quote: If line 21 is zero or less, you don't have a minimum tax credit or a credit carryforward.
+    page: 5
+    sha256: e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064
+- id: mtc.line19
+  statement: Line 19 is the credit carried forward on last year's Form 8801 line 26.
+  kind: exact
+  facts:
+  - /form8801/line19
+  sources:
+  - doc: f8801-2026
+    quote: 2025 credit carryforward. Enter the amount from your 2025 Form 8801, line 26
+    page: 2
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
+- id: mtc.line20
+  statement: Line 20, an unallowed qualified electric vehicle credit from last year, is 0 here (a special
+    case that stops).
+  kind: stop
+  facts:
+  - /form8801/line20
+  sources:
+  - doc: f8801-2026
+    quote: Enter your 2025 unallowed qualified electric vehicle credit. See instructions
+    page: 2
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
+- id: mtc.line22
+  statement: Line 22 is this year's regular tax (Form 1040 line 16) less the credits on line 19 and Schedule
+    3 lines 1 through 6z other than 6b. Here those credits are lines 1-3 (other credits stop).
+  kind: exact
+  facts:
+  - /form8801/line22
+  sources:
+  - doc: i8801-draft
+    quote: Add the amounts from Form 1040, 1040-SR, or 1040-NR, line 16 and Schedule 2 (Form 1040), line
+      1z. Subtract from the result the total of any credits from Form 1040, 1040-SR, or 1040-NR, line
+      19 and Schedule 3 (Form 1040), lines 1 through 6z (not including any credit for prior year minimum
+      tax on line 6b
+    page: 5
+    sha256: e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064
+- id: mtc.line23
+  statement: Line 23 is this year's tentative minimum tax (Form 6251 line 9).
+  kind: exact
+  facts:
+  - /form8801/line23
+  sources:
+  - doc: f8801-2026
+    quote: Enter the amount from your 2026 Form 6251, line 9
+    page: 2
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
+- id: mtc.line24
+  statement: 'Line 24 is line 22 less line 23 (not below 0): the credit can only bring the regular tax
+    down to the tentative minimum tax.'
+  kind: exact
+  facts:
+  - /form8801/line24
+  - /flags/amtCreditNoRoomThisYear
+  sources:
+  - doc: f8801-2026
+    quote: Subtract line 23 from line 22. If zero or less, enter -0-
+    page: 2
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
+- id: mtc.line25
+  statement: Line 25, the credit, is the smaller of line 21 or line 24; it goes on Schedule 3 line 6b
+    (and so into Schedule 3's total for Form 1040 line 20).
+  kind: exact
+  facts:
+  - /form8801/line25
+  - /schedule3/line6b
+  sources:
+  - doc: f8801-2026
+    quote: Minimum tax credit. Enter the smaller of line 21 or line 24. Also enter this amount on your
+      2026 Schedule 3 (Form 1040), line 6b
+    page: 2
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
+  - doc: f1040s3-2026
+    quote: Credit for prior year minimum tax. Attach Form 8801
+    page: 1
+    sha256: 86c6d0c15c80a287c61cbc01fa9c15690aaa4bec6f4d5a918eef2c3b1703f92c
+- id: mtc.line26
+  statement: Line 26, line 21 less line 25, carries forward to next year's Form 8801 line 19. Keep it.
+  kind: exact
+  facts:
+  - /form8801/line26
+  - /flags/amtCreditCarryforward
+  sources:
+  - doc: f8801-2026
+    quote: Credit carryforward to 2027. Subtract line 25 from line 21. Keep a record of this amount because
+      you may use it in future years
+    page: 2
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
+- id: mtc.part3
+  statement: Part III refigures line 11 with last year's capital gain rates, using last year's Qualified
+    Dividends and Capital Gain Tax Worksheet lines 4 and 5 (line 29 is skipped when that worksheet was
+    used).
+  kind: exact
+  facts:
+  - /form8801/partIII
+  - /form8801/line55
+  sources:
+  - doc: f8801-2026
+    quote: If you figured your 2025 tax using the 2025 Qualified Dividends and Capital Gain Tax Worksheet,
+      skip line 29 and enter the amount from line 28 on line 30.
+    page: 3
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
+  - doc: f8801-2026
+    quote: 'Enter: • $96,700 if married filing jointly or qualifying surviving spouse for 2025, • $48,350
+      if single or married filing separately for 2025, • $64,750 if head of household for 2025'
+    page: 3
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
+  - doc: f8801-2026
+    quote: 'Enter: • $533,400 if single for 2025, • $300,000 if married filing separately for 2025, •
+      $600,050 if married filing jointly or qualifying surviving spouse for 2025, • $566,700 if head of
+      household for 2025'
+    page: 3
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
+- id: mtc.part3_stop
+  statement: 'Last year''s Schedule D Tax Worksheet, unrecaptured section 1250 gain (Schedule D line 19)
+    or capital gains that differed for the AMT need lines 29 and 50-52: a stop.'
+  kind: stop
+  facts:
+  - /stops/form8801PriorScheduleD
+  - /stops/form8801SpecialCase
+  sources:
+  - doc: f8801-2026
+    quote: Enter the amount from line 19 of your 2025 Schedule D (Form 1040)
+    page: 3
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
+  - doc: f8801-2026
+    quote: (as refigured for the AMT, if necessary)
+    page: 3
+    sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1

@@ -27,7 +27,7 @@ def money(x):
 _a, _b = dict(_leaves(P26)), dict(_leaves(P25))
 AMOUNTS = {}
 for k, v in _a.items():
-    if k in _b and _b[k] != v and v >= 100 and "tax_year" not in k:
+    if k in _b and _b[k] != v and v >= 100 and "tax_year" not in k and k[0] != "amt_credit":   # amt_credit holds the prior year's amounts (2025 values in 2026)
         m26, m25 = money(v), money(_b[k])
         AMOUNTS[m26] = None if AMOUNTS.get(m26, m25) != m25 else m25   # None = ambiguous, left alone
 # an amount that stays the same somewhere else in the params (like the $150,000 estimated-tax AGI line) is ambiguous too

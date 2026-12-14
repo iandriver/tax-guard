@@ -274,8 +274,29 @@ SOURCES = [
     ("p596-2026", "https://www.irs.gov/pub/irs-prior/p596--2026.pdf"),
     ("p915-2026", "https://www.irs.gov/pub/irs-prior/p915--2026.pdf"),
     ("f8959-2026", "https://www.irs.gov/pub/irs-prior/f8959--2026.pdf"),
+    # Layers 17-19 (2026-12-13): Form 8801 (credit for prior-year AMT), the rest of Form 5329, Schedule E rentals with
+    # Form 8582's $25,000 allowance and residential rental depreciation (Pub. 946 Table A-6). Finals where the IRS has them.
+    ("f8801-2026", "https://www.irs.gov/pub/irs-prior/f8801--2026.pdf"),
+    ("f8801-2025", "https://www.irs.gov/pub/irs-prior/f8801--2025.pdf"),
+    ("f1040se-2026", "https://www.irs.gov/pub/irs-prior/f1040se--2026.pdf"),
+    ("f1040se-2025", "https://www.irs.gov/pub/irs-prior/f1040se--2025.pdf"),
+    ("i1040se-2026", "https://www.irs.gov/pub/irs-prior/i1040se--2026.pdf"),
+    ("i1040se-2025", "https://www.irs.gov/pub/irs-prior/i1040se--2025.pdf"),
+    ("f8582-2026", "https://www.irs.gov/pub/irs-prior/f8582--2026.pdf"),
+    ("f8582-2025", "https://www.irs.gov/pub/irs-prior/f8582--2025.pdf"),
+    ("i8582-draft", "https://www.irs.gov/pub/irs-dft/i8582--dft.pdf"),
+    ("i8582-2025", "https://www.irs.gov/pub/irs-prior/i8582--2025.pdf"),
+    ("p527-2025", "https://www.irs.gov/pub/irs-prior/p527--2025.pdf"),
+    ("p925-2025", "https://www.irs.gov/pub/irs-prior/p925--2025.pdf"),
+    ("p946-2025", "https://www.irs.gov/pub/irs-prior/p946--2025.pdf"),
+    ("p590a-draft", "https://www.irs.gov/pub/irs-dft/p590a--dft.pdf"),
+    ("p590a-2025", "https://www.irs.gov/pub/irs-prior/p590a--2025.pdf"),
+    # IRA contribution limits and Roth income ranges: Notice 2025-67 (2026), Notice 2024-80 (2025)
+    ("n-25-67", "https://www.irs.gov/pub/irs-drop/n-25-67.pdf"),
+    ("n-24-80", "https://www.irs.gov/pub/irs-drop/n-24-80.pdf"),
+    # 2024 amounts (AMT exemption, rate break, capital gain breakpoints) that the 2025 Form 8801 uses: Rev. Proc. 2023-34
+    ("rp-23-34", "https://www.irs.gov/pub/irs-drop/rp-23-34.pdf"),
 ]
-
 OUT = Path(__file__).resolve().parent / "irs_sources"
 MANIFEST = OUT / "manifest.json"
 USER_AGENT = "irs-source-fetcher/1.0 (personal tax research)"

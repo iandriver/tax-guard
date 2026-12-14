@@ -52,8 +52,12 @@ export function returnNumbers(out) {
   const refundableParts = { earnedIncomeCredit: '/form1040Line27a', additionalChildTaxCredit: '/form1040Line28', refundableAmericanOpportunityCredit: '/form1040Line29' }
   const withholdingParts = { w2: '/form1040Line25a', form1099s: '/form1040Line25b', other: '/form1040Line25c', excessSocialSecurity: '/schedule3Line11' }
   const pick = m => Object.fromEntries(Object.entries(m).map(([k, p]) => [k, f(p) ?? 0]))
+  // Form 2210 line 2 counts only the additional tax on distributions from Form 5329, not the 6% excess contribution or
+  // RMD taxes (i2210: "additional tax on distributions only"). 2026 keeps those on Schedule 2 line 18; 2025 adds them into line 8.
+  const excess5329 = (f('/form5329YouExcessTaxes') ?? 0) + (f('/form5329SpouseExcessTaxes') ?? 0)
+  const earlyOnly = v => (f('/schedule2Line18') ?? 0) > 0 || !excess5329 ? v : Math.max(v - Math.round(excess5329), 0)
   return { line22: need('/form1040Line22', 'Form 1040 line 22'), agi: f('/adjustedGrossIncome') ?? f('/form1040Line11a'),
-    otherTaxParts: pick(otherTaxParts), refundableParts: pick(refundableParts), withholdingParts: Object.fromEntries(Object.entries(withholdingParts).map(([k, p]) => [k, f(p)])),
+    otherTaxParts: { ...pick(otherTaxParts), earlyPayoutTax: earlyOnly(f('/schedule2Line5') ?? 0) }, refundableParts: pick(refundableParts), withholdingParts: Object.fromEntries(Object.entries(withholdingParts).map(([k, p]) => [k, f(p)])),
     filingStatus: out.fact('/filingStatus') }
 }
 

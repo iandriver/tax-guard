@@ -164,8 +164,8 @@ var require_code = __commonJS({
         return `"${a}${b.slice(1)}`;
       return;
     }
-    function strConcat(c1, c23) {
-      return c23.emptyStr() ? c1 : c1.emptyStr() ? c23 : str`${c1}${c23}`;
+    function strConcat(c1, c25) {
+      return c25.emptyStr() ? c1 : c1.emptyStr() ? c25 : str`${c1}${c25}`;
     }
     exports.strConcat = strConcat;
     function interpolate(x) {
@@ -7031,8 +7031,8 @@ var require_formats = __commonJS({
         return false;
       const year = +matches[1];
       const month = +matches[2];
-      const day3 = +matches[3];
-      return month >= 1 && month <= 12 && day3 >= 1 && day3 <= (month === 2 && isLeapYear(year) ? 29 : DAYS[month]);
+      const day4 = +matches[3];
+      return month >= 1 && month <= 12 && day4 >= 1 && day4 <= (month === 2 && isLeapYear(year) ? 29 : DAYS[month]);
     }
     function compareDate(d1, d2) {
       if (!(d1 && d2))
@@ -7792,9 +7792,9 @@ var require_strings = __commonJS({
       var match = dateStr.match(dateRegex2);
       if (!match)
         return void 0;
-      var year = match[1], _a = match[2], month = _a === void 0 ? "01" : _a, _b = match[3], day3 = _b === void 0 ? "01" : _b, _c = match[4], hours = _c === void 0 ? "00" : _c, _d = match[5], mins = _d === void 0 ? "00" : _d, _e = match[6], secs = _e === void 0 ? "00" : _e, _f = match[7], offsetSign = _f === void 0 ? "Z" : _f, _g = match[8], offsetHours = _g === void 0 ? "00" : _g, _h = match[9], offsetMins = _h === void 0 ? "00" : _h;
+      var year = match[1], _a = match[2], month = _a === void 0 ? "01" : _a, _b = match[3], day4 = _b === void 0 ? "01" : _b, _c = match[4], hours = _c === void 0 ? "00" : _c, _d = match[5], mins = _d === void 0 ? "00" : _d, _e = match[6], secs = _e === void 0 ? "00" : _e, _f = match[7], offsetSign = _f === void 0 ? "Z" : _f, _g = match[8], offsetHours = _g === void 0 ? "00" : _g, _h = match[9], offsetMins = _h === void 0 ? "00" : _h;
       var tzOffset = offsetSign === "Z" ? "Z" : "" + offsetSign + offsetHours + ":" + offsetMins;
-      var date3 = /* @__PURE__ */ new Date(year + "-" + month + "-" + day3 + "T" + hours + ":" + mins + ":" + secs + tzOffset);
+      var date3 = /* @__PURE__ */ new Date(year + "-" + month + "-" + day4 + "T" + hours + ":" + mins + ":" + secs + tzOffset);
       return date3;
     };
     exports.findLastMatch = function(value, regex) {
@@ -10038,13 +10038,13 @@ var require_strings2 = __commonJS({
     var q;
     _utf8len[254] = _utf8len[254] = 1;
     exports.string2buf = function(str) {
-      var buf, c, c23, m_pos, i, str_len = str.length, buf_len = 0;
+      var buf, c, c25, m_pos, i, str_len = str.length, buf_len = 0;
       for (m_pos = 0; m_pos < str_len; m_pos++) {
         c = str.charCodeAt(m_pos);
         if ((c & 64512) === 55296 && m_pos + 1 < str_len) {
-          c23 = str.charCodeAt(m_pos + 1);
-          if ((c23 & 64512) === 56320) {
-            c = 65536 + (c - 55296 << 10) + (c23 - 56320);
+          c25 = str.charCodeAt(m_pos + 1);
+          if ((c25 & 64512) === 56320) {
+            c = 65536 + (c - 55296 << 10) + (c25 - 56320);
             m_pos++;
           }
         }
@@ -10054,9 +10054,9 @@ var require_strings2 = __commonJS({
       for (i = 0, m_pos = 0; i < buf_len; m_pos++) {
         c = str.charCodeAt(m_pos);
         if ((c & 64512) === 55296 && m_pos + 1 < str_len) {
-          c23 = str.charCodeAt(m_pos + 1);
-          if ((c23 & 64512) === 56320) {
-            c = 65536 + (c - 55296 << 10) + (c23 - 56320);
+          c25 = str.charCodeAt(m_pos + 1);
+          if ((c25 & 64512) === 56320) {
+            c = 65536 + (c - 55296 << 10) + (c25 - 56320);
             m_pos++;
           }
         }
@@ -16381,11 +16381,11 @@ var require_PDFString = __commonJS({
         PDFString3.fromDate = function(date3) {
           var year = utils_1.padStart(String(date3.getUTCFullYear()), 4, "0");
           var month = utils_1.padStart(String(date3.getUTCMonth() + 1), 2, "0");
-          var day3 = utils_1.padStart(String(date3.getUTCDate()), 2, "0");
+          var day4 = utils_1.padStart(String(date3.getUTCDate()), 2, "0");
           var hours = utils_1.padStart(String(date3.getUTCHours()), 2, "0");
           var mins = utils_1.padStart(String(date3.getUTCMinutes()), 2, "0");
           var secs = utils_1.padStart(String(date3.getUTCSeconds()), 2, "0");
-          return new PDFString3("D:" + year + month + day3 + hours + mins + secs + "Z");
+          return new PDFString3("D:" + year + month + day4 + hours + mins + secs + "Z");
         };
         return PDFString3;
       })(PDFObject_1.default)
@@ -25140,15 +25140,15 @@ var require_appearances = __commonJS({
       var _a;
       var da = (_a = field.getDefaultAppearance()) !== null && _a !== void 0 ? _a : "";
       var daMatch = utils_1.findLastMatch(da, colorRegex).match;
-      var _b = daMatch !== null && daMatch !== void 0 ? daMatch : [], c1 = _b[1], c23 = _b[2], c3 = _b[3], c4 = _b[4], colorSpace = _b[5];
+      var _b = daMatch !== null && daMatch !== void 0 ? daMatch : [], c1 = _b[1], c25 = _b[2], c3 = _b[3], c42 = _b[4], colorSpace = _b[5];
       if (colorSpace === "g" && c1) {
         return colors_1.grayscale(Number(c1));
       }
-      if (colorSpace === "rg" && c1 && c23 && c3) {
-        return colors_1.rgb(Number(c1), Number(c23), Number(c3));
+      if (colorSpace === "rg" && c1 && c25 && c3) {
+        return colors_1.rgb(Number(c1), Number(c25), Number(c3));
       }
-      if (colorSpace === "k" && c1 && c23 && c3 && c4) {
-        return colors_1.cmyk(Number(c1), Number(c23), Number(c3), Number(c4));
+      if (colorSpace === "k" && c1 && c25 && c3 && c42) {
+        return colors_1.cmyk(Number(c1), Number(c25), Number(c3), Number(c42));
       }
       return void 0;
     };
@@ -29302,7 +29302,7 @@ function checkInputs(input, taxYear2 = 2026) {
   });
   (input.sales || []).forEach((s, i) => {
     const at2 = `sales[${i}]`;
-    neg(at2, s, ["proceeds", "basis", "washSale", "marketDiscount", "withholding"]);
+    neg(at2, s, ["proceeds", "basis", "washSale", "washSaleFound", "washBasisAdded", "marketDiscount", "withholding"]);
   });
   const HSA_MAX = { 2025: 8550 + 1e3, 2026: 8750 + 1e3 };
   (input.misc || []).forEach((f, i) => {
@@ -29424,7 +29424,7 @@ function trace(input, sources = []) {
 var TOOL, KEY, SESSION, canonical, sha256, mac, GROUPS, at, changedAfterImport;
 var init_provenance = __esm({
   "mcp/provenance.mjs"() {
-    TOOL = { name: "tax-guard", version: "0.25.0" };
+    TOOL = { name: "tax-guard", version: "0.26.0" };
     KEY = crypto.randomBytes(32);
     SESSION = crypto.createHash("sha256").update(KEY).digest("hex").slice(0, 12);
     canonical = (v) => Array.isArray(v) ? `[${v.map(canonical).join(",")}]` : v && typeof v === "object" ? `{${Object.keys(v).sort().filter((k) => v[k] !== void 0).map((k) => `${JSON.stringify(k)}:${canonical(v[k])}`).join(",")}}` : JSON.stringify(v);
@@ -31030,10 +31030,12 @@ function returnNumbers(out) {
   const refundableParts = { earnedIncomeCredit: "/form1040Line27a", additionalChildTaxCredit: "/form1040Line28", refundableAmericanOpportunityCredit: "/form1040Line29" };
   const withholdingParts = { w2: "/form1040Line25a", form1099s: "/form1040Line25b", other: "/form1040Line25c", excessSocialSecurity: "/schedule3Line11" };
   const pick3 = (m) => Object.fromEntries(Object.entries(m).map(([k, p]) => [k, f(p) ?? 0]));
+  const excess5329 = (f("/form5329YouExcessTaxes") ?? 0) + (f("/form5329SpouseExcessTaxes") ?? 0);
+  const earlyOnly = (v) => (f("/schedule2Line18") ?? 0) > 0 || !excess5329 ? v : Math.max(v - Math.round(excess5329), 0);
   return {
     line22: need("/form1040Line22", "Form 1040 line 22"),
     agi: f("/adjustedGrossIncome") ?? f("/form1040Line11a"),
-    otherTaxParts: pick3(otherTaxParts),
+    otherTaxParts: { ...pick3(otherTaxParts), earlyPayoutTax: earlyOnly(f("/schedule2Line5") ?? 0) },
     refundableParts: pick3(refundableParts),
     withholdingParts: Object.fromEntries(Object.entries(withholdingParts).map(([k, p]) => [k, f(p)])),
     filingStatus: out.fact("/filingStatus")
@@ -31208,6 +31210,492 @@ var init_estimated_tax = __esm({
     isWeekend = (s) => [0, 6].includes(day2(s).getUTCDay());
     PENALTY_RULES = ["est.who_owes", "est.current_tax", "est.withholding", "est.prior_year", "est.installments", "est.payment_order", "est.penalty", "est.rates"];
     ES_RULES = ["es.required_payment", "es.no_payments_needed", "es.installments", "est.withholding"];
+  }
+});
+
+// mcp/wash_sales.mjs
+var wash_sales_exports = {};
+__export(wash_sales_exports, {
+  WASH_RULES: () => WASH_RULES,
+  checkSales: () => checkSales
+});
+function day3(s, where) {
+  if (typeof s !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(s)) throw new Error(`${where}: date must be YYYY-MM-DD`);
+  const t = Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10));
+  if (new Date(t).toISOString().slice(0, 10) !== s) throw new Error(`${where}: ${s} is not a real date`);
+  return t / DAY;
+}
+function isLong(acquired, sold) {
+  const a = new Date(acquired * DAY), anniv = Date.UTC(a.getUTCFullYear() + 1, a.getUTCMonth(), a.getUTCDate()) / DAY;
+  return sold > anniv;
+}
+function checkSales(trades, opts = {}) {
+  const taxYear2 = opts.taxYear ?? 2026;
+  if (!Array.isArray(trades) || !trades.length) throw new Error("trades must be a non-empty list");
+  const group = {};
+  for (const [i, g] of (opts.identicalGroups || []).entries()) for (const s of g) {
+    const k = String(s).toUpperCase();
+    if (group[k] !== void 0) throw new Error(`${k} is in more than one identicalGroups entry`);
+    group[k] = `group${i}`;
+  }
+  const keyOf = (s) => group[String(s).toUpperCase()] ?? String(s).toUpperCase();
+  const ids = /* @__PURE__ */ new Set();
+  const T2 = trades.map((t, i) => {
+    const where = `trades[${i}]`;
+    if (!["buy", "sell"].includes(t.action)) throw new Error(`${where}: action must be buy or sell (short sales and option writing aren't covered)`);
+    if (!t.symbol) throw new Error(`${where}: symbol is needed`);
+    const shares = Number(t.shares), amount = Number(t.amount);
+    if (!(shares > 0)) throw new Error(`${where}: shares must be more than 0`);
+    if (!(amount >= 0)) throw new Error(`${where}: amount (${t.action === "buy" ? "total cost with fees" : "proceeds after fees"}) must be 0 or more`);
+    const accountType = t.accountType ?? "taxable";
+    if (!ACCOUNT_TYPES.includes(accountType)) throw new Error(`${where}: accountType must be one of ${ACCOUNT_TYPES.join(", ")}`);
+    const owner = t.owner ?? "you";
+    if (!["you", "spouse"].includes(owner)) throw new Error(`${where}: owner must be you or spouse`);
+    const id = t.id !== void 0 ? String(t.id) : `#${i}`;
+    if (ids.has(id)) throw new Error(`${where}: id ${id} is used twice`);
+    ids.add(id);
+    for (const k of ["basis", "reportedWash"]) if (t[k] !== void 0 && !(Number(t[k]) >= 0)) throw new Error(`${where}: ${k} must be 0 or more`);
+    if (t.term !== void 0 && !["short", "long"].includes(t.term)) throw new Error(`${where}: term must be short or long`);
+    return {
+      ...t,
+      i,
+      id,
+      where,
+      date: day3(t.date, where),
+      acquiredDay: t.acquired ? day3(t.acquired, `${where}.acquired`) : null,
+      shares,
+      amount,
+      accountType,
+      owner,
+      account: t.account ?? `${owner} ${accountType}`,
+      key: keyOf(t.symbol)
+    };
+  });
+  for (const t of T2) if (t.lot !== void 0 && !T2.some((b) => b.action === "buy" && b.id === String(t.lot))) throw new Error(`${t.where}: lot ${t.lot} is not the id of a buy in the list`);
+  const lots = T2.filter((t) => t.action === "buy").map((t) => ({
+    buy: t,
+    seq: t.i,
+    date: t.date,
+    start: t.date,
+    shares: t.shares,
+    basis: t.amount,
+    cost: t.amount,
+    washAdded: 0,
+    washAddedSameAccount: 0,
+    held: t.shares,
+    replAvail: t.shares,
+    washFrom: []
+  }));
+  const findings = [], results = [], salesPatch = [];
+  const sells = T2.filter((t) => t.action === "sell").sort((a, b) => a.date - b.date || a.i - b.i);
+  const take = (lot, n) => {
+    if (n >= lot.shares - 1e-9) return lot;
+    const f = n / lot.shares;
+    const part = {
+      ...lot,
+      shares: n,
+      basis: lot.basis * f,
+      cost: lot.cost * f,
+      washAdded: lot.washAdded * f,
+      washAddedSameAccount: lot.washAddedSameAccount * f,
+      held: lot.held * f,
+      replAvail: Math.min(lot.replAvail, n),
+      washFrom: [...lot.washFrom]
+    };
+    lot.shares -= n;
+    lot.basis -= part.basis;
+    lot.cost -= part.cost;
+    lot.washAdded -= part.washAdded;
+    lot.washAddedSameAccount -= part.washAddedSameAccount;
+    lot.held -= part.held;
+    lot.replAvail = Math.max(lot.replAvail - part.replAvail, 0);
+    lots.splice(lots.indexOf(lot), 0, part);
+    return part;
+  };
+  for (const s of sells) {
+    if (s.accountType !== "taxable") {
+      for (const l of soldPieces(s)) {
+        l.held -= l.shares;
+        l.shares = 0;
+        l.replAvail = 0;
+      }
+      continue;
+    }
+    const pieces = soldPieces(s);
+    const known = pieces.reduce((a, l) => a + l.shares, 0);
+    const blocks = pieces.map((l) => ({ lot: l, shares: l.shares }));
+    if (known < s.shares - 1e-9) blocks.push({ lot: null, shares: s.shares - known });
+    for (const [bi, b] of blocks.entries()) {
+      const f = b.shares / s.shares;
+      const proceeds = s.amount * f;
+      const brokerBasis = s.basis !== void 0 ? Number(s.basis) * f : null;
+      const ourBasis = b.lot ? b.lot.basis : null;
+      const basis = ourBasis ?? brokerBasis;
+      const start = b.lot ? b.lot.start : s.acquiredDay;
+      const r = {
+        trade: s.id,
+        date: iso2(s.date),
+        symbol: s.symbol,
+        shares: c23(b.shares),
+        proceeds: c23(proceeds),
+        basis: basis === null ? null : c23(basis),
+        basisFrom: b.lot ? `purchase ${b.lot.buy.id}${b.lot.washAdded ? " plus carried-in wash sale loss" : ""}` : brokerBasis !== null ? "broker (box 1e)" : null,
+        acquired: start === null ? null : iso2(start),
+        term: start === null ? null : isLong(start, s.date) ? "long" : "short"
+      };
+      if (b.lot) {
+        b.lot.held -= b.lot.shares;
+        b.lot.shares = 0;
+        b.lot.replAvail = 0;
+      }
+      if (basis === null) {
+        findings.push({ kind: "missing_basis", trade: s.id, rules: ["sale.missing_basis"], message: `${s.symbol} sold ${r.date}: no basis. Give the purchase (as a buy with lot) or the broker's box 1e.` });
+        r.loss = null;
+        results.push(r);
+        continue;
+      }
+      r.gainOrLoss = c23(proceeds - basis);
+      const loss = basis - proceeds;
+      r.disallowed = 0;
+      r.replacements = [];
+      if (loss > 5e-3) {
+        let need = b.shares;
+        const cands = lots.filter((l) => l.buy.key === s.key && Math.abs(l.date - s.date) <= 30 && l.replAvail > 1e-9 && !pieces.includes(l)).sort((a, c) => a.seq - c.seq || lots.indexOf(a) - lots.indexOf(c));
+        for (const c of cands) {
+          if (need <= 1e-9) break;
+          if (c.buy.accountType === "other_retirement") {
+            findings.push({ kind: "retirement_plan_replacement", trade: s.id, rules: ["wash.ira"], message: `${s.symbol} was bought ${iso2(c.date)} in a retirement plan that is not an IRA (${c.buy.account}). Pub. 550 names IRAs and Roth IRAs; whether a 401(k) or similar purchase counts is a question for a tax professional. Not counted.` });
+            continue;
+          }
+          const n = Math.min(need, c.replAvail);
+          const share = loss * n / b.shares;
+          const piece = take(c, n);
+          piece.replAvail = 0;
+          const ira = isIra(c.buy.accountType);
+          const sameAccount = c.buy.account === s.account && c.buy.owner === s.owner && String(c.buy.symbol).toUpperCase() === String(s.symbol).toUpperCase();
+          if (!ira) {
+            piece.basis += share;
+            piece.washAdded += share;
+            if (sameAccount) piece.washAddedSameAccount += share;
+            if (start !== null) piece.start = Math.min(piece.start, piece.date - (s.date - start));
+            piece.washFrom.push(s.id);
+          }
+          r.replacements.push({
+            trade: c.buy.id,
+            date: iso2(c.date),
+            account: c.buy.account,
+            accountType: c.buy.accountType,
+            owner: c.buy.owner,
+            shares: c23(n),
+            disallowed: c23(share),
+            ...ira ? { lostForGood: true } : { addedToBasis: c23(share) },
+            brokerCanSee: sameAccount
+          });
+          r.disallowed += share;
+          need -= n;
+        }
+        r.disallowed = c23(r.disallowed);
+        r.deductibleLoss = c23(loss - r.disallowed);
+      }
+      const sameAcct = r.replacements.filter((x) => x.brokerCanSee).reduce((a, x) => a + x.disallowed, 0);
+      const reported = s.reportedWash !== void 0 ? Number(s.reportedWash) * f : null;
+      r.reportedWash = reported === null ? null : c23(reported);
+      const assumed = reported === null ? sameAcct : reported;
+      r.washSaleFound = c23(Math.max(r.disallowed - assumed, 0));
+      if (reported === null && r.disallowed > 0) findings.push({
+        kind: "box_1g_not_given",
+        trade: s.id,
+        rules: ["wash.broker_scope"],
+        message: `${s.symbol} sold ${r.date}: box 1g not given, so the checker assumed the broker reported the same-account part ($${c23(sameAcct)}). Check the 1099-B.`
+      });
+      if (reported !== null && reported > r.disallowed + 0.5) findings.push({
+        kind: "broker_reported_more",
+        trade: s.id,
+        rules: ["wash.broker_scope", "sale.wash_found"],
+        message: `${s.symbol} sold ${r.date}: the broker reported $${c23(reported)} of wash sale loss but the trades listed explain $${r.disallowed}. The broker may have matched purchases not in the list. If the lower amount is right, Form 8949 needs a statement explaining the difference.`
+      });
+      if (r.washSaleFound > 0) findings.push({
+        kind: "unreported_wash_sale",
+        trade: s.id,
+        rules: ["wash.broker_scope", "sale.wash_found", ...r.replacements.some((x) => x.lostForGood) ? ["wash.ira"] : [], ...r.replacements.some((x) => x.owner !== s.owner) ? ["wash.spouse"] : []],
+        message: `${s.symbol} sold ${r.date}: $${r.washSaleFound} of the loss is a wash sale the broker didn't report (replacement bought ${r.replacements.filter((x) => !x.brokerCanSee).map((x) => `${x.date} in ${x.account}`).join(", ")}). Enter it as washSaleFound.`
+      });
+      r.washBasisAdded = 0;
+      if (b.lot && b.lot.washAdded > 5e-3) {
+        const unseen = b.lot.washAdded - b.lot.washAddedSameAccount;
+        if (brokerBasis !== null) {
+          const gap = basis - brokerBasis;
+          r.washBasisAdded = c23(Math.max(Math.min(gap, b.lot.washAdded), 0));
+          if (Math.abs(gap - unseen) > 0.5 && Math.abs(gap) > 0.5 && Math.abs(gap - b.lot.washAdded) > 0.5) findings.push({
+            kind: "basis_mismatch",
+            trade: s.id,
+            rules: ["sale.wash_basis"],
+            message: `${s.symbol} sold ${r.date}: the broker's basis $${c23(brokerBasis)} differs from cost plus carried-in wash sale loss ($${c23(basis)}) by an amount the wash sales don't explain. Check the purchase cost.`
+          });
+        } else r.washBasisAdded = c23(unseen);
+        if (r.washBasisAdded > 0) findings.push({
+          kind: "wash_basis_to_add",
+          trade: s.id,
+          rules: ["sale.wash_basis", "wash.basis_holding"],
+          message: `${s.symbol} sold ${r.date}: $${r.washBasisAdded} of disallowed loss from ${b.lot.washFrom.join(", ")} belongs in this sale's basis and the broker's basis leaves it out. Enter it as washBasisAdded.`
+        });
+      } else if (b.lot && brokerBasis !== null && Math.abs(brokerBasis - basis) > 0.5) {
+        findings.push({
+          kind: "basis_mismatch",
+          trade: s.id,
+          rules: ["sale.missing_basis"],
+          message: `${s.symbol} sold ${r.date}: the broker's basis $${c23(brokerBasis)} differs from the purchase cost $${c23(basis)}. If the shares came from an employer plan, see sale.employer_stock_basis; otherwise check which lot was sold.`
+        });
+      }
+      if (s.term && r.term && s.term !== r.term) findings.push({
+        kind: "term_mismatch",
+        trade: s.id,
+        rules: ["sale.holding_period", "wash.basis_holding"],
+        message: `${s.symbol} sold ${r.date}: typed as ${s.term}-term, but held from ${r.acquired}${b.lot && b.lot.start < b.lot.date ? " (including the holding period carried in from a wash sale)" : ""}, which is ${r.term}-term.`
+      });
+      results.push(r);
+      if (s.saleIndex !== void 0 && new Date(s.date * DAY).getUTCFullYear() === taxYear2) {
+        const p = salesPatch.find((x) => x.saleIndex === s.saleIndex) || (salesPatch.push({ saleIndex: s.saleIndex, washSaleFound: 0, washBasisAdded: 0 }), salesPatch.at(-1));
+        p.washSaleFound = c23(p.washSaleFound + r.washSaleFound);
+        p.washBasisAdded = c23(p.washBasisAdded + r.washBasisAdded);
+        if (r.term && bi === blocks.length - 1) p.term = r.term;
+      }
+    }
+  }
+  function soldPieces(s) {
+    let pool = lots.filter((l) => l.shares > 1e-9 && l.date <= s.date && l.buy.key === s.key && l.buy.account === s.account && l.buy.owner === s.owner);
+    if (s.lot !== void 0) pool = pool.filter((l) => l.buy.id === String(s.lot));
+    else if (s.acquiredDay !== null) pool = pool.filter((l) => l.date === s.acquiredDay);
+    const out = [];
+    let need = s.shares;
+    for (const l of [...pool]) {
+      if (need <= 1e-9) break;
+      const p = take(l, Math.min(need, l.shares));
+      out.push(p);
+      need -= p.shares;
+    }
+    if (s.lot !== void 0 && need > 1e-9) throw new Error(`${s.where}: sells ${s.shares} shares of lot ${s.lot}, but only ${s.shares - need} are left in it`);
+    return out;
+  }
+  const inYear = results.filter((r) => +r.date.slice(0, 4) === taxYear2);
+  const lastTrade = Math.max(...T2.map((t) => t.date)), firstTrade = Math.min(...T2.map((t) => t.date));
+  const lateLoss = inYear.filter((r) => r.gainOrLoss < 0 && day3(r.date, "") + 30 > lastTrade && day3(r.date, "") >= day3(`${taxYear2}-12-01`, ""));
+  if (lateLoss.length) findings.push({ kind: "check_next_january", rules: ["wash.window"], message: `Loss sales on ${[...new Set(lateLoss.map((r) => r.date))].join(", ")} have a window that runs into ${taxYear2 + 1}, past the last trade listed (${iso2(lastTrade)}). List any purchases through ${iso2(Math.max(...lateLoss.map((r) => day3(r.date, ""))) + 30)}, in every account.` });
+  const earlyLoss = inYear.filter((r) => r.gainOrLoss < 0 && day3(r.date, "") - 30 < firstTrade && day3(r.date, "") <= day3(`${taxYear2}-01-31`, ""));
+  if (earlyLoss.length) findings.push({ kind: "check_prior_december", rules: ["wash.window"], message: `Loss sales on ${[...new Set(earlyLoss.map((r) => r.date))].join(", ")} have a window that starts in ${taxYear2 - 1}, before the first trade listed. List any purchases from ${iso2(Math.min(...earlyLoss.map((r) => day3(r.date, ""))) - 30)} on.` });
+  const carried = lots.filter((l) => l.shares > 1e-9 && l.washAdded > 5e-3).map((l) => ({
+    purchase: l.buy.id,
+    symbol: l.buy.symbol,
+    account: l.buy.account,
+    shares: c23(l.shares),
+    cost: c23(l.cost),
+    addedToBasis: c23(l.washAdded),
+    basis: c23(l.basis),
+    holdingPeriodStarts: iso2(l.start),
+    from: l.washFrom
+  }));
+  const lostForGood = c23(results.flatMap((r) => r.replacements || []).filter((x) => x.lostForGood).reduce((a, x) => a + x.disallowed, 0));
+  const yr = (r) => +r.date.slice(0, 4) === taxYear2;
+  return {
+    taxYear: taxYear2,
+    totals: {
+      lossSales: results.filter((r) => yr(r) && r.gainOrLoss < 0).length,
+      disallowed: c23(results.filter(yr).reduce((a, r) => a + (r.disallowed || 0), 0)),
+      washSaleFound: c23(results.filter(yr).reduce((a, r) => a + (r.washSaleFound || 0), 0)),
+      washBasisAdded: c23(results.filter(yr).reduce((a, r) => a + (r.washBasisAdded || 0), 0)),
+      lostForGoodInIras: lostForGood
+    },
+    sales: results,
+    salesPatch,
+    carriedIntoHeldShares: carried,
+    findings,
+    assumptions: [
+      "Substantially identical = same symbol, or symbols grouped in identicalGroups (rule wash.substantially_identical).",
+      "The filer is not a dealer in securities (wash.dealer).",
+      "Sales without a lot or acquired date sell the earliest shares in that account first.",
+      "Shares already sold are not used as replacements for a later sale; unsold shares from the same purchase as the shares sold are."
+    ]
+  };
+}
+var WASH_RULES, DAY, c23, ACCOUNT_TYPES, isIra, iso2;
+var init_wash_sales = __esm({
+  "mcp/wash_sales.mjs"() {
+    WASH_RULES = [
+      "wash.window",
+      "wash.matching",
+      "wash.basis_holding",
+      "wash.ira",
+      "wash.spouse",
+      "wash.broker_scope",
+      "wash.same_day",
+      "wash.substantially_identical",
+      "wash.dealer",
+      "sale.wash_found",
+      "sale.wash_basis",
+      "sale.holding_period"
+    ];
+    DAY = 864e5;
+    c23 = (x) => Math.round(x * 100) / 100;
+    ACCOUNT_TYPES = ["taxable", "ira", "roth_ira", "other_retirement"];
+    isIra = (t) => t === "ira" || t === "roth_ira";
+    iso2 = (d) => new Date(d * DAY).toISOString().slice(0, 10);
+  }
+});
+
+// mcp/what_if.mjs
+var what_if_exports = {};
+__export(what_if_exports, {
+  mergePatch: () => mergePatch,
+  whatIf: () => whatIf
+});
+async function eng3(y) {
+  const spec = `./engine.mjs?year=${y}`;
+  return ENG3[y] ??= await import(spec);
+}
+function mergePatch(target, patch) {
+  if (patch === null || typeof patch !== "object" || Array.isArray(patch)) return structuredClone(patch);
+  const out = target && typeof target === "object" && !Array.isArray(target) ? structuredClone(target) : {};
+  for (const [k, v] of Object.entries(patch)) {
+    if (v === null) delete out[k];
+    else out[k] = mergePatch(out[k], v);
+  }
+  return out;
+}
+function numbers(out) {
+  const f = (p) => out.fact(p) ?? 0;
+  const other = {
+    selfEmploymentTax: f("/schedule2Line4"),
+    earlyPayoutAndIraTaxes: f("/schedule2Line5") + f("/schedule2Line18"),
+    netInvestmentIncomeTax: f("/schedule2Line6"),
+    additionalMedicareTax: f("/schedule2Line11"),
+    hsaAdditionalTax: f("/schedule2Line13c")
+  };
+  const refundable = f("/form1040Line27a") + f("/form1040Line28") + f("/form1040Line29");
+  const withholding = f("/form1040Line25a") + f("/form1040Line25b") + f("/form1040Line25c") + f("/schedule3Line11");
+  const totalTax = f("/form1040Line22") + Object.values(other).reduce((a, b) => a + b, 0);
+  return {
+    agi: out.fact("/form1040Line11a") ?? out.fact("/adjustedGrossIncome"),
+    taxableIncome: f("/form1040Line15"),
+    regularTax: f("/form1040Line16"),
+    amt: f("/schedule2Line2"),
+    credits: f("/form1040Line21"),
+    otherTaxes: other,
+    totalTax: c24(totalTax),
+    refundableCredits: c24(refundable),
+    withholding: c24(withholding),
+    refundOrOwed: c24(withholding + refundable - totalTax)
+  };
+}
+function changedLines(a, b) {
+  const before = Object.fromEntries(a.lines.map((l) => [l.fact, l]));
+  return b.lines.filter((l) => typeof l.value === "number" && typeof before[l.fact]?.value === "number" && Math.abs(l.value - before[l.fact].value) >= 0.5).map((l) => ({ line: l.line, from: before[l.fact].value, to: l.value, change: c24(l.value - before[l.fact].value) })).sort((x, y) => Math.abs(y.change) - Math.abs(x.change));
+}
+async function whatIf(input, opts = {}, { taxYear: taxYear2 = 2026 } = {}) {
+  const E2 = await eng3(taxYear2);
+  const probe = opts.probe ?? 1e3;
+  const run = (inp) => {
+    const out = E2.evaluate(inp);
+    if (out.questions.length || out.stops.length) return { out, blocked: {
+      questions: out.questions.map((q) => ({ where: q.where, answerKey: q.answerKey, question: q.question })),
+      stops: out.stops.map((s) => s.reason)
+    } };
+    const n = numbers(out);
+    const p = E2.evaluate({ ...inp, interest: [...inp.interest || [], { payer: "what-if: next $1,000 of interest", box1: probe }] });
+    const marginal = p.questions.length || p.stops.length ? null : c4((numbers(p).totalTax - n.totalTax) / probe);
+    return { out, n, marginal };
+  };
+  const base = run(input);
+  if (base.blocked) {
+    const e = new Error(`The base return isn't finished: ${base.blocked.questions.length} questions and ${base.blocked.stops.length} stops. Answer them in tax1099_prepare first.`);
+    e.details = base.blocked;
+    throw e;
+  }
+  const known = opts.knownKeys ? new Set(opts.knownKeys) : null;
+  const checkKeys = (obj, where) => {
+    if (known) {
+      for (const k of Object.keys(obj || {})) if (!known.has(k)) throw new Error(`${where}.${k} is not an input this checker reads. Known: ${[...known].join(", ")}`);
+    }
+  };
+  const list = (opts.scenarios || []).map((s) => {
+    if (!s.name) throw new Error("every scenario needs a name");
+    checkKeys(s.patch, `scenario "${s.name}" patch`);
+    checkKeys(s.append, `scenario "${s.name}" append`);
+    let inp = s.patch ? mergePatch(input, s.patch) : structuredClone(input);
+    for (const [k, items] of Object.entries(s.append || {})) {
+      if (!Array.isArray(items)) throw new Error(`append.${k} must be a list`);
+      inp[k] = [...inp[k] || [], ...items];
+    }
+    return { name: s.name, input: inp, step: s.step };
+  });
+  if (opts.rothConversion) {
+    const { person = "you", amounts, under59Half = false, traditionalIraValue, basis } = opts.rothConversion;
+    if (!Array.isArray(amounts) || !amounts.length || amounts.some((a) => !(a >= 0))) throw new Error("rothConversion.amounts must be a list of amounts, 0 or more");
+    if (!["you", "spouse"].includes(person)) throw new Error("rothConversion.person must be you or spouse");
+    for (const a of [...amounts].sort((x, y) => x - y)) {
+      const inp = structuredClone(input);
+      if (a > 0) {
+        inp.retirement = [...inp.retirement || [], {
+          payer: "what-if: Roth conversion",
+          ira: true,
+          codes: under59Half ? "2" : "7",
+          box1: a,
+          box2a: a,
+          rolledOver: 0,
+          qcd: 0,
+          convertedToRoth: a,
+          ...inp.filingStatus === "mfj" ? { isSpouse8606: person === "spouse" } : {}
+        }];
+        const noBasisBefore = input.answers?.iraBasisOrConversion === false;
+        inp.answers = { ...inp.answers || {}, iraBasisOrConversion: true };
+        if (noBasisBefore) {
+          const zero = { nondeductibleContributions: 0, priorBasis: 0, rothContributionBasis: 0, rothConversionBasisPrior: 0 };
+          for (const w of inp.filingStatus === "mfj" ? ["you", "spouse"] : ["you"]) inp.form8606 = { ...inp.form8606 || {}, [w]: { ...zero, ...w === person ? {} : { yearEndValue: 0 }, ...inp.form8606?.[w] || {} } };
+        }
+        const had = inp.form8606?.[person] || {};
+        if (traditionalIraValue !== void 0) {
+          inp.form8606 = { ...inp.form8606 || {}, [person]: { nondeductibleContributions: 0, priorBasis: basis ?? 0, ...had, ...basis !== void 0 ? { priorBasis: basis } : {}, yearEndValue: Math.max(traditionalIraValue - a, 0) } };
+        }
+      }
+      if (a > 0 && traditionalIraValue === void 0 && inp.form8606?.[person]?.yearEndValue === void 0) throw new Error("rothConversion needs traditionalIraValue: the December 31 value of all traditional, SEP and SIMPLE IRAs if nothing were converted (the pro-rata rule uses what is left after each conversion). Add basis if there are after-tax contributions (last Form 8606 line 14).");
+      list.push({ name: `Convert $${a.toLocaleString("en-US")} to Roth (${person})`, input: inp, step: a });
+    }
+  }
+  if (!list.length) throw new Error("Give scenarios, rothConversion, or both");
+  let prev = { n: base.n, step: 0 };
+  const results = list.map((s) => {
+    const r = run(s.input);
+    if (r.blocked) return { name: s.name, blocked: r.blocked, note: "This change raises new questions or stops: add the answers to the scenario (patch.answers / patch.form8606) and run again." };
+    const d = (a, b) => c24(a - b);
+    const row = {
+      name: s.name,
+      ...r.n,
+      marginalRateNextInterest: r.marginal,
+      vsBase: { agi: d(r.n.agi, base.n.agi), totalTax: d(r.n.totalTax, base.n.totalTax), refundOrOwed: d(r.n.refundOrOwed, base.n.refundOrOwed) },
+      linesThatMoved: changedLines(base.out, r.out).slice(0, opts.showLines ?? 12),
+      flags: r.out.flags?.map((f) => f.description ?? f.fact) ?? []
+    };
+    if (s.step !== void 0 && s.step !== prev.step) row.rateOnThisStep = c4((r.n.totalTax - prev.n.totalTax) / (s.step - prev.step));
+    if (s.step !== void 0) prev = { n: r.n, step: s.step };
+    return row;
+  });
+  return {
+    taxYear: taxYear2,
+    base: { ...base.n, marginalRateNextInterest: base.marginal },
+    scenarios: results,
+    notes: [
+      "Total tax = Form 1040 line 22 plus the Schedule 2 taxes the checker figures. refundOrOwed counts withholding and refundable credits, not estimated payments.",
+      `marginalRateNextInterest: extra total tax on the next $${probe.toLocaleString("en-US")} of taxable interest, as a share of it. It includes phase-outs, Social Security taxation, NIIT and AMT, so it can be far from the bracket rate.`,
+      "rateOnThisStep: extra total tax divided by the extra amount since the previous step of a sweep (the average rate on that slice).",
+      ...opts.rothConversion ? ["A conversion also changes next year: IRA basis (tax_ira_basis), the five-year clock for the converted money, Medicare premiums two years later (IRMAA, not figured here), and state tax (not figured)."] : []
+    ]
+  };
+}
+var c24, c4, ENG3;
+var init_what_if = __esm({
+  "mcp/what_if.mjs"() {
+    c24 = (x) => Math.round(x * 100) / 100;
+    c4 = (x) => Math.round(x * 1e4) / 1e4;
+    ENG3 = {};
   }
 });
 
@@ -46127,7 +46615,7 @@ init_privacy();
 var RULES_CHECKED = "2026-12-12";
 var STALE_AFTER_DAYS = 60;
 var PENDING_IRS = [
-  { after: "2027-01-20", what: "Final 2026 Form 1040 instructions and the forms still in draft on 2026-12-12 (Schedules A, D, 8812; Forms 2210, 2441, 6251, 8949, 8995 and their instructions; Pubs. 525, 550, 590-B, 936, 969)" },
+  { after: "2027-01-20", what: "Final 2026 Form 1040 instructions and the forms still in draft on 2026-12-12 (Schedules A, D, 8812; Forms 2210, 2441, 6251, 8949, 8995 and their instructions; instructions for Forms 8582, 8801 and 8960; Pubs. 525, 550, 590-A, 590-B, 936, 969)" },
   { after: "2027-02-15", what: "2026 Form 2210 instructions and 2027 Form 1040-ES (the underpayment and estimated-tax figures for 2026 use drafts and prior-year forms)" }
 ];
 var day = 864e5;
@@ -46160,7 +46648,7 @@ var drafts = (y) => {
 var require_ = createRequire(import.meta.url);
 var E2025 = await import("./engine.mjs?year=2025");
 var ENGINES = { 2025: E2025, 2026: E2026 };
-var eng3 = (y) => ENGINES[y ?? 2026];
+var eng4 = (y) => ENGINES[y ?? 2026];
 var taxYear = external_exports.union([external_exports.literal(2025), external_exports.literal(2026)]).optional().describe("Tax year of the forms: 2026 (default; filed in 2027) or 2025 (filed in 2026, or an amendment). 2025 uses the final 2025 forms and amounts.");
 var money3 = external_exports.number().describe("Dollar amount exactly as printed on the form");
 var intBox = Object.fromEntries(INT_BOXES.map((b) => [`box${b}`, money3.optional()]));
@@ -46203,7 +46691,10 @@ var Input = {
     rolledOver: money3.optional().describe("Amount the filer redeposited into an IRA or plan within 60 days. Ask; never assume."),
     qcd: money3.optional().describe("Traditional IRA only: amount paid directly to charity at age 70\xBD or older"),
     rothFiveYearsMet: external_exports.boolean().optional().describe("Code T only: first Roth IRA contribution or conversion was for 2021 or earlier"),
-    earlyExceptionClaimed: external_exports.boolean().optional().describe("Code 1 or J: filer qualifies for an exception to the 10% additional tax (on a Roth payout this stops the tool)"),
+    earlyExceptionClaimed: external_exports.boolean().optional().describe("Code 1, J or S: filer qualifies for an exception to the 10% additional tax. Ask; never pick an exception for them."),
+    earlyExceptionAmount: money3.optional().describe("Only with an exception: the part of the payout it covers (Form 5329 line 2)"),
+    earlyExceptionNumber: external_exports.number().int().optional().describe("Only with an exception: the Form 5329 exception number the FILER names (1-24 for 2026, 1-23 for 2025, or 99 for more than one)"),
+    isSpouse5329: external_exports.boolean().optional().describe("Joint return with Form 5329: true if this is the spouse's payout (Form 5329 is per person)"),
     convertedToRoth: money3.optional().describe("Traditional IRA with Form 8606: part of box 1 moved into a Roth IRA (a conversion). Ask; box 2a does not show this."),
     isSpouse8606: external_exports.boolean().optional().describe("Joint return with Form 8606: true if this is the spouse's IRA (Form 8606 is per person)")
   })).default([]).describe("One entry per Form 1099-R. Leave blank boxes out."),
@@ -46340,6 +46831,71 @@ var Input = {
     hadRecentConversions: external_exports.boolean().optional().describe("Early Roth payout (code J): any conversion or plan rollover to a Roth IRA in the last four years? tax_ira_basis gives it"),
     recentConversions: external_exports.record(zo({ taxable: money3.optional(), nontaxable: money3.optional() })).optional().describe(`Early Roth payout: each of the last four years' conversions and plan rollovers to Roth IRAs, keyed by year ("2022": {taxable, nontaxable}); taxed part = Form 8606 line 18, untaxed = line 17. tax_ira_basis gives it`)
   }).optional()]))).optional().describe("Form 8606 numbers that no 1099-R shows, per person: Part I when answers.iraBasisOrConversion is true, Part III (the Roth basis) for any Roth IRA payout. Build these with tax_ira_basis from last year's record."),
+  amtCredit: zo({
+    priorFilingStatus: external_exports.enum(["single", "mfj", "mfs", "hoh", "qss"]).optional().describe("LAST year's filing status (defaults to this year's)"),
+    prior6251Line1: money3.optional().describe("Last year's Form 6251 line 1b (line 1 on the 2024 form)"),
+    ...Object.fromEntries(["2a", "2b", "2c", "2d", "2e", "2g", "2h"].map((l) => [`prior6251Line${l}`, money3.optional().describe(`Last year's Form 6251 line ${l}`)])),
+    prior6251Line10: money3.optional().describe("Last year's Form 6251 line 10 (regular tax less foreign tax credit)"),
+    prior6251Line11: money3.optional().describe("Last year's Form 6251 line 11 (AMT paid)"),
+    priorForeignTaxCredit: money3.optional().describe("Last year's Schedule 3 line 1, only if claimed without Form 1116"),
+    priorCarryforward: money3.optional().describe("Last year's Form 8801 line 26"),
+    priorQdcgtLine4: money3.optional().describe("Last year's Qualified Dividends and Capital Gain Tax Worksheet line 4 (0 if not used)"),
+    priorQdcgtLine5: money3.optional().describe("Last year's QDCGT worksheet line 5"),
+    priorScheduleDLine19: money3.optional().describe("Last year's Schedule D line 19 (unrecaptured section 1250 gain; more than 0 stops)"),
+    specialCases: external_exports.boolean().optional().describe("Last year: net operating loss, estate/trust K-1 AMT items, Form 2555, Form 1116 AMT foreign tax credit, AMT capital gains that differed (ISO shares sold), unallowed EV credit, or the Schedule D Tax Worksheet. true stops.")
+  }).optional().describe("Form 8801 (credit for AMT paid in an earlier year, often from ISO exercises): last year's numbers. Give it when last year's return had AMT or a Form 8801 carryforward."),
+  form5329: zo(Object.fromEntries(["you", "spouse"].map((who) => [who, zo({
+    traditionalContributions: money3.optional().describe("Traditional IRA contributions for the year (including ones made by the April deadline; not rollovers or employer SEP/SIMPLE money)"),
+    rothContributions: money3.optional().describe("Roth IRA contributions for the year (not conversions or rollovers)"),
+    traditionalExcessWithdrawn: money3.optional().describe("This year's excess traditional contributions taken out with earnings by the due date"),
+    rothExcessWithdrawn: money3.optional().describe("This year's excess Roth contributions taken out with earnings by the due date"),
+    priorTraditionalExcess: money3.optional().describe("Last year's Form 5329 line 16 (only if last year's line 17 was more than 0)"),
+    traditionalDistributions: money3.optional().describe("Traditional IRA payouts included in income this year (line 11)"),
+    priorExcessReturned: money3.optional().describe("Line 12: earlier excess contributions returned this year"),
+    priorRothExcess: money3.optional().describe("Last year's Form 5329 line 24 (only if last year's line 25 was more than 0)"),
+    priorHsaExcess: money3.optional().describe("Last year's Form 5329 line 48 (only if last year's line 49 was more than 0)"),
+    rmdRequired: money3.optional().describe("Required minimum distribution for the year (all plans that owed one)"),
+    rmdTaken: money3.optional().describe("Amount taken toward it by the deadline"),
+    rothDistributionsTyped: money3.optional().describe("Line 20 override: Roth payouts (blank uses Form 8606 line 19)"),
+    age50: external_exports.boolean().optional().describe("50 or older at the end of the year. Ask."),
+    taxableCompensation: money3.optional().describe("Taxable compensation for the IRA limit (wages, net SE earnings, taxable alimony; not investment income or pensions)"),
+    traditionalValue: money3.optional().describe("Dec 31 value of all traditional IRAs (asked only with an excess)"),
+    rothValue: money3.optional().describe("Dec 31 value of all Roth IRAs (asked only with an excess)"),
+    hsaValue: money3.optional().describe("Dec 31 value of all HSAs (asked only with an excess)"),
+    rmdCorrected: external_exports.boolean().optional().describe("Missed RMD: the shortfall was (or will be) taken from the same plan in the correction window. Ask."),
+    rmdWaiver: external_exports.boolean().optional().describe("Missed RMD: asking the IRS to waive the tax (true stops)")
+  }).optional()]))).optional().describe("Form 5329 numbers per person: IRA and Roth contributions (excess-contribution check), prior-year excesses, required minimum distributions. Exceptions to the 10% tax go on each 1099-R."),
+  rentals: external_exports.array(zo({
+    name: external_exports.string().optional().describe("A label for the property (the address is never stored)"),
+    propertyType: external_exports.enum(["single_family", "multi_family", "vacation_short_term", "commercial", "land", "royalties", "self_rental", "other"]).describe("Schedule E line 1b"),
+    fairRentalDays: external_exports.number().int().min(0).max(366).optional().describe("Line 2: days rented at a fair price"),
+    personalUseDays: external_exports.number().int().min(0).max(366).optional().describe("Line 2: days of personal use (you, family, anyone paying below fair rent)"),
+    rents: money3.optional().describe("Line 3 rents received (include 1099-MISC box 1 and 1099-K rents)"),
+    royalties: money3.optional().describe("Line 4 royalties received (1099-MISC box 2)"),
+    ...Object.fromEntries([
+      ["advertising", "5"],
+      ["autoTravel", "6"],
+      ["cleaningMaintenance", "7"],
+      ["commissions", "8"],
+      ["insurance", "9"],
+      ["legalProfessional", "10"],
+      ["managementFees", "11"],
+      ["mortgageInterest", "12"],
+      ["vehicleLoanInterest", "13a"],
+      ["otherInterest", "13b"],
+      ["repairs", "14"],
+      ["supplies", "15"],
+      ["taxes", "16"],
+      ["utilities", "17"],
+      ["depreciation", "18"],
+      ["otherExpenses", "19"]
+    ].map(([k, l]) => [k, money3.optional().describe(`Schedule E line ${l}`)])),
+    priorUnallowedLoss: money3.optional().describe("This property's prior-year unallowed passive loss (last year's Form 8582 Part VII column (c))"),
+    expensesAreRentalShare: external_exports.boolean().optional().describe("With personal use days: the expenses entered are already only the rental share. Ask."),
+    averageStayShort: external_exports.boolean().optional().describe("Vacation/short-term: average guest stay 7 days or less (or 30 with significant services). true stops. Ask."),
+    activelyParticipated: external_exports.boolean().optional().describe("With a loss: own 10%+ and make management decisions. Ask."),
+    allAtRisk: external_exports.boolean().optional().describe("With a loss: no nonrecourse financing. Ask.")
+  })).default([]).describe("Schedule E Part I: one entry per rental property or royalty source (Form 8582 limits rental losses)."),
   socialSecurity: external_exports.array(zo({
     form: external_exports.enum(["ssa", "rrb"]).optional().describe("ssa = Form SSA-1099; rrb = Form RRB-1099 (railroad tier 1, social security equivalent)"),
     box3: money3.optional().describe("Box 3 benefits paid"),
@@ -46365,6 +46921,8 @@ var Input = {
     basis: money3.optional().describe("1099-B box 1e / 1099-DA box 1g. Leave out if the box is blank. A printed 0 is 0, not blank."),
     basisReportedToIrs: external_exports.boolean().optional().describe("1099-B box 12 / 1099-DA box 2 checked"),
     washSale: money3.optional().describe("1099-B box 1g / 1099-DA box 1i"),
+    washSaleFound: money3.optional().describe("Wash sale loss NOT in box 1g: found across accounts, a spouse's account or an IRA (from tax_check_sales)"),
+    washBasisAdded: money3.optional().describe("Disallowed loss from an earlier wash sale that belongs in these shares' basis but is not in the basis entered (from tax_check_sales)"),
     marketDiscount: money3.optional().describe("1099-B box 1f / 1099-DA box 1h"),
     withholding: money3.optional().describe("Box 4"),
     ordinaryBox: external_exports.boolean().optional().describe('"Ordinary" checked in 1099-B box 2 / 1099-DA box 6'),
@@ -46489,6 +47047,10 @@ var Input = {
     educationFilerIdOk: external_exports.boolean().optional().describe("2026: you (or one spouse on a joint return) have an SSN valid for work by the due date (needed for either education credit). 2025: you have an SSN, ITIN or ATIN by the due date (American opportunity credit only). Ask."),
     aotcRefundNotAllowed: external_exports.boolean().optional().describe("Form 8863 line 7 box: under 24 at year end with the age/student/support tests met, a parent alive, not filing jointly. true makes the credit nonrefundable. Ask."),
     studentLoanQualifies: external_exports.boolean().optional().describe("Every loan is a qualified student loan (only for higher education costs of you, your spouse or a dependent; not from a relative or employer plan) AND nobody can claim you or your spouse as a dependent. false means no deduction. Ask."),
+    form5329OtherParts: external_exports.boolean().optional().describe("Asked with Form 5329: Coverdell/529/ABLE payouts in income, Coverdell/Archer/ABLE/Trump account excess, or a deductible traditional IRA contribution. true stops."),
+    mfsLivedWithSpouse: external_exports.boolean().optional().describe("Married filing separately: lived with the spouse at any time in the year (Roth limit, rental allowance). Ask."),
+    rentalSpecialCases: external_exports.boolean().optional().describe("With rentals: real estate professional, rental QBI as a business, a rental sold this year, a rental partnership, or other passive activities. true stops."),
+    rentalModifiedAgi: money3.optional().describe("Form 8582 line 6 modified AGI, typed only when asked (rental loss and other income)"),
     amtOtherItems: external_exports.boolean().optional().describe("Asked when Form 6251 line 6 is over zero and the filer has other income, sales, a business, itemized deductions or ISOs: any Form 6251 item beyond taxes, the standard deduction, private activity bond interest and ISO exercises (for example selling ISO shares exercised in an earlier year). true stops.")
   }).default({}).describe("The filer's own answers. Only pass what the filer actually told you; leave the rest out and the tool will ask."),
   sources: external_exports.array(zo({ where: external_exports.string(), how: external_exports.string(), file: external_exports.string().optional(), session: external_exports.string().optional(), seal: external_exports.string().optional() })).optional().describe("Pass back exactly the `sources` list tax_import_forms returned (renumber `where` only if you reorder items). It records which items came from an issuer's file and lets the filler detect numbers changed after import. Leave out for typed-in items; never invent entries."),
@@ -46538,14 +47100,14 @@ var Y2025_TESTS = [
   "24 worked 2025 scenarios aimed at 2025-vs-2026 mix-ups, gambling and section 1256",
   "Planted-mistake test not yet run on the 2025 build"
 ];
-var server = new McpServer({ name: "tax-1099-fact-graph", version: TOOL.version }, { instructions: `NOT TAX ADVICE. These tools check arithmetic and cite IRS sources; they do not replace a tax professional, and the IRS does not endorse them. The filer is responsible for the return they sign. Tell the filer this once, near the start, along with the privacy notice in your first tool result: the engine is local, but what they type goes to the AI company under their account's training and retention settings (tax_privacy has the details). Never ask for or repeat SSNs, names, addresses or account numbers, and don't open tax PDFs yourself: use the import tools, which read files locally and return amounts only. For names, SSNs, address and bank details on the forms, use tax_add_identity: the filer types them on a private page on their own computer and you never see them. Tax year 2026 rules (and the same rules for 2025: pass taxYear: 2025) for Form W-2 (wages, excess social security, Additional Medicare Tax, AGI), Schedule 1-A (tips, overtime, new-car loan interest, the senior deduction), Form 1099-R (IRAs, pensions, rollovers, QCDs, early-payout tax), Form 8606 (IRA basis, the pro-rata rule, Roth conversions and backdoor Roths, Roth IRA payouts with the Form 5329 recapture amount; tax_ira_basis keeps the basis record year to year), the underpayment penalty and next year's estimated payments (tax_estimated_tax: Forms 2210 and 1040-ES), Form 1099-NEC with Schedule C, Schedule SE and Form 8959 Part IV (self-employment income and tax), Forms SSA-1099 and RRB-1099 (taxable Social Security benefits), Forms 1099-INT, 1099-DIV, 1099-B and 1099-DA (with Form 8949 and Schedule D), Form 1098, the standard vs. itemized deduction (Schedule A), Form 1099-MISC, Form 1099-K (split into business, personal and mistaken amounts), HSAs (Form 8889 and Form 1099-SA), dependents and the family credits (Schedule 8812 child tax credit, credit for other dependents and additional child tax credit; the earned income credit from the EIC Table; Form 2441 child and dependent care credit and W-2 box 10 benefits), gambling winnings and losses, Form 6781 section 1256 contracts, and prediction-market event contracts (tax_prediction_markets: the IRS hasn't decided, so it shows three readings and never picks), computed with the IRS's open-source Fact Graph engine (public domain; the IRS does not maintain or endorse this use). It can also start from a filed 2025 return (tax_import_prior_return). ${HOW_TO_USE}` });
+var server = new McpServer({ name: "tax-1099-fact-graph", version: TOOL.version }, { instructions: `NOT TAX ADVICE. These tools check arithmetic and cite IRS sources; they do not replace a tax professional, and the IRS does not endorse them. The filer is responsible for the return they sign. Tell the filer this once, near the start, along with the privacy notice in your first tool result: the engine is local, but what they type goes to the AI company under their account's training and retention settings (tax_privacy has the details). Never ask for or repeat SSNs, names, addresses or account numbers, and don't open tax PDFs yourself: use the import tools, which read files locally and return amounts only. For names, SSNs, address and bank details on the forms, use tax_add_identity: the filer types them on a private page on their own computer and you never see them. Tax year 2026 rules (and the same rules for 2025: pass taxYear: 2025) for Form W-2 (wages, excess social security, Additional Medicare Tax, AGI), Schedule 1-A (tips, overtime, new-car loan interest, the senior deduction), Form 1099-R (IRAs, pensions, rollovers, QCDs, early-payout tax), Form 8606 (IRA basis, the pro-rata rule, Roth conversions and backdoor Roths, Roth IRA payouts with the Form 5329 recapture amount; tax_ira_basis keeps the basis record year to year), the underpayment penalty and next year's estimated payments (tax_estimated_tax: Forms 2210 and 1040-ES), Form 1099-NEC with Schedule C, Schedule SE and Form 8959 Part IV (self-employment income and tax), Forms SSA-1099 and RRB-1099 (taxable Social Security benefits), Forms 1099-INT, 1099-DIV, 1099-B and 1099-DA (with Form 8949 and Schedule D), Form 1098, the standard vs. itemized deduction (Schedule A), Form 1099-MISC, Form 1099-K (split into business, personal and mistaken amounts), HSAs (Form 8889 and Form 1099-SA), dependents and the family credits (Schedule 8812 child tax credit, credit for other dependents and additional child tax credit; the earned income credit from the EIC Table; Form 2441 child and dependent care credit and W-2 box 10 benefits), gambling winnings and losses, Form 6781 section 1256 contracts, prediction-market event contracts (tax_prediction_markets: the IRS hasn't decided, so it shows three readings and never picks), Schedule E rentals and royalties with Form 8582 passive loss limits, the Form 8801 prior-year minimum tax credit, Form 5329 IRA and HSA penalty taxes, wash sales across accounts and IRAs from a trade list (tax_check_sales), and what-if comparisons such as Roth conversion sizes (tax_what_if), computed with the IRS's open-source Fact Graph engine (public domain; the IRS does not maintain or endorse this use). It can also start from a filed 2025 return (tax_import_prior_return). ${HOW_TO_USE}` });
 var tool = (name, description, shape, cb) => server.registerTool(name, { description, inputSchema: zo(shape) }, cb);
 tool(
   "tax1099_prepare",
   'Turn Forms 1099-INT, 1099-DIV, 1099-B and 1099-DA into Form 1040 lines (2a, 2b, 3a, 3b, 7a/7b, 16, 25b, digital asset question), Form 8949 rows, Schedule D, Schedule A and Form 1040 lines 12e/12f (standard or itemized), Schedule B, Schedule 1 line 18, Schedule 3 line 1, Form 8960 (net investment income tax), Form 6251 (AMT, including ISO exercises from Form 3921), Form 8863 (education credits, Schedule 3 line 3 and line 29) and the student loan interest deduction (Schedule 1 line 21) for tax year 2026. Returns open questions for the filer, situations outside scope ("stops"), flags (AMT credit, NIIT, QBI), and the IRS passage behind each line. Call this instead of computing anything yourself.',
   Input,
   guard(async ({ taxYear: taxYear2, ...args }) => {
-    const checks = checkInputs(args, taxYear2 ?? 2026), out = eng3(taxYear2).evaluate(args);
+    const checks = checkInputs(args, taxYear2 ?? 2026), out = eng4(taxYear2).evaluate(args);
     const open = checks.unusual.filter((u) => !u.confirmed);
     const because = [...out.not_complete_because, ...checks.impossible.map((x) => `Impossible number at ${x.where}: ${x.problem}`), ...open.length ? [`${open.length} unusual number(s) the filer hasn't confirmed`] : []];
     return text({
@@ -46564,7 +47126,7 @@ tool(
   "Check numbers that someone (you, another assistant, or the filer) already proposed for 1099-related lines against the rules. Pass the same forms and answers as tax1099_prepare plus the proposed values. Returns agree / disagree / cannot-tell for each line, with the rule and IRS quote that decides it.",
   { ...Input, proposed: external_exports.record(external_exports.union([external_exports.number(), external_exports.boolean()])).describe(`Proposed values keyed by fact name: ${OUTPUT_LINES.map(([p]) => p.slice(1)).join(", ")}`) },
   guard(async ({ proposed, taxYear: taxYear2, ...args }) => {
-    const E2 = eng3(taxYear2), OUTPUT_LINES2 = E2.OUTPUT_LINES, cite = E2.cite;
+    const E2 = eng4(taxYear2), OUTPUT_LINES2 = E2.OUTPUT_LINES, cite = E2.cite;
     const out = E2.evaluate(args);
     const verdicts = Object.entries(proposed).map(([k, v]) => {
       const line = out.lines.find((l) => l.fact === "/" + k.replace(/^\//, ""));
@@ -46776,12 +47338,12 @@ tool(
       return text({
         ...r2,
         record_summary: L.describeRecord(record2, taxYear2 - 1),
-        citations: eng3(taxYear2).cite(L.RECORD_RULES),
+        citations: eng4(taxYear2).cite(L.RECORD_RULES),
         how_to_use: "Merge form8606 into the tax1099_prepare input (form8606.you / form8606.spouse) and use rothFiveYearsMet to answer the five-year question on any code T 1099-R. Read the record summary back to the filer first: it is only as good as the past Forms 8606 behind it."
       });
     }
     if (!return_input) throw new Error("roll_forward needs return_input: the same input tax1099_prepare took for this year");
-    const out = eng3(taxYear2).evaluate(return_input);
+    const out = eng4(taxYear2).evaluate(return_input);
     if (out.questions.length) throw new Error(`The return still has ${out.questions.length} open questions; answer them in tax1099_prepare first`);
     if (out.stops.length) throw new Error(`The return has situations the checker doesn't cover (${out.stops.map((s) => s.reason).join("; ")}); the record can't be rolled forward from it`);
     const r = L.rollForward(record2 || null, out, taxYear2, thisYear);
@@ -46789,7 +47351,7 @@ tool(
       next_record: r.record,
       steps: r.steps,
       summary: L.describeRecord(r.record, taxYear2),
-      citations: eng3(taxYear2).cite(L.RECORD_RULES),
+      citations: eng4(taxYear2).cite(L.RECORD_RULES),
       how_to_use: "Give the filer next_record to keep with this year's return (they will need it next year, and for any Roth payout in the next five years). Walk them through steps. It holds no names or account numbers."
     });
   })
@@ -46821,6 +47383,66 @@ tool(
   })
 );
 tool(
+  "tax_check_sales",
+  "Wash sale and basis checker for stock and fund sales. Brokers report a wash sale (1099-B box 1g) only when the shares were bought back in the same account; a buy-back in another account, the spouse's account or an IRA within 30 days before or after a loss sale is still a wash sale. Give every buy and sell of the year (and of December before / January after) across all accounts; it matches replacements share by share (earliest purchase first), moves the disallowed loss and holding period to the replacement shares (or marks it lost for good when bought in an IRA), checks the broker's basis and the short/long term, and returns salesPatch: washSaleFound, washBasisAdded and term to put on the matching sales in tax1099_prepare. Same symbol, or symbols the filer groups, counts as substantially identical; that judgment is the filer's.",
+  {
+    trades: external_exports.array(zo({
+      id: external_exports.string().optional().describe("Any label; a sell names the buy it sells with lot"),
+      date: external_exports.string().describe("YYYY-MM-DD trade date"),
+      action: external_exports.enum(["buy", "sell"]),
+      symbol: external_exports.string(),
+      shares: external_exports.number(),
+      amount: external_exports.number().describe("Buy: total cost with fees. Sell: proceeds after fees (1099-B box 1d)"),
+      account: external_exports.string().optional().describe('A label such as "Brokerage 1" (no account numbers)'),
+      accountType: external_exports.enum(["taxable", "ira", "roth_ira", "other_retirement"]).optional().describe("Default taxable"),
+      owner: external_exports.enum(["you", "spouse"]).optional(),
+      lot: external_exports.string().optional().describe("Sell: id of the buy being sold (else first in, first out in that account)"),
+      acquired: external_exports.string().optional().describe("Sell: date acquired (1099-B box 1b) when the buy is not in the list"),
+      basis: external_exports.number().optional().describe("Sell: the broker's basis (1099-B box 1e)"),
+      reportedWash: external_exports.number().optional().describe("Sell: 1099-B box 1g (0 if blank)"),
+      saleIndex: external_exports.number().int().optional().describe("Sell: index of this sale in tax1099_prepare's sales list, so salesPatch can point at it"),
+      term: external_exports.enum(["short", "long"]).optional().describe("Sell: the term typed on the return, to check it")
+    })),
+    identicalGroups: external_exports.array(external_exports.array(external_exports.string())).optional().describe('Symbols the filer treats as substantially identical, e.g. [["VOO","IVV"]]'),
+    taxYear
+  },
+  guard(async ({ trades, identicalGroups, taxYear: y = 2026 }) => {
+    const { checkSales: checkSales2, WASH_RULES: WASH_RULES2 } = await Promise.resolve().then(() => (init_wash_sales(), wash_sales_exports));
+    return text({
+      ...checkSales2(trades, { taxYear: y, identicalGroups }),
+      citations: eng4(y).cite(WASH_RULES2),
+      how_to_use: "Tell the filer each finding in plain words, starting with unreported wash sales and losses lost for good in IRAs. Put salesPatch amounts on the matching sales (washSaleFound, washBasisAdded, term) and then answer hasUnreportedWashSale = false in tax1099_prepare, only if every trade in every account was listed. carriedIntoHeldShares is basis the filer must keep for next year. Whether different symbols are substantially identical is the filer's call."
+    });
+  })
+);
+tool(
+  "tax_what_if",
+  "Compare the same return several ways: each scenario is the checked input with a change, run through the same rules, so a what-if never uses a rough estimate. Pass the tax1099_prepare input (once it has no questions or stops) plus scenarios (a JSON merge patch and/or items to append, e.g. a bigger W-2 or an extra 1099-R) and/or rothConversion (a sweep of conversion amounts with the IRA value for the pro-rata rule). Returns for each: AGI, taxable income, regular tax, AMT, other taxes, total tax, refund or balance due, the change from the base, the rate on each step of a sweep, the marginal rate on the next $1,000 of interest (phase-outs, Social Security, NIIT and AMT included) and the form lines that moved.",
+  {
+    ...Input,
+    scenarios: external_exports.array(zo({
+      name: external_exports.string(),
+      patch: external_exports.record(external_exports.any()).optional().describe("JSON merge patch on the input: objects merge, lists and values replace, null removes"),
+      append: external_exports.record(external_exports.array(external_exports.any())).optional().describe('Items to add to input lists, e.g. { "retirement": [ {...} ] }')
+    })).optional(),
+    rothConversion: zo({
+      person: external_exports.enum(["you", "spouse"]).optional(),
+      amounts: external_exports.array(external_exports.number()).describe("Amounts to try, e.g. [0, 10000, 25000, 50000]"),
+      traditionalIraValue: external_exports.number().optional().describe("December 31 value of all traditional, SEP and SIMPLE IRAs if nothing were converted (needed unless form8606 gives yearEndValue)"),
+      basis: external_exports.number().optional().describe("After-tax basis in traditional IRAs (last Form 8606 line 14); default 0"),
+      under59Half: external_exports.boolean().optional()
+    }).optional(),
+    probe: external_exports.number().optional().describe("Size of the marginal-rate probe (default $1,000 of interest)")
+  },
+  guard(async ({ taxYear: taxYear2 = 2026, scenarios, rothConversion, probe, ...args }) => {
+    const { whatIf: whatIf2 } = await Promise.resolve().then(() => (init_what_if(), what_if_exports));
+    return text({
+      ...await whatIf2(args, { scenarios, rothConversion, probe, knownKeys: Object.keys(Input) }, { taxYear: taxYear2 }),
+      how_to_use: "Show the filer a small table (scenario, AGI, total tax, change, rate on the step) and explain the biggest lines that moved in plain words. Say what is not counted: state tax, Medicare premiums (IRMAA) two years later, next year's tax, and investment returns. Do not recommend an amount; lay out the trade-off."
+    });
+  })
+);
+tool(
   "tax_privacy",
   "Where the filer's tax data goes and how to protect it: what stays on this computer, what goes to the AI company, the training and retention settings to check in Claude and ChatGPT (personal and work accounts), and safe habits. Call it when the filer asks about privacy or before they share any documents.",
   {},
@@ -46840,7 +47462,7 @@ tool(
   'Look up what a single box on Form W-2, 1099-R, 1099-INT, 1099-DIV, 1099-B or 1099-DA means and where it goes on the 2026 return, with the exact IRS wording. Use this to answer "where does box X go?" questions.',
   { form: external_exports.enum(["W-2", "1099-R", "SSA-1099", "RRB-1099", "1099-INT", "1099-DIV", "1099-B", "1099-DA"]), box: external_exports.string().describe('Box label as printed, e.g. "1b", "9", or for W-2 box 12 "12 D"'), taxYear },
   guard(async ({ form, box, taxYear: taxYear2 }) => {
-    const r = eng3(taxYear2).rulesForBox(form, box);
+    const r = eng4(taxYear2).rulesForBox(form, box);
     return r ? text(r) : text(`No encoded rule for ${form} box ${box}. Encoded boxes: 1099-INT ${INT_BOXES.join(", ")}; 1099-DIV ${DIV_BOXES.join(", ")}; 1099-B ${SALE_BOX_LIST.B.join(", ")}; 1099-DA ${SALE_BOX_LIST.DA.join(", ")}; W-2 1-8, 10, 11, 12 (codes ${W2_CODES.join(", ")}), 13, 17/19. Do not guess; see the form's own "Instructions for Recipient".`);
   })
 );
@@ -46849,7 +47471,7 @@ tool(
   "Get one rule record by id (as cited in other results): plain-language statement, kind (exact / judgment / stop), and its IRS sources with page, quote, file hash and download URL.",
   { id: external_exports.string(), taxYear },
   guard(async ({ id, taxYear: taxYear2 }) => {
-    const { RULE_BY_ID, RULES, cite } = eng3(taxYear2);
+    const { RULE_BY_ID, RULES, cite } = eng4(taxYear2);
     const r = RULE_BY_ID[id];
     return r ? text(cite([id])[0]) : text(`No rule "${id}". Known ids: ${RULES.map((r2) => r2.id).join(", ")}`);
   })
@@ -46859,16 +47481,16 @@ tool(
   "What this tool covers, what it refuses (stops), which IRS document versions it is pinned to, and how it was tested. Call this before relying on it for anything beyond 1099-INT, 1099-DIV, 1099-B and 1099-DA.",
   { taxYear },
   guard(async ({ taxYear: y = 2026 }) => {
-    const { RULES, DICTIONARY_INFO } = eng3(y);
+    const { RULES, DICTIONARY_INFO } = eng4(y);
     const manifest = JSON.parse(fs8.readFileSync(new URL("../irs_sources/manifest.json", import.meta.url)));
     const docs = [...new Set(RULES.flatMap((r) => r.sources.map((s) => s.doc)))].map((d) => ({ doc: d, url: manifest[d].url, sha256: manifest[d].versions.at(-1).sha256.slice(0, 12), fetched: manifest[d].versions.at(-1).first_seen }));
     return text({
       tax_year: y,
       ...y === 2025 ? { year_2025: Y2025_NOTES } : {},
-      covers: ["Gambling winnings (Schedule 1 line 8b, in full) and losses (Schedule A: only when itemizing; from 2026 the lesser of 90% of losses or winnings), Form 6781 section 1256 net gain split 40/60 onto Schedule D lines 4 and 11, and prediction-market event contracts figured three ways side by side (tax_prediction_markets; the IRS has not decided which applies), with a CSV statement reader (tax_import_pm_statement)", "Start from the 2025 return: fillable 2025 Form 1040, Schedules 1, 2, B, C, D, SE and Form 8606 PDFs give the capital loss carryover, IRA basis, a 2026 forms checklist and a 2025 baseline (tax_import_prior_return)", "Form W-2: line 1a (box 1), line 25a, excess social security credit per person (Schedule 3 line 11), Additional Medicare Tax and its withholding (Form 8959 Parts I and V, Schedule 2 line 17b, line 25c), state tax withheld into Schedule A line 5a, the $24,500 deferral limit check, box 12 codes routed to stops or flags", "Self-employment: Form 1099-NEC (box 1a, backup withholding), Schedule C per business (lines 1-31, standard mileage at 72.5/76 cents, 50% meals, simplified home office), Schedule SE per person (92.35%, $184,500 wage base less W-2 boxes 3 and 7, 12.4% and 2.9%), Schedule 2 lines 4 and 11 (Form 8959 Part IV), Schedule 1 lines 3 and 15, QBI and estimated-tax flags", "Form 8606 Parts I and II per person: nondeductible contributions and basis, the pro-rata share across all traditional, SEP and SIMPLE IRAs (line 10), taxable conversions (line 18), taxable payouts (line 15c), basis carried to 2027 (line 14), contribution over $8,600 flagged", "Form 1099-R: IRA vs. pension lines 4a/4b and 5a/5b, traditional IRA taxable from box 1, 60-day rollovers, direct rollovers (G, H), qualified charitable distributions up to $111,000, qualified Roth payouts (Q, T), the 10% additional tax on code 1 payouts (Schedule 2 line 5), withholding", "Forms SSA-1099 and RRB-1099: line 6a (box 5 total, negative forms offsetting), line 6b by the Social Security Benefits Worksheet with the $25,000/$32,000/$0 base amounts and the 85% ceiling, line 6d, withholding (SSA box 6, RRB box 10)", "Schedule 1-A (line 13a): W-2 code TP tips up to $25,000 and code TT overtime up to $12,500/$25,000 with the $100-per-$1,000 phase-down, new U.S.-assembled vehicle loan interest up to $10,000 with the $200-per-$1,000 phase-down, the $6,000 senior deduction per person with the 6% phase-down; joint filing and SSN rules", "AGI (lines 1z, 9, 10, 11a) when the filer has no other income; taxable income (line 15)", "Form 1099-INT boxes " + INT_BOXES.join(", "), "Form 1099-DIV boxes " + DIV_BOXES.join(", "), "Form 1099-B and 1099-DA sales: Form 8949 boxes A-L, Schedule D lines 1a-21, wash sales reported by the broker, employer stock (RSU/ESPP/option) basis correction, missing basis, 2025 capital loss carryover, $3,000/$1,500 loss limit", "Standard deduction (including age 65/blind) and Schedule A: medical over 7.5% of AGI, state and local taxes with the 2026 $40,400 cap and phase-down, Form 1098 mortgage interest and points, mortgage insurance premiums with the AGI phase-out, charity above the 0.5% floor, the 5.4% top-bracket trim, and line 12f for non-itemizers", "Schedule B", "Schedule 1 line 18", "Schedule 3 line 1 (no-Form-1116 case)", "Qualified Dividends and Capital Gain Tax Worksheet", "2026 Tax Table and rate schedules", "Education credits (Form 8863): American opportunity credit per student (100% of the first $2,000, 25% of the next $2,000, 40% refundable unless the under-24 test applies), lifetime learning credit (20% of up to $10,000 per return), the $80,000-$90,000 / $160,000-$180,000 MAGI phase-out, the Credit Limit Worksheet (Schedule 3 line 3, taken before the child tax credit), 1098-T boxes as starting points, the 2026 SSN rule", "Student loan interest deduction (Schedule 1 line 21): up to $2,500 with the worksheet phase-out, less interest paid from 529 earnings"],
+      covers: ["Gambling winnings (Schedule 1 line 8b, in full) and losses (Schedule A: only when itemizing; from 2026 the lesser of 90% of losses or winnings), Form 6781 section 1256 net gain split 40/60 onto Schedule D lines 4 and 11, and prediction-market event contracts figured three ways side by side (tax_prediction_markets; the IRS has not decided which applies), with a CSV statement reader (tax_import_pm_statement)", "Start from the 2025 return: fillable 2025 Form 1040, Schedules 1, 2, B, C, D, SE and Form 8606 PDFs give the capital loss carryover, IRA basis, a 2026 forms checklist and a 2025 baseline (tax_import_prior_return)", "Form W-2: line 1a (box 1), line 25a, excess social security credit per person (Schedule 3 line 11), Additional Medicare Tax and its withholding (Form 8959 Parts I and V, Schedule 2 line 17b, line 25c), state tax withheld into Schedule A line 5a, the $24,500 deferral limit check, box 12 codes routed to stops or flags", "Self-employment: Form 1099-NEC (box 1a, backup withholding), Schedule C per business (lines 1-31, standard mileage at 72.5/76 cents, 50% meals, simplified home office), Schedule SE per person (92.35%, $184,500 wage base less W-2 boxes 3 and 7, 12.4% and 2.9%), Schedule 2 lines 4 and 11 (Form 8959 Part IV), Schedule 1 lines 3 and 15, QBI and estimated-tax flags", "Form 8606 Parts I and II per person: nondeductible contributions and basis, the pro-rata share across all traditional, SEP and SIMPLE IRAs (line 10), taxable conversions (line 18), taxable payouts (line 15c), basis carried to 2027 (line 14), contribution over $8,600 flagged", "Form 1099-R: IRA vs. pension lines 4a/4b and 5a/5b, traditional IRA taxable from box 1, 60-day rollovers, direct rollovers (G, H), qualified charitable distributions up to $111,000, qualified Roth payouts (Q, T), the 10% additional tax on code 1 payouts (Schedule 2 line 5), withholding", "Forms SSA-1099 and RRB-1099: line 6a (box 5 total, negative forms offsetting), line 6b by the Social Security Benefits Worksheet with the $25,000/$32,000/$0 base amounts and the 85% ceiling, line 6d, withholding (SSA box 6, RRB box 10)", "Schedule 1-A (line 13a): W-2 code TP tips up to $25,000 and code TT overtime up to $12,500/$25,000 with the $100-per-$1,000 phase-down, new U.S.-assembled vehicle loan interest up to $10,000 with the $200-per-$1,000 phase-down, the $6,000 senior deduction per person with the 6% phase-down; joint filing and SSN rules", "AGI (lines 1z, 9, 10, 11a) when the filer has no other income; taxable income (line 15)", "Form 1099-INT boxes " + INT_BOXES.join(", "), "Form 1099-DIV boxes " + DIV_BOXES.join(", "), "Form 1099-B and 1099-DA sales: Form 8949 boxes A-L, Schedule D lines 1a-21, wash sales reported by the broker, employer stock (RSU/ESPP/option) basis correction, missing basis, 2025 capital loss carryover, $3,000/$1,500 loss limit", "Standard deduction (including age 65/blind) and Schedule A: medical over 7.5% of AGI, state and local taxes with the 2026 $40,400 cap and phase-down, Form 1098 mortgage interest and points, mortgage insurance premiums with the AGI phase-out, charity above the 0.5% floor, the 5.4% top-bracket trim, and line 12f for non-itemizers", "Schedule B", "Schedule 1 line 18", "Schedule 3 line 1 (no-Form-1116 case)", "Qualified Dividends and Capital Gain Tax Worksheet", "2026 Tax Table and rate schedules", "Education credits (Form 8863): American opportunity credit per student (100% of the first $2,000, 25% of the next $2,000, 40% refundable unless the under-24 test applies), lifetime learning credit (20% of up to $10,000 per return), the $80,000-$90,000 / $160,000-$180,000 MAGI phase-out, the Credit Limit Worksheet (Schedule 3 line 3, taken before the child tax credit), 1098-T boxes as starting points, the 2026 SSN rule", "Student loan interest deduction (Schedule 1 line 21): up to $2,500 with the worksheet phase-out, less interest paid from 529 earnings", "Form 8801 credit for prior-year minimum tax (Parts I-III from last year's Form 6251 numbers; credit to Schedule 3 line 6b, carryforward to next year)", "Form 5329 Parts I, III, IV, VII and IX per person: early payouts with exceptions (10%; 25% for SIMPLE IRAs in the first 2 years), excess traditional and Roth IRA contributions (6%, with the Pub. 590-A Roth limit worksheet), excess HSA contributions, missed RMDs (25%, 10% if corrected)", "Schedule E Part I rentals and royalties (lines 3-26, fair rental and personal-use days) with Form 8582 passive loss limits: the $25,000 allowance for active participation and its phase-out, per-property allocation and carryforward; rental income in NIIT", "Wash sales across accounts, a spouse's accounts and IRAs from a trade list (tax_check_sales: Pub. 550 matching, basis and holding period carried to replacement shares, broker basis and term checks)", "What-if comparisons on the same rules (tax_what_if: patches, Roth conversion sweeps, step and marginal rates)"],
       stops: RULES.filter((r) => r.kind === "stop").map((r) => ({ rule: r.id, statement: r.statement })),
       judgment_questions: RULES.filter((r) => r.kind === "judgment").map((r) => ({ rule: r.id, statement: r.statement })),
-      not_covered: ["Form 8606 Part III (Roth IRA payouts), recharacterizations, returned contributions, a 2026 contribution together with an unconverted payout (Pub. 590-B worksheet), early payouts with basis, Form 5329 exceptions, the Simplified Method for annuities, plan loans and other special 1099-R codes", "Pub. 590-A and Pub. 915 worksheets (IRA contribution with a workplace plan, foreign or savings-bond exclusions), the lump-sum election (line 6c), repayments over $3,000 (section 1341), Schedule F farms, partnerships and K-1s, Form 8829 home office, Form 4562 depreciation (typed only), hobby income, Schedule SE optional methods and church income, SE health insurance and SEP/solo 401(k) deductions (asked per business for QBI only), 1040-ES estimated payments, 1099-G, other Schedule 1 income and adjustments (AGI is typed and labeled unchecked then)", "Lines 1b-1h (allocated or unreported tips, dependent care, adoption benefits, excess deferrals), railroad (RRTA) pay, statutory employees", "Education credit special cases: recapture, prior-year 1098-T adjustments (boxes 4 and 6), Form 8862, excluded foreign income (one question; yes stops); the student loan deduction when AGI is typed (flagged)", "Credits other than the foreign tax credit, child, dependent, earned income, child care and education credits; Form 8995-A (QBI above the threshold or with K-1s: typed as line 13b); Schedule 1-A tips or overtime reported on 1099s or Form 4137", "Form 6251 lines 2b-2f, 2h, 2j-3 (asked as one question; yes stops), Form 8801 minimum tax credit, Form 8960 lines 3-7, 9a and 10 (rentals, K-1s, passive income: one question; yes stops)", "State returns"],
+      not_covered: ["Recharacterizations, returned contributions, a 2026 contribution together with an unconverted payout (Pub. 590-B worksheet), early payouts with basis, Form 5329 Parts II, V, VI and VIII (education, Archer MSA, ABLE and Coverdell accounts), the Simplified Method for annuities, plan loans and other special 1099-R codes", "Pub. 590-A and Pub. 915 worksheets (IRA contribution with a workplace plan, foreign or savings-bond exclusions), the lump-sum election (line 6c), repayments over $3,000 (section 1341), Schedule F farms, partnerships and K-1s, Form 8829 home office, Form 4562 depreciation (typed only), hobby income, Schedule SE optional methods and church income, SE health insurance and SEP/solo 401(k) deductions (asked per business for QBI only), 1040-ES estimated payments, 1099-G, other Schedule 1 income and adjustments (AGI is typed and labeled unchecked then)", "Lines 1b-1h (allocated or unreported tips, dependent care, adoption benefits, excess deferrals), railroad (RRTA) pay, statutory employees", "Education credit special cases: recapture, prior-year 1098-T adjustments (boxes 4 and 6), Form 8862, excluded foreign income (one question; yes stops); the student loan deduction when AGI is typed (flagged)", "Credits other than the foreign tax credit, child, dependent, earned income, child care and education credits; Form 8995-A (QBI above the threshold or with K-1s: typed as line 13b); Schedule 1-A tips or overtime reported on 1099s or Form 4137", "Form 6251 lines 2b-2f, 2h, 2j-3 (asked as one question; yes stops), Form 8801 special cases (foreign earned income, prior-year 1041 or 2555), Form 8960 lines 4b, 5-7, 9a and 10 (K-1s, other passive income: one question; yes stops)", "Schedule E Parts II-V (partnerships, S corps, estates, REMICs), depreciation (Form 4562: typed), homes used personally and rented 15+ days, short-term vacation rentals, real estate professionals, at-risk limits (Form 6198), self-rentals and other Form 8582 special cases (stops)", "Wash sales for short sales, options and dealers; deciding what is substantially identical", "State returns"],
       rules_checked: RULES_CHECKED,
       caution: y === 2025 ? "Pinned to the final 2025 forms and instructions." : "Sources include IRS DRAFT 2026 instructions; drafts can change before final release. Re-run fetch_irs_sources.py and the checks before filing season.",
       tests: y === 2025 ? Y2025_TESTS : ["315 of 315 quotes verified verbatim", "Prediction markets: every tax in the three-way comparison worked by hand (tests/prediction_markets.test.mjs)", "283 two-source amount checks", "16,496 of 16,496 Tax Table lookups", "Random households vs. independent references: 3,000 (tax), 1,691 (sales and Schedule D), 2,000 (deductions), 2,000 (W-2s through tax), 2,000 (1099-R), 2,000 (Social Security, against Pub. 915 Worksheet 1), 2,000 (Schedule 1-A), 2,000 (Form 8606 Roth conversions and basis), 2,000 (self-employment: Schedule C, Schedule SE, Form 8959 Part IV)", "180 worked scenarios (mistakes an assistant is likely to make, plus IRS ATS scenario 3 Schedule D inputs)", "53 of 53 planted mistakes caught", "FDX importer: 56 of 56 published sample forms accounted for; embedded PDF data matches JSON", "Prior-year importer: filled 2025 IRS forms read back line by line; carryovers feed the 2026 engine; names and SSNs never echoed; flattened, wrong-year and broken PDFs refused"],

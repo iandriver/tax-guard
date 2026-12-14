@@ -256,7 +256,9 @@ eic.filer:
   fix: {0: {quote: "have a social security number issued on or before the due date of your 2025 return (including extensions) that allows you to"}}
 
 eic.investment_income:
-  fix: {1: {quote: "If line 7a is a loss, enter -0-."}}
+  fix:
+    1: {quote: "If line 7a is a loss, enter -0-."}
+    4: {quote: "Subtract the amount on line 9 of this worksheet from the amount on line 8. (If the result is less than zero, enter -0-.)"}
 
 care.rate:
   statement: For 2025 the credit rate is 35% up to AGI of $15,000, falling 1 point for each $2,000 (or part) over that, to a floor of 20%.
@@ -703,3 +705,110 @@ est.payment_order:
     when January 31 is a weekend; February 2, 2026 for 2025 returns) removes the penalty for the January 15
     installment.
   drop: [3]
+
+# ---- layer 17 (Form 8801): the 2025 form uses 2024's amounts
+mtc.who_files:
+  fix: {0: {quote: "Complete Form 8801 if you are an individual, estate, or trust that for 2024 had: • An AMT liability and adjustments or preferences other than exclusion items, • A credit carryforward to 2025 (on 2024 Form 8801, line 26), or • An unallowed qualified electric vehicle credit"}}
+mtc.line1:
+  statement: Line 1 combines last year's (2024) Form 6251 line 1 and line 2e.
+  fix: {0: {quote: "Combine lines 1 and 2e of your 2024 Form 6251."}}
+mtc.prior_status:
+  fix: {0: {quote: "$133,300 if married filing jointly or qualifying surviving spouse for 2024; $85,700 if single or head of household for 2024; or $66,650 if married filing separately for 2024."}}
+mtc.exemption:
+  fix:
+    0: {quote: "Enter: $133,300 if married filing jointly or qualifying surviving spouse for 2024; $85,700 if single or head of household for 2024; or $66,650 if married filing separately for 2024."}
+    1: {quote: "Enter: $1,218,700 if married filing jointly or qualifying surviving spouse for 2024; $609,350 if single, head of household, or married filing separately for 2024."}
+mtc.mfs_line4:
+  statement: "Married filing separately last year with line 4 over $875,950: the form adds 25% of the excess (not encoded; a stop)."
+  fix:
+    0: {quote: "If more than $875,950 and you were married filing separately for 2024, see instructions"}
+    1: {quote: "include 25% of the excess of the amount on line 4 over $875,950"}
+mtc.line11:
+  fix: {1: {quote: "All others: If line 10 is $232,600 or less ($116,300 or less if married filing separately for 2024), multiply line 10 by 26% (0.26). Otherwise, multiply line 10 by 28% (0.28) and subtract $4,652 ($2,326 if married filing separately for 2024) from the result."}}
+mtc.line20:
+  fix: {0: {quote: "Enter your 2024 unallowed qualified electric vehicle credit (see instructions)"}}
+mtc.part3:
+  fix:
+    1: {quote: "Enter: • $94,050 if married filing jointly or qualifying surviving spouse for 2024, • $47,025 if single or married filing separately for 2024, • $63,000 if head of household for 2024"}
+    2: {quote: "Enter: • $518,900 if single for 2024, • $291,850 if married filing separately for 2024, • $583,750 if married filing jointly or qualifying surviving spouse for 2024, • $551,350 if head of household for 2024"}
+
+# ---- layer 18 (Form 5329): 2025 puts every Form 5329 tax on Schedule 2 line 8; limits $7,000/$8,000
+f5329.per_person:
+  statement: Form 5329 is per person. On a joint return each spouse who owes one of its taxes files their own; the taxes are added on Schedule 2 line 8.
+  fix: {0: {quote: "Joint returns. If both you and your spouse are required to file Form 5329, complete a separate form for each of you. Include the combined tax on Schedule 2 (Form 1040), line 8."}}
+f5329.who_files:
+  statement: File Form 5329 to claim an exception to the 10% tax, for a SIMPLE IRA payout in its first 2 years, for excess IRA, Roth or HSA contributions, or for a missed required minimum distribution. Code 1 payouts with no exception can go straight to Schedule 2 line 8.
+  fix:
+    0: {quote: "In general, you must file Form 5329 to report an exception to the 10% additional tax on an early CAUTION distribution from a qualified retirement plan, including an IRA."}
+    1: {quote: "If you only owe the additional 10% tax on the full amount of the early distributions, you may be able to report this tax directly on Schedule 2 (Form 1040), line 8, without filing Form 5329."}
+f5329.line2:
+  statement: Line 2 is the part covered by an exception, with the exception number (01-23 for 2025, or 99 for more than one). The filer picks the exception; the tool never does.
+  fix: {1: {quote: "In the space provided, enter the applicable exception number (01-23). If more than one exception applies, enter 99."}}
+f5329.ira_only:
+  fix: {2: {quote: "Distributions from a section 457 plan, which aren't from a rollover from a qualified retirement plan."}}
+f5329.birth_adoption:
+  fix: {0: {quote: "A qualified distribution from a retirement plan for the birth or adoption of a child is a distribution of up to $5,000 if made during the 1-year period beginning on the date your child was born or adopted."}}
+f5329.line4:
+  statement: Line 4 is 10% of line 3, on Schedule 2 line 8.
+  fix: {0: {quote: "Additional tax. Enter 10% (0.10) of line 3. Include this amount on Schedule 2 (Form 1040), line 8"}}
+f5329.simple:
+  fix: {1: {quote: "received within 2 years from the date you first participated in the SIMPLE IRA plan, you must multiply that amount by 25% instead of 10%. These distributions are included in boxes 1 and 2a of Form 1099-R and are designated with code S in box 7."}}
+f5329.limit:
+  statement: The traditional IRA limit is $7,000 ($8,000 at 50 or older) or taxable compensation if smaller; Roth contributions share the same limit.
+  fix: {0: {quote: "If you aren't married filing jointly, your contribution limit for traditional IRAs is the smaller of your taxable compensation or $7,000 ($8,000 if age 50 or older at the end of 2025)."}}
+f5329.compensation:
+  statement: On a joint return each spouse's limit is $7,000 ($8,000 at 50+), but not more than the couple's combined taxable compensation less the other spouse's IRA contributions.
+  fix: {0: {quote: "If you are married filing jointly, your contribution limit is generally $7,000 ($8,000 if age 50 or older at the end of 2025) and your spouse's contribution limit is $7,000 ($8,000 if age 50 or older at the end of 2025). But if the combined taxable compensation"}}
+f5329.line12:
+  fix: {0: {quote: "Enter on line 12 any amounts included on line 9 that are excess contributions to your traditional IRAs for 1976 through 2023 that you had returned to you in 2025"}}
+f5329.line17:
+  statement: "Line 17: 6% of the smaller of total excess (line 16) or the year-end value of the traditional IRAs, on Schedule 2 line 8."
+  fix: {0: {quote: "Additional tax. Enter 6% (0.06) of the smaller of line 16 or the value of your traditional IRAs on December 31, 2025 (including 2025 contributions made in 2026). Include this amount on Schedule 2 (Form 1040), line 8"}}
+f5329.line18:
+  fix: {1: {quote: "Prior year excess contributions. Subtract line 21 from line 18. If zero or less, enter -0-"}}
+f5329.line25:
+  statement: "Line 25: 6% of the smaller of total Roth excess or the year-end Roth value, on Schedule 2 line 8."
+  fix: {0: {quote: "Additional tax. Enter 6% (0.06) of the smaller of line 24 or the value of your Roth IRAs on December 31, 2025 (including 2025 contributions made in 2026). Include this amount on Schedule 2 ("}}
+f5329.line42:
+  fix: {1: {quote: "Prior year excess contributions. Subtract line 45 from line 42. If zero or less, enter -0-"}}
+f5329.line49:
+  statement: "Line 49: 6% of the smaller of total HSA excess or the year-end HSA value, on Schedule 2 line 8."
+  fix: {0: {quote: "Additional tax. Enter 6% (0.06) of the smaller of line 48 or the value of your HSAs on December 31, 2025 (including 2025 contributions made in 2026). Include this amount on Schedule 2 (Form 1040), line 8."}}
+f5329.part9:
+  fix: {2: {quote: "Add lines 54a and 54b. Include the total on Schedule 2 (Form 1040), line 8"}}
+f5329.schedule2:
+  statement: For 2025, every Form 5329 tax (line 4 and lines 17, 25, 49, 55) goes on Schedule 2 line 8; the 2026 form splits them between lines 5 and 18.
+  fix: {0: {quote: "Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required."}}
+  drop: [1]
+
+# ---- layer 19 (Schedule E, Form 8582)
+se1.type:
+  fix: {0: {quote: "Type of Property: 1 Single Family Residence 2 Multi-Family Residence"}}
+se1.days:
+  fix: {0: {quote: "For each rental real estate property listed above, report the number of fair rental and personal use days."}}
+se1.divide_expenses:
+  fix: {0: {quote: "Regardless of whether you used the unit as a home, expenses related to days of personal use do not qualify CAUTION as rental expenses. You must allocate your expenses based on the number of days of personal use to total use of the property."}}
+se1.lines:
+  fix: {0: {quote: "3 Rents received . . . . . . . . . . . . . . 3 4 Royalties received"}}
+se1.line23:
+  fix: {0: {quote: "23a Total of all amounts reported on line 3 for all rental properties . . . . 23a b Total of all amounts reported on line 4 for all royalty properties"}}
+se1.line26:
+  fix: {0: {quote: "Total rental real estate and royalty income or (loss). Combine lines 24 and 25. Enter the result here. If Parts II, III, and IV, and line 40 on page 2 do not apply to you, also enter this amount on Schedule 1 (Form 1040), line 5."}}
+se1.qbi:
+  fix:
+    0: {quote: "Form 8995 or 8995-A to claim a deduction for qualified business income."}
+    1: {quote: "If you were a real estate professional for 2025, any rental real estate activity in which you materially participated is not a passive activity."}
+pal.part1:
+  fix: {0: {quote: "Activities with net income (enter the amount from Part IV, column (a)) . . Activities with net loss (enter the amount from Part IV, column (b)) . . . Prior years' unallowed losses (enter the amount from Part IV, column (c)) . Combine lines 1a, 1b, and 1c"}}
+pal.line3:
+  fix: {0: {quote: "If this line is zero or more, stop here and include this form with your return; all losses are allowed, including any prior year unallowed losses entered on line 1c or 2c."}}
+pal.prior_unallowed:
+  fix: {0: {quote: "You find these amounts in Part VII, column (c), of your 2024 Form 8582."}}
+pal.line6:
+  fix: {0: {quote: "To figure modified adjusted gross income, combine all the amounts used to figure adjusted gross income, except don't take into account: • Any passive activity loss as defined in section 469(d) (1),"}}
+pal.part6:
+  fix: {1: {quote: "Multiply each ratio in column (b) by the amount on Part II, line 9, of Form 8582"}}
+pal.carryforward:
+  fix: {0: {quote: "Use Parts IV through IX of Form 8582 and the related instructions to figure the unallowed loss to be carried forward"}}
+niit.line4a:
+  fix: {1: {quote: "• Schedule 1 (Form 1040), line 3. • Schedule 1 (Form 1040), line 5."}}

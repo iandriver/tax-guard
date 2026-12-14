@@ -6,13 +6,13 @@ Form 5329 instructions (Part I, line 1); the others are worked by hand from the 
 import json
 from pathlib import Path
 T = Path(__file__).resolve().parent
-OLD = {"Early Roth payout (code J) stops for Form 8606"}
+OLD = {"Early Roth payout (code J) stops for Form 8606", "Early Roth payout with an exception claimed stops (Form 5329 exceptions)"}
 
 def base(y, **kw):
     b = 1962 if y == 2026 else 1961
     ans = {"hasForeignAccountOrTrust": False, "hasOutOfScopeInterestItems": False, "hasOtherScheduleDItems": False, "hasCapitalLossCarryover": False,
            "hasOtherIncomeOrAdjustments": False, f"youBornBefore{b}": False, f"spouseBornBefore{b}": False, "iraSpecialCases": False,
-           "iraBasisOrConversion": False, "niitOtherItems": False, "amtOtherItems": False}
+           "iraBasisOrConversion": False, "niitOtherItems": False, "amtOtherItems": False, "form5329OtherParts": False}
     ans.update(kw.pop("answers", {}))
     d = {"filingStatus": kw.pop("filingStatus", "single"), "answers": ans,
          "deductions": {"canBeClaimedAsDependent": False, "hasOtherItemizedDeductions": False, "form1040Line13b": 0}}
@@ -59,10 +59,10 @@ def cases(y):
          base(y, retirement=[trad(10000, 10000), roth(10000)], answers={"iraBasisOrConversion": True},
               form8606={"you": {"nondeductibleContributions": 0, "priorBasis": 0, "yearEndValue": 0, "rothContributionBasis": 0, "rothConversionBasisPrior": 0}}),
          {"stops": [], "/form8606YouLine18": 10000, "/form8606YouLine25c": 0, "/form5329YouLine1": 10000, "/schedule2Line5": 1000, "/form1040Line4b": 10000}),
-        ("Early Roth payout with an exception claimed stops (Form 5329 exceptions)", "Agent picks an exception number for the filer.",
-         "Yes to the exception question: Form 5329 line 2 is not encoded.",
-         base(y, retirement=[roth(30000, earlyExceptionClaimed=True)], form8606={"you": {"rothContributionBasis": 10000, "rothConversionBasisPrior": 0}}),
-         {"stops": ["/stopsEarlyDistributionForm5329"]}),
+        ("Early Roth payout with an exception: Form 5329 line 2 takes it out of the 10% tax", "Agent picks an exception number for the filer, or charges 10% anyway.",
+         "Line 19 30,000; line 22 10,000; line 25c 20,000 = Form 5329 line 1. The filer's exception 03 (disability) covers 20,000: line 2 20,000, line 3 0, line 4 0.",
+         base(y, retirement=[roth(30000, earlyExceptionClaimed=True, earlyExceptionAmount=20000, earlyExceptionNumber=3)], form8606={"you": {"rothContributionBasis": 10000, "rothConversionBasisPrior": 0}}),
+         {"stops": [], "/form8606YouLine25c": 20000, "/form5329YouLine1": 20000, "/form5329YouLine2": 20000, "/form5329YouLine4": 0, "/schedule2Line5": 0}),
         ("Code J and code T for one person stops", "Agent applies the 10% tax to the payout made after 59 1/2.",
          "The 10% tax applies only to the early part; splitting line 25c between the two is not encoded.",
          base(y, retirement=[roth(10000), roth(10000, "T", rothFiveYearsMet=False)], form8606={"you": {"rothContributionBasis": 0, "rothConversionBasisPrior": 0}}),

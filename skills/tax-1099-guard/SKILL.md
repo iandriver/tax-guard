@@ -1,6 +1,6 @@
 ---
 name: tax-1099-guard
-description: Use when someone asks for help with Form W-2 wages, AGI, Form 1099-R (IRA, 401(k), pension payouts, rollovers, QCDs), Roth conversions and backdoor Roths (Form 8606, IRA basis, pro-rata rule, Roth payouts and the five-year recapture, keeping the IRA basis record year to year), the underpayment penalty and next year's quarterly estimated payments (Forms 2210 and 1040-ES), self-employment and gig income (1099-NEC, Schedule C, Schedule SE, self-employment tax, mileage, home office), Social Security or railroad benefits (SSA-1099, RRB-1099, how much is taxable), the 2026 deductions for tips, overtime, new-car loan interest and seniors (Schedule 1-A), Forms 1099-INT, 1099-DIV, 1099-B or 1099-DA, stock or crypto sales, Form 8949, Schedule D, RSU/ESPP sales, wash sales, capital loss carryovers, Schedule B, Form 1098 mortgage interest, the standard deduction or itemized deductions (Schedule A, SALT, charity, medical) on a 2026 or 2025 federal return, starting 2026 from last year's (2025) return, or checking a filed 2025 return for mistakes worth amending, filling the 2025 IRS PDF forms as drafts to review and sign, gambling winnings and losses, futures (Form 6781), prediction-market contracts (Kalshi, Polymarket, Robinhood event contracts, sports betting on exchanges), or dependents and family credits (who counts as a dependent, child tax credit and credit for other dependents on Schedule 8812, additional child tax credit, earned income credit, child and dependent care credit on Form 2441, W-2 box 10 dependent care benefits). Routes every number through the tax-1099-fact-graph MCP tools.
+description: Use when someone asks for help with Form W-2 wages, AGI, Form 1099-R (IRA, 401(k), pension payouts, rollovers, QCDs), Roth conversions and backdoor Roths (Form 8606, IRA basis, pro-rata rule, Roth payouts and the five-year recapture, keeping the IRA basis record year to year), the underpayment penalty and next year's quarterly estimated payments (Forms 2210 and 1040-ES), self-employment and gig income (1099-NEC, Schedule C, Schedule SE, self-employment tax, mileage, home office), Social Security or railroad benefits (SSA-1099, RRB-1099, how much is taxable), the 2026 deductions for tips, overtime, new-car loan interest and seniors (Schedule 1-A), Forms 1099-INT, 1099-DIV, 1099-B or 1099-DA, stock or crypto sales, Form 8949, Schedule D, RSU/ESPP sales, wash sales, capital loss carryovers, Schedule B, Form 1098 mortgage interest, the standard deduction or itemized deductions (Schedule A, SALT, charity, medical) on a 2026 or 2025 federal return, starting 2026 from last year's (2025) return, or checking a filed 2025 return for mistakes worth amending, filling the 2025 IRS PDF forms as drafts to review and sign, gambling winnings and losses, futures (Form 6781), prediction-market contracts (Kalshi, Polymarket, Robinhood event contracts, sports betting on exchanges), rental property and royalties (Schedule E, passive loss limits on Form 8582), the prior-year AMT credit (Form 8801), IRA penalty taxes (Form 5329: early payout exceptions, excess contributions, missed RMDs), wash sales across accounts and IRAs (checking a trade list), comparing what-if scenarios such as how much to convert to a Roth, or dependents and family credits (who counts as a dependent, child tax credit and credit for other dependents on Schedule 8812, additional child tax credit, earned income credit, child and dependent care credit on Form 2441, W-2 box 10 dependent care benefits). Routes every number through the tax-1099-fact-graph MCP tools.
 ---
 
 # Guarded help with W-2 and 1099 income and deductions (tax years 2026 and 2025)
@@ -357,7 +357,12 @@ Sales (1099-B, 1099-DA):
   must come from the filer's records. Don't treat one as the other.
 - The wash sale rule covers stock and securities, not ordinary crypto. Do add back
   a wash sale the broker reported (code W). Ask about repurchases in other
-  accounts or an IRA; the broker can't see those.
+  accounts, the spouse's accounts or an IRA; the broker can't see those. If there
+  were any, ask for every buy and sell (all accounts, December before through
+  January after) and run `tax_check_sales`. Put its `salesPatch` amounts on the
+  sales (`washSaleFound`, `washBasisAdded`, `term`). A buy-back in an IRA loses
+  the loss for good. Which different symbols count as substantially identical is
+  the filer's call (`identicalGroups`); never decide it.
 - A net capital loss reduces other income by at most $3,000 ($1,500 married filing
   separately). The rest carries to next year. A 2025 carryover needs four numbers
   from the 2025 return; don't carry in the whole old loss.
@@ -393,7 +398,7 @@ Deductions (standard or Schedule A):
   Each personal item sold at a gain is a sale on Form 8949 with what was paid for it.
 - 1099-MISC box 3 is a prize or award (Schedule 1 line 8i) or other income (line 8z),
   unless it is business income. Boxes 5 and 6 belong on Schedule C. Rents and royalties
-  (boxes 1 and 2) need Schedule E, which the tools stop on.
+  (boxes 1 and 2) go on Schedule E: enter each property in `rentals`.
 - HSA: W-2 box 12 code W (payroll and employer money) is already left out of wages.
   It goes on Form 8889 line 9 and is never deducted again. Only money the filer put
   in directly is deducted (Schedule 1 line 13).
@@ -439,7 +444,38 @@ Net investment income tax and AMT (Forms 8960 and 6251):
 - `amtOtherItems` asks about everything else (selling ISO shares from an earlier
   year, NOLs, depreciation, a taxable state refund...); yes stops. AMT from ISOs
   can come back later as a Form 8801 credit: tell the filer to keep Form 6251 and
-  the AMT basis the tool reports for each exercise.
+  the AMT basis the tool reports for each exercise. In a later year, enter last
+  year's Form 6251 numbers in `amtCredit` and the tool figures the credit
+  (Schedule 3 line 6b) and what carries forward.
+
+Rentals and royalties (Schedule E, Form 8582):
+
+- One `rentals` item per property or royalty source. Ask for fair rental days and
+  personal-use days: a home used more than 14 days and more than 10% of rental days
+  has its own limits (the tool stops), and a home rented under 15 days is left off.
+- Rental losses are passive. Up to $25,000 is allowed for active participation,
+  phased out between $100,000 and $150,000 of modified AGI; the rest carries
+  forward per property (`priorUnallowedLoss` next year). Married filing separately
+  and living together: no allowance. Royalties are not passive.
+- Depreciation is typed (Form 4562 is not figured). Rental profit counts for the
+  3.8% NIIT.
+
+Form 5329 (IRA and HSA penalty taxes):
+
+- Code 1 payouts with an exception: ask which exception and the amount
+  (`earlyExceptionNumber`, `earlyExceptionAmount`); never pick one. Code S (SIMPLE
+  IRA, first two years) is 25%, not 10%.
+- Excess contributions owe 6% a year until removed; enter contributions,
+  compensation and age in `form5329`. A missed RMD is 25%, or 10% if corrected in
+  time. Asking for a waiver is the filer's decision.
+
+What-if questions:
+
+- For "what if I convert $X to a Roth", "what if I earn more", run `tax_what_if`
+  on the finished return. It uses the same rules, so never estimate yourself.
+  Show the rate on each step and the lines that moved. Say what it leaves out:
+  state tax, Medicare premiums two years later, next year. Lay out the trade-off;
+  don't recommend an amount.
 
 Education credits and student loan interest (Form 8863, Schedule 1 line 21):
 
@@ -488,4 +524,4 @@ Interest and dividends:
 
 End any answer that includes return numbers with one line: these numbers come
 from a rules engine checked against 2026 and 2025 IRS documents for W-2, 1099-R, SSA-1099, RRB-1099, Schedule 1-A, 1099-INT, 1099-DIV,
-1099-B, 1099-DA, 1099-MISC, 1099-K, 1099-SA, Form 3921, Forms 1098-T and 1098-E, Forms 6251, 8863, 8889, 8960 and 8995, Form 1098, Schedule A, Schedule 8812, the EIC and Form 2441 only, and the filer should review them before signing.
+1099-B, 1099-DA, 1099-MISC, 1099-K, 1099-SA, Form 3921, Forms 1098-T and 1098-E, Forms 5329, 6251, 8582, 8801, 8863, 8889, 8960 and 8995, Form 1098, Schedules A and E, Schedule 8812, the EIC and Form 2441 only, and the filer should review them before signing.

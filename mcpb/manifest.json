@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/schemas/mcpb-manifest-latest.schema.json",
+  "manifest_version": "0.3",
+  "name": "tax-guard",
+  "display_name": "Tax Guard",
+  "version": "0.27.0",
+  "description": "Checked US federal tax rules (2025, 2026) with IRS citations. Runs locally. Not tax advice.",
+  "long_description": "A rules engine does every tax calculation, and each rule quotes the IRS document it comes from, so the assistant can't make the arithmetic up. The engine runs on your computer and opens no network connections. What you type in the chat still goes to Anthropic under your account's settings: read PRIVACY.md first. Not tax advice; you review and sign your own return.",
+  "author": { "name": "iandriver", "url": "https://github.com/iandriver" },
+  "repository": { "type": "git", "url": "https://github.com/iandriver/tax-guard" },
+  "homepage": "https://github.com/iandriver/tax-guard",
+  "documentation": "https://github.com/iandriver/tax-guard#readme",
+  "support": "https://github.com/iandriver/tax-guard/issues",
+  "icon": "icon.png",
+  "license": "MIT",
+  "keywords": ["tax", "irs", "form-1040", "1099", "w-2"],
+  "privacy_policies": ["https://github.com/iandriver/tax-guard/blob/main/PRIVACY.md"],
+  "server": {
+    "type": "node",
+    "entry_point": "mcp/server.bundle.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/mcp/server.bundle.mjs"]
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": { "node": ">=22.0.0" }
+  }
+}

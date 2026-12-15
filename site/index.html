@@ -59,7 +59,12 @@ a { color: var(--accent); }
 figure { margin: 18px 0 0; }
 .bar { display: flex; height: 54px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
 .seg { display: flex; align-items: center; justify-content: center; font-size: .85rem; font-weight: 600; color: #fff; white-space: nowrap; }
-.seg.after { background: #2d8a57; width: 10%; } .seg.pre { background: #8a8578; width: 90%; }
+.seg.after { background: #2d8a57; } .seg.pre { background: #8a8578; }
+.bar.small { height: 40px; }
+.bar.small .seg { font-size: .75rem; }
+.label { font-size: .88rem; font-weight: 600; margin-bottom: 6px; }
+.walk { padding-left: 1.3em; margin: 8px 0 0; } .walk li { margin-bottom: 10px; }
+h3.sub { font-size: 1.1rem; margin: 30px 0 8px; }
 .scale { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); margin-top: 6px; }
 figcaption { font-size: .92rem; color: var(--muted); margin-top: 12px; }
 .math { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin-top: 14px; font-variant-numeric: tabular-nums; }
@@ -96,10 +101,10 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
   <p class="warn">Not tax advice. It checks arithmetic and cites IRS sources; the IRS hasn't reviewed or endorsed it, and you're responsible for any return you sign.</p>
 
   <h2>Watch it catch a mistake</h2>
-  <p>A made-up filer, Alex, did a "backdoor Roth" in 2026. Here is what an assistant tends to say on its own, and what happens when it checks with Tax Guard. The tool output is real output from tax-guard 0.27.0, shortened.</p>
+  <p>A made-up filer, Alex, earns too much to put money straight into a Roth IRA, so Alex used the common workaround called a "backdoor Roth" in 2026: put after-tax money into a traditional IRA, then convert it to a Roth. Here is what an assistant tends to say on its own, and what happens when it checks with Tax Guard. The tool output is real output from tax-guard 0.27.0, shortened. The steps are explained <a href="#why">below the chat</a>.</p>
   <div class="demo" id="demo" aria-live="polite">
     <div class="demo-top"><span>Example conversation</span><button id="replay" type="button">Replay</button></div>
-    <div class="msg user"><div class="who">Alex</div><div class="bubble">I put $7,000 of after-tax money into a traditional IRA and converted it to a Roth the same year. I also have about $63,000 in a rollover IRA from an old 401(k). How much of the conversion is taxable?</div></div>
+    <div class="msg user"><div class="who">Alex</div><div class="bubble">I put $7,000 into a traditional IRA in 2026 and didn't deduct it, then converted that $7,000 to a Roth. I also have a rollover IRA from an old 401(k), worth $63,000 on December 31. How much of the conversion is taxable?</div></div>
     <div class="msg wrong"><div class="who">Assistant, on its own <span class="tag bad">wrong</span></div><div class="bubble">None of it. You already paid tax on the $7,000, so the conversion is tax-free. Line 4b is $0.</div></div>
     <div class="msg tool"><div class="who">Assistant checks its answer</div><div class="bubble"><span class="k">tax1099_check_answer</span>  proposed: line 4b = 0, Form 8606 line 18 = 0
 <span class="k">questions:</span> "Of line 1, how much did you contribute between January 1 and April 15, 2027?"</div></div>
@@ -107,23 +112,37 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
     <div class="msg tool"><div class="who">Tax Guard</div><div class="bubble"><span class="k">Form 1040 line 4b</span>   proposed 0      correct <b>6,300</b>   <span class="no">disagree</span>
 <span class="k">Form 8606 line 18</span>   proposed 0      correct <b>6,300</b>   <span class="no">disagree</span>
 <span class="k">rule f8606.year_end_value:</span> Pre-tax money anywhere in your IRAs makes part of a "backdoor" conversion taxable.<span class="quote">"Enter the value of all your traditional IRAs as of December 31, 2026, plus any outstanding rollovers." <a href="https://www.irs.gov/pub/irs-prior/f8606--2026.pdf">Form 8606 (2026), page 1</a></span></div></div>
-    <div class="msg right"><div class="who">Assistant, corrected <span class="tag good">checked</span></div><div class="bubble">I was wrong: <b>$6,300</b> of the conversion is taxable. The IRS treats all your traditional IRAs as one pot, so your $7,000 of after-tax money is only 10% of the $70,000 total. Only 10% of what you convert ($700) comes out tax-free. Form 8606 line 18 and Form 1040 line 4b are $6,300.</div></div>
+    <div class="msg right"><div class="who">Assistant, corrected <span class="tag good">checked</span></div><div class="bubble">I was wrong: <b>$6,300</b> of the conversion is taxable. For this calculation the IRS adds up all your traditional IRAs, including the rollover IRA. Your $7,000 of already-taxed money is only 10% of that $70,000 total, so only 10% of the conversion ($700) is tax-free. Form 8606 line 18 and Form 1040 line 4b are $6,300.</div></div>
   </div>
 
-  <h2>Why the answer is $6,300</h2>
-  <p>The IRS won't let you convert just your after-tax dollars. Every conversion takes money from the whole pot in proportion, which is called the pro-rata rule.</p>
+  <h2 id="why">Why the answer is $6,300, step by step</h2>
+  <ol class="walk">
+    <li><b>Alex puts $7,000 into a traditional IRA and takes no deduction.</b> Alex's income is too high to contribute to a Roth directly, and too high to deduct an IRA contribution while covered by a work retirement plan. This $7,000 was already taxed as wages, so the IRS records it as Alex's <em>basis</em>: money that won't be taxed again.</li>
+    <li><b>Alex converts $7,000 to a Roth IRA.</b> If that $7,000 were the only IRA money Alex had, the conversion would be tax-free, and the assistant's first answer would be right.</li>
+    <li><b>But Alex also has a $63,000 rollover IRA.</b> It came from an old 401(k). That money went in before tax and has never been taxed.</li>
+    <li><b>For a conversion, the IRS counts every traditional IRA Alex owns as one pot.</b> Form 8606 asks for "the value of all your traditional IRAs as of December 31" (SEP and SIMPLE IRAs count too). Alex can't choose to convert only the after-tax dollars: each dollar converted is part after-tax and part pre-tax, in the same mix as the whole pot. This is called the pro-rata rule.</li>
+  </ol>
   <figure>
-    <div class="bar" role="img" aria-label="Alex's IRAs: $7,000 after-tax (10%) and $63,000 pre-tax (90%)">
-      <div class="seg after">$7,000</div><div class="seg pre">$63,000 pre-tax (rollover IRA)</div>
+    <div class="label">Alex's pot: the $63,000 still in IRAs on December 31, plus the $7,000 converted</div>
+    <div class="bar" role="img" aria-label="Pot of $70,000: $7,000 after-tax (10%), $63,000 pre-tax (90%)">
+      <div class="seg after" style="width:10%">$7,000</div><div class="seg pre" style="width:90%">$63,000 pre-tax, never taxed</div>
     </div>
-    <div class="scale"><span>after-tax $7,000: 10%</span><span>all of Alex's traditional IRAs: $70,000</span></div>
+    <div class="scale"><span>after-tax: 10%</span><span>total $70,000</span></div>
+    <div class="label" style="margin-top:18px">The $7,000 Alex converted, zoomed in: the same 10/90 mix</div>
+    <div class="bar small" role="img" aria-label="The $7,000 converted: $700 tax-free, $6,300 taxable">
+      <div class="seg after" style="width:10%">$700</div><div class="seg pre" style="width:90%">$6,300 taxable</div>
+    </div>
+    <div class="scale"><span>$700 tax-free</span><span>converted: $7,000</span></div>
     <div class="math">
-      <b>$7,000 ÷ $70,000 =</b><span>10% of any conversion is tax-free</span>
-      <b>10% × $7,000 =</b><span>$700 tax-free</span>
-      <b>$7,000 − $700 =</b><span>$6,300 taxable (Form 8606 lines 10, 17 and 18)</span>
+      <b>$7,000 ÷ $70,000 =</b><span>10% of the pot is after-tax (Form 8606 line 10)</span>
+      <b>10% × $7,000 =</b><span>$700 of the conversion is tax-free (line 17)</span>
+      <b>$7,000 − $700 =</b><span>$6,300 is taxable (line 18, then Form 1040 line 4b)</span>
     </div>
-    <figcaption>Alex's taxable income goes up by $6,300, not $0. Saying "$0" would understate it, and the IRS would bill the difference plus interest. The engine knew to look at <em>all</em> of Alex's IRAs because the rule says so and quotes the form line that requires it.</figcaption>
+    <figcaption>The other $6,300 of basis isn't lost. It stays with the rollover IRA and is carried to next year on Form 8606 line 14. Getting this wrong understates Alex's income by $6,300, and the IRS would bill the tax plus interest.</figcaption>
   </figure>
+
+  <h3 class="sub">How Alex could have kept the whole conversion tax-free</h3>
+  <p>The pot only counts IRAs. A 401(k) isn't an IRA. If Alex had moved the $63,000 rollover IRA into a current employer's 401(k) (if that plan accepts roll-ins) by December 31 of the conversion year, the pot would hold only the $7,000 of after-tax money. Then 100% of the conversion is basis and none of it is taxable. We ran that version through Tax Guard too: with $0 in traditional IRAs on December 31, it agrees that $0 is taxable. A spouse's IRAs don't count either, because each spouse files their own Form 8606.</p>
 
   <h2>How it works</h2>
   <div class="steps">

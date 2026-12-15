@@ -9,9 +9,19 @@ A Claude plugin that stops an assistant from making up tax numbers. The assistan
 reads your forms and asks questions. A rules engine does every calculation, and
 each rule quotes the IRS document it comes from.
 
+**[See it catch a mistake](https://iandriver.github.io/tax-guard/)**: a 30-second demo with a made-up filer's backdoor Roth.
+
 ## Install
 
-Requires Node 22 or later. The engine runs on your computer, so it works in apps that can
+[![Install in Claude Desktop](https://img.shields.io/badge/Claude_Desktop-Install-D97757?style=for-the-badge)](https://iandriver.github.io/tax-guard/tax-guard.mcpb)
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install-0098FF?style=for-the-badge)](https://vscode.dev/redirect?url=vscode:mcp/install%3F%7B%22name%22%3A%22tax-guard%22%2C%22type%22%3A%22stdio%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22tax-guard%22%5D%7D)
+[![More install options](https://img.shields.io/badge/Cursor,_Codex,_others-Install-555555?style=for-the-badge)](https://iandriver.github.io/tax-guard/#install)
+
+**Claude desktop app:** download [tax-guard.mcpb](https://iandriver.github.io/tax-guard/tax-guard.mcpb)
+and open it; Claude shows an install dialog. Node comes with the app. (This installs the
+tools only; the skill comes with the plugin below.)
+
+The other options need Node 22 or later. The engine runs on your computer, so it works in apps that can
 start a local program, and not in web chat (claude.ai, ChatGPT or Gemini on the web).
 
 **Claude Code, or Cowork in the Claude desktop app** (includes the skill that tells the
@@ -22,18 +32,30 @@ assistant how to use the tools):
 /plugin install tax-guard@tax-guard
 ```
 
+**Codex** (the CLI, the IDE extension and the ChatGPT desktop app share its setup; includes the skill):
+
+```
+codex plugin marketplace add iandriver/tax-guard
+codex plugin add tax-guard@tax-guard
+```
+
 **Any other MCP app** runs the same server from npm with `npx -y tax-guard`:
 
 | App | Setup |
 |---|---|
-| Codex and the ChatGPT desktop app | `codex mcp add tax-guard -- npx -y tax-guard`, or in ChatGPT desktop: Settings, MCP servers, Add server, STDIO, command `npx -y tax-guard` |
-| VS Code (Copilot) | Add to `.vscode/mcp.json`: `{"servers": {"tax-guard": {"command": "npx", "args": ["-y", "tax-guard"]}}}` |
+| Codex or the ChatGPT desktop app, server only | `codex mcp add tax-guard -- npx -y tax-guard`, or in ChatGPT desktop: Settings, MCP servers, Add server, STDIO, command `npx -y tax-guard` |
+| VS Code (Copilot) | Use the button above, or add to `.vscode/mcp.json`: `{"servers": {"tax-guard": {"command": "npx", "args": ["-y", "tax-guard"]}}}` |
 | Cursor | Add to `~/.cursor/mcp.json`: `{"mcpServers": {"tax-guard": {"command": "npx", "args": ["-y", "tax-guard"]}}}` |
 | Gemini CLI | `gemini mcp add tax-guard npx -y tax-guard` |
 
-Outside Claude, copy `skills/tax-1099-guard/SKILL.md` into the app's instructions (for
+Outside Claude and the Codex plugin, copy `skills/tax-1099-guard/SKILL.md` into the app's instructions (for
 example AGENTS.md for Codex) so the assistant follows the same rules. It is also listed
 in the official MCP Registry as `io.github.iandriver/tax-guard`.
+
+On [Glama](https://glama.ai/mcp/servers/iandriver/tax-guard) you can browse the tools and their
+quality score before installing:
+
+[![iandriver/tax-guard MCP server](https://glama.ai/mcp/servers/iandriver/tax-guard/badges/score.svg)](https://glama.ai/mcp/servers/iandriver/tax-guard)
 
 ## What it covers
 

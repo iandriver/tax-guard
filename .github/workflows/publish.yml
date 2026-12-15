@@ -20,10 +20,10 @@ jobs:
         with:
           node-version: "22"
           registry-url: "https://registry.npmjs.org"
-      - name: Versions agree (package.json, server.json, plugin.json)
+      - name: Versions agree (package.json, server.json, both plugin.json)
         run: |
           v=$(node -p "require('./package.json').version")
-          for f in server.json .claude-plugin/plugin.json; do
+          for f in server.json .claude-plugin/plugin.json plugin.json mcpb/manifest.json; do
             test "$(node -p "require('./$f').version")" = "$v" || { echo "$f version differs from package.json ($v)"; exit 1; }
           done
           test "$(node -p "require('./server.json').packages[0].version")" = "$v" || { echo "server.json package version differs"; exit 1; }

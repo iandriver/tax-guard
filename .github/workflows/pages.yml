@@ -1,0 +1,46 @@
+name: site
+# Builds the one-page site in site/ plus tax-guard.mcpb (one-click install for the Claude desktop app)
+# and publishes them to GitHub Pages. Needs Settings > Pages > Source: GitHub Actions.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "22"
+      - name: Build tax-guard.mcpb
+        run: |
+          mkdir -p _site
+          cp -r site/. _site/
+          mcpb/build.sh _site
+      - name: Check the bundle starts and lists its tools
+        run: |
+          mkdir -p /tmp/mcpbx && cd /tmp/mcpbx && unzip -q "$GITHUB_WORKSPACE/_site/tax-guard.mcpb"
+          printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"0"}}}' '{"jsonrpc":"2.0","method":"notifications/initialized"}' '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}' \
+            | timeout 30 node mcp/server.bundle.mjs > /tmp/tools.json || true
+          grep -q '"tax1099_check_answer"' /tmp/tools.json
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

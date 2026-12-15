@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "tax-guard",
+  "version": "0.27.0",
+  "description": "Checked federal tax rules for W-2, 1099, deductions and more (tax years 2025 and 2026). Every number comes from a rules engine whose rules quote pinned IRS documents. Not tax advice. The engine runs locally.",
+  "author": { "name": "iandriver" },
+  "homepage": "https://github.com/iandriver/tax-guard",
+  "repository": "https://github.com/iandriver/tax-guard",
+  "license": "MIT",
+  "keywords": ["tax", "1099", "w-2", "form-1040", "irs", "mcp"]
+}

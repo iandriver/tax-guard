@@ -42,6 +42,11 @@ Outside Claude and the Codex plugin, copy `skills/tax-1099-guard/SKILL.md` into 
 example AGENTS.md for Codex) so the assistant follows the same rules. It is also listed
 in the official MCP Registry as `io.github.iandriver/tax-guard`.
 
+On [Glama](https://glama.ai/mcp/servers/iandriver/tax-guard) you can browse the tools and their
+quality score before installing:
+
+[![iandriver/tax-guard MCP server](https://glama.ai/mcp/servers/iandriver/tax-guard/badges/score.svg)](https://glama.ai/mcp/servers/iandriver/tax-guard)
+
 ## What it covers
 
 Federal returns for tax years 2025 and 2026:

@@ -22,16 +22,23 @@ assistant how to use the tools):
 /plugin install tax-guard@tax-guard
 ```
 
+**Codex** (the CLI, the IDE extension and the ChatGPT desktop app share its setup; includes the skill):
+
+```
+codex plugin marketplace add iandriver/tax-guard
+codex plugin add tax-guard@tax-guard
+```
+
 **Any other MCP app** runs the same server from npm with `npx -y tax-guard`:
 
 | App | Setup |
 |---|---|
-| Codex and the ChatGPT desktop app | `codex mcp add tax-guard -- npx -y tax-guard`, or in ChatGPT desktop: Settings, MCP servers, Add server, STDIO, command `npx -y tax-guard` |
+| Codex or the ChatGPT desktop app, server only | `codex mcp add tax-guard -- npx -y tax-guard`, or in ChatGPT desktop: Settings, MCP servers, Add server, STDIO, command `npx -y tax-guard` |
 | VS Code (Copilot) | Add to `.vscode/mcp.json`: `{"servers": {"tax-guard": {"command": "npx", "args": ["-y", "tax-guard"]}}}` |
 | Cursor | Add to `~/.cursor/mcp.json`: `{"mcpServers": {"tax-guard": {"command": "npx", "args": ["-y", "tax-guard"]}}}` |
 | Gemini CLI | `gemini mcp add tax-guard npx -y tax-guard` |
 
-Outside Claude, copy `skills/tax-1099-guard/SKILL.md` into the app's instructions (for
+Outside Claude and the Codex plugin, copy `skills/tax-1099-guard/SKILL.md` into the app's instructions (for
 example AGENTS.md for Codex) so the assistant follows the same rules. It is also listed
 in the official MCP Registry as `io.github.iandriver/tax-guard`.
 

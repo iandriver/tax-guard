@@ -136,6 +136,35 @@ for k, v in STATUS.items():
     fact(f"/isFilingStatus{k.upper()}", eq(D("/filingStatus"), txt_enum := f'<Enum optionsPath="/filingStatusOptions">{v}</Enum>'),
          desc=f"Filing status is {v}")
 
+# Head of household and qualifying surviving spouse are checked, not taken on trust (rules/filing_status.yaml).
+hohS, qssS = D("/isFilingStatusHOH"), D("/isFilingStatusQSS")
+asked_if("/hohConsideredUnmarried", hohS, ["fs.hoh"],
+         "Head of household: were you unmarried at the end of 2026, or considered unmarried? Considered unmarried means legally separated "
+         "under a final decree; or married but you lived apart from your spouse for the last 6 months of 2026, file separately, paid over half "
+         "the cost of your home, and it was the main home of your child, stepchild or foster child for over half the year; or your spouse was "
+         "a nonresident alien all year and you didn't choose to treat them as a resident.")
+asked_if("/hohHomeAndQualifyingPerson", hohS, ["fs.hoh"],
+         "Head of household: did you pay over half the cost of keeping up a home that, for more than half of 2026, was also the home of a "
+         "qualifying person (your dependent, or your qualifying child who isn't your dependent, not counting someone who is your dependent only "
+         "because they lived with you all year or under a multiple support agreement)? A dependent parent's home counts if you paid over half "
+         "of it for all of 2026, even if they didn't live with you.")
+fact("/stops/hohNotEligible", all_(hohS, any_(all_(complete(D("/hohConsideredUnmarried")), not_(D("/hohConsideredUnmarried"))),
+                                              all_(complete(D("/hohHomeAndQualifyingPerson")), not_(D("/hohHomeAndQualifyingPerson"))))), ["fs.hoh"],
+     "Head of household doesn't apply from these answers: file as single, or married filing separately (or jointly) if married. "
+     "Change the filing status, or recheck the answers with the filer.")
+asked_if("/qssSpouseDiedInTime", qssS, ["fs.qss"],
+         "Qualifying surviving spouse: did your spouse die in {Y-2} or {Y-1}, and you haven't remarried before the end of 2026? "
+         "(If your spouse died in 2026, this status doesn't apply: you can usually file jointly instead.)")
+asked_if("/qssOtherConditions", qssS, ["fs.qss"],
+         "Qualifying surviving spouse: do all of these apply? You have a child or stepchild (not a foster child) you can claim as a dependent "
+         "(or could, except that the child had gross income over the limit, filed a joint return, or you could be claimed by someone else); "
+         "the child lived in your home all of 2026; you paid over half the cost of keeping up that home; and you could have filed jointly "
+         "with your spouse the year they died.")
+fact("/stops/qssNotEligible", all_(qssS, any_(all_(complete(D("/qssSpouseDiedInTime")), not_(D("/qssSpouseDiedInTime"))),
+                                              all_(complete(D("/qssOtherConditions")), not_(D("/qssOtherConditions"))))), ["fs.qss"],
+     "Qualifying surviving spouse doesn't apply from these answers: if your spouse died in 2026, file jointly; otherwise single or head "
+     "of household. Change the filing status, or recheck the answers with the filer.")
+
 # ---------- 1099-INT ----------
 CURRENT = "interest"
 INT = "/interestReports/*"
@@ -1037,7 +1066,16 @@ asked_if("/canBeClaimedAsDependent", inScope, ["std.dependent"], "Can someone el
 asked_if("/spouseItemizes", all_(inScope, mfs), ["std.spouse_itemizes"], "Is your spouse itemizing deductions on their separate return?")
 fact("/writableAgedBlindBoxes", el("Int"), ["std.amount"],
      "How many of these apply: you were born before January 2, 1962; you are blind; (joint) your spouse was born before January 2, 1962; your spouse is blind. 0 to 4", kind="Writable")
-fact("/agedBlindBoxes", switch((complete(D("/writableAgedBlindBoxes")), D("/writableAgedBlindBoxes")), (TRUE, el("Int", "0"))), ["std.amount"], "Age/blindness boxes checked (0 if blank)")
+# Outside check (Tax-Calculator) found: a filer who said "born before January 2, 1962" but left the box count blank
+# got no extra standard deduction for age. Blank now means the age boxes those answers imply (blindness still typed).
+_you65 = all_(complete(D("/youBornBefore1962")), D("/youBornBefore1962"))
+_sp65 = all_(mfj, complete(D("/spouseBornBefore1962")), D("/spouseBornBefore1962"))
+fact("/ageBoxesFromAnswers", switch((all_(_you65, _sp65), el("Int", "2")), (any_(_you65, _sp65), el("Int", "1")), (TRUE, el("Int", "0"))), ["std.amount"],
+     "Age 65 boxes implied by the birth-date answers (you, and your spouse on a joint return)")
+fact("/agedBlindBoxes", switch((complete(D("/writableAgedBlindBoxes")), D("/writableAgedBlindBoxes")), (TRUE, D("/ageBoxesFromAnswers"))), ["std.amount"],
+     "Age/blindness boxes checked (if blank: the age boxes implied by the birth-date answers)")
+fact("/flags/ageBoxesBelowAnswers", all_(complete(D("/writableAgedBlindBoxes")), lt(D("/writableAgedBlindBoxes"), D("/ageBoxesFromAnswers"))), ["std.amount"],
+     "deductions.agedBlindBoxes counts fewer boxes than the birth-date answers imply (each filer born before January 2, 1962 gets the extra standard deduction)")
 AB = DD["additional_aged_blind"]
 fact("/standardDeduction", switch((D("/spouseItemizes"), dollar(0)),
                                   (TRUE, add(by5(DD["standard"]), mul(D("/agedBlindBoxes"), switch((status_is("mfj", "qss", "mfs"), dollar(AB["married"])), (TRUE, dollar(AB["unmarried"]))))))),

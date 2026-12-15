@@ -147,6 +147,10 @@ GRAPH_MUTANTS = [
     ("Wash sales: IRA buy-back adds to basis", "mcp/wash_sales.mjs", "if (!ira) {", "if (true) {", ["node", "tests/wash_sales.test.mjs"]),
     ("Wash sales: replacements matched latest purchase first", "mcp/wash_sales.mjs", ".sort((a, c) => a.seq - c.seq || lots.indexOf(a) - lots.indexOf(c))", ".sort((a, c) => c.seq - a.seq || lots.indexOf(a) - lots.indexOf(c))", ["node", "tests/random_wash_sales.test.mjs", "600"]),
     ("1040-ES: withholding not subtracted", "mcp/estimated_tax.mjs", "const line14a = c2(line12c - line13)", "const line14a = c2(line12c)", ["node", "tests/random_layer16.test.mjs", "800"]),
+    ("head of household allowed without a qualifying person", "tools/build_graph.py",
+     'all_(complete(D("/hohHomeAndQualifyingPerson")), not_(D("/hohHomeAndQualifyingPerson")))', 'all_(complete(D("/hohHomeAndQualifyingPerson")), FALSE)', ["node", "tests/scenarios.test.mjs"]),
+    ("age-65 standard deduction dropped when the box count is blank", "tools/build_graph.py",
+     '(TRUE, D("/ageBoxesFromAnswers"))), ["std.amount"]', '(TRUE, el("Int", "0"))), ["std.amount"]', ["node", "tests/scenarios.test.mjs"]),
 ]
 # The 2025 build: the same kinds of planted mistakes in last year's amounts, quotes and graph.
 P25, Q25 = ["python3", "tools/check_params.py", "2025"], ["python3", "tools/check_quotes.py", "--year", "2025"]

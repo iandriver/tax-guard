@@ -7,7 +7,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
-import { submitPage, SECRETS } from './identity_helper.mjs'
+import { submitPage, confirmPage, SECRETS } from './identity_helper.mjs'
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const server = path.resolve(process.argv[2] || path.join(ROOT, 'mcp', 'server.mjs'))
 const tmp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'nonet-')))
@@ -50,7 +50,12 @@ ok(prior.j || prior.r.isError, 'tax_import_prior_return ran (a blank form may be
 const S = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'scenarios_2025.json'), 'utf8'))
 const s25 = S.find(s => /^Layer 16: Early Roth payout of earnings/.test(s.name)) || S[0]
 const out = path.join(tmp, 'forms')
-const filled = await call('tax_fill_forms', { ...s25.input, taxYear: 2025, outDir: out })
+const ca = await call('tax_confirm_answers', { ...s25.input, taxYear: 2025 })
+ok(ca.j?.link?.startsWith('http://127.0.0.1:'), 'tax_confirm_answers opened a loopback page: ' + ca.t.slice(0, 200))
+await confirmPage(ca.j.link)
+const conf = (await call('tax_confirm_answers_status', {})).j?.answers_confirmation
+ok(conf, 'tax_confirm_answers_status: confirmed')
+const filled = await call('tax_fill_forms', { ...s25.input, taxYear: 2025, outDir: out, answersConfirmation: conf })
 ok(!filled.r.isError && fs.existsSync(path.join(out, 'filing_receipt.json')), 'tax_fill_forms wrote forms: ' + filled.t.slice(0, 200))
 if (fs.existsSync(out)) {
   ok((fs.statSync(out).mode & 0o777) === 0o700, 'forms folder is owner-only')
@@ -63,12 +68,12 @@ ok(idt.j?.link?.startsWith('http://127.0.0.1:'), 'tax_add_identity opened a loop
 if (idt.j?.link) { const sp = await submitPage(idt.j.link); ok(sp.status === 200, 'identity page accepted the filer\'s details: ' + sp.status + ' ' + (sp.body.match(/class="err">[^<]+/g) || []).join(' ')) }
 const ids = await call('tax_add_identity_status', {})
 ok(ids.j?.state === 'done' && !SECRETS.some(x => (idt.t + ids.t).includes(x)), 'tax_add_identity_status: done, no identity values in answers')
-const synced = await call('tax_fill_forms', { ...s25.input, taxYear: 2025, outDir: path.join(tmp, 'Dropbox', 'taxes') })
+const synced = await call('tax_fill_forms', { ...s25.input, taxYear: 2025, outDir: path.join(tmp, 'Dropbox', 'taxes'), answersConfirmation: conf })
 ok(synced.r.isError && /Refusing/.test(synced.t) && !fs.existsSync(path.join(tmp, 'Dropbox')), 'a Dropbox folder is refused')
-const elsewhere = await call('tax_fill_forms', { ...s25.input, taxYear: 2025, outDir: path.join(os.homedir(), 'nonet-should-not-exist') })
+const elsewhere = await call('tax_fill_forms', { ...s25.input, taxYear: 2025, outDir: path.join(os.homedir(), 'nonet-should-not-exist'), answersConfirmation: conf })
 ok(elsewhere.r.isError, 'writing outside the allowed folder is blocked by the permission model')
 ok(!/NETWORK ATTEMPT/.test(stderr), 'no network attempt: ' + stderr.slice(0, 300))
-const called = ['tax1099_check_answer', 'tax_import_pm_statement', 'tax_import_prior_return', 'tax1099_prepare', 'tax_privacy', 'tax_estimated_tax', 'tax_ira_basis', 'tax1099_box_rule', 'tax1099_get_rule', 'tax1099_coverage', 'tax_prediction_markets', 'tax_import_forms', 'tax_fill_forms', 'tax_verify_filled_forms', 'tax_add_identity', 'tax_add_identity_status', 'tax_check_sales', 'tax_what_if']
+const called = ['tax1099_check_answer', 'tax_import_pm_statement', 'tax_import_prior_return', 'tax1099_prepare', 'tax_privacy', 'tax_estimated_tax', 'tax_ira_basis', 'tax1099_box_rule', 'tax1099_get_rule', 'tax1099_coverage', 'tax_prediction_markets', 'tax_import_forms', 'tax_confirm_answers', 'tax_confirm_answers_status', 'tax_fill_forms', 'tax_verify_filled_forms', 'tax_add_identity', 'tax_add_identity_status', 'tax_check_sales', 'tax_what_if']
 const skipped = tools.filter(t => !called.includes(t))
 await c.close()
 fs.rmSync(tmp, { recursive: true, force: true })

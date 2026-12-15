@@ -4489,8 +4489,8 @@
   }
  },
  {
-  "name": "Senior without the age box is flagged",
-  "mistake": "Agent claims the senior deduction but leaves the age 65 box unchecked.",
+  "name": "Senior who leaves the age box count blank still gets the age-65 standard deduction",
+  "mistake": "Agent says the filer was born before 1962 but leaves deductions.agedBlindBoxes blank, and the extra $2,050 standard deduction is lost (found by the outside check against Tax-Calculator).",
   "input": {
    "filingStatus": "single",
    "w2s": [
@@ -4516,8 +4516,83 @@
   },
   "expect": {
    "/schedule1ALine43": 6000,
+   "/form1040Line12e": 18150,
+   "noFlags": [
+    "/flagsSeniorAgeBoxUnchecked",
+    "/flagsAgeBoxesBelowAnswers"
+   ]
+  }
+ },
+ {
+  "name": "Senior with the age box count typed as 0 is flagged",
+  "mistake": "Agent claims the senior deduction but types 0 age boxes, so the extra standard deduction for age 65 is left off.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 40000
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": true,
+    "schedule1AValidSsn": true
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0,
+    "agedBlindBoxes": 0
+   }
+  },
+  "expect": {
+   "/schedule1ALine43": 6000,
+   "/form1040Line12e": 16100,
    "flags": [
-    "/flagsSeniorAgeBoxUnchecked"
+    "/flagsSeniorAgeBoxUnchecked",
+    "/flagsAgeBoxesBelowAnswers"
+   ]
+  }
+ },
+ {
+  "name": "Married couple both born before 1962, box count blank: two age boxes",
+  "mistake": "Only one age-65 amount, or none, for a joint return where both spouses are 65 or older.",
+  "input": {
+   "filingStatus": "mfj",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 40000,
+     "isSpouse": false
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1962": true,
+    "schedule1AValidSsn": true,
+    "spouseBornBefore1962": true,
+    "niitOtherItems": false,
+    "deferralsOverLimitAreCatchUp": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   }
+  },
+  "expect": {
+   "/form1040Line12e": 35500,
+   "noFlags": [
+    "/flagsAgeBoxesBelowAnswers"
    ]
   }
  },
@@ -13180,6 +13255,260 @@
    "sales[0].g_codes": "B",
    "sales[0].h_gain_or_loss": -500,
    "sales[0].route": "Form 8949 box E"
+  }
+ },
+ {
+  "name": "Head of household is asked about, not taken on trust",
+  "mistake": "Agent picks head of household for a single filer with no qualifying person, lowering the tax by thousands.",
+  "input": {
+   "filingStatus": "hoh",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false
+   }
+  },
+  "expect": {
+   "questions": [
+    "answers.hohConsideredUnmarried",
+    "answers.hohHomeAndQualifyingPerson"
+   ],
+   "stops": []
+  }
+ },
+ {
+  "name": "Head of household with no qualifying person stops",
+  "mistake": "Agent files head of household because the filer pays rent alone.",
+  "input": {
+   "filingStatus": "hoh",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "hohConsideredUnmarried": true,
+    "hohHomeAndQualifyingPerson": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false
+   }
+  },
+  "expect": {
+   "stops": [
+    "/stopsHohNotEligible"
+   ]
+  }
+ },
+ {
+  "name": "Head of household while married and living together stops",
+  "mistake": "Agent treats a married filer who lives with their spouse as unmarried.",
+  "input": {
+   "filingStatus": "hoh",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "hohConsideredUnmarried": false,
+    "hohHomeAndQualifyingPerson": true
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false
+   }
+  },
+  "expect": {
+   "stops": [
+    "/stopsHohNotEligible"
+   ]
+  }
+ },
+ {
+  "name": "Head of household with both tests met goes ahead",
+  "mistake": "Agent refuses a valid head of household return.",
+  "input": {
+   "filingStatus": "hoh",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "hohConsideredUnmarried": true,
+    "hohHomeAndQualifyingPerson": true
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false
+   }
+  },
+  "expect": {
+   "stops": [],
+   "noQuestions": [
+    "answers.hohConsideredUnmarried",
+    "answers.hohHomeAndQualifyingPerson"
+   ]
+  }
+ },
+ {
+  "name": "Surviving spouse in the year of death stops (file jointly instead)",
+  "mistake": "Agent uses qualifying surviving spouse the year the spouse died.",
+  "input": {
+   "filingStatus": "qss",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "qssSpouseDiedInTime": false,
+    "qssOtherConditions": true
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false
+   }
+  },
+  "expect": {
+   "stops": [
+    "/stopsQssNotEligible"
+   ]
+  }
+ },
+ {
+  "name": "Surviving spouse without a dependent child stops",
+  "mistake": "Agent uses qualifying surviving spouse for a widow with no child at home.",
+  "input": {
+   "filingStatus": "qss",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "qssSpouseDiedInTime": true,
+    "qssOtherConditions": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false
+   }
+  },
+  "expect": {
+   "stops": [
+    "/stopsQssNotEligible"
+   ]
+  }
+ },
+ {
+  "name": "Single filers are not asked the head of household questions",
+  "mistake": "Agent asks irrelevant questions.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false
+   }
+  },
+  "expect": {
+   "noQuestions": [
+    "answers.hohConsideredUnmarried",
+    "answers.qssSpouseDiedInTime"
+   ],
+   "stops": []
   }
  }
 ]

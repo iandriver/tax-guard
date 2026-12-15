@@ -54,7 +54,9 @@ Federal returns for tax years 2025 and 2026:
 - Gambling winnings and losses, plus prediction-market contracts. The IRS hasn't
   said how to treat these contracts, so the plugin shows all three possible
   treatments next to each other.
-- Reading last year's fillable 2025 PDFs, and filling the 2025 forms as drafts
+- Reading last year's fillable 2025 PDFs, and filling the 2025 forms as drafts, after you
+  confirm every yes/no answer yourself on a private page on your own computer
+- Head of household and qualifying surviving spouse eligibility checks
 
 When a case falls outside this list, the tools stop and say so rather than guess.
 State returns are not covered.
@@ -117,9 +119,14 @@ checker confirms that each quote really appears in that file. The tests include:
 - every worked return replayed through the MCP server itself, the layer an assistant actually talks to
 
 An outside check: the Policy Simulation Library's Tax-Calculator (a separate open-source
-model) agreed on AGI, taxable income, tax, AMT and the 3.8% investment tax for 3,000
-random 2025 and 2026 households with wages, interest, dividends and capital gains. The
-only gaps were a few dollars from the IRS Tax Table, which the IRS requires below $100,000.
+model of the same law) gets the same random households, 3,000 a year for 2025 and 2026,
+with wages, interest, dividends, capital gains, Social Security, self-employment,
+itemized deductions and children. AGI, taxable Social Security, self-employment tax, the
+deduction, QBI, taxable income, tax, AMT, the 3.8% investment tax, the child credits and
+the EIC all agree. The allowed gaps (IRS Tax Table rows, whole-dollar rounding, and the
+draft 2026 Schedule A's 5.4% where the law says 2/37) are explained in
+`tests/outside_taxcalc.py`. This check found one bug, fixed in v0.27.0: a filer born
+before 1962 who left the age box count blank lost the extra standard deduction.
 
 ### Check it yourself
 
@@ -133,6 +140,7 @@ npm run verify:bundle      # the shipped server.bundle.mjs is exactly what the s
 npm run check              # every quote is word for word in its IRS document; every amount is in two sources
 sh tests/fetch_tdx_samples.sh
 npm run test:source        # worked returns, Tax Tables, random cross-checks, the server layer
+pip install taxcalc && npm run test:outside   # the outside check above
 npm run test:planted       # plant mistakes one at a time and confirm a test catches each (slow)
 ```
 

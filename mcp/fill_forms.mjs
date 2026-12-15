@@ -329,7 +329,7 @@ const nz = v => v !== null && v !== undefined && v !== 0 && v !== false
  * Fill the forms. Returns { forms: [{file, name, bytes}], explain (Markdown), filled, blanks }.
  * Refuses (throws) while the checker still has questions.
  */
-export async function fillForms(input, { taxYear = 2025 } = {}) {
+export async function fillForms(input, { taxYear = 2025, answers = [] } = {}) {
   if (taxYear !== 2025) throw new Error('The form filler only has the 2025 forms so far (taxYear 2025)')
   const out = E.evaluate(input)
   if (out.questions.length) {
@@ -423,7 +423,7 @@ export async function fillForms(input, { taxYear = 2025 } = {}) {
   if ((input.businesses || []).length) blanks.push({ where: 'Schedule C', reason: 'Not filled yet: the checker figures lines 1-31 (see its scheduleC output), but this tool does not write Schedule C' })
   if (nz(F('/form6781Line7'))) blanks.push({ where: 'Form 6781', reason: `Not filled by this tool: line 7 is ${fmt(F('/form6781Line7'))}, line 8 ${fmt(F('/form6781Line8'))}, line 9 ${fmt(F('/form6781Line9'))} (already on Schedule D lines 4 and 11)` })
   if (!F('/form8995Computed') && nz(F('/form1040Line13b'))) blanks.push({ where: 'Form 8995 or 8995-A (QBI deduction)', reason: 'The deduction on line 13a is the amount you entered (Form 8995-A or K-1 amounts); this tool does not fill those forms' })
-  return { forms, filled, blanks, stops: out.stops, flags: out.flags, checks, sources, explain: explain(out, filled, blanks, checks, sources) }
+  return { forms, filled, blanks, stops: out.stops, flags: out.flags, checks, sources, explain: explain(out, filled, blanks, checks, sources, answers) }
 }
 
 async function loadBlank(doc) {
@@ -504,7 +504,7 @@ function fill8949(pdf, box, rows, { filled }) {
   for (const c of 'degh') if (tot[c]) f.getTextField(P.totals[c]).setText(fmt(tot[c]))
 }
 
-function explain(out, filled, blanks, checks, sources) {
+function explain(out, filled, blanks, checks, sources, answers = []) {
   const L = []
   L.push('# How each line was figured (2025)', '')
   L.push('Every amount below came from the checker, which follows the IRS rules cited at the end. Amounts are rounded to whole dollars.')
@@ -519,6 +519,10 @@ function explain(out, filled, blanks, checks, sources) {
   L.push('', '## Left blank for you', '', '| Line | Why |', '|---|---|')
   for (const b of blanks) L.push(`| ${b.where} | ${b.reason} |`)
   if (out.flags?.length) { L.push('', '## Checks to make', ''); for (const fl of out.flags) L.push(`- ${fl.label}`) }
+  if (answers.length) {
+    L.push('', '## Your answers (read each one: every one changes your tax)', '', '| Question | Answer used |', '|---|---|')
+    for (const a of answers) L.push(`| ${String(a.text).replace(/\|/g, '/').replace(/\n/g, ' ')} | ${a.show} |`)
+  }
   L.push('', '## Where the numbers came from', '', '| Item | Source | Status |', '|---|---|---|')
   for (const t of sources) L.push(`| ${t.where} | ${t.source}${t.file ? ` (${t.file})` : ''} | ${t.status} |`)
   if (checks.unusual.length) { L.push('', '## Unusual numbers the filer confirmed', ''); for (const u of checks.unusual) L.push(`- ${u.where}: ${u.note}`) }

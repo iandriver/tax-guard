@@ -812,3 +812,6 @@ pal.carryforward:
   fix: {0: {quote: "Use Parts IV through IX of Form 8582 and the related instructions to figure the unallowed loss to be carried forward"}}
 niit.line4a:
   fix: {1: {quote: "• Schedule 1 (Form 1040), line 3. • Schedule 1 (Form 1040), line 5."}}
+
+fs.qss:
+  fix: {0: {quote: "Your spouse died in 2023 or 2024 and you didn't remarry before the end of 2025."}}

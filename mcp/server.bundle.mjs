@@ -3774,7 +3774,7 @@ var require_schemes = __commonJS({
       urnComponent.nss = (uuidComponent.uuid || "").toLowerCase();
       return urnComponent;
     }
-    var http2 = (
+    var http3 = (
       /** @type {SchemeHandler} */
       {
         scheme: "http",
@@ -3787,7 +3787,7 @@ var require_schemes = __commonJS({
       /** @type {SchemeHandler} */
       {
         scheme: "https",
-        domainHost: http2.domainHost,
+        domainHost: http3.domainHost,
         parse: httpParse,
         serialize: httpSerialize
       }
@@ -3831,7 +3831,7 @@ var require_schemes = __commonJS({
     var SCHEMES = (
       /** @type {Record<SchemeName, SchemeHandler>} */
       {
-        http: http2,
+        http: http3,
         https,
         ws,
         wss,
@@ -20077,8 +20077,8 @@ var require_PDFPageEmbedder = __commonJS({
     var PDFContentStream_1 = tslib_1.__importDefault(require_PDFContentStream());
     var CharCodes_1 = tslib_1.__importDefault(require_CharCodes());
     var utils_1 = require_utils3();
-    var fullPageBoundingBox = function(page2) {
-      var mediaBox = page2.MediaBox();
+    var fullPageBoundingBox = function(page3) {
+      var mediaBox = page3.MediaBox();
       var width = mediaBox.lookup(2, PDFNumber_1.default).asNumber() - mediaBox.lookup(0, PDFNumber_1.default).asNumber();
       var height = mediaBox.lookup(3, PDFNumber_1.default).asNumber() - mediaBox.lookup(1, PDFNumber_1.default).asNumber();
       return { left: 0, bottom: 0, right: width, top: height };
@@ -20089,18 +20089,18 @@ var require_PDFPageEmbedder = __commonJS({
     var PDFPageEmbedder = (
       /** @class */
       (function() {
-        function PDFPageEmbedder2(page2, boundingBox, transformationMatrix) {
-          this.page = page2;
-          var bb = boundingBox !== null && boundingBox !== void 0 ? boundingBox : fullPageBoundingBox(page2);
+        function PDFPageEmbedder2(page3, boundingBox, transformationMatrix) {
+          this.page = page3;
+          var bb = boundingBox !== null && boundingBox !== void 0 ? boundingBox : fullPageBoundingBox(page3);
           this.width = bb.right - bb.left;
           this.height = bb.top - bb.bottom;
           this.boundingBox = bb;
           this.transformationMatrix = transformationMatrix !== null && transformationMatrix !== void 0 ? transformationMatrix : boundingBoxAdjustedMatrix(bb);
         }
-        PDFPageEmbedder2.for = function(page2, boundingBox, transformationMatrix) {
+        PDFPageEmbedder2.for = function(page3, boundingBox, transformationMatrix) {
           return tslib_1.__awaiter(this, void 0, void 0, function() {
             return tslib_1.__generator(this, function(_a) {
-              return [2, new PDFPageEmbedder2(page2, boundingBox, transformationMatrix)];
+              return [2, new PDFPageEmbedder2(page3, boundingBox, transformationMatrix)];
             });
           });
         };
@@ -20893,8 +20893,8 @@ var require_PDFWidgetAnnotation = __commonJS({
             return P;
           return void 0;
         };
-        PDFWidgetAnnotation2.prototype.setP = function(page2) {
-          this.dict.set(PDFName_1.default.of("P"), page2);
+        PDFWidgetAnnotation2.prototype.setP = function(page3) {
+          this.dict.set(PDFName_1.default.of("P"), page3);
         };
         PDFWidgetAnnotation2.prototype.setDefaultAppearance = function(appearance) {
           this.dict.set(PDFName_1.default.of("DA"), PDFString_1.default.of(appearance));
@@ -26021,9 +26021,9 @@ var require_PDFCheckBox = __commonJS({
           var onValue = this.acroField.getOnValue();
           return !!onValue && onValue === this.acroField.getValue();
         };
-        PDFCheckBox2.prototype.addToPage = function(page2, options) {
+        PDFCheckBox2.prototype.addToPage = function(page3, options) {
           var _a, _b, _c, _d, _e, _f;
-          utils_1.assertIs(page2, "page", [[PDFPage_1.default, "PDFPage"]]);
+          utils_1.assertIs(page3, "page", [[PDFPage_1.default, "PDFPage"]]);
           PDFField_1.assertFieldAppearanceOptions(options);
           if (!options)
             options = {};
@@ -26046,13 +26046,13 @@ var require_PDFCheckBox = __commonJS({
             borderWidth: (_e = options.borderWidth) !== null && _e !== void 0 ? _e : 0,
             rotate: (_f = options.rotate) !== null && _f !== void 0 ? _f : rotations_1.degrees(0),
             hidden: options.hidden,
-            page: page2.ref
+            page: page3.ref
           });
           var widgetRef = this.doc.context.register(widget.dict);
           this.acroField.addWidget(widgetRef);
           widget.setAppearanceState(core_1.PDFName.of("Off"));
           this.updateWidgetAppearance(widget, core_1.PDFName.of("Yes"));
-          page2.node.addAnnot(widgetRef);
+          page3.node.addAnnot(widgetRef);
         };
         PDFCheckBox2.prototype.needsAppearancesUpdate = function() {
           var _a;
@@ -26242,9 +26242,9 @@ var require_PDFDropdown = __commonJS({
         PDFDropdown2.prototype.disableSelectOnClick = function() {
           this.acroField.setFlagTo(core_1.AcroChoiceFlags.CommitOnSelChange, false);
         };
-        PDFDropdown2.prototype.addToPage = function(page2, options) {
+        PDFDropdown2.prototype.addToPage = function(page3, options) {
           var _a, _b, _c, _d, _e, _f, _g;
-          utils_1.assertIs(page2, "page", [[PDFPage_1.default, "PDFPage"]]);
+          utils_1.assertIs(page3, "page", [[PDFPage_1.default, "PDFPage"]]);
           PDFField_1.assertFieldAppearanceOptions(options);
           if (!options)
             options = {};
@@ -26267,13 +26267,13 @@ var require_PDFDropdown = __commonJS({
             borderWidth: (_e = options.borderWidth) !== null && _e !== void 0 ? _e : 0,
             rotate: (_f = options.rotate) !== null && _f !== void 0 ? _f : rotations_1.degrees(0),
             hidden: options.hidden,
-            page: page2.ref
+            page: page3.ref
           });
           var widgetRef = this.doc.context.register(widget.dict);
           this.acroField.addWidget(widgetRef);
           var font = (_g = options.font) !== null && _g !== void 0 ? _g : this.doc.getForm().getDefaultFont();
           this.updateWidgetAppearance(widget, font);
-          page2.node.addAnnot(widgetRef);
+          page3.node.addAnnot(widgetRef);
         };
         PDFDropdown2.prototype.needsAppearancesUpdate = function() {
           var _a;
@@ -26438,9 +26438,9 @@ var require_PDFOptionList = __commonJS({
         PDFOptionList2.prototype.disableSelectOnClick = function() {
           this.acroField.setFlagTo(core_1.AcroChoiceFlags.CommitOnSelChange, false);
         };
-        PDFOptionList2.prototype.addToPage = function(page2, options) {
+        PDFOptionList2.prototype.addToPage = function(page3, options) {
           var _a, _b, _c, _d, _e, _f, _g;
-          utils_1.assertIs(page2, "page", [[PDFPage_1.default, "PDFPage"]]);
+          utils_1.assertIs(page3, "page", [[PDFPage_1.default, "PDFPage"]]);
           PDFField_1.assertFieldAppearanceOptions(options);
           if (!options)
             options = {};
@@ -26463,13 +26463,13 @@ var require_PDFOptionList = __commonJS({
             borderWidth: (_e = options.borderWidth) !== null && _e !== void 0 ? _e : 0,
             rotate: (_f = options.rotate) !== null && _f !== void 0 ? _f : rotations_1.degrees(0),
             hidden: options.hidden,
-            page: page2.ref
+            page: page3.ref
           });
           var widgetRef = this.doc.context.register(widget.dict);
           this.acroField.addWidget(widgetRef);
           var font = (_g = options.font) !== null && _g !== void 0 ? _g : this.doc.getForm().getDefaultFont();
           this.updateWidgetAppearance(widget, font);
-          page2.node.addAnnot(widgetRef);
+          page3.node.addAnnot(widgetRef);
         };
         PDFOptionList2.prototype.needsAppearancesUpdate = function() {
           var _a;
@@ -26611,10 +26611,10 @@ var require_PDFRadioGroup = __commonJS({
         PDFRadioGroup2.prototype.disableMutualExclusion = function() {
           this.acroField.setFlagTo(core_1.AcroButtonFlags.RadiosInUnison, true);
         };
-        PDFRadioGroup2.prototype.addOptionToPage = function(option, page2, options) {
+        PDFRadioGroup2.prototype.addOptionToPage = function(option, page3, options) {
           var _a, _b, _c, _d, _e, _f, _g, _h, _j;
           utils_1.assertIs(option, "option", ["string"]);
-          utils_1.assertIs(page2, "page", [[PDFPage_1.default, "PDFPage"]]);
+          utils_1.assertIs(page3, "page", [[PDFPage_1.default, "PDFPage"]]);
           PDFField_1.assertFieldAppearanceOptions(options);
           var widget = this.createWidget({
             x: (_a = options === null || options === void 0 ? void 0 : options.x) !== null && _a !== void 0 ? _a : 0,
@@ -26627,13 +26627,13 @@ var require_PDFRadioGroup = __commonJS({
             borderWidth: (_h = options === null || options === void 0 ? void 0 : options.borderWidth) !== null && _h !== void 0 ? _h : 1,
             rotate: (_j = options === null || options === void 0 ? void 0 : options.rotate) !== null && _j !== void 0 ? _j : rotations_1.degrees(0),
             hidden: options === null || options === void 0 ? void 0 : options.hidden,
-            page: page2.ref
+            page: page3.ref
           });
           var widgetRef = this.doc.context.register(widget.dict);
           var apStateValue = this.acroField.addWidgetWithOpt(widgetRef, core_1.PDFHexString.fromText(option), !this.isMutuallyExclusive());
           widget.setAppearanceState(core_1.PDFName.of("Off"));
           this.updateWidgetAppearance(widget, apStateValue);
-          page2.node.addAnnot(widgetRef);
+          page3.node.addAnnot(widgetRef);
         };
         PDFRadioGroup2.prototype.needsAppearancesUpdate = function() {
           var _a;
@@ -26879,9 +26879,9 @@ var require_PDFTextField = __commonJS({
         PDFTextField3.prototype.disableRichFormatting = function() {
           this.acroField.setFlagTo(core_1.AcroTextFlags.RichText, false);
         };
-        PDFTextField3.prototype.addToPage = function(page2, options) {
+        PDFTextField3.prototype.addToPage = function(page3, options) {
           var _a, _b, _c, _d, _e, _f, _g;
-          utils_1.assertIs(page2, "page", [[PDFPage_1.default, "PDFPage"]]);
+          utils_1.assertIs(page3, "page", [[PDFPage_1.default, "PDFPage"]]);
           PDFField_1.assertFieldAppearanceOptions(options);
           if (!options)
             options = {};
@@ -26904,13 +26904,13 @@ var require_PDFTextField = __commonJS({
             borderWidth: (_e = options.borderWidth) !== null && _e !== void 0 ? _e : 0,
             rotate: (_f = options.rotate) !== null && _f !== void 0 ? _f : rotations_1.degrees(0),
             hidden: options.hidden,
-            page: page2.ref
+            page: page3.ref
           });
           var widgetRef = this.doc.context.register(widget.dict);
           this.acroField.addWidget(widgetRef);
           var font = (_g = options.font) !== null && _g !== void 0 ? _g : this.doc.getForm().getDefaultFont();
           this.updateWidgetAppearance(widget, font);
-          page2.node.addAnnot(widgetRef);
+          page3.node.addAnnot(widgetRef);
         };
         PDFTextField3.prototype.needsAppearancesUpdate = function() {
           var _a;
@@ -27166,9 +27166,9 @@ var require_PDFForm = __commonJS({
             var widgets = field.acroField.getWidgets();
             for (var j = 0, lenWidgets = widgets.length; j < lenWidgets; j++) {
               var widget = widgets[j];
-              var page2 = this.findWidgetPage(widget);
+              var page3 = this.findWidgetPage(widget);
               var widgetRef = this.findWidgetAppearanceRef(field, widget);
-              var xObjectKey = page2.node.newXObject("FlatWidget", widgetRef);
+              var xObjectKey = page3.node.newXObject("FlatWidget", widgetRef);
               var rectangle = widget.getRectangle();
               var operators = tslib_1.__spreadArrays([
                 operators_1.pushGraphicsState(),
@@ -27177,7 +27177,7 @@ var require_PDFForm = __commonJS({
                 operators_1.drawObject(xObjectKey),
                 operators_1.popGraphicsState()
               ]).filter(Boolean);
-              page2.pushOperators.apply(page2, operators);
+              page3.pushOperators.apply(page3, operators);
             }
             this.removeField(field);
           }
@@ -27188,12 +27188,12 @@ var require_PDFForm = __commonJS({
           for (var i = 0, len = widgets.length; i < len; i++) {
             var widget = widgets[i];
             var widgetRef = this.findWidgetAppearanceRef(field, widget);
-            var page2 = this.findWidgetPage(widget);
-            pages.add(page2);
-            page2.node.removeAnnot(widgetRef);
+            var page3 = this.findWidgetPage(widget);
+            pages.add(page3);
+            page3.node.removeAnnot(widgetRef);
           }
-          pages.forEach(function(page3) {
-            return page3.node.removeAnnot(field.ref);
+          pages.forEach(function(page4) {
+            return page4.node.removeAnnot(field.ref);
           });
           this.acroForm.removeField(field.acroField);
           var fieldKids = field.acroField.normalizedEntries().Kids;
@@ -27234,20 +27234,20 @@ var require_PDFForm = __commonJS({
         };
         PDFForm2.prototype.findWidgetPage = function(widget) {
           var pageRef = widget.P();
-          var page2 = this.doc.getPages().find(function(x) {
+          var page3 = this.doc.getPages().find(function(x) {
             return x.ref === pageRef;
           });
-          if (page2 === void 0) {
+          if (page3 === void 0) {
             var widgetRef = this.doc.context.getObjectRef(widget.dict);
             if (widgetRef === void 0) {
               throw new Error("Could not find PDFRef for PDFObject");
             }
-            page2 = this.doc.findPageForAnnotationRef(widgetRef);
-            if (page2 === void 0) {
+            page3 = this.doc.findPageForAnnotationRef(widgetRef);
+            if (page3 === void 0) {
               throw new Error("Could not find page for PDFRef " + widgetRef);
             }
           }
-          return page2;
+          return page3;
         };
         PDFForm2.prototype.findWidgetAppearanceRef = function(field, widget) {
           var _a;
@@ -27640,12 +27640,12 @@ var require_PDFDocument = __commonJS({
             var pages = [];
             _this.catalog.Pages().traverse(function(node, ref) {
               if (node instanceof core_1.PDFPageLeaf) {
-                var page2 = _this.pageMap.get(node);
-                if (!page2) {
-                  page2 = PDFPage_1.default.of(node, ref, _this);
-                  _this.pageMap.set(node, page2);
+                var page3 = _this.pageMap.get(node);
+                if (!page3) {
+                  page3 = PDFPage_1.default.of(node, ref, _this);
+                  _this.pageMap.set(node, page3);
                 }
-                pages.push(page2);
+                pages.push(page3);
               }
             });
             return pages;
@@ -27852,27 +27852,27 @@ var require_PDFDocument = __commonJS({
           this.catalog.removeLeafNode(index);
           this.pageCount = pageCount - 1;
         };
-        PDFDocument6.prototype.addPage = function(page2) {
-          utils_1.assertIs(page2, "page", ["undefined", [PDFPage_1.default, "PDFPage"], Array]);
-          return this.insertPage(this.getPageCount(), page2);
+        PDFDocument6.prototype.addPage = function(page3) {
+          utils_1.assertIs(page3, "page", ["undefined", [PDFPage_1.default, "PDFPage"], Array]);
+          return this.insertPage(this.getPageCount(), page3);
         };
-        PDFDocument6.prototype.insertPage = function(index, page2) {
+        PDFDocument6.prototype.insertPage = function(index, page3) {
           var pageCount = this.getPageCount();
           utils_1.assertRange(index, "index", 0, pageCount);
-          utils_1.assertIs(page2, "page", ["undefined", [PDFPage_1.default, "PDFPage"], Array]);
-          if (!page2 || Array.isArray(page2)) {
-            var dims = Array.isArray(page2) ? page2 : sizes_1.PageSizes.A4;
-            page2 = PDFPage_1.default.create(this);
-            page2.setSize.apply(page2, dims);
-          } else if (page2.doc !== this) {
+          utils_1.assertIs(page3, "page", ["undefined", [PDFPage_1.default, "PDFPage"], Array]);
+          if (!page3 || Array.isArray(page3)) {
+            var dims = Array.isArray(page3) ? page3 : sizes_1.PageSizes.A4;
+            page3 = PDFPage_1.default.create(this);
+            page3.setSize.apply(page3, dims);
+          } else if (page3.doc !== this) {
             throw new errors_1.ForeignPageError();
           }
-          var parentRef = this.catalog.insertLeafNode(page2.ref, index);
-          page2.node.setParent(parentRef);
-          this.pageMap.set(page2.node, page2);
+          var parentRef = this.catalog.insertLeafNode(page3.ref, index);
+          page3.node.setParent(parentRef);
+          this.pageMap.set(page3.node, page3);
           this.pageCache.invalidate();
           this.pageCount = pageCount + 1;
-          return page2;
+          return page3;
         };
         PDFDocument6.prototype.copyPages = function(srcDoc, indices) {
           return tslib_1.__awaiter(this, void 0, void 0, function() {
@@ -28101,14 +28101,14 @@ var require_PDFDocument = __commonJS({
             });
           });
         };
-        PDFDocument6.prototype.embedPage = function(page2, boundingBox, transformationMatrix) {
+        PDFDocument6.prototype.embedPage = function(page3, boundingBox, transformationMatrix) {
           return tslib_1.__awaiter(this, void 0, void 0, function() {
             var embeddedPage;
             return tslib_1.__generator(this, function(_a) {
               switch (_a.label) {
                 case 0:
-                  utils_1.assertIs(page2, "page", [[PDFPage_1.default, "PDFPage"]]);
-                  return [4, this.embedPages([page2], [boundingBox], [transformationMatrix])];
+                  utils_1.assertIs(page3, "page", [[PDFPage_1.default, "PDFPage"]]);
+                  return [4, this.embedPages([page3], [boundingBox], [transformationMatrix])];
                 case 1:
                   embeddedPage = _a.sent()[0];
                   return [2, embeddedPage];
@@ -28124,7 +28124,7 @@ var require_PDFDocument = __commonJS({
             transformationMatrices = [];
           }
           return tslib_1.__awaiter(this, void 0, void 0, function() {
-            var idx, len, currPage, nextPage, context, maybeCopyPage, embeddedPages, idx, len, page2, box, matrix, embedder, ref;
+            var idx, len, currPage, nextPage, context, maybeCopyPage, embeddedPages, idx, len, page3, box, matrix, embedder, ref;
             var _a;
             return tslib_1.__generator(this, function(_b) {
               switch (_b.label) {
@@ -28147,10 +28147,10 @@ var require_PDFDocument = __commonJS({
                   _b.label = 1;
                 case 1:
                   if (!(idx < len)) return [3, 4];
-                  page2 = maybeCopyPage(pages[idx].node);
+                  page3 = maybeCopyPage(pages[idx].node);
                   box = boundingBoxes[idx];
                   matrix = transformationMatrices[idx];
-                  return [4, core_1.PDFPageEmbedder.for(page2, box, matrix)];
+                  return [4, core_1.PDFPageEmbedder.for(page3, box, matrix)];
                 case 2:
                   embedder = _b.sent();
                   ref = this.context.nextRef();
@@ -28247,10 +28247,10 @@ var require_PDFDocument = __commonJS({
         PDFDocument6.prototype.findPageForAnnotationRef = function(ref) {
           var pages = this.getPages();
           for (var idx = 0, len = pages.length; idx < len; idx++) {
-            var page2 = pages[idx];
-            var annotations = page2.node.Annots();
+            var page3 = pages[idx];
+            var annotations = page3.node.Annots();
             if ((annotations === null || annotations === void 0 ? void 0 : annotations.indexOf(ref)) !== void 0) {
-              return page2;
+              return page3;
             }
           }
           return void 0;
@@ -29056,10 +29056,10 @@ var require_PDFButton = __commonJS({
           this.acroField.setFontSize(fontSize);
           this.markAsDirty();
         };
-        PDFButton2.prototype.addToPage = function(text2, page2, options) {
+        PDFButton2.prototype.addToPage = function(text2, page3, options) {
           var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l;
           utils_1.assertOrUndefined(text2, "text", ["string"]);
-          utils_1.assertOrUndefined(page2, "page", [[PDFPage_1.default, "PDFPage"]]);
+          utils_1.assertOrUndefined(page3, "page", [[PDFPage_1.default, "PDFPage"]]);
           PDFField_1.assertFieldAppearanceOptions(options);
           var widget = this.createWidget({
             x: ((_a = options === null || options === void 0 ? void 0 : options.x) !== null && _a !== void 0 ? _a : 0) - ((_b = options === null || options === void 0 ? void 0 : options.borderWidth) !== null && _b !== void 0 ? _b : 0) / 2,
@@ -29073,13 +29073,13 @@ var require_PDFButton = __commonJS({
             rotate: (_k = options === null || options === void 0 ? void 0 : options.rotate) !== null && _k !== void 0 ? _k : rotations_1.degrees(0),
             caption: text2,
             hidden: options === null || options === void 0 ? void 0 : options.hidden,
-            page: page2.ref
+            page: page3.ref
           });
           var widgetRef = this.doc.context.register(widget.dict);
           this.acroField.addWidget(widgetRef);
           var font = (_l = options === null || options === void 0 ? void 0 : options.font) !== null && _l !== void 0 ? _l : this.doc.getForm().getDefaultFont();
           this.updateWidgetAppearance(widget, font);
-          page2.node.addAnnot(widgetRef);
+          page3.node.addAnnot(widgetRef);
         };
         PDFButton2.prototype.needsAppearancesUpdate = function() {
           var _a;
@@ -29372,14 +29372,14 @@ function checkInputs(input, taxYear2 = 2026) {
       else if (list === "w2s" && item.box1 === void 0) odd(`w2s[${j}].box1missing`, `w2s[${j}]`, "No box 1 was entered, so wages count as $0. Enter box 1 from the W-2, or confirm it is blank.");
     });
   }
-  const canon = (v) => Array.isArray(v) ? `[${v.map(canon).join(",")}]` : v && typeof v === "object" ? `{${Object.keys(v).sort().filter((k) => typeof v[k] !== "string" || k === "code" || k === "codes").map((k) => `${k}:${canon(v[k])}`).join(",")}}` : JSON.stringify(v);
+  const canon2 = (v) => Array.isArray(v) ? `[${v.map(canon2).join(",")}]` : v && typeof v === "object" ? `{${Object.keys(v).sort().filter((k) => typeof v[k] !== "string" || k === "code" || k === "codes").map((k) => `${k}:${canon2(v[k])}`).join(",")}}` : JSON.stringify(v);
   const hasAmount = (v) => Array.isArray(v) ? v.some(hasAmount) : v && typeof v === "object" ? Object.values(v).some(hasAmount) : typeof v === "number" && v !== 0;
   for (const [list, items] of Object.entries(input)) {
     if (!Array.isArray(items) || list === "sources" || list === "confirmedUnusual") continue;
     const seen = /* @__PURE__ */ new Map();
     items.forEach((item, j) => {
       if (!item || typeof item !== "object" || !hasAmount(item)) return;
-      const key2 = canon(item);
+      const key2 = canon2(item);
       if (seen.has(key2)) odd(`duplicate.${list}[${j}]`, `${list}[${j}]`, `Every amount matches ${list}[${seen.get(key2)}]. If this is the same form entered twice (imported and also typed, or listed twice), remove one: as it stands the income is counted twice. Confirm only if the filer has two separate forms with identical amounts.`);
       else seen.set(key2, j);
     });
@@ -29403,7 +29403,7 @@ var init_input_checks = __esm({
 });
 
 // mcp/provenance.mjs
-import crypto from "node:crypto";
+import crypto2 from "node:crypto";
 function seal(input, items) {
   return items.filter((s) => at(input, s.where) !== void 0).map((s) => ({ where: s.where, how: s.how, file: s.file, session: SESSION, seal: mac(s.how, s.file, at(input, s.where)) }));
 }
@@ -29416,7 +29416,7 @@ function trace(input, sources = []) {
     const base = { where, source: s.how, file: s.file };
     if (!s.seal) return out.push({ ...base, status: "source named but not sealed: can't check it" });
     if (s.session !== SESSION) return out.push({ ...base, status: "sealed in an earlier session: can't check it now (re-import to check)" });
-    const ok = /^[0-9a-f]{64}$/.test(s.seal) && crypto.timingSafeEqual(Buffer.from(s.seal, "hex"), Buffer.from(mac(s.how, s.file, item), "hex"));
+    const ok = /^[0-9a-f]{64}$/.test(s.seal) && crypto2.timingSafeEqual(Buffer.from(s.seal, "hex"), Buffer.from(mac(s.how, s.file, item), "hex"));
     out.push({ ...base, status: ok ? "unchanged since it was read" : "CHANGED after it was read from the file" });
   });
   return out;
@@ -29424,12 +29424,12 @@ function trace(input, sources = []) {
 var TOOL, KEY, SESSION, canonical, sha256, mac, GROUPS, at, changedAfterImport;
 var init_provenance = __esm({
   "mcp/provenance.mjs"() {
-    TOOL = { name: "tax-guard", version: "0.26.0" };
-    KEY = crypto.randomBytes(32);
-    SESSION = crypto.createHash("sha256").update(KEY).digest("hex").slice(0, 12);
+    TOOL = { name: "tax-guard", version: "0.27.0" };
+    KEY = crypto2.randomBytes(32);
+    SESSION = crypto2.createHash("sha256").update(KEY).digest("hex").slice(0, 12);
     canonical = (v) => Array.isArray(v) ? `[${v.map(canonical).join(",")}]` : v && typeof v === "object" ? `{${Object.keys(v).sort().filter((k) => v[k] !== void 0).map((k) => `${JSON.stringify(k)}:${canonical(v[k])}`).join(",")}}` : JSON.stringify(v);
-    sha256 = (data) => crypto.createHash("sha256").update(data).digest("hex");
-    mac = (how, file, item) => crypto.createHmac("sha256", KEY).update(canonical({ how, file, item })).digest("hex");
+    sha256 = (data) => crypto2.createHash("sha256").update(data).digest("hex");
+    mac = (how, file, item) => crypto2.createHmac("sha256", KEY).update(canonical({ how, file, item })).digest("hex");
     GROUPS = ["w2s", "interest", "dividends", "sales", "retirement", "socialSecurity", "nec", "businesses", "mortgages", "vehicleLoans"];
     at = (input, where) => {
       const m = where.match(/^(\w+)\[(\d+)\]$/);
@@ -29630,7 +29630,7 @@ async function f8995Rows(pdf, form, { out, filled, blanks }) {
   if (rows.length > 5) blanks.push({ where: "Form 8995 line 1 statement", reason: "More than five businesses: attach a statement with the rest (line 2 already includes them)" });
   if (rows.filter((r) => r.qbi).length > 1) blanks.push({ where: "Form 8995 line 1 column (c)", reason: out.form8995.note });
 }
-async function fillForms(input, { taxYear: taxYear2 = 2025 } = {}) {
+async function fillForms(input, { taxYear: taxYear2 = 2025, answers = [] } = {}) {
   if (taxYear2 !== 2025) throw new Error("The form filler only has the 2025 forms so far (taxYear 2025)");
   const out = E.evaluate(input);
   if (out.questions.length) {
@@ -29730,7 +29730,7 @@ async function fillForms(input, { taxYear: taxYear2 = 2025 } = {}) {
   if ((input.businesses || []).length) blanks.push({ where: "Schedule C", reason: "Not filled yet: the checker figures lines 1-31 (see its scheduleC output), but this tool does not write Schedule C" });
   if (nz2(F("/form6781Line7"))) blanks.push({ where: "Form 6781", reason: `Not filled by this tool: line 7 is ${fmt(F("/form6781Line7"))}, line 8 ${fmt(F("/form6781Line8"))}, line 9 ${fmt(F("/form6781Line9"))} (already on Schedule D lines 4 and 11)` });
   if (!F("/form8995Computed") && nz2(F("/form1040Line13b"))) blanks.push({ where: "Form 8995 or 8995-A (QBI deduction)", reason: "The deduction on line 13a is the amount you entered (Form 8995-A or K-1 amounts); this tool does not fill those forms" });
-  return { forms, filled, blanks, stops: out.stops, flags: out.flags, checks, sources, explain: explain(out, filled, blanks, checks, sources) };
+  return { forms, filled, blanks, stops: out.stops, flags: out.flags, checks, sources, explain: explain(out, filled, blanks, checks, sources, answers) };
 }
 async function loadBlank(doc) {
   const v = MANIFEST[doc].versions.at(-1);
@@ -29814,7 +29814,7 @@ function fill8949(pdf, box, rows, { filled }) {
   });
   for (const c of "degh") if (tot[c]) f.getTextField(P.totals[c]).setText(fmt(tot[c]));
 }
-function explain(out, filled, blanks, checks, sources) {
+function explain(out, filled, blanks, checks, sources, answers = []) {
   const L = [];
   L.push("# How each line was figured (2025)", "");
   L.push("Every amount below came from the checker, which follows the IRS rules cited at the end. Amounts are rounded to whole dollars.");
@@ -29831,6 +29831,10 @@ function explain(out, filled, blanks, checks, sources) {
   if (out.flags?.length) {
     L.push("", "## Checks to make", "");
     for (const fl of out.flags) L.push(`- ${fl.label}`);
+  }
+  if (answers.length) {
+    L.push("", "## Your answers (read each one: every one changes your tax)", "", "| Question | Answer used |", "|---|---|");
+    for (const a of answers) L.push(`| ${String(a.text).replace(/\|/g, "/").replace(/\n/g, " ")} | ${a.show} |`);
   }
   L.push("", "## Where the numbers came from", "", "| Item | Source | Status |", "|---|---|---|");
   for (const t of sources) L.push(`| ${t.where} | ${t.source}${t.file ? ` (${t.file})` : ""} | ${t.status} |`);
@@ -30191,7 +30195,7 @@ __export(identity_exports, {
 import fs5 from "node:fs";
 import path5 from "node:path";
 import http from "node:http";
-import crypto2 from "node:crypto";
+import crypto3 from "node:crypto";
 function draftKind(file) {
   const m = /^(f[0-9a-z]+?)(?:_([a-z0-9]+))?_2025\.pdf$/.exec(file);
   if (!m) return null;
@@ -30452,8 +30456,8 @@ async function startIdentity({ folder, finalDir, allowSyncedFolder = false, time
   const pdfs = receipt.files.filter((x) => x.file.endsWith(".pdf"));
   const unknown2 = pdfs.filter((x) => !draftKind(x.file) || !(draftKind(x.file).doc === "f1040-2025" || HEADERS[draftKind(x.file).doc]));
   if (unknown2.length) throw new Error(`No identity map for: ${unknown2.map((x) => x.file).join(", ")}`);
-  const token = crypto2.randomBytes(32).toString("base64url");
-  const id = crypto2.randomUUID();
+  const token = crypto3.randomBytes(32).toString("base64url");
+  const id = crypto3.randomUUID();
   const nonces = /* @__PURE__ */ new Set();
   let bad = 0, resolveDone;
   const done = new Promise((r) => {
@@ -30511,7 +30515,7 @@ async function startIdentity({ folder, finalDir, allowSyncedFolder = false, time
   };
   const forms = [...new Set(pdfs.map((x) => ({ "f1040-2025": "Form 1040" })[draftKind(x.file).doc] || draftKind(x.file).doc.replace("-2025", "").replace(/^f1040s/, "Schedule ").replace(/^f/, "Form ")))];
   const freshPage = (res, code, extra = {}) => {
-    const nonce = crypto2.randomBytes(18).toString("base64url");
+    const nonce = crypto3.randomBytes(18).toString("base64url");
     nonces.add(nonce);
     send(res, code, page({ need, nonce, forms, ...extra }));
   };
@@ -30714,6 +30718,158 @@ var init_identity = __esm({
     active = null;
     identityStatus = () => active ? active.public() : { state: "none", note: "No identity page has been opened in this session." };
     REMOTE_ADVICE = "Names, SSNs, address and bank numbers must not go through the chat. Open the draft PDFs on your own computer and type them into the forms by hand (Adobe Reader, Preview or a browser's PDF viewer can fill them). If you are in fact on your own computer with a browser, set the environment variable TAX_GUARD_LOCAL_BROWSER=1 for this server and try again.";
+  }
+});
+
+// mcp/confirm_answers.mjs
+var confirm_answers_exports = {};
+__export(confirm_answers_exports, {
+  answersToConfirm: () => answersToConfirm,
+  checkConfirmation: () => checkConfirmation,
+  confirmStatus: () => confirmStatus,
+  confirmationFor: () => confirmationFor,
+  startConfirm: () => startConfirm
+});
+import http2 from "node:http";
+import crypto4 from "node:crypto";
+function answersToConfirm(input, describe2 = () => null) {
+  const items = [{ path: "filingStatus", value: input.filingStatus, text: "Filing status", show: { single: "Single", mfj: "Married filing jointly", mfs: "Married filing separately", hoh: "Head of household", qss: "Qualifying surviving spouse" }[input.filingStatus] ?? String(input.filingStatus) }];
+  const walk = (v, p) => {
+    if (Array.isArray(v)) return v.forEach((x, i) => walk(x, `${p}[${i}]`));
+    if (v && typeof v === "object") return Object.entries(v).forEach(([k, x]) => walk(x, p ? `${p}.${k}` : k));
+    if (typeof v === "boolean") items.push({ path: p, value: v, text: describe2(p) || p, show: v ? "Yes" : "No" });
+  };
+  for (const [k, v] of Object.entries(input)) if (!["sources", "confirmedUnusual", "filingStatus", "taxYear", "outDir", "allowSyncedFolder"].includes(k)) walk(v, k);
+  for (const id of input.confirmedUnusual || []) items.push({ path: `confirmedUnusual:${id}`, value: true, text: `You checked this number against your paper form: ${id}`, show: "Checked" });
+  return items;
+}
+function checkConfirmation(input, confirmation, describe2) {
+  if (!confirmation) return "the filer has not confirmed the answers (run tax_confirm_answers first)";
+  const want = confirmationFor(answersToConfirm(input, describe2));
+  const h = (x) => crypto4.createHash("sha256").update(String(x)).digest();
+  return crypto4.timingSafeEqual(h(want), h(confirmation)) ? null : "the answers changed since the filer confirmed them, or the confirmation is from another session: run tax_confirm_answers again";
+}
+function page2({ items, nonce, error: error2 }) {
+  const rows = items.map((it, i) => `<tr><td>${esc3(it.text)}</td><td class="v">${esc3(it.show)}</td><td><label><input type="radio" name="a${i}" value="ok" required> Right</label> <label><input type="radio" name="a${i}" value="wrong"> Wrong</label></td></tr>`).join("");
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="referrer" content="no-referrer"><title>Check your answers</title>
+<style>body{font:16px/1.45 system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem;color:#1b1b1b}table{border-collapse:collapse;width:100%}td{border-top:1px solid #ddd;padding:.5rem;vertical-align:top}td.v{font-weight:600;white-space:nowrap}.box{background:#f4f6f8;border-radius:8px;padding:.75rem 1rem}.err{color:#b00020;font-weight:600}button{font:inherit;padding:.5rem 1.2rem;margin-top:1rem}</style></head><body>
+<h1>Check your answers before your forms are filled</h1>
+<div class="box">These are the answers your assistant used. <b>Each one changes your tax.</b> Mark each <i>Right</i> only if it's true for you. If any is wrong, mark it <i>Wrong</i>: nothing will be filled, and your assistant will be told which ones to ask you about again. This page runs on your own computer (127.0.0.1).</div>
+${error2 ? `<p class="err">${esc3(error2)}</p>` : ""}
+<form method="post"><input type="hidden" name="nonce" value="${esc3(nonce)}"><table>${rows}</table><button type="submit">Send</button></form></body></html>`;
+}
+async function startConfirm(input, { describe: describe2, timeoutMs = 15 * 60 * 1e3, maxBadRequests = 25 } = {}) {
+  const remote = remoteSession();
+  if (remote) throw new Error(`The answer check page can't be used here: ${remote}, so your browser can't reach it. Go through each answer with the filer in plain words instead; the filled forms will list every answer on the "how each line was figured" page for the filer to check before signing. (${REMOTE_ADVICE.split(". ").slice(-1)[0]})`);
+  if (active2?.state === "waiting") throw new Error("An answer check page is already open. Finish it, or wait for it to time out (tax_confirm_answers_status).");
+  const items = answersToConfirm(input, describe2);
+  const token = crypto4.randomBytes(32).toString("base64url"), nonces = /* @__PURE__ */ new Set();
+  let bad = 0;
+  const st = {
+    state: "waiting",
+    opened_at: (/* @__PURE__ */ new Date()).toISOString(),
+    result: null,
+    public() {
+      return {
+        state: this.state,
+        opened_at: this.opened_at,
+        ...this.result || {},
+        note: { waiting: "The page is open and waiting for the filer.", confirmed: "The filer confirmed every answer. Pass answers_confirmation to tax_fill_forms with the same input.", rejected: "The filer marked some answers wrong: ask about those again, then open a new check.", expired: "The page timed out; nothing was confirmed.", closed: "The page closed; nothing was confirmed." }[this.state]
+      };
+    }
+  };
+  active2 = st;
+  const server2 = http2.createServer();
+  const finish = (state) => {
+    if (st.state !== "waiting") return;
+    st.state = state;
+    clearTimeout(timer);
+    server2.close();
+    server2.closeAllConnections?.();
+  };
+  const timer = setTimeout(() => finish("expired"), timeoutMs);
+  timer.unref?.();
+  const headers = {
+    "Content-Type": "text/html; charset=utf-8",
+    "Cache-Control": "no-store",
+    "Referrer-Policy": "no-referrer",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Cross-Origin-Resource-Policy": "same-origin"
+  };
+  const send = (res, code, body) => {
+    res.writeHead(code, headers);
+    res.end(body);
+  };
+  const refuse = (res, code, msg) => {
+    if (++bad >= maxBadRequests) setImmediate(() => finish("closed"));
+    send(res, code, `<!doctype html><title>${code}</title><p>${esc3(msg)}</p>`);
+  };
+  const fresh = (res, code, error2) => {
+    const nonce = crypto4.randomBytes(18).toString("base64url");
+    nonces.add(nonce);
+    send(res, code, page2({ items, nonce, error: error2 }));
+  };
+  server2.on("request", (req, res) => {
+    const port = server2.address().port;
+    if (req.headers.host !== `127.0.0.1:${port}` && req.headers.host !== `localhost:${port}`) return refuse(res, 421, "Wrong address");
+    const url = new URL(req.url, `http://127.0.0.1:${port}`);
+    if (url.pathname !== `/${token}` || url.search) return refuse(res, 404, "Not found");
+    if (st.state !== "waiting") return send(res, 410, "<!doctype html><p>This page has closed.</p>");
+    if (req.method === "GET") return fresh(res, 200);
+    if (req.method !== "POST") return refuse(res, 405, "Not allowed");
+    const origin = req.headers.origin;
+    if (!origin || origin !== `http://127.0.0.1:${port}` && origin !== `http://localhost:${port}`) return refuse(res, 403, "Refused: the form must be sent from this page");
+    if (req.headers["sec-fetch-site"] && !["same-origin", "none"].includes(req.headers["sec-fetch-site"])) return refuse(res, 403, "Refused: the form must be sent from this page");
+    if (!String(req.headers["content-type"] || "").startsWith("application/x-www-form-urlencoded")) return refuse(res, 415, "Refused");
+    let body = "", size = 0;
+    req.on("data", (c) => {
+      size += c.length;
+      if (size > 32768) {
+        req.destroy();
+        return;
+      }
+      body += c;
+    });
+    req.on("end", () => {
+      if (size > 32768) return;
+      const form = Object.fromEntries(new URLSearchParams(body));
+      if (!nonces.has(form.nonce)) return refuse(res, 403, "This form has expired. Reload the page.");
+      nonces.delete(form.nonce);
+      const missing = items.filter((_, i) => !["ok", "wrong"].includes(form[`a${i}`]));
+      if (missing.length) return fresh(res, 400, `Please mark every answer (${missing.length} left).`);
+      const wrong = items.filter((_, i) => form[`a${i}`] === "wrong");
+      if (wrong.length) {
+        st.result = { wrong: wrong.map((w) => ({ answer: w.path, shown: w.show, question: w.text })) };
+        send(res, 200, "<!doctype html><p>Thanks. Nothing was filled. Your assistant will ask you about the answers you marked wrong.</p>");
+        finish("rejected");
+      } else {
+        st.result = { answers_confirmation: confirmationFor(items), confirmed: items.length };
+        send(res, 200, "<!doctype html><p>Thanks. Your answers are confirmed. You can close this page.</p>");
+        finish("confirmed");
+      }
+    });
+  });
+  await new Promise((r, j) => {
+    server2.once("error", j);
+    server2.listen(0, "127.0.0.1", r);
+  });
+  st.url = `http://127.0.0.1:${server2.address().port}/${token}`;
+  st.close = () => finish("closed");
+  return { url: st.url, count: items.length, state: st };
+}
+var KEY2, esc3, active2, canon, confirmationFor, confirmStatus;
+var init_confirm_answers = __esm({
+  async "mcp/confirm_answers.mjs"() {
+    await init_identity();
+    KEY2 = crypto4.randomBytes(32);
+    esc3 = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    active2 = null;
+    canon = (items) => JSON.stringify(items.map((i) => [i.path, i.value]));
+    confirmationFor = (items) => crypto4.createHmac("sha256", KEY2).update(canon(items)).digest("base64url");
+    confirmStatus = () => active2 ? active2.public() : { state: "none", note: "No answer check has been opened in this session." };
   }
 });
 
@@ -46971,7 +47127,7 @@ var Input = {
     adjustedGrossIncome: money3.optional().describe("Form 1040 line 11a. Give it only when the filer has income or adjustments this tool does not add up (answers.hasOtherIncomeOrAdjustments true). Otherwise the tool adds it up and flags a typed value that disagrees."),
     canBeClaimedAsDependent: external_exports.boolean().optional(),
     spouseItemizes: external_exports.boolean().optional().describe("Married filing separately only"),
-    agedBlindBoxes: external_exports.number().int().min(0).max(4).optional().describe("Count of: born before Jan 2 1962; blind; spouse born before Jan 2 1962; spouse blind"),
+    agedBlindBoxes: external_exports.number().int().min(0).max(4).optional().describe("Count of: born before Jan 2 1962; blind; spouse born before Jan 2 1962; spouse blind (2025: Jan 2 1961). Left blank, it counts the age boxes the youBornBefore/spouseBornBefore answers imply; type it when anyone is blind"),
     medicalExpenses: money3.optional().describe("Unreimbursed medical and dental expenses"),
     stateLocalIncomeOrSalesTax: money3.optional().describe("State and local income taxes paid in 2026 (or general sales taxes instead, not both). Leave out to use the W-2 boxes 17 and 19 total."),
     realEstateTax: money3.optional(),
@@ -47027,6 +47183,10 @@ var Input = {
     schedule1AOtherItems: external_exports.boolean().optional().describe("With other income: tips or overtime on 1099-NEC/MISC/K or Form 4137, or excluded Puerto Rico income, Form 2555 or 4563"),
     taxableIncome: money3.optional().describe("Form 1040 line 15. Optional: the tool figures it; a typed value that disagrees is flagged."),
     otherIncomeIncludesEarnedIncome: external_exports.boolean().optional().describe("With other income: does it include earned income (tips not on a W-2, household wages without a W-2, Medicaid waiver payments, disability pension before minimum retirement age)? true stops the family credits."),
+    hohConsideredUnmarried: external_exports.boolean().optional().describe("Head of household only: unmarried, or considered unmarried, at year end (see the question text). Ask; false stops."),
+    hohHomeAndQualifyingPerson: external_exports.boolean().optional().describe("Head of household only: paid over half the cost of a home shared over half the year with a qualifying person (or a dependent parent's home all year). Ask; false stops."),
+    qssSpouseDiedInTime: external_exports.boolean().optional().describe("Qualifying surviving spouse only: spouse died in one of the two prior years and no remarriage. Ask; false stops."),
+    qssOtherConditions: external_exports.boolean().optional().describe("Qualifying surviving spouse only: dependent child or stepchild lived in the home all year, paid over half its cost, could have filed jointly the year the spouse died. Ask; false stops."),
     owesScheduleTwoPartOne: external_exports.boolean().optional().describe("Must repay excess advance premium tax credit (Form 8962) or owes another Schedule 2 line 1 amount. AMT is figured, not asked. Asked when credits apply; true stops."),
     hasOtherNonrefundableCredits: external_exports.boolean().optional().describe("Claims another nonrefundable credit (education, saver's, energy, adoption, mortgage interest certificate, elderly or disabled). true stops."),
     ctcFilerSsn: external_exports.boolean().optional().describe("The filer (or one spouse on a joint return) has an SSN valid for work issued by the due date; the other has an SSN or ITIN"),
@@ -47181,16 +47341,25 @@ tool(
 );
 tool(
   "tax_fill_forms",
-  'Fill the 2025 IRS PDF forms (Form 1040 and Schedules 1, 1-A, 2, 3, A, B, D, SE, Forms 8949, 8606, 8959) from the same input tax1099_prepare takes, and write them to outDir with a "how each line was figured" page. Fills only lines the checker figured; every other line stays blank and the page says why. Never fills names, SSNs, addresses, bank numbers or signatures: afterwards, tax_add_identity lets the filer add those on a private local page you never see. Refuses while tax1099_prepare still has questions. The filer must review, complete and sign: this does not e-file. taxYear must be 2025 for now.',
+  `Fill the 2025 IRS PDF forms (Form 1040 and Schedules 1, 1-A, 2, 3, A, B, D, SE, Forms 8949, 8606, 8959) from the same input tax1099_prepare takes, and write them to outDir with a "how each line was figured" page. Fills only lines the checker figured; every other line stays blank and the page says why. Never fills names, SSNs, addresses, bank numbers or signatures: afterwards, tax_add_identity lets the filer add those on a private local page you never see. Refuses while tax1099_prepare still has questions, and (on the filer's own computer) until the filer has checked every yes/no answer on the private page from tax_confirm_answers. The filer must review, complete and sign: this does not e-file. taxYear must be 2025 for now.`,
   {
     ...Input,
     outDir: external_exports.string().describe("Absolute path of a folder to write the filled PDFs into (created if missing, owner-only). Synced folders (iCloud Drive, Desktop/Documents on a Mac, Dropbox, OneDrive, Google Drive, Box) are refused."),
-    allowSyncedFolder: external_exports.boolean().optional().describe("Only when the FILER, told that the folder copies their forms to a cloud service, says to write there anyway. Never set it on your own.")
+    allowSyncedFolder: external_exports.boolean().optional().describe("Only when the FILER, told that the folder copies their forms to a cloud service, says to write there anyway. Never set it on your own."),
+    answersConfirmation: external_exports.string().optional().describe("answers_confirmation from tax_confirm_answers_status, after the filer checked every yes/no answer on the private page. Required on the filer's own computer; you cannot make one yourself.")
   },
-  guard(async ({ taxYear: taxYear2 = 2025, outDir, allowSyncedFolder, ...args }) => {
+  guard(async ({ taxYear: taxYear2 = 2025, outDir, allowSyncedFolder, answersConfirmation, ...args }) => {
     if (!path7.isAbsolute(outDir)) throw new Error("outDir must be an absolute path");
+    const { checkConfirmation: checkConfirmation2 } = await init_confirm_answers().then(() => confirm_answers_exports);
+    const { remoteSession: remoteSession2 } = await init_identity().then(() => identity_exports);
+    const remote = remoteSession2();
+    if (!remote) {
+      const why = checkConfirmation2(args, answersConfirmation, describeFor(taxYear2));
+      if (why) throw new Error(`Not filled: ${why}. The filer must check every yes/no answer themselves on the private page.`);
+    }
     const { fillForms: fillForms2, writeFilled: writeFilled2 } = await init_fill_forms().then(() => fill_forms_exports);
-    const r = await fillForms2(args, { taxYear: taxYear2 });
+    const { answersToConfirm: answersToConfirm2 } = await init_confirm_answers().then(() => confirm_answers_exports);
+    const r = await fillForms2(args, { taxYear: taxYear2, answers: answersToConfirm2(args, describeFor(taxYear2)) });
     const wrote = writeFilled2(outDir, r, args, { taxYear: taxYear2, allowSyncedFolder });
     return text({
       wrote,
@@ -47200,8 +47369,77 @@ tool(
       left_blank: r.blanks,
       stops: r.stops.map((s) => s.reason),
       flags: r.flags.map((f) => f.label),
+      answers_checked_by_filer: !remote,
+      ...remote ? { answers_not_checked: `${remote}, so the private answer check page could not be used. The page "how each line was figured" lists every yes/no answer: the filer must read each one before signing.` } : {},
       how_to_use: "Tell the filer these are drafts: they must read every line against their documents, fill the blanks listed in left_blank (including names, SSNs and signatures), and sign. Do not describe the forms as complete or ready to file while left_blank or stops are non-empty."
     });
+  })
+);
+var unwrap = (s) => {
+  while (s && ["ZodOptional", "ZodNullable", "ZodDefault", "ZodEffects"].includes(s._def?.typeName)) s = s._def.innerType || s._def.schema;
+  return s;
+};
+function zodDescription(p) {
+  let s = external_exports.object(Input), d = null;
+  for (const part of p.replace(/\[\d+\]/g, ".[]").split(".").filter(Boolean)) {
+    s = unwrap(s);
+    if (part === "[]") {
+      if (s?._def?.typeName === "ZodArray") s = s._def.type;
+      continue;
+    }
+    const t = s?._def?.typeName;
+    s = t === "ZodObject" ? s.shape[part] : t === "ZodRecord" ? s._def.valueType : void 0;
+    if (!s) return null;
+    d = s.description || unwrap(s)?.description || null;
+  }
+  return d;
+}
+var LIST_NAMES = { w2s: "W-2", forms1099R: "1099-R", sales: "sale", dependents: "dependent", students: "student", businesses: "business", rentals: "rental property", hsa: "HSA" };
+var describeFor = (taxYear2) => (p) => {
+  const z0 = zodDescription(p);
+  const q = eng4(taxYear2).answerQuestion(p) || z0 && z0.replace(/\s*(Ask[^.]*|Never [^.]*|[Tt]rue stops[^.]*|[Ff]alse stops[^.]*|[Yy]es stops[^.]*)(\.|$)/g, "").trim();
+  const where = [...p.matchAll(/([A-Za-z0-9_]+)\[(\d+)\]/g)].map(([, l, i]) => `${LIST_NAMES[l] || l} #${Number(i) + 1}`).join(", ");
+  return q ? where ? `${where}: ${q}` : q : null;
+};
+tool(
+  "tax_confirm_answers",
+  "Before tax_fill_forms: open a private one-time page on the filer's own computer listing, in plain words, every yes/no answer in the input, the filing status, and each unusual number marked as checked. The filer marks each Right or Wrong. Only that page can produce the answers_confirmation that tax_fill_forms needs, and changing any answer afterwards voids it. Never mark answers yourself or guess them to get past a question: ask the filer. The page binds to 127.0.0.1, works once, and closes after 15 minutes. Not available in cloud or remote sessions (there, go through each answer with the filer in the chat).",
+  { ...Input },
+  guard(async ({ taxYear: taxYear2 = 2025, ...args }) => {
+    const { startConfirm: startConfirm2 } = await init_confirm_answers().then(() => confirm_answers_exports);
+    const pg = await startConfirm2(args, { describe: describeFor(taxYear2) });
+    const caps = server.server.getClientCapabilities?.() || {};
+    if (caps.elicitation?.url) {
+      const res = await server.server.elicitInput({
+        mode: "url",
+        elicitationId: crypto.randomUUID(),
+        url: pg.url,
+        message: `Open a private page on this computer to check the ${pg.count} answers your assistant will use for your tax forms.`
+      });
+      if (res.action !== "accept") {
+        pg.state.close();
+        return text({ state: res.action === "decline" ? "declined" : "cancelled", how_to_use: "The filer did not open the page. Nothing was confirmed, so tax_fill_forms will refuse. Ask whether they want to try again." });
+      }
+      return text({ state: "waiting", answers_to_check: pg.count, how_to_use: "When the filer says they sent the page, call tax_confirm_answers_status." });
+    }
+    const opened = openInBrowser(pg.url);
+    return text({
+      state: "waiting",
+      answers_to_check: pg.count,
+      opened_in_browser: opened,
+      ...opened ? {} : { link: pg.url, link_note: "Give this link to the filer to open in a browser on THIS computer. It works once, for 15 minutes." },
+      how_to_use: "Ask the filer to read each answer on the page and mark it Right or Wrong themselves. When they say they sent it, call tax_confirm_answers_status."
+    });
+  })
+);
+tool(
+  "tax_confirm_answers_status",
+  "Whether the answer check page from tax_confirm_answers is waiting, confirmed, rejected (with the answers the filer marked wrong), expired or closed. When confirmed, returns answers_confirmation for tax_fill_forms.",
+  {},
+  guard(async () => {
+    const { confirmStatus: confirmStatus2 } = await init_confirm_answers().then(() => confirm_answers_exports);
+    const s = confirmStatus2();
+    return text({ ...s, how_to_use: s.state === "confirmed" ? "Pass answers_confirmation to tax_fill_forms together with exactly the same input." : s.state === "rejected" ? "Ask the filer about each answer in wrong, in plain words, fix the input, run tax1099_prepare again, then open a new check with tax_confirm_answers." : s.state === "waiting" ? "Still waiting for the filer." : "Nothing was confirmed. Call tax_confirm_answers again when the filer is ready." });
   })
 );
 function openInBrowser(url) {

@@ -1,6 +1,6 @@
 {
   "name": "tax-guard",
-  "version": "0.26.0",
+  "version": "0.27.0",
   "mcpName": "io.github.iandriver/tax-guard",
   "description": "Checked federal tax rules (2025, 2026) for AI assistants, served over MCP. Runs locally; not tax advice.",
   "type": "module",
@@ -60,7 +60,8 @@
     "start": "node mcp/server.bundle.mjs",
     "test": "node tests/smoke.mjs && node tests/server_layer.test.mjs mcp/server.bundle.mjs",
     "check": "python3 tools/check_quotes.py && python3 tools/check_quotes.py --year 2025 && python3 tools/check_params.py && python3 tools/check_params.py 2025",
-    "test:source": "node tests/scenarios.test.mjs && TAX_YEAR=2025 node tests/scenarios.test.mjs && node tests/tax_table.test.mjs && node tests/tax_table.test.mjs 2025 && node tests/eic_table.test.mjs && node tests/eic_table.test.mjs 2025 && node tests/import_fdx.test.mjs && node tests/import_prior.test.mjs && node tests/random_cross.test.mjs 1000 && node tests/random_wages.test.mjs 500 && node tests/random_family.test.mjs 500 && node tests/server_layer.test.mjs",
+    "test:source": "node tests/scenarios.test.mjs && TAX_YEAR=2025 node tests/scenarios.test.mjs && node tests/tax_table.test.mjs && node tests/tax_table.test.mjs 2025 && node tests/eic_table.test.mjs && node tests/eic_table.test.mjs 2025 && node tests/import_fdx.test.mjs && node tests/import_prior.test.mjs && node tests/random_cross.test.mjs 1000 && node tests/random_wages.test.mjs 500 && node tests/random_family.test.mjs 500 && node tests/server_layer.test.mjs && node tests/confirm_answers.test.mjs",
+    "test:outside": "python3 tests/outside_taxcalc.py",
     "test:planted": "python3 tests/mutation_test.py",
     "verify:bundle": "python3 tools/build_plugin.py /tmp/tax-guard-rebuild >/dev/null && cmp mcp/server.bundle.mjs /tmp/tax-guard-rebuild/mcp/server.bundle.mjs && echo 'bundle matches the source'"
   },

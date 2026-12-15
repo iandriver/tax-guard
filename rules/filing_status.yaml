@@ -1,0 +1,69 @@
+# Filing status checks: head of household and qualifying surviving spouse are taken from the filer only after
+# the eligibility questions. Both are common errors and change the brackets and the standard deduction.
+
+- id: fs.hoh
+  statement: Head of household is allowed only if the filer is unmarried or considered unmarried at the
+    end of the year AND paid over half the cost of keeping up a home that was, for more than half the
+    year, the home of a qualifying person (Test 2), or that was all year the main home of a parent the
+    filer can claim as a dependent (Test 1). The tool asks both; a no on either stops the return with
+    the reason.
+  kind: exact
+  facts:
+  - /hohConsideredUnmarried
+  - /hohHomeAndQualifyingPerson
+  - /stops/hohNotEligible
+  sources:
+  - doc: i1040gi-draft
+    quote: Check the "Head of household" box only if you are unmarried (or considered unmarried) and either
+      Test 1 or Test 2 applies.
+    page: 18
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: Test 1. You paid over half the cost of keeping up a home that was the main home for all of
+      2026 of your parent whom you can claim as a dependent
+    page: 18
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: Test 2. You paid over half the cost of keeping up a home in which you lived and in which one
+      of the following also lived for more than half of the year
+    page: 18
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: You are married but lived apart from your spouse for the last 6 months of 2026 and you meet
+      the other rules under Married persons who live apart
+    page: 18
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+- id: fs.qss
+  statement: Qualifying surviving spouse is allowed only if the spouse died in one of the two years before
+    the tax year, the filer didn't remarry, has a child or stepchild (not a foster child) they can claim
+    (or could, but for the listed exceptions) who lived in the home all year, paid over half the cost
+    of keeping up the home, and could have filed jointly the year the spouse died. A spouse who died in
+    the tax year itself means married filing jointly, not this status. The tool asks; a no stops the return
+    with the reason.
+  kind: exact
+  facts:
+  - /qssSpouseDiedInTime
+  - /qssOtherConditions
+  - /stops/qssNotEligible
+  sources:
+  - doc: i1040gi-draft
+    quote: Your spouse died in 2024 or 2025 and you didn't remarry before the end of 2026.
+    page: 19
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: You have a child or stepchild (not a foster child) whom you can claim as a dependent or could
+      claim as a dependent except that, for 2026
+    page: 19
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: This child lived in your home for all of 2026.
+    page: 19
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: You paid over half the cost of keeping up your home.
+    page: 19
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+  - doc: i1040gi-draft
+    quote: If your spouse died in 2026, you can't file as qualifying surviving spouse.
+    page: 19
+    sha256: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f

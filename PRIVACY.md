@@ -22,6 +22,19 @@ account's settings. Check those settings before you share tax details.
 - Draft forms never contain your name, SSN, address, bank numbers or signature. You add those on a private page
   (next section), or by hand.
 
+## Checking your answers before forms are filled
+
+Questions such as "do you have any other income?" decide whether the return is complete, and an assistant could
+answer them for you. So before any form is filled, `tax_confirm_answers` opens a page on your own computer
+(127.0.0.1) listing every yes/no answer, your filing status, and each unusual number marked as checked, in plain
+words. You mark each one Right or Wrong. The form filler only works with the code that page gives back, and that
+code stops working if any answer changes afterwards or the tool restarts. The page works once and closes after 15
+minutes. It can't open in a cloud or remote session; there, the filled forms come with a page listing every answer
+for you to read before signing.
+
+This stops the assistant from answering for you in the chat. It can't stop a program running as you on your own
+computer.
+
 ## Adding your name, SSN, address and bank numbers
 
 After the drafts are filled, the assistant can run `tax_add_identity`. It opens a page in your web browser that is
@@ -39,6 +52,9 @@ forms and never pass through the chat.
 How the page protects what you type:
 
 - It listens on 127.0.0.1, an address that other computers can't reach, at a link with a long random code in it.
+- It won't start in a cloud or remote session (Claude Code on the web, Codespaces, SSH, a server with no screen):
+  your browser couldn't reach the page there, and the link would only reach the assistant. Type names and SSNs
+  into the PDFs by hand instead. If you really are on your own computer, set TAX_GUARD_LOCAL_BROWSER=1.
 - It works once. It closes after you submit, after 15 minutes, or after repeated wrong guesses at the link.
 - A form post must come from the page itself (one-time code and origin check), so another website open in your
   browser can't send it data or read it. Requests with any other host name are refused.
@@ -76,6 +92,8 @@ other assistants (Codex, Cursor), keep the finished folder outside the project f
   company running the chat.
 - If the assistant opens a PDF or spreadsheet itself, it reads the whole file into the chat, including any names and
   SSNs printed on it. Use the import tools instead.
+- A trade list for the wash sale check (`tax_check_sales`) and rental entries (`rentals`) go to the chat too. Use
+  short labels ("Brokerage 1", "Rental A"), never account numbers or property addresses: the tools don't need them.
 
 ## Settings to check before you start
 

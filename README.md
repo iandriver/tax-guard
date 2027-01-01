@@ -9,13 +9,14 @@ A Claude plugin that stops an assistant from making up tax numbers. The assistan
 reads your forms and asks questions. A rules engine does every calculation, and
 each rule quotes the IRS document it comes from.
 
-The interactive demo and one-click Claude Desktop bundle are temporarily unavailable pending GitHub Pages deployment.
-
 ## Install
+
+**Claude Desktop** — [Download tax-guard.mcpb](https://github.com/iandriver/tax-guard/releases/latest/download/tax-guard.mcpb)
+and open the file in Claude Desktop. [Release notes and SHA-256 checksum](https://github.com/iandriver/tax-guard/releases/latest).
 
 [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install-0098FF?style=for-the-badge)](https://vscode.dev/redirect?url=vscode:mcp/install%3F%7B%22name%22%3A%22tax-guard%22%2C%22type%22%3A%22stdio%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22tax-guard%22%5D%7D)
 
-Requires Node 22 or later. The engine runs on your computer, so it works in apps that can
+The command-line installs below require Node 22 or later. The engine runs on your computer, so it works in apps that can
 start a local program, and not in web chat (claude.ai, ChatGPT or Gemini on the web).
 
 **Claude Code, or Cowork in the Claude desktop app** (includes the skill that tells the

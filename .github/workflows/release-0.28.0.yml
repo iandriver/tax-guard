@@ -1,0 +1,35 @@
+name: Publish verified Tax Guard 0.28.0 installer
+on:
+  push:
+    branches: [release/installer-0.28.0]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: iandriver/tax-guard
+      SOURCE: 3d04f6d2fa349f5857e78e313715c66c35d779e2
+    steps:
+      - name: Check original artifact, publish and verify both download URLs
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/actions/artifacts/18377953908/zip" > pages.zip
+          echo '9e4db99b9794e43f900233607c5ed5952da494592d5fbeb21432221108205c60  pages.zip' | sha256sum -c -
+          unzip -p pages.zip artifact.tar | tar -xOf - ./tax-guard.mcpb > tax-guard.mcpb
+          echo 'f25ee5d64d68a87336caca25bbe93d155cb0b72781783f1ac86ab566653735d9  tax-guard.mcpb' > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          unzip -tq tax-guard.mcpb
+          unzip -p tax-guard.mcpb manifest.json | jq -e '.version == "0.28.0" and .name == "tax-guard"'
+          test "$(gh api "repos/$GH_REPO/branches/main" --jq .commit.sha)" = "$SOURCE"
+          test "$(gh api "repos/$GH_REPO/git/matching-refs/tags/v0.28.0" --jq length)" = 0
+          gh release create v0.28.0 tax-guard.mcpb SHA256SUMS --target "$SOURCE" --latest \
+            --title 'Tax Guard 0.28.0' --notes 'Download tax-guard.mcpb and open it in Claude Desktop. SHA256SUMS contains the checksum for the installer.'
+          for path in download/v0.28.0 latest/download; do
+            curl -fsSL --retry 5 --retry-all-errors "https://github.com/$GH_REPO/releases/$path/tax-guard.mcpb" -o public.mcpb
+            cmp tax-guard.mcpb public.mcpb
+          done

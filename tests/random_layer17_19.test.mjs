@@ -57,7 +57,13 @@ for (let id = 0; id < N; id++) {
       taxes: amt(6000, false), depreciation: amt(15000, false), repairs: amt(5000, false), ...(rnd() < 0.3 ? { priorUnallowedLoss: amt(15000, false) } : {}),
       activelyParticipated: true, allAtRisk: true, ...(personal > 0 ? { expensesAreRentalShare: true } : {}) })
   }
-  if (input.rentals.length && rnd() < 0.3) input.businesses = [{ name: 'Shop', forProfit: true, specialCases: false, materiallyParticipated: true, grossReceipts: 1000 + amt(60000, false) }]
+  if (input.rentals.length && rnd() < 0.3) {
+    const grossReceipts = 1000 + amt(60000, false)
+    input.businesses = [{ name: 'Shop', forProfit: true, specialCases: false, materiallyParticipated: true, grossReceipts, ...(joint ? { isSpouse: false } : {}) }]
+    Object.assign(input.answers, { qbiOtherSources: false, qbiHasCarryforward: false })
+    // Half of them land in the $100,000 to $150,000 phase-out, where leaving the SE tax deduction out of MAGI matters
+    if (rnd() < 0.5) w2s.forEach((w, i) => { w.box1 = i ? 0 : 100000 + amt(45000, false) - grossReceipts })
+  }
   cases.push({ id, input })
 }
 const TYPE = { single_family: 1, multi_family: 2, commercial: 4, royalties: 6 }

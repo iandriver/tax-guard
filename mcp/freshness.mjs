@@ -1,12 +1,12 @@
 // How current the rules are. The tool never goes online (privacy), so it can't check the IRS itself. Instead each
 // release records the day its IRS sources were last checked (tools/check_irs_updates.py) and the IRS releases that
 // were still pending then. Answers carry a warning once the check is old or a pending release date has passed.
-export const RULES_CHECKED = '2026-12-12'
+export const RULES_CHECKED = '2027-01-01'
 export const STALE_AFTER_DAYS = 60
 // IRS documents still expected after RULES_CHECKED. Dates are when they usually appear; a later release of this
 // tool that includes them removes the entry.
 export const PENDING_IRS = [
-  { after: '2027-01-20', what: 'Final 2026 Form 1040 instructions and the forms still in draft on 2026-12-12 (Schedules A, D, 8812; Forms 2210, 2441, 6251, 8949, 8995 and their instructions; instructions for Forms 8582, 8801 and 8960; Pubs. 525, 550, 590-A, 590-B, 936, 969)' },
+  { after: '2027-01-20', what: 'Final 2026 Form 1040 instructions and the forms still in draft on 2027-01-01 (Schedule A and its instructions, Schedule D instructions, Forms 2210 and 8949, instructions for Forms 1116, 8863, 8949 and 8960, Pubs. 525, 550, 590-A, 590-B, 936, 969), and the Form 8606 instructions, which the IRS published in December 2026 and then took down for rework (the December version is used here)' },
   { after: '2027-02-15', what: '2026 Form 2210 instructions and 2027 Form 1040-ES (the underpayment and estimated-tax figures for 2026 use drafts and prior-year forms)' },
 ]
 const day = 86400000

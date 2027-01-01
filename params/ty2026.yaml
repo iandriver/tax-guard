@@ -52,7 +52,7 @@ thresholds:
   schedule_b: {value: 1500, sources: [i1040sb-2026, f1040sb-2026]}
   foreign_tax_no1116: {value: 300, value_mfj: 600, sources: [i1040gi-draft, i1116-draft]}
   niit: {mfj: 250000, mfs: 125000, other: 200000, sources: [i8960-draft, i1040gi-draft]}
-  capital_loss_limit: {value: 3000, value_mfs: 1500, sources: [f1040sd-draft, i1040sd-draft]}
+  capital_loss_limit: {value: 3000, value_mfs: 1500, sources: [f1040sd-2026, i1040sd-draft]}
 
 # Layer 3: deductions. Each amount must appear in both documents.
 deductions:
@@ -118,7 +118,7 @@ schedule_c:
   mileage_rate: {jan_jun: 0.725, jul_dec: 0.76}
   meals_rate: {rate: 0.5}
   home_office: {rate: 5, max_sqft: 300}
-  excess_business_loss: {mfj: 512000, other: 256000, sources: [i461-draft]}
+  excess_business_loss: {mfj: 512000, other: 256000, sources: [i461-2026]}
 
 # Layer 10: gambling losses and section 1256 contracts (prediction markets). Checked next to the line text.
 gambling:
@@ -132,14 +132,14 @@ section_1256:
 # rate) and against every row of the EIC Table in the 1040 instructions (tests/eic_table.test.mjs).
 family:
   qualifying_relative_income: {value: 5300, sources: [rp-25-32, i1040gi-draft]}
-  ctc: {per_child: 2200, refundable_per_child: 1700, sources: [f1040s8812-draft, i1040s8812-draft]}
-  odc: {per_dependent: 500, sources: [f1040s8812-draft, i1040s8812-draft]}
-  ctc_phaseout: {mfj: 400000, other: 200000, sources: [f1040s8812-draft, i1040s8812-draft]}
+  ctc: {per_child: 2200, refundable_per_child: 1700, sources: [f1040s8812-2026, i1040s8812-2026]}
+  odc: {per_dependent: 500, sources: [f1040s8812-2026, i1040s8812-2026]}
+  ctc_phaseout: {mfj: 400000, other: 200000, sources: [f1040s8812-2026, i1040s8812-2026]}
   ctc_phaseout_rate: {rate: 0.05}
   ctc_age: {under: 17}
-  actc_earned_floor: {value: 2500, sources: [f1040s8812-draft, i1040s8812-draft]}
+  actc_earned_floor: {value: 2500, sources: [f1040s8812-2026, i1040s8812-2026]}
   actc_rate: {rate: 0.15}
-  actc_three_children: {value: 5100, sources: [f1040s8812-draft, i1040s8812-draft]}
+  actc_three_children: {value: 5100, sources: [f1040s8812-2026, i1040s8812-2026]}
 eic:
   # index = number of qualifying children (0, 1, 2, 3 or more)
   earned_amount: [8680, 13020, 18290, 18290]
@@ -154,8 +154,8 @@ eic:
   childless_age: {min: 25, max: 65}
   sources: [rp-25-32, i1040gi-draft]
 dependent_care:
-  expense_limit: {one: 3000, two: 6000, sources: [f2441-draft, i2441-draft]}
-  benefit_exclusion: {value: 7500, mfs: 3750, sources: [f2441-draft, i2441-draft]}
+  expense_limit: {one: 3000, two: 6000, sources: [f2441-2026, i2441-2026]}
+  benefit_exclusion: {value: 7500, mfs: 3750, sources: [f2441-2026, i2441-2026]}
   # Line 8 decimal: start rate up to the first threshold, down 1 point per step (or part) to the middle rate,
   # then from the second threshold down 1 point per step (or part) to the floor. Checked row by row against the table.
   rate: {start: 0.50, middle: 0.35, floor: 0.20, first_threshold: 15000, first_step: 2000,
@@ -163,8 +163,8 @@ dependent_care:
 
 # Layer 12: Form 1099-K, Form 1099-MISC, HSAs. Checked by tools/check_params_layer12.py next to the text that uses them.
 hsa:
-  limit: {self_only: 4400, family: 8750, sources: [i8889-draft, p969-draft]}
-  catch_up: {value: 1000, age: 55, sources: [i8889-draft, p969-draft]}
+  limit: {self_only: 4400, family: 8750, sources: [i8889-2026, p969-draft]}
+  catch_up: {value: 1000, age: 55, sources: [i8889-2026, p969-draft]}
   additional_tax_rate: {rate: 0.20}
 form1099k:
   threshold: {amount: 20000, transactions: 200, sources: [i1040gi-draft]}
@@ -173,10 +173,10 @@ form1099k:
 qbi:
   # Form 8995 only at or below this taxable income before the QBI deduction; above it Form 8995-A (a stop).
   # MFS is $25 above "all other" in 2026, printed that way in every source.
-  threshold: {mfj: 403500, mfs: 201775, other: 201750, sources: [rp-25-32, i8995-draft, f8995-draft]}
+  threshold: {mfj: 403500, mfs: 201775, other: 201750, sources: [rp-25-32, i8995-2026, f8995-2026]}
   component_rate: {rate: 0.20}
   # New for 2026: $400 when active QBI is at least $1,000 (section 199A(i)).
-  minimum_deduction: {value: 400, active_qbi_floor: 1000, sources: [i8995-draft, rp-25-32]}
+  minimum_deduction: {value: 400, active_qbi_floor: 1000, sources: [i8995-2026, rp-25-32]}
 
 # Layer 14: Form 8960 (NIIT) and Form 6251 (AMT). Checked by tools/check_params_layer14.py: every amount
 # printed in every listed source. The NIIT threshold stays in thresholds.niit.
@@ -186,21 +186,21 @@ niit_form:
     rp-25-32]}
   section68_rate: {rate: 0.054, sources: [i8960-draft]}
 amt:
-  exemption: {single: 90100, hoh: 90100, mfj: 140200, qss: 140200, mfs: 70100, sources: [f6251-draft,
-    i6251-draft, rp-25-32]}
+  exemption: {single: 90100, hoh: 90100, mfj: 140200, qss: 140200, mfs: 70100, sources: [f6251-2026,
+    i6251-2026, rp-25-32]}
   phaseout_start: {single: 500000, hoh: 500000, mfj: 1000000, qss: 1000000, mfs: 500000, sources: [
-    f6251-draft, i6251-draft, rp-25-32]}
+    f6251-2026, i6251-2026, rp-25-32]}
   phaseout_complete: {single: 680200, hoh: 680200, mfj: 1280400, qss: 1280400, mfs: 640200, sources: [
-    i6251-draft, rp-25-32]}
-  phaseout_rate: {rate: 0.5, sources: [i6251-draft]}
-  rate_breakpoint: {value: 244500, mfs: 122250, sources: [f6251-draft, i6251-draft, rp-25-32]}
-  rate_subtraction: {value: 4890, mfs: 2445, sources: [f6251-draft, i6251-draft]}
-  rates: {low: 0.26, high: 0.28, sources: [f6251-draft]}
-  mfs_line4_start: {value: 640200, sources: [f6251-draft, i6251-draft]}
-  mfs_line4_addition: {full_at: 780400, max: 70100, rate: 0.5, sources: [i6251-draft]}
-  part3_zero_rate_max: {single: 49450, mfs: 49450, mfj: 98900, qss: 98900, hoh: 66200, sources: [f6251-draft,
+    i6251-2026, rp-25-32]}
+  phaseout_rate: {rate: 0.5, sources: [i6251-2026]}
+  rate_breakpoint: {value: 244500, mfs: 122250, sources: [f6251-2026, i6251-2026, rp-25-32]}
+  rate_subtraction: {value: 4890, mfs: 2445, sources: [f6251-2026, i6251-2026]}
+  rates: {low: 0.26, high: 0.28, sources: [f6251-2026]}
+  mfs_line4_start: {value: 640200, sources: [f6251-2026, i6251-2026]}
+  mfs_line4_addition: {full_at: 780400, max: 70100, rate: 0.5, sources: [i6251-2026]}
+  part3_zero_rate_max: {single: 49450, mfs: 49450, mfj: 98900, qss: 98900, hoh: 66200, sources: [f6251-2026,
     rp-25-32]}
-  part3_fifteen_rate_max: {single: 545500, mfs: 306850, mfj: 613700, qss: 613700, hoh: 579600, sources: [f6251-draft,
+  part3_fifteen_rate_max: {single: 545500, mfs: 306850, mfj: 613700, qss: 613700, hoh: 579600, sources: [f6251-2026,
     rp-25-32]}
 
 # Layer 15: education credits (Form 8863) and student loan interest. Checked by tools/check_params_layer15.py.
@@ -275,8 +275,8 @@ form5329:
 # Layer 19: Schedule E Part I and Form 8582 (rental real estate with active participation). Fixed by law (section 469(i)),
 # not indexed. Checked by tools/check_params_layer19.py.
 rental:
-  special_allowance: {value: 25000, mfs_apart: 12500, sources: [i8582-draft, p925-2025]}
-  allowance_phaseout_start: {value: 150000, mfs_apart: 75000, sources: [i8582-draft, p925-2025]}
+  special_allowance: {value: 25000, mfs_apart: 12500, sources: [i8582-2026, p925-2025]}
+  allowance_phaseout_start: {value: 150000, mfs_apart: 75000, sources: [i8582-2026, p925-2025]}
   allowance_phaseout_rate: {rate: 0.5, sources: [f8582-2026]}
   personal_use_days: {value: 14, rate: 0.10, sources: [p527-2025]}
   minimal_rental_days: {value: 15, sources: [p527-2025]}

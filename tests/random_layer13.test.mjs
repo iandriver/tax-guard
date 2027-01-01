@@ -11,7 +11,7 @@ const pick = a => a[Math.floor(rnd() * a.length)]
 const amt = max => Math.floor(rnd() * max)
 const yes = p => rnd() < p
 const cases = []; const bad = []
-const ex = { computed: 0, typed: 0, limit: 0, reit: 0, cf: 0, min400: 0, mixed: 0, adj: 0 }
+const ex = { computed: 0, typed: 0, limit: 0, reit: 0, cf: 0, min400: 0, mixed: 0, adj: 0, cfBlocks400: 0 }
 for (let id = 0; id < N; id++) {
   const filingStatus = pick(['single', 'single', 'mfj', 'mfj', 'hoh', 'mfs', 'qss'])
   const mfj = filingStatus === 'mfj'
@@ -77,10 +77,11 @@ for (const c of cases) {
     for (const [l, v] of Object.entries(want.lines || {})) if (F(`/form8995Line${l}`) !== v) diff.push(`line ${l}: graph ${F(`/form8995Line${l}`)} ref ${v}`)
     if (out.questions.length) diff.push(`questions ${out.questions.map(q => q.where + '.' + q.answerKey)}`)
   }
-  for (const f of ['/flagsQbiTyped', '/flagsQbiCarryforward']) if (out.flags.some(x => x.fact === f) !== want.flags.includes(f)) diff.push(`flag ${f}`)
+  for (const f of ['/flagsQbiTyped', '/flagsQbiCarryforward', '/flagsQbiMinimumCarryforward']) if (out.flags.some(x => x.fact === f) !== want.flags.includes(f)) diff.push(`flag ${f}`)
   if (diff.length) bad.push(`#${c.id} ${diff.join('; ')}`)
   ex.computed += want.computed; ex.typed += !want.computed; ex.limit += !!want.lines && want.lines['14'] < want.lines['10']
   ex.reit += !!want.lines && want.lines['6'] > 0; ex.cf += want.flags.includes('/flagsQbiCarryforward'); ex.min400 += !!want.lines && want.lines['16'] === 400 && want.lines['15'] < 400
+  ex.cfBlocks400 += want.flags.includes('/flagsQbiMinimumCarryforward')
   ex.mixed += qStop; ex.adj += c.businesses.some(b => b.qbiOtherAdjustments > 0) && want.computed
 }
 console.log(`  exercised: ${Object.entries(ex).map(([k, v]) => `${k} ${v}`).join(', ')}`)

@@ -805,7 +805,7 @@ pal.line3:
 pal.prior_unallowed:
   fix: {0: {quote: "You find these amounts in Part VII, column (c), of your 2024 Form 8582."}}
 pal.line6:
-  fix: {0: {quote: "To figure modified adjusted gross income, combine all the amounts used to figure adjusted gross income, except don't take into account: • Any passive activity loss as defined in section 469(d) (1),"}}
+  fix: {0: {quote: "To figure modified adjusted gross income, combine all the amounts used to figure adjusted gross income, except don't take into account: • Any passive activity loss as defined in section 469(d) (1),"}, 2: {quote: "The deduction allowed for the deductible part of self-employment taxes,"}}
 pal.part6:
   fix: {1: {quote: "Multiply each ratio in column (b) by the amount on Part II, line 9, of Form 8582"}}
 pal.carryforward:

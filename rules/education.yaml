@@ -600,11 +600,11 @@
   facts:
   - /schedule8812Line13
   sources:
-  - doc: i1040s8812-draft
+  - doc: i1040s8812-2026
     quote: Enter the amount from line 18 of your Form 1040, 1040-SR, or 1040-NR ... Schedule 3, line 1
       ... Schedule 3, line 2 ... Schedule 3, line 3 ... Schedule 3, line 4 ... Schedule 3, line 6d
-    page: 5
-    sha256: d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335
+    page: 4
+    sha256: 8be36c33bc2a1607e5cbf6665d41e6cba1e83927b4c903490c31725166009105
 - id: sli.who
   statement: 'The student loan interest deduction (Schedule 1 line 21) needs all of: interest paid in
     2026 on a qualified student loan, any filing status except married filing separately, MAGI under the

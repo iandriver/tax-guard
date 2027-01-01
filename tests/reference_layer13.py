@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Independent reference for layer 13, the QBI deduction on Form 8995 (check 4). Written from the Form 8995 line text
-and its instructions (2026 draft, 2025 final), not from the graph. Thresholds typed by hand: 2026 Form 8995 header
+and its instructions (2026 and 2025 final), not from the graph. Thresholds typed by hand: 2026 Form 8995 header
 ($201,750 / $201,775 MFS / $403,500 MFJ), 2025 Form 8995 header ($197,300 / $394,600 MFJ); 2026 line 16 ($400 when
 active QBI is at least $1,000). The Schedule SE deduction for each person comes in from the graph (Schedule SE is
 cross-checked by tests/reference_se.py); everything else is worked here. 20% products are rounded half-up to whole
@@ -75,7 +75,9 @@ for line in sys.stdin:
         passive = [b for b in biz if not part(b)]; active = [b for b in biz if part(b)]
         if could and passive and active:
             out["stops"].append("/stopsQbiMinimumMixed")
-        act = L[2] if not passive else 0
+        act = L[2] + L[3] if not passive else 0   # line 16 instructions: the prior-year loss carryforward counts
+        if could and not passive and act < 1000:
+            out["flags"].append("/flagsQbiMinimumCarryforward")
         L[16] = 400 if act >= 1000 else 0
         L[17] = max(L[15], L[16])
         ded = L[17]

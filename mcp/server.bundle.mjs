@@ -29424,7 +29424,7 @@ function trace(input, sources = []) {
 var TOOL, KEY, SESSION, canonical, sha256, mac, GROUPS, at, changedAfterImport;
 var init_provenance = __esm({
   "mcp/provenance.mjs"() {
-    TOOL = { name: "tax-guard", version: "0.27.0" };
+    TOOL = { name: "tax-guard", version: "0.28.0" };
     KEY = crypto2.randomBytes(32);
     SESSION = crypto2.createHash("sha256").update(KEY).digest("hex").slice(0, 12);
     canonical = (v) => Array.isArray(v) ? `[${v.map(canonical).join(",")}]` : v && typeof v === "object" ? `{${Object.keys(v).sort().filter((k) => v[k] !== void 0).map((k) => `${JSON.stringify(k)}:${canonical(v[k])}`).join(",")}}` : JSON.stringify(v);
@@ -30410,7 +30410,7 @@ function page({ need, nonce, errors = {}, values = {}, forms }) {
   const err = (k) => errors[k] ? `<span class="err">${esc2(errors[k])}</span>` : "";
   const inp = (k, label, { type = "text", ac = "off", hint = "", size, req = true } = {}) => `<label>${esc2(label)}${req ? "" : " <i>(optional)</i>"}${hint ? ` <small>${esc2(hint)}</small>` : ""}<input name="${k}" type="${type}" autocomplete="${ac}" spellcheck="false" ${size ? `size="${size}"` : ""} value="${type === "password" ? "" : v(k)}">${err(k)}</label>`;
   const secret = (k, label) => inp(k, label, { type: "password", hint: "9 digits" }) + inp(k + "_again", `${label} again`, { type: "password" });
-  const person = (who, title) => `<fieldset><legend>${title}</legend>${inp(`${who}_first`, "First name and middle initial", { ac: who === "you" ? "given-name" : "off" })}${inp(`${who}_last`, "Last name", { ac: who === "you" ? "family-name" : "off" })}${secret(`${who}_ssn`, "SSN or ITIN")}${inp(`${who}_occupation`, "Occupation", { req: false })}${inp(`${who}_ippin`, "Identity Protection PIN", { req: false, hint: "only if the IRS sent one" })}</fieldset>`;
+  const person = (who, title) => `<fieldset><legend>${title}</legend>${inp(`${who}_first`, "First name and middle initial", { ac: who === "you" ? "given-name" : "off" })}${inp(`${who}_last`, "Last name", { ac: who === "you" ? "family-name" : "off" })}${secret(`${who}_ssn`, "SSN or ITIN")}${inp(`${who}_occupation`, "Occupation", { req: false })}${inp(`${who}_ippin`, "Identity Protection PIN", { req: false, hint: "six digits, only if you have one. Use the number for the year you are filing in; it changes every January. The IRS never calls, texts or emails to ask for it" })}</fieldset>`;
   const errCount = Object.keys(errors).length;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="referrer" content="no-referrer"><title>Add your details to your tax forms</title>
 <style>body{font:16px/1.45 system-ui,sans-serif;max-width:44rem;margin:2rem auto;padding:0 1rem;color:#1b1b1b}fieldset{border:1px solid #ccc;border-radius:8px;margin:1rem 0;padding:.5rem 1rem 1rem}legend{font-weight:600}label{display:block;margin:.6rem 0}input[type=text],input[type=password],input[type=email],input[type=tel]{display:block;width:100%;max-width:24rem;padding:.4rem;font:inherit;border:1px solid #999;border-radius:4px}small,i{color:#555}.err{display:block;color:#b00020}.box{background:#f3f6f9;border-radius:8px;padding:.8rem 1rem}.bad{background:#fdecea}button{font:inherit;padding:.6rem 1.2rem;border-radius:6px;border:0;background:#1d4ed8;color:#fff}</style></head><body>
@@ -46768,10 +46768,10 @@ init_provenance();
 init_privacy();
 
 // mcp/freshness.mjs
-var RULES_CHECKED = "2026-12-12";
+var RULES_CHECKED = "2027-01-01";
 var STALE_AFTER_DAYS = 60;
 var PENDING_IRS = [
-  { after: "2027-01-20", what: "Final 2026 Form 1040 instructions and the forms still in draft on 2026-12-12 (Schedules A, D, 8812; Forms 2210, 2441, 6251, 8949, 8995 and their instructions; instructions for Forms 8582, 8801 and 8960; Pubs. 525, 550, 590-A, 590-B, 936, 969)" },
+  { after: "2027-01-20", what: "Final 2026 Form 1040 instructions and the forms still in draft on 2027-01-01 (Schedule A and its instructions, Schedule D instructions, Forms 2210 and 8949, instructions for Forms 1116, 8863, 8949 and 8960, Pubs. 525, 550, 590-A, 590-B, 936, 969), and the Form 8606 instructions, which the IRS published in December 2026 and then took down for rework (the December version is used here)" },
   { after: "2027-02-15", what: "2026 Form 2210 instructions and 2027 Form 1040-ES (the underpayment and estimated-tax figures for 2026 use drafts and prior-year forms)" }
 ];
 var day = 864e5;
@@ -46791,12 +46791,112 @@ function draftNotice(taxYear2 = 2026) {
   return { notice: "Some 2026 rules here come from DRAFT IRS forms and instructions. The IRS can still change them before filing season, so treat 2026 numbers as estimates and tell the filer.", still_draft: PENDING_IRS.map((p) => p.what) };
 }
 
+// mcp/ip_pin.mjs
+var PAGES_CHECKED = "2027-01-01";
+var PAGES = {
+  get: "https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin",
+  lost: "https://www.irs.gov/identity-theft-fraud-scams/retrieve-your-ip-pin",
+  faq: "https://www.irs.gov/identity-theft-fraud-scams/frequently-asked-questions-about-the-identity-protection-personal-identification-number-ip-pin",
+  report: "https://www.irs.gov/help/report-fraud/report-fake-irs-treasury-or-tax-related-emails-and-messages"
+};
+var SITUATIONS = ["get_one", "lost_or_not_received", "return_rejected", "suspicious_message"];
+var FORM_15227_AGI = { individual: 84e3, joint: 168e3 };
+var PHONE = "800-908-4490 (Monday to Friday, 7 a.m. to 7 p.m. your local time)";
+var TAC = "Call 844-545-5640 for an appointment at a Taxpayer Assistance Center.";
+function onlineOutage(now = /* @__PURE__ */ new Date()) {
+  const m = now.getMonth() + 1, d = now.getDate();
+  return m === 11 && d >= 16 || m === 12 || m === 1 && d <= 15;
+}
+var SAFETY = [
+  "The IRS never calls, texts or emails to ask for an IP PIN. Anyone who does is a scammer, even if they already know your name or SSN.",
+  "Type irs.gov into the browser yourself. Don't use a link from a text, email, ad or search result.",
+  "Type the PIN only into your tax software, or give it to the preparer you chose, when you are ready to file. Never put it in this chat."
+];
+var IP_PIN_SUGGESTION = "Before filing, consider an IRS Identity Protection PIN: a free six-digit number that helps stop a thief from filing a return with your SSN. It is optional. If you already have one, the e-filed return is rejected without it. The IRS never calls, texts or emails to ask for it.";
+function ipPinAdvice({ situation = "get_one", canUseOnlineAccount, under18, lastFiledAgi, lastFiledJointly } = {}, now = /* @__PURE__ */ new Date()) {
+  const down = onlineOutage(now);
+  const outage = "The IRS takes the online PIN system down each year from about mid-November to mid-January, so it is probably offline today. The page at the top of official_pages shows the current dates.";
+  const out = { situation, steps: [], rules: ["ippin.never_share"] };
+  if (situation === "get_one") {
+    out.rules.unshift("ippin.what", "ippin.routes", "ippin.new_each_year", "ippin.on_return");
+    out.good_to_know = [
+      "It is optional and free, and you don't need to have been a victim of identity theft.",
+      "Once you have one, every federal return you file that year needs it, including late returns for earlier years. The number changes every year.",
+      "If you sign up online, the IRS doesn't mail next year's number: you look it up in your account each January. Online you can also choose one year only.",
+      "Each spouse gets their own. Parents and guardians can ask for one for a child."
+    ];
+    const limit = lastFiledJointly ? FORM_15227_AGI.joint : FORM_15227_AGI.individual;
+    const over = lastFiledAgi !== void 0 && lastFiledJointly !== void 0 && lastFiledAgi >= limit;
+    const online = {
+      route: "IRS online account or the IRS app",
+      how: "Sign in at irs.gov, open Profile, then the IP PIN section. New accounts verify your identity first.",
+      time: "Right away, when the system is up",
+      ...down ? { offline_now: outage } : {}
+    };
+    const form = {
+      route: "Form 15227",
+      how: `For last filed AGI under $${FORM_15227_AGI.individual.toLocaleString("en-US")} ($${FORM_15227_AGI.joint.toLocaleString("en-US")} if that return was married filing jointly). Submit it at irs.gov, or by mail or fax.`,
+      time: "PIN mailed usually 4 to 6 weeks after the IRS verifies you",
+      watch_for: `The IRS does phone you to check your identity after this form. That call never asks for an IP PIN. If you doubt it, hang up and call the IRS yourself at ${PHONE}.`
+    };
+    const visit = { route: "In person at an IRS office", how: `${TAC} Bring one government picture ID and one more form of ID. For a child, also bring two documents for the child.`, time: "PIN mailed usually within 3 weeks" };
+    const routes = [];
+    if (!under18 && canUseOnlineAccount !== false) routes.push(online);
+    if (!over) routes.push(form);
+    routes.push(visit);
+    out.routes = routes;
+    if (under18) out.steps.push("Someone under 18 can't sign up online. A parent or guardian uses Form 15227 or an in-person appointment.");
+    if (over) out.steps.push(`Form 15227 is left out: last filed AGI has to be under $${limit.toLocaleString("en-US")}.`);
+    out.steps.push(routes[0] === online ? down ? "If you can wait, sign up online once the system is back in mid-January. That is usually sooner than a mailed PIN." : "Start with the online account: it is the fastest." : `Start with ${routes[0] === form ? "Form 15227" : "an in-person appointment"}.`);
+    out.steps.push("Don't hold up a return past its due date to wait for a PIN. Without one assigned to you, you file as usual and leave the PIN spaces blank.");
+  }
+  if (situation === "lost_or_not_received") {
+    out.rules.unshift("ippin.lost", "ippin.new_each_year");
+    if (under18) out.steps.push(`A child's lost PIN can't be looked up online. Call ${PHONE}.`);
+    else {
+      if (canUseOnlineAccount !== false) out.steps.push(`Look it up in your IRS online account or the IRS app, under Profile.${down ? " " + outage : ""}`);
+      out.steps.push(`${canUseOnlineAccount === false ? "Call" : "If you can't get in, call"} ${PHONE}. After verifying you, the IRS mails it within 21 days to the address it has on file.`);
+    }
+    out.steps.push(
+      "The IRS can't mail it again during the yearly November to January shutdown, or if you first signed up this calendar year.",
+      "Don't file Form 15227 for a lost PIN. It is only for people who don't have one.",
+      "If you can't get it either way, mail a paper return without it. The IRS checks it by hand, so a refund can be slower.",
+      "Last year's number won't work."
+    );
+  }
+  if (situation === "return_rejected") {
+    out.rules.unshift("ippin.on_return", "ippin.lost", "ippin.already_filed");
+    out.steps.push("Read the reject message first. These three look alike and have different fixes.");
+    out.cases = [
+      { message: "IP PIN missing or wrong", fix: `The message says whose it is: yours, your spouse's or a dependent's. Get that person's current PIN (this calendar year's, even on a late return), enter it in the software and e-file again. To find it: IRS online account, or ${PHONE}.` },
+      { message: "Someone already claimed your dependent", fix: "You can still e-file if the first taxpayer listed on your return has an IP PIN and enters it. First check that the dependent is yours to claim." },
+      { message: "A return was already filed with your SSN", fix: "This can be identity theft. Check that you or your spouse didn't already file. If not, mail a paper return with Form 14039 (Identity Theft Affidavit) attached." }
+    ];
+    out.steps.push("The five-digit PIN you make up to sign an e-filed return is a different number. So is last year's AGI, which the software uses to check it is you.");
+  }
+  if (situation === "suspicious_message") {
+    out.steps.push(
+      "Don't reply, click a link, open an attachment or call the number in the message.",
+      "For an email, forward it to phishing@irs.gov, as an attachment if you can. For a text, call or letter, follow the steps on the IRS reporting page. Then delete it.",
+      "To see whether the IRS really needs something, type irs.gov yourself and sign in to your account."
+    );
+    out.if_you_already_shared = [`Call the IRS at ${PHONE} and say your IP PIN or SSN was given to a scammer.`, "If you gave your SSN or bank details, follow the steps at identitytheft.gov and call your bank."];
+    out.warning_signs = ["Asks for your IP PIN, SSN, password or a sign-in code", 'Says your PIN has "expired" or must be "activated" or "verified"', "Charges a fee to get a PIN (the IRS gives it for free)", "Threatens arrest, or wants gift cards, crypto or a wire", "Links to an address that doesn't end in irs.gov"];
+    out.real_contact = "The IRS does mail letters, including notice CP01A, which carries a new IP PIN. If you sent in Form 15227 it also phones to verify you. Neither asks for your IP PIN.";
+  }
+  out.safety = SAFETY;
+  out.official_pages = situation === "suspicious_message" ? [PAGES.report, PAGES.get] : situation === "get_one" ? [PAGES.get, PAGES.faq] : [PAGES.lost, PAGES.faq];
+  out.pages_checked = PAGES_CHECKED;
+  return out;
+}
+
 // mcp/server.mjs
 import path7 from "node:path";
 import { createRequire } from "node:module";
 import { evaluate, INT_BOXES, DIV_BOXES, OUTPUT_LINES, SALE_BOX_LIST, W2_CODES, W2_INFO_CODES, R_CODES, R_OTHER_CODES, SC_EXPENSES } from "./engine.mjs";
 import * as E2026 from "./engine.mjs";
 var zo = (shape) => external_exports.object(shape).strict();
+var pinSuggested = false;
 var drafts = (y) => {
   const d = draftNotice(y ?? 2026);
   return d ? { based_on_draft_irs_forms: d } : {};
@@ -47270,14 +47370,18 @@ tool(
     const checks = checkInputs(args, taxYear2 ?? 2026), out = eng4(taxYear2).evaluate(args);
     const open = checks.unusual.filter((u) => !u.confirmed);
     const because = [...out.not_complete_because, ...checks.impossible.map((x) => `Impossible number at ${x.where}: ${x.problem}`), ...open.length ? [`${open.length} unusual number(s) the filer hasn't confirmed`] : []];
+    const complete = out.complete && !checks.impossible.length && !open.length;
+    const suggest = complete && !pinSuggested;
+    if (suggest) pinSuggested = true;
     return text({
       ...drafts(taxYear2),
       how_to_use: HOW_TO_USE,
       input_checks: { ...checks, how_to_use: INPUT_CHECKS_HOW_TO_USE },
       where_numbers_came_from: trace(args, args.sources),
       ...out,
-      complete: out.complete && !checks.impossible.length && !open.length,
-      not_complete_because: because
+      complete,
+      not_complete_because: because,
+      ...suggest ? { before_filing: `${IP_PIN_SUGGESTION} Mention it once; tax_ip_pin has the steps.` } : {}
     });
   })
 );
@@ -47371,7 +47475,7 @@ tool(
       flags: r.flags.map((f) => f.label),
       answers_checked_by_filer: !remote,
       ...remote ? { answers_not_checked: `${remote}, so the private answer check page could not be used. The page "how each line was figured" lists every yes/no answer: the filer must read each one before signing.` } : {},
-      how_to_use: "Tell the filer these are drafts: they must read every line against their documents, fill the blanks listed in left_blank (including names, SSNs and signatures), and sign. Do not describe the forms as complete or ready to file while left_blank or stops are non-empty."
+      how_to_use: "Tell the filer these are drafts: they must read every line against their documents, fill the blanks listed in left_blank (including names, SSNs and signatures), and sign. Do not describe the forms as complete or ready to file while left_blank or stops are non-empty. An IRS IP PIN, if they have one, also goes on the return: the filer types it on the tax_add_identity page or in their software, never in the chat."
     });
   })
 );
@@ -47515,7 +47619,7 @@ tool(
   guard(async () => {
     const { identityStatus: identityStatus2 } = await init_identity().then(() => identity_exports);
     const s = identityStatus2();
-    return text({ ...s, how_to_use: s.state === "done" ? IDENTITY_TELL + " Ask them to open the finished forms, read every name and number against their cards and bank records, finish still_for_you, and sign. Run tax_verify_filled_forms on finalDir first." : s.state === "waiting" ? "Still waiting for the filer to submit the page." : "Nothing was written. Call tax_add_identity again if the filer wants to." });
+    return text({ ...s, how_to_use: s.state === "done" ? IDENTITY_TELL + " Ask them to open the finished forms, read every name and number against their cards and bank records, finish still_for_you, and sign. Run tax_verify_filled_forms on finalDir first. If anyone on the return has an IRS IP PIN that was left off the page, it goes in the signature area of Form 1040, or in the software when e-filing: they type it themselves, never in the chat (tax_ip_pin has more)." : s.state === "waiting" ? "Still waiting for the filer to submit the page." : "Nothing was written. Call tax_add_identity again if the filer wants to." });
   })
 );
 var Contracts = zo({
@@ -47685,6 +47789,25 @@ tool(
   "Where the filer's tax data goes and how to protect it: what stays on this computer, what goes to the AI company, the training and retention settings to check in Claude and ChatGPT (personal and work accounts), and safe habits. Call it when the filer asks about privacy or before they share any documents.",
   {},
   guard(async () => text({ ...PRIVACY_NOTICE, how_to_use: "Walk the filer through the settings for the app they are using now. Do not claim the chat itself is private." }))
+);
+tool(
+  "tax_ip_pin",
+  "The IRS Identity Protection PIN (IP PIN), a free six-digit number that helps stop a thief from filing a return with the filer's SSN: how to get one and which route fits, what to do when it is lost or never came, why an e-filed return was rejected, and how to spot a scam about it. Call it when the filer mentions an IP PIN, identity theft, a rejected return, or a call, text, email or letter claiming to be from the IRS. Takes no personal details: never ask for, repeat or write down a PIN.",
+  {
+    situation: external_exports.enum(SITUATIONS).describe("get_one; lost_or_not_received; return_rejected; suspicious_message (any contact asking for a PIN or claiming to be the IRS)"),
+    canUseOnlineAccount: external_exports.boolean().optional().describe("The filer can sign in to, or verify their identity for, an IRS online account. Leave out if unknown."),
+    under18: external_exports.boolean().optional().describe("The PIN is for someone under 18"),
+    lastFiledAgi: external_exports.number().optional().describe("get_one only: adjusted gross income on the last return filed. Form 15227 has an income limit."),
+    lastFiledJointly: external_exports.boolean().optional().describe("get_one only: that return was married filing jointly")
+  },
+  guard(async (args) => {
+    const { rules, ...advice } = ipPinAdvice(args);
+    return text({
+      ...advice,
+      citations: eng4(2026).cite(rules),
+      how_to_use: "Explain this in plain words, shortest route first. Never ask for the PIN. If the filer typed one in the chat, do not repeat it: tell them to delete that message and to enter it only in their tax software. pages_checked is when the web-page details were read; send them to official_pages for today's status."
+    });
+  })
 );
 tool(
   "tax_import_pm_statement",

@@ -13,9 +13,13 @@ from check_quotes import pages, SRC, ROOT
 
 manifest = json.loads((SRC / "manifest.json").read_text())
 YEAR = sys.argv[1] if len(sys.argv) > 1 else "2026"
-SUF = {"2026": "draft", "2025": "2025"}[YEAR]     # 2026 sources are IRS drafts; 2025 sources are final
 P = yaml.safe_load((ROOT / "params" / f"ty{YEAR}.yaml").read_text())
 fails = 0
+
+
+def ed(base):
+    """The edition of a document for this tax year: the final when it is pinned, else the draft."""
+    return f"{base}-{YEAR}" if f"{base}-{YEAR}" in manifest else f"{base}-draft"
 
 
 def doc_pages(doc):
@@ -143,7 +147,7 @@ if YEAR == "2026":
         ("i1040sc-2026", isc, f"you can deduct only {pct(SC['meals_rate']['rate'])} of your business meal"),
         ("i1040sc-2026", isc, f"product samples, by {money(SC['home_office']['rate'])}"),
         ("i1040sc-2026", isc, f"cannot exceed {SC['home_office']['max_sqft']} square feet"),
-        ("i461-draft", " ".join(doc_pages("i461-draft")), f"{money(SC['excess_business_loss']['other'])} ({money(SC['excess_business_loss']['mfj'])} for taxpayers filing a joint return)"),
+        (ed("i461"), " ".join(doc_pages(ed("i461"))), f"{money(SC['excess_business_loss']['other'])} ({money(SC['excess_business_loss']['mfj'])} for taxpayers filing a joint return)"),
     ]:
         need(phrase in text, f"self-employment: '{phrase}' in {doc}")
     # Gambling and section 1256 (layer 10)

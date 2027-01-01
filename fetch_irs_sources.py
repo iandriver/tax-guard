@@ -14,6 +14,7 @@ Exit code is 1 if any download failed, so it works in cron or CI.
 """
 import hashlib
 import json
+import subprocess
 import sys
 import time
 import urllib.error
@@ -268,6 +269,8 @@ SOURCES = [
     ("i1099mec-2026", "https://www.irs.gov/pub/irs-prior/i1099mec--2026.pdf"),
     ("i1099r-2026", "https://www.irs.gov/pub/irs-prior/i1099r--2026.pdf"),
     ("i1099sa-2026", "https://www.irs.gov/pub/irs-prior/i1099sa--2026.pdf"),
+    ("i1099b-2026", "https://www.irs.gov/pub/irs-prior/i1099b--2026.pdf"),
+    ("i1099int-2026", "https://www.irs.gov/pub/irs-prior/i1099int--2026.pdf"),
     ("i8606-2026", "https://www.irs.gov/pub/irs-prior/i8606--2026.pdf"),
     ("i8959-2026", "https://www.irs.gov/pub/irs-prior/i8959--2026.pdf"),
     ("iw2w3-2026", "https://www.irs.gov/pub/irs-prior/iw2w3--2026.pdf"),
@@ -296,6 +299,25 @@ SOURCES = [
     ("n-24-80", "https://www.irs.gov/pub/irs-drop/n-24-80.pdf"),
     # 2024 amounts (AMT exemption, rate break, capital gain breakpoints) that the 2025 Form 8801 uses: Rev. Proc. 2023-34
     ("rp-23-34", "https://www.irs.gov/pub/irs-drop/rp-23-34.pdf"),
+    # More final 2026 versions, posted 2026-11-09 to 2026-12-31 (found 2027-01-01).
+    ("f1040s8812-2026", "https://www.irs.gov/pub/irs-prior/f1040s8--2026.pdf"),
+    ("i1040s8812-2026", "https://www.irs.gov/pub/irs-prior/i1040s8--2026.pdf"),
+    ("f1040sd-2026", "https://www.irs.gov/pub/irs-prior/f1040sd--2026.pdf"),
+    ("f2441-2026", "https://www.irs.gov/pub/irs-prior/f2441--2026.pdf"),
+    ("i2441-2026", "https://www.irs.gov/pub/irs-prior/i2441--2026.pdf"),
+    ("f6251-2026", "https://www.irs.gov/pub/irs-prior/f6251--2026.pdf"),
+    ("i6251-2026", "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"),
+    ("f8995-2026", "https://www.irs.gov/pub/irs-prior/f8995--2026.pdf"),
+    ("i8995-2026", "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"),
+    ("i8582-2026", "https://www.irs.gov/pub/irs-prior/i8582--2026.pdf"),
+    ("i8801-2026", "https://www.irs.gov/pub/irs-prior/i8801--2026.pdf"),
+    ("i8889-2026", "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"),
+    ("i461-2026", "https://www.irs.gov/pub/irs-prior/i461--2026.pdf"),
+    ("p503-2026", "https://www.irs.gov/pub/irs-prior/p503--2026.pdf"),
+    # Identity Protection PIN: the application (who can use it, and that the IRS calls to verify) and the scam warning
+    ("f15227", "https://www.irs.gov/pub/irs-pdf/f15227.pdf"),
+    ("p5477", "https://www.irs.gov/pub/irs-pdf/p5477.pdf"),
+    ("p5027", "https://www.irs.gov/pub/irs-pdf/p5027.pdf"),
 ]
 OUT = Path(__file__).resolve().parent / "irs_sources"
 MANIFEST = OUT / "manifest.json"
@@ -321,6 +343,11 @@ def fetch(url, tries=4):
     raise last_error
 
 
+def is_placeholder(body):
+    r = subprocess.run(["pdftotext", "-l", "1", "-", "-"], input=body, capture_output=True)
+    return b"IRS.GOV Placeholder page" in r.stdout
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     manifest = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
@@ -343,6 +370,12 @@ def main():
         if not body.startswith(b"%PDF"):
             print(f"FAIL     {name}: response is not a PDF (starts {body[:15]!r})")
             failed += 1
+            continue
+
+        # The IRS sometimes takes a document down for rework and serves a one-page "Placeholder page" PDF at its
+        # address (the 2026 Form 8606 instructions, December 2026). Keep the version already pinned.
+        if is_placeholder(body):
+            print(f"PULLED   {name}: the IRS is serving a placeholder page; kept the pinned version")
             continue
 
         sha = hashlib.sha256(body).hexdigest()

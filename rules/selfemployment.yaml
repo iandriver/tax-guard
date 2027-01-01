@@ -251,10 +251,10 @@
   facts:
   - /stopsExcessBusinessLoss
   sources:
-  - doc: i461-draft
+  - doc: i461-2026
     quote: $256,000 ($512,000 for taxpayers filing a joint return)
-    page: 2
-    sha256: e3ba90d00f657eed6b83a4555fc5acffb823401a4a6ddda29160fc33a8376399
+    page: 1
+    sha256: f6f684296ba661012516b642fb92ccf3a4bec501f734ffc3dc389b73ac5e282f
   - doc: i1040sc-2026
     quote: Instead, use Form 461 to determine the amount of your excess business loss
     page: 14

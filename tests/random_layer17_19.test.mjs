@@ -57,6 +57,7 @@ for (let id = 0; id < N; id++) {
       taxes: amt(6000, false), depreciation: amt(15000, false), repairs: amt(5000, false), ...(rnd() < 0.3 ? { priorUnallowedLoss: amt(15000, false) } : {}),
       activelyParticipated: true, allAtRisk: true, ...(personal > 0 ? { expensesAreRentalShare: true } : {}) })
   }
+  if (input.rentals.length && rnd() < 0.3) input.businesses = [{ name: 'Shop', forProfit: true, specialCases: false, materiallyParticipated: true, grossReceipts: 1000 + amt(60000, false) }]
   cases.push({ id, input })
 }
 const TYPE = { single_family: 1, multi_family: 2, commercial: 4, royalties: 6 }
@@ -88,9 +89,10 @@ for (const c of cases) {
     row.rentals = inp.rentals.map(r => ({ type: TYPE[r.propertyType], rents: r.rents ?? 0, royalties: r.royalties ?? 0,
       expenses: ['mortgageInterest', 'taxes', 'depreciation', 'repairs', 'otherExpenses'].reduce((s, k) => s + (r[k] ?? 0), 0), prior: r.priorUnallowedLoss ?? 0,
       fair_days: r.fairRentalDays ?? 0, personal_days: r.personalUseDays ?? 0 }))
-    // Form 8582 line 6 by hand: wages + taxable IRA payouts + royalty net (no other income here)
+    // Form 8582 line 6 by hand: wages + taxable IRA payouts + royalty net + Schedule C profit (no other income here)
     const roy = row.rentals.filter(r => r.type === 6).reduce((s, r) => s + r.royalties - r.expenses, 0)
     row.magi_8582 = inp.w2s.reduce((s, w) => s + w.box1, 0) + inp.retirement.reduce((s, r) => s + r.box1, 0) + roy
+      + (inp.businesses ?? []).reduce((s, b) => s + b.grossReceipts, 0)   // profit in full: the SE tax deduction is not taken off MAGI
   }
   rows.push(row)
 }

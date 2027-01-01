@@ -408,7 +408,7 @@
     sha256: 195cfd5e93892f0db4162c5b8882236c4d27b26e2934ed99493743ceccf9ea29
   port: auto
 - id: aotc.lines27_30
-  statement: Line 27 is the student's adjusted qualified expenses, at most $2,000; line 28 is line 27
+  statement: Line 27 is the student's adjusted qualified expenses, at most $4,000; line 28 is line 27
     less $2,000 (not below zero); line 29 is 25% of line 28; line 30 is line 27 if line 28 is zero, else
     line 29 plus $2,000. At most $2,500 per student.
   kind: exact

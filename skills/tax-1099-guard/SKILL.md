@@ -1,6 +1,15 @@
 ---
 name: tax-1099-guard
-description: Use when someone asks for help with Form W-2 wages, AGI, Form 1099-R (IRA, 401(k), pension payouts, rollovers, QCDs), Roth conversions and backdoor Roths (Form 8606, IRA basis, pro-rata rule, Roth payouts and the five-year recapture, keeping the IRA basis record year to year), the underpayment penalty and next year's quarterly estimated payments (Forms 2210 and 1040-ES), self-employment and gig income (1099-NEC, Schedule C, Schedule SE, self-employment tax, mileage, home office), Social Security or railroad benefits (SSA-1099, RRB-1099, how much is taxable), the 2026 deductions for tips, overtime, new-car loan interest and seniors (Schedule 1-A), Forms 1099-INT, 1099-DIV, 1099-B or 1099-DA, stock or crypto sales, Form 8949, Schedule D, RSU/ESPP sales, wash sales, capital loss carryovers, Schedule B, Form 1098 mortgage interest, the standard deduction or itemized deductions (Schedule A, SALT, charity, medical) on a 2026 or 2025 federal return, starting 2026 from last year's (2025) return, or checking a filed 2025 return for mistakes worth amending, filling the 2025 IRS PDF forms as drafts to review and sign, gambling winnings and losses, futures (Form 6781), prediction-market contracts (Kalshi, Polymarket, Robinhood event contracts, sports betting on exchanges), rental property and royalties (Schedule E, passive loss limits on Form 8582), the prior-year AMT credit (Form 8801), IRA penalty taxes (Form 5329: early payout exceptions, excess contributions, missed RMDs), wash sales across accounts and IRAs (checking a trade list), comparing what-if scenarios such as how much to convert to a Roth, or dependents and family credits (who counts as a dependent, child tax credit and credit for other dependents on Schedule 8812, additional child tax credit, earned income credit, child and dependent care credit on Form 2441, W-2 box 10 dependent care benefits). Routes every number through the tax-1099-fact-graph MCP tools.
+description: >-
+  Use for any US federal income tax question or return for 2026 or 2025: W-2 wages, 1099 forms (interest,
+  dividends, stock and crypto sales, retirement payouts, gig income, 1099-K), Social Security, self-employment,
+  rentals, HSAs, IRAs, Roth conversions and backdoor Roths, RSU/ESPP/ISO shares, wash sales, gambling and
+  prediction markets, standard or itemized deductions, tips, overtime and senior deductions, dependents, child,
+  education and care credits, EIC, AMT, NIIT, QBI, early payout and underpayment penalties, estimated payments,
+  and what-if comparisons such as how much to convert to a Roth. Also for checking a filed 2025 return, starting
+  2026 from last year's return, filling 2025 IRS forms as drafts, getting or finding an IRS Identity Protection
+  PIN (IP PIN), a rejected e-filed return, or a call, text or email that claims to be from the IRS. Routes every
+  number through the tax-1099-fact-graph MCP tools.
 ---
 
 # Guarded help with W-2 and 1099 income and deductions (tax years 2026 and 2025)
@@ -26,7 +35,7 @@ If those tools are not available, say so and do not compute the lines yourself.
    ChatGPT: Settings > Data Controls; a work account puts their taxes under
    their employer's retention rules). Never say the chat is private.
    - Never ask for, repeat or write down SSNs, names, addresses, bank or
-     account numbers, IRS PINs or passwords. If the filer pastes one, don't
+     account numbers, IRS PINs (including an IP PIN) or passwords. If the filer pastes one, don't
      repeat it, and tell them they can delete that message. For the forms,
      use `tax_add_identity` (step 7): the filer types them on a local page.
    - Don't open tax PDFs or spreadsheets yourself. Use the import tools: they
@@ -179,6 +188,19 @@ disagree for that reason alone. Amending (Form 1040-X) is the filer's decision.
      professional when the difference is large.
    Ordinary gambling (sportsbooks, casinos, W-2G) goes in `gambling.winnings` and
    `gambling.losses`: both totals, never netted.
+
+9. Identity Protection PIN (IP PIN). When the return is finished, suggest once that the
+   filer consider one (`before_filing` has the sentence). It is free and optional; never
+   press it or hold up a return for it. Call `tax_ip_pin` when they want one, lost theirs,
+   had an e-filed return rejected, or got a message that claims to be from the IRS.
+   - It is six digits, new every January, and each spouse has their own. The five-digit
+     PIN used to sign an e-filed return is a different number.
+   - Never ask for it, and don't accept it in the chat. If the filer types one, don't
+     repeat it; tell them to delete the message. They enter it on the `tax_add_identity`
+     page or in their tax software.
+   - The IRS never calls, texts or emails to ask for an IP PIN. Say so plainly whenever a
+     filer describes a contact like that. Don't open links or call numbers from the
+     message; send them to irs.gov, typed by hand.
 
 ## Things that commonly go wrong (the tools catch these; know them anyway)
 

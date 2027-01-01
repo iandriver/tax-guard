@@ -1132,827 +1132,6 @@
   }
  },
  {
-  "name": "Layer 13: QBI: 20% of Schedule C profit after the SE tax deduction",
-  "mistake": "Agent takes 20% of the full Schedule C profit, ignoring the SE tax deduction.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1961": false,
-    "deferralsOverLimitAreCatchUp": true,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false,
-    "qbiOtherSources": false,
-    "qbiHasCarryforward": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false
-   },
-   "businesses": [
-    {
-     "name": "Shop",
-     "forProfit": true,
-     "specialCases": false,
-     "grossReceipts": 20000
-    }
-   ]
-  },
-  "expect": {
-   "stops": [],
-   "/form8995Line2": 18587,
-   "/form8995Line5": 3717,
-   "/form8995Line11": 62837,
-   "/form1040Line13b": 3717,
-   "/form1040Line15": 59120,
-   "f8995row.0": 18587
-  }
- },
- {
-  "name": "Layer 13: QBI: limited to 20% of taxable income before it",
-  "mistake": "Agent gives 20% of QBI even though taxable income is smaller.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1961": false,
-    "deferralsOverLimitAreCatchUp": true,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false,
-    "qbiOtherSources": false,
-    "qbiHasCarryforward": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false
-   },
-   "businesses": [
-    {
-     "name": "Shop",
-     "forProfit": true,
-     "specialCases": false,
-     "grossReceipts": 40000
-    }
-   ]
-  },
-  "expect": {
-   "stops": [],
-   "/form8995Line5": 7435,
-   "/form8995Line11": 21424,
-   "/form8995Line14": 4285,
-   "/form1040Line13b": 4285
-  }
- },
- {
-  "name": "Layer 13: QBI: qualified dividends come out of the income limit",
-  "mistake": "Agent uses taxable income without subtracting qualified dividends (line 12).",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1961": false,
-    "deferralsOverLimitAreCatchUp": true,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false,
-    "qbiOtherSources": false,
-    "qbiHasCarryforward": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false
-   },
-   "businesses": [
-    {
-     "name": "Shop",
-     "forProfit": true,
-     "specialCases": false,
-     "grossReceipts": 40000
-    }
-   ],
-   "dividends": [
-    {
-     "payer": "Fund",
-     "box1a": 10000,
-     "box1b": 10000,
-     "holdingPeriodMet": true
-    }
-   ]
-  },
-  "expect": {
-   "stops": [],
-   "/form8995Line11": 31424,
-   "/form8995Line12": 10000,
-   "/form8995Line13": 21424,
-   "/form1040Line13b": 4285
-  }
- },
- {
-  "name": "Layer 13: QBI: REIT dividends (1099-DIV box 5) held more than 45 days get 20%",
-  "mistake": "Agent misses section 199A dividends, or counts them when held 45 days or less.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1961": false,
-    "deferralsOverLimitAreCatchUp": true,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false,
-    "qbiOtherSources": false,
-    "qbiHasCarryforward": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false
-   },
-   "dividends": [
-    {
-     "payer": "REIT fund",
-     "box1a": 1000,
-     "box5": 1000,
-     "box5HeldOver45Days": true
-    }
-   ]
-  },
-  "expect": {
-   "stops": [],
-   "/form8995Line6": 1000,
-   "/form8995Line9": 200,
-   "/form1040Line13b": 200
-  }
- },
- {
-  "name": "Layer 13: QBI: box 5 shares held 45 days or less don't count",
-  "mistake": "Agent takes 20% of box 5 without the holding test.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1961": false,
-    "deferralsOverLimitAreCatchUp": true,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false,
-    "qbiOtherSources": false,
-    "qbiHasCarryforward": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false
-   },
-   "dividends": [
-    {
-     "payer": "REIT fund",
-     "box1a": 1000,
-     "box5": 1000,
-     "box5HeldOver45Days": false
-    }
-   ]
-  },
-  "expect": {
-   "stops": [],
-   "/form8995Line6": 0,
-   "/form1040Line13b": 0
-  }
- },
- {
-  "name": "Layer 13: QBI: box 5 asks the holding question",
-  "mistake": "Agent assumes the holding period.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1961": false,
-    "deferralsOverLimitAreCatchUp": true,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false,
-    "qbiOtherSources": false,
-    "qbiHasCarryforward": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false
-   },
-   "dividends": [
-    {
-     "payer": "REIT fund",
-     "box1a": 1000,
-     "box5": 1000
-    }
-   ]
-  },
-  "expect": {
-   "questions": [
-    "dividends[0].box5HeldOver45Days"
-   ]
-  }
- },
- {
-  "name": "Layer 13: QBI: last year's loss carryforward reduces this year's QBI",
-  "mistake": "Agent forgets the prior-year QBI loss on line 3.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1961": false,
-    "deferralsOverLimitAreCatchUp": true,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false,
-    "qbiOtherSources": false,
-    "qbiHasCarryforward": true,
-    "qbiLossCarryforward": 5000,
-    "qbiReitLossCarryforward": 0
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false
-   },
-   "businesses": [
-    {
-     "name": "Shop",
-     "forProfit": true,
-     "specialCases": false,
-     "grossReceipts": 20000
-    }
-   ]
-  },
-  "expect": {
-   "stops": [],
-   "/form8995Line3": -5000,
-   "/form8995Line4": 13587,
-   "/form1040Line13b": 2717,
-   "/form8995Line18": 0
-  }
- },
- {
-  "name": "Layer 13: QBI: a carryforward bigger than this year's QBI carries on",
-  "mistake": "Agent drops the unused part of the loss (in 2026 the $400 minimum still applies: it uses this year's active QBI).",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1961": false,
-    "deferralsOverLimitAreCatchUp": true,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false,
-    "qbiOtherSources": false,
-    "qbiHasCarryforward": true,
-    "qbiLossCarryforward": 25000,
-    "qbiReitLossCarryforward": 0
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false
-   },
-   "businesses": [
-    {
-     "name": "Shop",
-     "forProfit": true,
-     "specialCases": false,
-     "grossReceipts": 20000,
-     "materiallyParticipated": true
-    }
-   ]
-  },
-  "expect": {
-   "stops": [],
-   "/form8995Line4": 0,
-   "/form1040Line13b": 0,
-   "/form8995Line18": -6413,
-   "flags": [
-    "/flagsQbiCarryforward"
-   ],
-   "labels": {
-    "/form8995Line18": "line 16"
-   }
-  }
- },
- {
-  "name": "Layer 13: QBI: a business loss nets against the profitable one",
-  "mistake": "Agent takes 20% of the profitable business alone.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1961": false,
-    "deferralsOverLimitAreCatchUp": true,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false,
-    "qbiOtherSources": false,
-    "qbiHasCarryforward": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false
-   },
-   "businesses": [
-    {
-     "name": "Shop",
-     "forProfit": true,
-     "specialCases": false,
-     "grossReceipts": 30000
-    },
-    {
-     "name": "Side",
-     "forProfit": true,
-     "specialCases": false,
-     "grossReceipts": 1000,
-     "otherExpenses": 11000,
-     "materiallyParticipated": true,
-     "allAtRisk": true
-    }
-   ]
-  },
-  "expect": {
-   "stops": [],
-   "/form8995Line2": 18587,
-   "f8995row.0": 28587,
-   "f8995row.1": -10000,
-   "/form1040Line13b": 3717
-  }
- },
- {
-  "name": "Layer 13: QBI: health insurance and SEP amounts for the business reduce QBI",
-  "mistake": "Agent reduces QBI only by the SE tax deduction.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": true,
-    "youBornBefore1961": false,
-    "deferralsOverLimitAreCatchUp": true,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false,
-    "qbiOtherSources": false,
-    "qbiHasCarryforward": false,
-    "schedule1AOtherItems": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "adjustedGrossIncome": 75587
-   },
-   "businesses": [
-    {
-     "name": "Shop",
-     "forProfit": true,
-     "specialCases": false,
-     "grossReceipts": 20000,
-     "qbiOtherAdjustments": 3000
-    }
-   ]
-  },
-  "expect": {
-   "stops": [],
-   "/form8995Line2": 15587,
-   "/form1040Line13b": 3117,
-   "flags": [
-    "/flagsAgiTyped"
-   ]
-  }
- },
- {
-  "name": "Layer 13: QBI: other adjustments are asked per business",
-  "mistake": "Agent forgets that Schedule 1 lines 16-17 belong to the business.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": true,
-    "youBornBefore1961": false,
-    "deferralsOverLimitAreCatchUp": true,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false,
-    "qbiOtherSources": false,
-    "qbiHasCarryforward": false,
-    "schedule1AOtherItems": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "adjustedGrossIncome": 75587
-   },
-   "businesses": [
-    {
-     "name": "Shop",
-     "forProfit": true,
-     "specialCases": false,
-     "grossReceipts": 20000
-    }
-   ]
-  },
-  "expect": {
-   "questions": [
-    "businesses[0].qbiOtherAdjustments"
-   ]
-  }
- },
- {
-  "name": "Layer 13: QBI: K-1 or other sources mean line 13b is typed",
-  "mistake": "Agent figures Form 8995 from Schedule C alone when a K-1 also has QBI.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1961": false,
-    "deferralsOverLimitAreCatchUp": true,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false,
-    "qbiOtherSources": true,
-    "qbiHasCarryforward": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "qbiDeduction": 5000
-   },
-   "businesses": [
-    {
-     "name": "Shop",
-     "forProfit": true,
-     "specialCases": false,
-     "grossReceipts": 20000
-    }
-   ]
-  },
-  "expect": {
-   "/form1040Line13b": 5000,
-   "/form8995Computed": false,
-   "flags": [
-    "/flagsQbiTyped"
-   ]
-  }
- },
- {
-  "name": "Layer 13: QBI: above the Form 8995 threshold the deduction is typed",
-  "mistake": "Agent uses Form 8995 above the threshold, skipping the wage and SSTB limits of Form 8995-A.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 300000,
-     "box2": 6000,
-     "box3": 176100,
-     "box4": 3720,
-     "box5": 300000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1961": false,
-    "deferralsOverLimitAreCatchUp": true,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false,
-    "qbiOtherSources": false,
-    "qbiHasCarryforward": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false
-   },
-   "businesses": [
-    {
-     "name": "Shop",
-     "forProfit": true,
-     "specialCases": false,
-     "grossReceipts": 20000
-    }
-   ]
-  },
-  "expect": {
-   "questions": [
-    "deductions.qbiDeduction"
-   ],
-   "/form8995Computed": false
-  }
- },
- {
-  "name": "Layer 13: QBI: wages alone above the threshold give 0, not a typed amount",
-  "mistake": "Agent asks for (or types) a QBI deduction for a wage earner.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 300000,
-     "box2": 6000,
-     "box3": 176100,
-     "box4": 3720,
-     "box5": 300000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1961": false,
-    "deferralsOverLimitAreCatchUp": true,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false,
-    "qbiOtherSources": false,
-    "qbiHasCarryforward": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "qbiDeduction": 9000
-   }
-  },
-  "expect": {
-   "stops": [],
-   "questions": [],
-   "/form1040Line13b": 0,
-   "/form8995Computed": false
-  }
- },
- {
-  "name": "Layer 13: QBI: only Schedule C and K-1 questions when there is business income",
-  "mistake": "Agent asks about K-1s with wages only.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1961": false,
-    "deferralsOverLimitAreCatchUp": true,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false
-   }
-  },
-  "expect": {
-   "stops": [],
-   "questions": [],
-   "/form1040Line13b": 0
-  }
- },
- {
-  "name": "Layer 13: QBI: no $400 minimum in 2025",
-  "mistake": "Agent applies 2026's new minimum to a 2025 return.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 40000,
-     "box2": 6000,
-     "box3": 40000,
-     "box4": 3720,
-     "box5": 40000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1961": false,
-    "deferralsOverLimitAreCatchUp": true,
-    "otherIncomeIncludesEarnedIncome": false,
-    "eicFilerConditions": false,
-    "eicQualifyingChildOfAnother": false,
-    "eicChildlessAgeHome": false,
-    "qbiOtherSources": false,
-    "qbiHasCarryforward": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false
-   },
-   "businesses": [
-    {
-     "name": "Shop",
-     "forProfit": true,
-     "specialCases": false,
-     "grossReceipts": 1500,
-     "materiallyParticipated": true
-    }
-   ]
-  },
-  "expect": {
-   "stops": [],
-   "/form8995Line15": 279,
-   "/form1040Line13b": 279,
-   "labels": {
-    "/form1040Line13b": "line 13a"
-   }
-  }
- },
- {
   "name": "Layer 14: ISO AMT at 28% (2025 amounts)",
   "mistake": "Agent uses the 2026 exemption or breakpoint for 2025.",
   "work": "TI 184,250; regular tax 37,067. AMTI 184,250 + 15,750 + 150,000 = 350,000; exemption 88,100; line 6 261,900 > 239,100: 28% - 4,782 = 68,550. AMT 31,483.",
@@ -3976,6 +3155,1148 @@
   }
  },
  {
+  "name": "Head of household is asked about, not taken on trust",
+  "mistake": "Agent picks head of household for a single filer with no qualifying person, lowering the tax by thousands.",
+  "input": {
+   "filingStatus": "hoh",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false
+   }
+  },
+  "expect": {
+   "questions": [
+    "answers.hohConsideredUnmarried",
+    "answers.hohHomeAndQualifyingPerson"
+   ],
+   "stops": []
+  }
+ },
+ {
+  "name": "Head of household with no qualifying person stops",
+  "mistake": "Agent files head of household because the filer pays rent alone.",
+  "input": {
+   "filingStatus": "hoh",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "hohConsideredUnmarried": true,
+    "hohHomeAndQualifyingPerson": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false
+   }
+  },
+  "expect": {
+   "stops": [
+    "/stopsHohNotEligible"
+   ]
+  }
+ },
+ {
+  "name": "Head of household while married and living together stops",
+  "mistake": "Agent treats a married filer who lives with their spouse as unmarried.",
+  "input": {
+   "filingStatus": "hoh",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "hohConsideredUnmarried": false,
+    "hohHomeAndQualifyingPerson": true
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false
+   }
+  },
+  "expect": {
+   "stops": [
+    "/stopsHohNotEligible"
+   ]
+  }
+ },
+ {
+  "name": "Head of household with both tests met goes ahead",
+  "mistake": "Agent refuses a valid head of household return.",
+  "input": {
+   "filingStatus": "hoh",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "hohConsideredUnmarried": true,
+    "hohHomeAndQualifyingPerson": true
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false
+   }
+  },
+  "expect": {
+   "stops": [],
+   "noQuestions": [
+    "answers.hohConsideredUnmarried",
+    "answers.hohHomeAndQualifyingPerson"
+   ]
+  }
+ },
+ {
+  "name": "Surviving spouse in the year of death stops (file jointly instead)",
+  "mistake": "Agent uses qualifying surviving spouse the year the spouse died.",
+  "input": {
+   "filingStatus": "qss",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "qssSpouseDiedInTime": false,
+    "qssOtherConditions": true
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false
+   }
+  },
+  "expect": {
+   "stops": [
+    "/stopsQssNotEligible"
+   ]
+  }
+ },
+ {
+  "name": "Surviving spouse without a dependent child stops",
+  "mistake": "Agent uses qualifying surviving spouse for a widow with no child at home.",
+  "input": {
+   "filingStatus": "qss",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "qssSpouseDiedInTime": true,
+    "qssOtherConditions": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false
+   }
+  },
+  "expect": {
+   "stops": [
+    "/stopsQssNotEligible"
+   ]
+  }
+ },
+ {
+  "name": "Single filers are not asked the head of household questions",
+  "mistake": "Agent asks irrelevant questions.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false
+   }
+  },
+  "expect": {
+   "noQuestions": [
+    "answers.hohConsideredUnmarried",
+    "answers.qssSpouseDiedInTime"
+   ],
+   "stops": []
+  }
+ },
+ {
+  "name": "2025 senior who leaves the age box count blank still gets the age-65 standard deduction",
+  "mistake": "Born before January 2, 1961, box count left blank: the extra $2,000 standard deduction is lost.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 40000
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1961": true,
+    "schedule1AValidSsn": true
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "qbiDeduction": 0
+   }
+  },
+  "expect": {
+   "/form1040Line12e": 17750,
+   "noFlags": [
+    "/flagsAgeBoxesBelowAnswers"
+   ]
+  }
+ },
+ {
+  "name": "2025 senior with the age box count typed as 0 is flagged",
+  "mistake": "Agent types 0 age boxes for a filer born before January 2, 1961.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 40000
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1961": true,
+    "schedule1AValidSsn": true
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "qbiDeduction": 0,
+    "agedBlindBoxes": 0
+   }
+  },
+  "expect": {
+   "/form1040Line12e": 15750,
+   "flags": [
+    "/flagsAgeBoxesBelowAnswers"
+   ]
+  }
+ },
+ {
+  "name": "Layer 13: QBI: 20% of Schedule C profit after the SE tax deduction",
+  "mistake": "Agent takes 20% of the full Schedule C profit, ignoring the SE tax deduction.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1961": false,
+    "deferralsOverLimitAreCatchUp": true,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false,
+    "qbiOtherSources": false,
+    "qbiHasCarryforward": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false
+   },
+   "businesses": [
+    {
+     "name": "Shop",
+     "forProfit": true,
+     "specialCases": false,
+     "grossReceipts": 20000
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "/form8995Line2": 18587,
+   "/form8995Line5": 3717,
+   "/form8995Line11": 62837,
+   "/form1040Line13b": 3717,
+   "/form1040Line15": 59120,
+   "f8995row.0": 18587
+  }
+ },
+ {
+  "name": "Layer 13: QBI: limited to 20% of taxable income before it",
+  "mistake": "Agent gives 20% of QBI even though taxable income is smaller.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1961": false,
+    "deferralsOverLimitAreCatchUp": true,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false,
+    "qbiOtherSources": false,
+    "qbiHasCarryforward": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false
+   },
+   "businesses": [
+    {
+     "name": "Shop",
+     "forProfit": true,
+     "specialCases": false,
+     "grossReceipts": 40000
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "/form8995Line5": 7435,
+   "/form8995Line11": 21424,
+   "/form8995Line14": 4285,
+   "/form1040Line13b": 4285
+  }
+ },
+ {
+  "name": "Layer 13: QBI: qualified dividends come out of the income limit",
+  "mistake": "Agent uses taxable income without subtracting qualified dividends (line 12).",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1961": false,
+    "deferralsOverLimitAreCatchUp": true,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false,
+    "qbiOtherSources": false,
+    "qbiHasCarryforward": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false
+   },
+   "businesses": [
+    {
+     "name": "Shop",
+     "forProfit": true,
+     "specialCases": false,
+     "grossReceipts": 40000
+    }
+   ],
+   "dividends": [
+    {
+     "payer": "Fund",
+     "box1a": 10000,
+     "box1b": 10000,
+     "holdingPeriodMet": true
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "/form8995Line11": 31424,
+   "/form8995Line12": 10000,
+   "/form8995Line13": 21424,
+   "/form1040Line13b": 4285
+  }
+ },
+ {
+  "name": "Layer 13: QBI: REIT dividends (1099-DIV box 5) held more than 45 days get 20%",
+  "mistake": "Agent misses section 199A dividends, or counts them when held 45 days or less.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1961": false,
+    "deferralsOverLimitAreCatchUp": true,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false,
+    "qbiOtherSources": false,
+    "qbiHasCarryforward": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false
+   },
+   "dividends": [
+    {
+     "payer": "REIT fund",
+     "box1a": 1000,
+     "box5": 1000,
+     "box5HeldOver45Days": true
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "/form8995Line6": 1000,
+   "/form8995Line9": 200,
+   "/form1040Line13b": 200
+  }
+ },
+ {
+  "name": "Layer 13: QBI: box 5 shares held 45 days or less don't count",
+  "mistake": "Agent takes 20% of box 5 without the holding test.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1961": false,
+    "deferralsOverLimitAreCatchUp": true,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false,
+    "qbiOtherSources": false,
+    "qbiHasCarryforward": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false
+   },
+   "dividends": [
+    {
+     "payer": "REIT fund",
+     "box1a": 1000,
+     "box5": 1000,
+     "box5HeldOver45Days": false
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "/form8995Line6": 0,
+   "/form1040Line13b": 0
+  }
+ },
+ {
+  "name": "Layer 13: QBI: box 5 asks the holding question",
+  "mistake": "Agent assumes the holding period.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1961": false,
+    "deferralsOverLimitAreCatchUp": true,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false,
+    "qbiOtherSources": false,
+    "qbiHasCarryforward": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false
+   },
+   "dividends": [
+    {
+     "payer": "REIT fund",
+     "box1a": 1000,
+     "box5": 1000
+    }
+   ]
+  },
+  "expect": {
+   "questions": [
+    "dividends[0].box5HeldOver45Days"
+   ]
+  }
+ },
+ {
+  "name": "Layer 13: QBI: last year's loss carryforward reduces this year's QBI",
+  "mistake": "Agent forgets the prior-year QBI loss on line 3.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1961": false,
+    "deferralsOverLimitAreCatchUp": true,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false,
+    "qbiOtherSources": false,
+    "qbiHasCarryforward": true,
+    "qbiLossCarryforward": 5000,
+    "qbiReitLossCarryforward": 0
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false
+   },
+   "businesses": [
+    {
+     "name": "Shop",
+     "forProfit": true,
+     "specialCases": false,
+     "grossReceipts": 20000
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "/form8995Line3": -5000,
+   "/form8995Line4": 13587,
+   "/form1040Line13b": 2717,
+   "/form8995Line18": 0
+  }
+ },
+ {
+  "name": "Layer 13: QBI: a carryforward bigger than this year's QBI carries on",
+  "mistake": "Agent drops the unused part of the loss or (2026) gives the $400 minimum although the carryforward leaves active QBI under $1,000.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1961": false,
+    "deferralsOverLimitAreCatchUp": true,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false,
+    "qbiOtherSources": false,
+    "qbiHasCarryforward": true,
+    "qbiLossCarryforward": 25000,
+    "qbiReitLossCarryforward": 0
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false
+   },
+   "businesses": [
+    {
+     "name": "Shop",
+     "forProfit": true,
+     "specialCases": false,
+     "grossReceipts": 20000,
+     "materiallyParticipated": true
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "/form8995Line4": 0,
+   "/form1040Line13b": 0,
+   "/form8995Line18": -6413,
+   "flags": [
+    "/flagsQbiCarryforward"
+   ],
+   "labels": {
+    "/form8995Line18": "line 16"
+   }
+  }
+ },
+ {
+  "name": "Layer 13: QBI: a business loss nets against the profitable one",
+  "mistake": "Agent takes 20% of the profitable business alone.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1961": false,
+    "deferralsOverLimitAreCatchUp": true,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false,
+    "qbiOtherSources": false,
+    "qbiHasCarryforward": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false
+   },
+   "businesses": [
+    {
+     "name": "Shop",
+     "forProfit": true,
+     "specialCases": false,
+     "grossReceipts": 30000
+    },
+    {
+     "name": "Side",
+     "forProfit": true,
+     "specialCases": false,
+     "grossReceipts": 1000,
+     "otherExpenses": 11000,
+     "materiallyParticipated": true,
+     "allAtRisk": true
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "/form8995Line2": 18587,
+   "f8995row.0": 28587,
+   "f8995row.1": -10000,
+   "/form1040Line13b": 3717
+  }
+ },
+ {
+  "name": "Layer 13: QBI: health insurance and SEP amounts for the business reduce QBI",
+  "mistake": "Agent reduces QBI only by the SE tax deduction.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": true,
+    "youBornBefore1961": false,
+    "deferralsOverLimitAreCatchUp": true,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false,
+    "qbiOtherSources": false,
+    "qbiHasCarryforward": false,
+    "schedule1AOtherItems": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "adjustedGrossIncome": 75587
+   },
+   "businesses": [
+    {
+     "name": "Shop",
+     "forProfit": true,
+     "specialCases": false,
+     "grossReceipts": 20000,
+     "qbiOtherAdjustments": 3000
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "/form8995Line2": 15587,
+   "/form1040Line13b": 3117,
+   "flags": [
+    "/flagsAgiTyped"
+   ]
+  }
+ },
+ {
+  "name": "Layer 13: QBI: other adjustments are asked per business",
+  "mistake": "Agent forgets that Schedule 1 lines 16-17 belong to the business.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": true,
+    "youBornBefore1961": false,
+    "deferralsOverLimitAreCatchUp": true,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false,
+    "qbiOtherSources": false,
+    "qbiHasCarryforward": false,
+    "schedule1AOtherItems": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "adjustedGrossIncome": 75587
+   },
+   "businesses": [
+    {
+     "name": "Shop",
+     "forProfit": true,
+     "specialCases": false,
+     "grossReceipts": 20000
+    }
+   ]
+  },
+  "expect": {
+   "questions": [
+    "businesses[0].qbiOtherAdjustments"
+   ]
+  }
+ },
+ {
+  "name": "Layer 13: QBI: K-1 or other sources mean line 13b is typed",
+  "mistake": "Agent figures Form 8995 from Schedule C alone when a K-1 also has QBI.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1961": false,
+    "deferralsOverLimitAreCatchUp": true,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false,
+    "qbiOtherSources": true,
+    "qbiHasCarryforward": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "qbiDeduction": 5000
+   },
+   "businesses": [
+    {
+     "name": "Shop",
+     "forProfit": true,
+     "specialCases": false,
+     "grossReceipts": 20000
+    }
+   ]
+  },
+  "expect": {
+   "/form1040Line13b": 5000,
+   "/form8995Computed": false,
+   "flags": [
+    "/flagsQbiTyped"
+   ]
+  }
+ },
+ {
+  "name": "Layer 13: QBI: above the Form 8995 threshold the deduction is typed",
+  "mistake": "Agent uses Form 8995 above the threshold, skipping the wage and SSTB limits of Form 8995-A.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 300000,
+     "box2": 6000,
+     "box3": 176100,
+     "box4": 3720,
+     "box5": 300000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1961": false,
+    "deferralsOverLimitAreCatchUp": true,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false,
+    "qbiOtherSources": false,
+    "qbiHasCarryforward": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false
+   },
+   "businesses": [
+    {
+     "name": "Shop",
+     "forProfit": true,
+     "specialCases": false,
+     "grossReceipts": 20000
+    }
+   ]
+  },
+  "expect": {
+   "questions": [
+    "deductions.qbiDeduction"
+   ],
+   "/form8995Computed": false
+  }
+ },
+ {
+  "name": "Layer 13: QBI: wages alone above the threshold give 0, not a typed amount",
+  "mistake": "Agent asks for (or types) a QBI deduction for a wage earner.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 300000,
+     "box2": 6000,
+     "box3": 176100,
+     "box4": 3720,
+     "box5": 300000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1961": false,
+    "deferralsOverLimitAreCatchUp": true,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false,
+    "qbiOtherSources": false,
+    "qbiHasCarryforward": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "qbiDeduction": 9000
+   }
+  },
+  "expect": {
+   "stops": [],
+   "questions": [],
+   "/form1040Line13b": 0,
+   "/form8995Computed": false
+  }
+ },
+ {
+  "name": "Layer 13: QBI: only Schedule C and K-1 questions when there is business income",
+  "mistake": "Agent asks about K-1s with wages only.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 60000,
+     "box2": 6000,
+     "box3": 60000,
+     "box4": 3720,
+     "box5": 60000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1961": false,
+    "deferralsOverLimitAreCatchUp": true,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false
+   }
+  },
+  "expect": {
+   "stops": [],
+   "questions": [],
+   "/form1040Line13b": 0
+  }
+ },
+ {
+  "name": "Layer 13: QBI: no $400 minimum in 2025",
+  "mistake": "Agent applies 2026's new minimum to a 2025 return.",
+  "input": {
+   "filingStatus": "single",
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 40000,
+     "box2": 6000,
+     "box3": 40000,
+     "box4": 3720,
+     "box5": 40000,
+     "box6": 870
+    }
+   ],
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1961": false,
+    "deferralsOverLimitAreCatchUp": true,
+    "otherIncomeIncludesEarnedIncome": false,
+    "eicFilerConditions": false,
+    "eicQualifyingChildOfAnother": false,
+    "eicChildlessAgeHome": false,
+    "qbiOtherSources": false,
+    "qbiHasCarryforward": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false
+   },
+   "businesses": [
+    {
+     "name": "Shop",
+     "forProfit": true,
+     "specialCases": false,
+     "grossReceipts": 1500,
+     "materiallyParticipated": true
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "/form8995Line15": 279,
+   "/form1040Line13b": 279,
+   "labels": {
+    "/form1040Line13b": "line 13a"
+   }
+  }
+ },
+ {
   "name": "Layers 17-19: Form 8801: AMT from last year's ISO exercise comes back as a credit",
   "mistake": "Agent never asks about last year's AMT, or credits all of it.",
   "work": "Line 1 200,000; line 2 14,600 (last year's standard deduction); line 4 214,600; exemption 85,700 (no phase-out); line 10 128,900; line 11 26% = 33,514; line 14 37,000 is larger, so line 15 = 0 (none of last year's AMT came from exclusion items). Line 18 8,000 + carryforward 1,000 = line 21 9,000. This year: tax 25,067, tentative minimum tax 16,094, room 8,973; credit = 8,973, carried forward 27.",
@@ -4757,6 +5078,76 @@
   }
  },
  {
+  "name": "Layers 17-19: Form 8582: the self-employment tax deduction does not lower MAGI",
+  "mistake": "Agent uses AGI, which the self-employment tax deduction has already lowered, so the allowance comes out too big.",
+  "work": "Wages 100,000 + Schedule C 30,000 = MAGI 130,000 (the SE tax deduction is left out of MAGI): line 7 20,000, line 8 10,000, line 9 10,000; 2,000 carries over.",
+  "input": {
+   "filingStatus": "single",
+   "answers": {
+    "hasForeignAccountOrTrust": false,
+    "hasOutOfScopeInterestItems": false,
+    "hasOtherScheduleDItems": false,
+    "hasCapitalLossCarryover": false,
+    "hasOtherIncomeOrAdjustments": false,
+    "youBornBefore1961": false,
+    "spouseBornBefore1961": false,
+    "iraSpecialCases": false,
+    "iraBasisOrConversion": false,
+    "niitOtherItems": false,
+    "amtOtherItems": false,
+    "rentalSpecialCases": false,
+    "form5329OtherParts": false,
+    "qbiOtherSources": false,
+    "qbiHasCarryforward": false
+   },
+   "deductions": {
+    "canBeClaimedAsDependent": false,
+    "hasOtherItemizedDeductions": false,
+    "form1040Line13b": 0
+   },
+   "w2s": [
+    {
+     "employer": "E",
+     "box1": 100000,
+     "box2": 15000,
+     "box3": 100000,
+     "box4": 6200.0,
+     "box5": 100000,
+     "box6": 1450.0
+    }
+   ],
+   "businesses": [
+    {
+     "name": "Shop",
+     "forProfit": true,
+     "specialCases": false,
+     "grossReceipts": 30000,
+     "materiallyParticipated": true
+    }
+   ],
+   "rentals": [
+    {
+     "propertyType": "single_family",
+     "fairRentalDays": 365,
+     "personalUseDays": 0,
+     "activelyParticipated": true,
+     "allAtRisk": true,
+     "rents": 18000,
+     "mortgageInterest": 12000,
+     "taxes": 4000,
+     "depreciation": 10000,
+     "repairs": 4000
+    }
+   ]
+  },
+  "expect": {
+   "stops": [],
+   "/form8582Line6": 130000,
+   "/form8582Line9": 10000,
+   "/scheduleECarryforward": 2000
+  }
+ },
+ {
   "name": "Layers 17-19: Form 8582: the allowance is split between two rentals by their losses",
   "mistake": "Agent applies the allowance to one property only.",
   "work": "Losses 9,000 and 3,000; MAGI 140,000 gives line 9 5,000. Part VI: 5,000 x 9/12 = 3,750 and 1,250. Part VII: unallowed 5,250 and 1,750.",
@@ -5342,327 +5733,6 @@
    "sales[0].g_codes": "B",
    "sales[0].h_gain_or_loss": -500,
    "sales[0].route": "Form 8949 box E"
-  }
- },
- {
-  "name": "Head of household is asked about, not taken on trust",
-  "mistake": "Agent picks head of household for a single filer with no qualifying person, lowering the tax by thousands.",
-  "input": {
-   "filingStatus": "hoh",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false
-   }
-  },
-  "expect": {
-   "questions": [
-    "answers.hohConsideredUnmarried",
-    "answers.hohHomeAndQualifyingPerson"
-   ],
-   "stops": []
-  }
- },
- {
-  "name": "Head of household with no qualifying person stops",
-  "mistake": "Agent files head of household because the filer pays rent alone.",
-  "input": {
-   "filingStatus": "hoh",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "hohConsideredUnmarried": true,
-    "hohHomeAndQualifyingPerson": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false
-   }
-  },
-  "expect": {
-   "stops": [
-    "/stopsHohNotEligible"
-   ]
-  }
- },
- {
-  "name": "Head of household while married and living together stops",
-  "mistake": "Agent treats a married filer who lives with their spouse as unmarried.",
-  "input": {
-   "filingStatus": "hoh",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "hohConsideredUnmarried": false,
-    "hohHomeAndQualifyingPerson": true
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false
-   }
-  },
-  "expect": {
-   "stops": [
-    "/stopsHohNotEligible"
-   ]
-  }
- },
- {
-  "name": "Head of household with both tests met goes ahead",
-  "mistake": "Agent refuses a valid head of household return.",
-  "input": {
-   "filingStatus": "hoh",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "hohConsideredUnmarried": true,
-    "hohHomeAndQualifyingPerson": true
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false
-   }
-  },
-  "expect": {
-   "stops": [],
-   "noQuestions": [
-    "answers.hohConsideredUnmarried",
-    "answers.hohHomeAndQualifyingPerson"
-   ]
-  }
- },
- {
-  "name": "Surviving spouse in the year of death stops (file jointly instead)",
-  "mistake": "Agent uses qualifying surviving spouse the year the spouse died.",
-  "input": {
-   "filingStatus": "qss",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "qssSpouseDiedInTime": false,
-    "qssOtherConditions": true
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false
-   }
-  },
-  "expect": {
-   "stops": [
-    "/stopsQssNotEligible"
-   ]
-  }
- },
- {
-  "name": "Surviving spouse without a dependent child stops",
-  "mistake": "Agent uses qualifying surviving spouse for a widow with no child at home.",
-  "input": {
-   "filingStatus": "qss",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "qssSpouseDiedInTime": true,
-    "qssOtherConditions": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false
-   }
-  },
-  "expect": {
-   "stops": [
-    "/stopsQssNotEligible"
-   ]
-  }
- },
- {
-  "name": "Single filers are not asked the head of household questions",
-  "mistake": "Agent asks irrelevant questions.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 60000,
-     "box2": 6000,
-     "box3": 60000,
-     "box4": 3720,
-     "box5": 60000,
-     "box6": 870
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false
-   }
-  },
-  "expect": {
-   "noQuestions": [
-    "answers.hohConsideredUnmarried",
-    "answers.qssSpouseDiedInTime"
-   ],
-   "stops": []
-  }
- },
- {
-  "name": "2025 senior who leaves the age box count blank still gets the age-65 standard deduction",
-  "mistake": "Born before January 2, 1961, box count left blank: the extra $2,000 standard deduction is lost.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 40000
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1961": true,
-    "schedule1AValidSsn": true
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "qbiDeduction": 0
-   }
-  },
-  "expect": {
-   "/form1040Line12e": 17750,
-   "noFlags": [
-    "/flagsAgeBoxesBelowAnswers"
-   ]
-  }
- },
- {
-  "name": "2025 senior with the age box count typed as 0 is flagged",
-  "mistake": "Agent types 0 age boxes for a filer born before January 2, 1961.",
-  "input": {
-   "filingStatus": "single",
-   "w2s": [
-    {
-     "employer": "E",
-     "box1": 40000
-    }
-   ],
-   "answers": {
-    "hasForeignAccountOrTrust": false,
-    "hasOutOfScopeInterestItems": false,
-    "hasOtherScheduleDItems": false,
-    "hasCapitalLossCarryover": false,
-    "hasOtherIncomeOrAdjustments": false,
-    "youBornBefore1961": true,
-    "schedule1AValidSsn": true
-   },
-   "deductions": {
-    "canBeClaimedAsDependent": false,
-    "hasOtherItemizedDeductions": false,
-    "qbiDeduction": 0,
-    "agedBlindBoxes": 0
-   }
-  },
-  "expect": {
-   "/form1040Line12e": 15750,
-   "flags": [
-    "/flagsAgeBoxesBelowAnswers"
-   ]
   }
  }
 ]

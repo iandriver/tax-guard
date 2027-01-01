@@ -320,22 +320,22 @@
     quote: 'Enter: • $10,000 if filing a joint return or qualifying surviving spouse or married filing
       a separate return and you lived with your spouse at any time during the year, or • $15,000 for all
       others'
-    page: 45
-    sha256: b8f1818c8c17b82c636080d036fb56a977975e82b0d7f149f7b4e9aec265ca57
+    page: 46
+    sha256: 6f6c7a9cc0695eb5a8b6c2e5a00fa432f678a181689acf2979f46d38d1560c86
   - doc: p590a-draft
     quote: Divide line 3 by line 4 and enter the result as a decimal (rounded to at least three places).
       If the result is 1.000 or more, enter 1.000
-    page: 45
-    sha256: b8f1818c8c17b82c636080d036fb56a977975e82b0d7f149f7b4e9aec265ca57
+    page: 46
+    sha256: 6f6c7a9cc0695eb5a8b6c2e5a00fa432f678a181689acf2979f46d38d1560c86
   - doc: p590a-draft
     quote: Subtract line 7 from line 6. Round the result up to the nearest $10. If the result is less
       than $200, enter $200
-    page: 45
-    sha256: b8f1818c8c17b82c636080d036fb56a977975e82b0d7f149f7b4e9aec265ca57
+    page: 46
+    sha256: 6f6c7a9cc0695eb5a8b6c2e5a00fa432f678a181689acf2979f46d38d1560c86
   - doc: p590a-draft
     quote: Enter the lesser of line 8 or line 10. This is your reduced Roth IRA contribution limit
-    page: 45
-    sha256: b8f1818c8c17b82c636080d036fb56a977975e82b0d7f149f7b4e9aec265ca57
+    page: 46
+    sha256: 6f6c7a9cc0695eb5a8b6c2e5a00fa432f678a181689acf2979f46d38d1560c86
 - id: f5329.roth_magi
   statement: Modified AGI for Roth purposes is AGI less conversion and plan-to-Roth income, plus the student
     loan interest deduction (the other add-backs are outside this tool).
@@ -347,11 +347,11 @@
     quote: Enter any income resulting from the conversion of an IRA (other than a Roth IRA) to a Roth
       IRA
     page: 43
-    sha256: b8f1818c8c17b82c636080d036fb56a977975e82b0d7f149f7b4e9aec265ca57
+    sha256: 6f6c7a9cc0695eb5a8b6c2e5a00fa432f678a181689acf2979f46d38d1560c86
   - doc: p590a-draft
     quote: Enter any student loan interest deduction from Schedule 1 (Form 1040), line 21
     page: 17
-    sha256: b8f1818c8c17b82c636080d036fb56a977975e82b0d7f149f7b4e9aec265ca57
+    sha256: 6f6c7a9cc0695eb5a8b6c2e5a00fa432f678a181689acf2979f46d38d1560c86
 - id: f5329.line19
   statement: 'Line 19: the Roth limit less Roth contributions.'
   kind: exact

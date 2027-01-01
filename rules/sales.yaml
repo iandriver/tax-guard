@@ -70,10 +70,10 @@
   facts:
   - /sales/*/gainOrLoss
   sources:
-  - doc: f1040sd-draft
+  - doc: f1040sd-2026
     quote: (h) Gain or (loss) Subtract column (e) from column (d) and combine the result with column (g)
-    page: 2
-    sha256: 0df9af0711964b3198ea04bb0037b29d6afa85578a671553daed46251630b5f1
+    page: 1
+    sha256: 740d5abb79630ef1ef30e2b199e53685b666f9ec8aaf3137b221204eca6d0f9e
   - doc: f1099b-2026
     quote: Box 1d. Shows the cash proceeds, reduced by any commissions or transfer taxes related to the
       sale
@@ -213,7 +213,7 @@
       If box 1g has any entry, including zero, the information within that box has been reported to the
       IRS as basis.
     page: 5
-    sha256: e6f397924211a3a887cacd75f5ca6378ed728cf0bbce99909f15f4da09dad258
+    sha256: fbda134e166b2e76b480dcfc86d7955331a6dc8e80800a980b9aaf7087c3c337
   - doc: f1099b-2026
     quote: If box 5 is checked, box 1e may be blank.
     page: 5
@@ -266,4 +266,4 @@
       interest in a digital asset and should check the “Yes” box next to the question on page 1 of Form
       1040.
     page: 5
-    sha256: e6f397924211a3a887cacd75f5ca6378ed728cf0bbce99909f15f4da09dad258
+    sha256: fbda134e166b2e76b480dcfc86d7955331a6dc8e80800a980b9aaf7087c3c337

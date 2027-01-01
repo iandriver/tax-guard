@@ -243,13 +243,13 @@
     "_url": "https://www.irs.gov/pub/irs-pdf/f1099div.pdf"
    },
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
     "quote": "Qualified REIT dividends include any dividends you received from a REIT held for more than 45 days",
-    "page": 5,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 4,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    }
   ],
   "_rulefile": "1099div.yaml"
@@ -315,13 +315,13 @@
     "_url": "https://www.irs.gov/pub/irs-pdf/f1099div.pdf"
    },
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "Enter on line 2g interest income from “specified private activity bonds” reduced (but not below zero) by any deduction",
-    "page": 4,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 4,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 3,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 3,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    }
   ],
   "_rulefile": "1099div.yaml"
@@ -1625,22 +1625,22 @@
   ],
   "sources": [
    {
-    "doc": "i8801-draft",
+    "doc": "i8801-2026",
     "quote": "Complete Form 8801 if you are an individual, estate, or trust that for 2025 had: • An AMT liability and adjustments or preferences other than exclusion items, • A credit carryforward to 2026 (on 2025 Form 8801, line 26), or • An unallowed qualified electric vehicle credit",
-    "page": 2,
-    "sha256": "e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064",
-    "_file": "i8801-draft__e2a8cfdd31.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8801--dft.pdf"
+    "page": 1,
+    "sha256": "c696800b2b19823b4d51e6e659e59697094295676c98c2b938bb0aafe69ca9b5",
+    "_file": "i8801-2026__c696800b2b.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8801--2026.pdf"
    },
    {
-    "doc": "i8801-draft",
+    "doc": "i8801-2026",
     "quote": "File Form 8801 only if line 21 is more than zero.",
-    "page": 2,
-    "sha256": "e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064",
-    "_file": "i8801-draft__e2a8cfdd31.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8801--dft.pdf"
+    "page": 1,
+    "sha256": "c696800b2b19823b4d51e6e659e59697094295676c98c2b938bb0aafe69ca9b5",
+    "_file": "i8801-2026__c696800b2b.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8801--2026.pdf"
    }
   ],
   "_rulefile": "amt_credit.yaml"
@@ -1736,22 +1736,22 @@
   ],
   "sources": [
    {
-    "doc": "i8801-draft",
+    "doc": "i8801-2026",
     "quote": "Combine lines 2a, 2b, 2c, 2d, 2g, and 2h of your 2025 Form 6251. Don't include any amount from line 2j of the 2025 Form 6251.",
-    "page": 2,
-    "sha256": "e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064",
-    "_file": "i8801-draft__e2a8cfdd31.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8801--dft.pdf"
+    "page": 1,
+    "sha256": "c696800b2b19823b4d51e6e659e59697094295676c98c2b938bb0aafe69ca9b5",
+    "_file": "i8801-2026__c696800b2b.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8801--2026.pdf"
    },
    {
-    "doc": "i8801-draft",
+    "doc": "i8801-2026",
     "quote": "If you didn't file a Schedule A in 2025, include your 2025 standard deduction.",
-    "page": 2,
-    "sha256": "e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064",
-    "_file": "i8801-draft__e2a8cfdd31.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8801--dft.pdf"
+    "page": 1,
+    "sha256": "c696800b2b19823b4d51e6e659e59697094295676c98c2b938bb0aafe69ca9b5",
+    "_file": "i8801-2026__c696800b2b.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8801--2026.pdf"
    }
   ],
   "_rulefile": "amt_credit.yaml"
@@ -1767,13 +1767,13 @@
   ],
   "sources": [
    {
-    "doc": "i8801-draft",
+    "doc": "i8801-2026",
     "quote": "Your minimum tax credit net operating loss deduction (MTCNOLD) is the total of the minimum tax credit net operating loss (MTCNOL) carryovers and carrybacks to 2025.",
-    "page": 2,
-    "sha256": "e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064",
-    "_file": "i8801-draft__e2a8cfdd31.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8801--dft.pdf"
+    "page": 1,
+    "sha256": "c696800b2b19823b4d51e6e659e59697094295676c98c2b938bb0aafe69ca9b5",
+    "_file": "i8801-2026__c696800b2b.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8801--2026.pdf"
    }
   ],
   "_rulefile": "amt_credit.yaml"
@@ -1847,13 +1847,13 @@
     "_url": "https://www.irs.gov/pub/irs-prior/f8801--2026.pdf"
    },
    {
-    "doc": "i8801-draft",
+    "doc": "i8801-2026",
     "quote": "include 25% of the excess of the amount on line 4 over $900,350.",
-    "page": 3,
-    "sha256": "e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064",
-    "_file": "i8801-draft__e2a8cfdd31.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8801--dft.pdf"
+    "page": 2,
+    "sha256": "c696800b2b19823b4d51e6e659e59697094295676c98c2b938bb0aafe69ca9b5",
+    "_file": "i8801-2026__c696800b2b.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8801--2026.pdf"
    }
   ],
   "_rulefile": "amt_credit.yaml"
@@ -1896,13 +1896,13 @@
   ],
   "sources": [
    {
-    "doc": "i8801-draft",
+    "doc": "i8801-2026",
     "quote": "If for 2025 you claimed the foreign earned income exclusion, housing exclusion, or housing deduction on Form 2555, you must use the Foreign Earned Income Tax Worksheet in these instructions to figure the amount to enter on line 11.",
-    "page": 3,
-    "sha256": "e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064",
-    "_file": "i8801-draft__e2a8cfdd31.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8801--dft.pdf"
+    "page": 2,
+    "sha256": "c696800b2b19823b4d51e6e659e59697094295676c98c2b938bb0aafe69ca9b5",
+    "_file": "i8801-2026__c696800b2b.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8801--2026.pdf"
    }
   ],
   "_rulefile": "amt_credit.yaml"
@@ -1916,13 +1916,13 @@
   ],
   "sources": [
    {
-    "doc": "i8801-draft",
+    "doc": "i8801-2026",
     "quote": "If you made an election to claim the foreign tax credit on your 2025 Form 1040, 1040-SR, or 1040-NR without filing Form 1116, your MTFTCE is the same as the foreign tax credit on your 2025 Schedule 3 (Form 1040), line 1. Enter that amount on Form 8801, line 12.",
-    "page": 3,
-    "sha256": "e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064",
-    "_file": "i8801-draft__e2a8cfdd31.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8801--dft.pdf"
+    "page": 2,
+    "sha256": "c696800b2b19823b4d51e6e659e59697094295676c98c2b938bb0aafe69ca9b5",
+    "_file": "i8801-2026__c696800b2b.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8801--2026.pdf"
    }
   ],
   "_rulefile": "amt_credit.yaml"
@@ -1965,13 +1965,13 @@
     "_url": "https://www.irs.gov/pub/irs-prior/f8801--2026.pdf"
    },
    {
-    "doc": "i8801-draft",
+    "doc": "i8801-2026",
     "quote": "The minimum tax credit is allowed only for the AMT caused by deferral items.",
-    "page": 2,
-    "sha256": "e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064",
-    "_file": "i8801-draft__e2a8cfdd31.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8801--dft.pdf"
+    "page": 1,
+    "sha256": "c696800b2b19823b4d51e6e659e59697094295676c98c2b938bb0aafe69ca9b5",
+    "_file": "i8801-2026__c696800b2b.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8801--2026.pdf"
    }
   ],
   "_rulefile": "amt_credit.yaml"
@@ -2024,13 +2024,13 @@
     "_url": "https://www.irs.gov/pub/irs-prior/f8801--2026.pdf"
    },
    {
-    "doc": "i8801-draft",
+    "doc": "i8801-2026",
     "quote": "If line 21 is zero or less, you don't have a minimum tax credit or a credit carryforward.",
-    "page": 5,
-    "sha256": "e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064",
-    "_file": "i8801-draft__e2a8cfdd31.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8801--dft.pdf"
+    "page": 4,
+    "sha256": "c696800b2b19823b4d51e6e659e59697094295676c98c2b938bb0aafe69ca9b5",
+    "_file": "i8801-2026__c696800b2b.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8801--2026.pdf"
    }
   ],
   "_rulefile": "amt_credit.yaml"
@@ -2084,13 +2084,13 @@
   ],
   "sources": [
    {
-    "doc": "i8801-draft",
+    "doc": "i8801-2026",
     "quote": "Add the amounts from Form 1040, 1040-SR, or 1040-NR, line 16 and Schedule 2 (Form 1040), line 1z. Subtract from the result the total of any credits from Form 1040, 1040-SR, or 1040-NR, line 19 and Schedule 3 (Form 1040), lines 1 through 6z (not including any credit for prior year minimum tax on line 6b",
-    "page": 5,
-    "sha256": "e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064",
-    "_file": "i8801-draft__e2a8cfdd31.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8801--dft.pdf"
+    "page": 4,
+    "sha256": "c696800b2b19823b4d51e6e659e59697094295676c98c2b938bb0aafe69ca9b5",
+    "_file": "i8801-2026__c696800b2b.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8801--2026.pdf"
    }
   ],
   "_rulefile": "amt_credit.yaml"
@@ -3122,13 +3122,13 @@
   ],
   "sources": [
    {
-    "doc": "i1040s8812-draft",
+    "doc": "i1040s8812-2026",
     "quote": "Enter the amount from line 18 of your Form 1040, 1040-SR, or 1040-NR ... Schedule 3, line 1 ... Schedule 3, line 2 ... Schedule 3, line 3 ... Schedule 3, line 4 ... Schedule 3, line 6d",
-    "page": 5,
-    "sha256": "d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335",
-    "_file": "i1040s8812-draft__d1b1893ee2.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040s8--dft.pdf"
+    "page": 4,
+    "sha256": "8be36c33bc2a1607e5cbf6665d41e6cba1e83927b4c903490c31725166009105",
+    "_file": "i1040s8812-2026__8be36c33bc.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040s8--2026.pdf"
    }
   ],
   "_rulefile": "education.yaml"
@@ -3978,40 +3978,40 @@
   ],
   "sources": [
    {
-    "doc": "i1040s8812-draft",
+    "doc": "i1040s8812-2026",
     "quote": "To claim a child for the CTC and ACTC, the child must be your dependent, under age 17 at the end of 2026, and meet all the conditions in Steps 1 through 3 under Who Qualifies as Your Dependent in the Instructions for Form 1040.",
-    "page": 3,
-    "sha256": "d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335",
-    "_file": "i1040s8812-draft__d1b1893ee2.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040s8--dft.pdf"
+    "page": 2,
+    "sha256": "8be36c33bc2a1607e5cbf6665d41e6cba1e83927b4c903490c31725166009105",
+    "_file": "i1040s8812-2026__8be36c33bc.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040s8--2026.pdf"
    },
    {
-    "doc": "i1040s8812-draft",
+    "doc": "i1040s8812-2026",
     "quote": "A valid SSN is one that is valid for employment and that is issued by the Social Security Administration before the due date of your 2026 return (including extensions).",
-    "page": 2,
-    "sha256": "d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335",
-    "_file": "i1040s8812-draft__d1b1893ee2.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040s8--dft.pdf"
+    "page": 1,
+    "sha256": "8be36c33bc2a1607e5cbf6665d41e6cba1e83927b4c903490c31725166009105",
+    "_file": "i1040s8812-2026__8be36c33bc.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040s8--2026.pdf"
    },
    {
-    "doc": "i1040s8812-draft",
+    "doc": "i1040s8812-2026",
     "quote": "If you are filing a joint return, only one filer is required to have a valid SSN to be eligible for the CTC or ACTC.",
-    "page": 2,
-    "sha256": "d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335",
-    "_file": "i1040s8812-draft__d1b1893ee2.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040s8--dft.pdf"
+    "page": 1,
+    "sha256": "8be36c33bc2a1607e5cbf6665d41e6cba1e83927b4c903490c31725166009105",
+    "_file": "i1040s8812-2026__8be36c33bc.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040s8--2026.pdf"
    },
    {
-    "doc": "f1040s8812-draft",
+    "doc": "f1040s8812-2026",
     "quote": "Number of qualifying children under age 17 with the required social security number ... Multiply line 4 by $2,200",
     "page": 1,
-    "sha256": "0638b2863bdaeadfd3fccee12a9145bf92a442d8de156584c5602cc7e3881422",
-    "_file": "f1040s8812-draft__0638b2863b.pdf",
+    "sha256": "05b96bd809b37cfd0c223ac0909d2d82645eb8bfd6244701189f40ab8a4ab45c",
+    "_file": "f1040s8812-2026__05b96bd809.pdf",
     "_page": 1,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040s8--dft.pdf"
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040s8--2026.pdf"
    }
   ],
   "_rulefile": "family_credits.yaml"
@@ -4027,31 +4027,31 @@
   ],
   "sources": [
    {
-    "doc": "i1040s8812-draft",
+    "doc": "i1040s8812-2026",
     "quote": "The person was a U.S. citizen, U.S. national, or U.S. resident alien. ... The person has an SSN, ITIN, or ATIN issued on or before the due date of your return (including extensions).",
-    "page": 3,
-    "sha256": "d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335",
-    "_file": "i1040s8812-draft__d1b1893ee2.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040s8--dft.pdf"
-   },
-   {
-    "doc": "i1040s8812-draft",
-    "quote": "you (and your spouse if filing jointly) must have an SSN or ITIN issued on or before the due date of your return (including extensions)",
     "page": 2,
-    "sha256": "d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335",
-    "_file": "i1040s8812-draft__d1b1893ee2.pdf",
+    "sha256": "8be36c33bc2a1607e5cbf6665d41e6cba1e83927b4c903490c31725166009105",
+    "_file": "i1040s8812-2026__8be36c33bc.pdf",
     "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040s8--dft.pdf"
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040s8--2026.pdf"
    },
    {
-    "doc": "f1040s8812-draft",
+    "doc": "i1040s8812-2026",
+    "quote": "you (and your spouse if filing jointly) must have an SSN or ITIN issued on or before the due date of your return (including extensions)",
+    "page": 1,
+    "sha256": "8be36c33bc2a1607e5cbf6665d41e6cba1e83927b4c903490c31725166009105",
+    "_file": "i1040s8812-2026__8be36c33bc.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040s8--2026.pdf"
+   },
+   {
+    "doc": "f1040s8812-2026",
     "quote": "Number of other dependents, including any qualifying children who are not under age 17 or who do not have the required social security number",
     "page": 1,
-    "sha256": "0638b2863bdaeadfd3fccee12a9145bf92a442d8de156584c5602cc7e3881422",
-    "_file": "f1040s8812-draft__0638b2863b.pdf",
+    "sha256": "05b96bd809b37cfd0c223ac0909d2d82645eb8bfd6244701189f40ab8a4ab45c",
+    "_file": "f1040s8812-2026__05b96bd809.pdf",
     "_page": 1,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040s8--dft.pdf"
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040s8--2026.pdf"
    }
   ],
   "_rulefile": "family_credits.yaml"
@@ -4067,31 +4067,31 @@
   ],
   "sources": [
    {
-    "doc": "f1040s8812-draft",
+    "doc": "f1040s8812-2026",
     "quote": "If more than zero and not a multiple of $1,000, enter the next multiple of $1,000.",
     "page": 1,
-    "sha256": "0638b2863bdaeadfd3fccee12a9145bf92a442d8de156584c5602cc7e3881422",
-    "_file": "f1040s8812-draft__0638b2863b.pdf",
+    "sha256": "05b96bd809b37cfd0c223ac0909d2d82645eb8bfd6244701189f40ab8a4ab45c",
+    "_file": "f1040s8812-2026__05b96bd809.pdf",
     "_page": 1,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040s8--dft.pdf"
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040s8--2026.pdf"
    },
    {
-    "doc": "f1040s8812-draft",
+    "doc": "f1040s8812-2026",
     "quote": "Multiply line 10 by 5% (0.05)",
     "page": 1,
-    "sha256": "0638b2863bdaeadfd3fccee12a9145bf92a442d8de156584c5602cc7e3881422",
-    "_file": "f1040s8812-draft__0638b2863b.pdf",
+    "sha256": "05b96bd809b37cfd0c223ac0909d2d82645eb8bfd6244701189f40ab8a4ab45c",
+    "_file": "f1040s8812-2026__05b96bd809.pdf",
     "_page": 1,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040s8--dft.pdf"
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040s8--2026.pdf"
    },
    {
-    "doc": "i1040s8812-draft",
+    "doc": "i1040s8812-2026",
     "quote": "For purposes of the CTC and ODC, your modified AGI is the amount on line 3 of Schedule 8812.",
-    "page": 3,
-    "sha256": "d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335",
-    "_file": "i1040s8812-draft__d1b1893ee2.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040s8--dft.pdf"
+    "page": 2,
+    "sha256": "8be36c33bc2a1607e5cbf6665d41e6cba1e83927b4c903490c31725166009105",
+    "_file": "i1040s8812-2026__8be36c33bc.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040s8--2026.pdf"
    }
   ],
   "_rulefile": "family_credits.yaml"
@@ -4107,31 +4107,31 @@
   ],
   "sources": [
    {
-    "doc": "i1040s8812-draft",
+    "doc": "i1040s8812-2026",
     "quote": "Enter the amount from line 18 of your Form 1040, 1040-SR, or 1040-NR",
-    "page": 5,
-    "sha256": "d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335",
-    "_file": "i1040s8812-draft__d1b1893ee2.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040s8--dft.pdf"
-   },
-   {
-    "doc": "i1040s8812-draft",
-    "quote": "Complete Credit Limit Worksheet B only if you meet all of the following.",
     "page": 4,
-    "sha256": "d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335",
-    "_file": "i1040s8812-draft__d1b1893ee2.pdf",
+    "sha256": "8be36c33bc2a1607e5cbf6665d41e6cba1e83927b4c903490c31725166009105",
+    "_file": "i1040s8812-2026__8be36c33bc.pdf",
     "_page": 4,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040s8--dft.pdf"
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040s8--2026.pdf"
    },
    {
-    "doc": "f1040s8812-draft",
+    "doc": "i1040s8812-2026",
+    "quote": "Complete Credit Limit Worksheet B only if you meet all of the following.",
+    "page": 3,
+    "sha256": "8be36c33bc2a1607e5cbf6665d41e6cba1e83927b4c903490c31725166009105",
+    "_file": "i1040s8812-2026__8be36c33bc.pdf",
+    "_page": 3,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040s8--2026.pdf"
+   },
+   {
+    "doc": "f1040s8812-2026",
     "quote": "Enter the smaller of line 12 or line 13. This is your child tax credit and credit for other dependents",
     "page": 1,
-    "sha256": "0638b2863bdaeadfd3fccee12a9145bf92a442d8de156584c5602cc7e3881422",
-    "_file": "f1040s8812-draft__0638b2863b.pdf",
+    "sha256": "05b96bd809b37cfd0c223ac0909d2d82645eb8bfd6244701189f40ab8a4ab45c",
+    "_file": "f1040s8812-2026__05b96bd809.pdf",
     "_page": 1,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040s8--dft.pdf"
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040s8--2026.pdf"
    }
   ],
   "_rulefile": "family_credits.yaml"
@@ -4150,49 +4150,49 @@
   ],
   "sources": [
    {
-    "doc": "f1040s8812-draft",
+    "doc": "f1040s8812-2026",
     "quote": "Subtract line 14 from line 12. If zero, stop here; you cannot take the additional child tax credit",
     "page": 2,
-    "sha256": "0638b2863bdaeadfd3fccee12a9145bf92a442d8de156584c5602cc7e3881422",
-    "_file": "f1040s8812-draft__0638b2863b.pdf",
+    "sha256": "05b96bd809b37cfd0c223ac0909d2d82645eb8bfd6244701189f40ab8a4ab45c",
+    "_file": "f1040s8812-2026__05b96bd809.pdf",
     "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040s8--dft.pdf"
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040s8--2026.pdf"
    },
    {
-    "doc": "f1040s8812-draft",
+    "doc": "f1040s8812-2026",
     "quote": "Is the amount on line 18a more than $2,500?",
     "page": 2,
-    "sha256": "0638b2863bdaeadfd3fccee12a9145bf92a442d8de156584c5602cc7e3881422",
-    "_file": "f1040s8812-draft__0638b2863b.pdf",
+    "sha256": "05b96bd809b37cfd0c223ac0909d2d82645eb8bfd6244701189f40ab8a4ab45c",
+    "_file": "f1040s8812-2026__05b96bd809.pdf",
     "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040s8--dft.pdf"
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040s8--2026.pdf"
    },
    {
-    "doc": "f1040s8812-draft",
+    "doc": "f1040s8812-2026",
     "quote": "Yes. If line 20 is equal to or more than line 17, skip Part II-B and enter the amount from line 17 on line 27.",
     "page": 2,
-    "sha256": "0638b2863bdaeadfd3fccee12a9145bf92a442d8de156584c5602cc7e3881422",
-    "_file": "f1040s8812-draft__0638b2863b.pdf",
+    "sha256": "05b96bd809b37cfd0c223ac0909d2d82645eb8bfd6244701189f40ab8a4ab45c",
+    "_file": "f1040s8812-2026__05b96bd809.pdf",
     "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040s8--dft.pdf"
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040s8--2026.pdf"
    },
    {
-    "doc": "f1040s8812-draft",
+    "doc": "f1040s8812-2026",
     "quote": "Enter the total of the amounts from Form 1040 or 1040-SR, line 27a, and Schedule 3 (Form 1040), line 11.",
     "page": 2,
-    "sha256": "0638b2863bdaeadfd3fccee12a9145bf92a442d8de156584c5602cc7e3881422",
-    "_file": "f1040s8812-draft__0638b2863b.pdf",
+    "sha256": "05b96bd809b37cfd0c223ac0909d2d82645eb8bfd6244701189f40ab8a4ab45c",
+    "_file": "f1040s8812-2026__05b96bd809.pdf",
     "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040s8--dft.pdf"
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040s8--2026.pdf"
    },
    {
-    "doc": "f1040s8812-draft",
+    "doc": "f1040s8812-2026",
     "quote": "Next, enter the smaller of line 17 or line 26 on line 27.",
     "page": 2,
-    "sha256": "0638b2863bdaeadfd3fccee12a9145bf92a442d8de156584c5602cc7e3881422",
-    "_file": "f1040s8812-draft__0638b2863b.pdf",
+    "sha256": "05b96bd809b37cfd0c223ac0909d2d82645eb8bfd6244701189f40ab8a4ab45c",
+    "_file": "f1040s8812-2026__05b96bd809.pdf",
     "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040s8--dft.pdf"
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040s8--2026.pdf"
    }
   ],
   "_rulefile": "family_credits.yaml"
@@ -4207,31 +4207,31 @@
   ],
   "sources": [
    {
-    "doc": "i1040s8812-draft",
+    "doc": "i1040s8812-2026",
     "quote": "Enter the amount from line 1z of Form 1040, 1040-SR, or 1040-NR",
-    "page": 9,
-    "sha256": "d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335",
-    "_file": "i1040s8812-draft__d1b1893ee2.pdf",
-    "_page": 9,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040s8--dft.pdf"
+    "page": 8,
+    "sha256": "8be36c33bc2a1607e5cbf6665d41e6cba1e83927b4c903490c31725166009105",
+    "_file": "i1040s8812-2026__8be36c33bc.pdf",
+    "_page": 8,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040s8--2026.pdf"
    },
    {
-    "doc": "i1040s8812-draft",
+    "doc": "i1040s8812-2026",
     "quote": "Enter any net profit or (loss) from Schedule C, line 31",
-    "page": 9,
-    "sha256": "d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335",
-    "_file": "i1040s8812-draft__d1b1893ee2.pdf",
-    "_page": 9,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040s8--dft.pdf"
+    "page": 8,
+    "sha256": "8be36c33bc2a1607e5cbf6665d41e6cba1e83927b4c903490c31725166009105",
+    "_file": "i1040s8812-2026__8be36c33bc.pdf",
+    "_page": 8,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040s8--2026.pdf"
    },
    {
-    "doc": "i1040s8812-draft",
+    "doc": "i1040s8812-2026",
     "quote": "Enter the amount from Schedule 1 (Form 1040), line 15",
-    "page": 9,
-    "sha256": "d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335",
-    "_file": "i1040s8812-draft__d1b1893ee2.pdf",
-    "_page": 9,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040s8--dft.pdf"
+    "page": 8,
+    "sha256": "8be36c33bc2a1607e5cbf6665d41e6cba1e83927b4c903490c31725166009105",
+    "_file": "i1040s8812-2026__8be36c33bc.pdf",
+    "_page": 8,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040s8--2026.pdf"
    }
   ],
   "_rulefile": "family_credits.yaml"
@@ -4245,49 +4245,49 @@
   ],
   "sources": [
    {
-    "doc": "i1040s8812-draft",
+    "doc": "i1040s8812-2026",
     "quote": "Enter the social security tax withheld (Form(s) W-2, box 4",
-    "page": 10,
-    "sha256": "d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335",
-    "_file": "i1040s8812-draft__d1b1893ee2.pdf",
-    "_page": 10,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040s8--dft.pdf"
+    "page": 9,
+    "sha256": "8be36c33bc2a1607e5cbf6665d41e6cba1e83927b4c903490c31725166009105",
+    "_file": "i1040s8812-2026__8be36c33bc.pdf",
+    "_page": 9,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040s8--2026.pdf"
    },
    {
-    "doc": "i1040s8812-draft",
+    "doc": "i1040s8812-2026",
     "quote": "Enter the Medicare tax withheld (Form(s) W-2, box 6",
-    "page": 10,
-    "sha256": "d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335",
-    "_file": "i1040s8812-draft__d1b1893ee2.pdf",
-    "_page": 10,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040s8--dft.pdf"
+    "page": 9,
+    "sha256": "8be36c33bc2a1607e5cbf6665d41e6cba1e83927b4c903490c31725166009105",
+    "_file": "i1040s8812-2026__8be36c33bc.pdf",
+    "_page": 9,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040s8--2026.pdf"
    },
    {
-    "doc": "i1040s8812-draft",
+    "doc": "i1040s8812-2026",
     "quote": "Enter any amount from Form 8959, line 7",
-    "page": 10,
-    "sha256": "d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335",
-    "_file": "i1040s8812-draft__d1b1893ee2.pdf",
-    "_page": 10,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040s8--dft.pdf"
+    "page": 9,
+    "sha256": "8be36c33bc2a1607e5cbf6665d41e6cba1e83927b4c903490c31725166009105",
+    "_file": "i1040s8812-2026__8be36c33bc.pdf",
+    "_page": 9,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040s8--2026.pdf"
    },
    {
-    "doc": "i1040s8812-draft",
+    "doc": "i1040s8812-2026",
     "quote": "Enter the Additional Medicare Tax withheld (Form 8959, line 22)",
-    "page": 10,
-    "sha256": "d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335",
-    "_file": "i1040s8812-draft__d1b1893ee2.pdf",
-    "_page": 10,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040s8--dft.pdf"
+    "page": 9,
+    "sha256": "8be36c33bc2a1607e5cbf6665d41e6cba1e83927b4c903490c31725166009105",
+    "_file": "i1040s8812-2026__8be36c33bc.pdf",
+    "_page": 9,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040s8--2026.pdf"
    },
    {
-    "doc": "i1040s8812-draft",
+    "doc": "i1040s8812-2026",
     "quote": "Enter one-half of the Additional Medicare Tax, if any, on self-employment income (one-half of Form 8959, line 18)",
-    "page": 10,
-    "sha256": "d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335",
-    "_file": "i1040s8812-draft__d1b1893ee2.pdf",
-    "_page": 10,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040s8--dft.pdf"
+    "page": 9,
+    "sha256": "8be36c33bc2a1607e5cbf6665d41e6cba1e83927b4c903490c31725166009105",
+    "_file": "i1040s8812-2026__8be36c33bc.pdf",
+    "_page": 9,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040s8--2026.pdf"
    }
   ],
   "_rulefile": "family_credits.yaml"
@@ -4310,13 +4310,13 @@
     "_url": "https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf"
    },
    {
-    "doc": "i1040s8812-draft",
+    "doc": "i1040s8812-2026",
     "quote": "To receive a refund of the ACTC, you must be a U.S. citizen, U.S. national, or qualified alien.",
-    "page": 3,
-    "sha256": "d1b1893ee232e2cd909a94ac2ef3ba9f2bb2a9591f8f238a6c61b75db3bf4335",
-    "_file": "i1040s8812-draft__d1b1893ee2.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i1040s8--dft.pdf"
+    "page": 2,
+    "sha256": "8be36c33bc2a1607e5cbf6665d41e6cba1e83927b4c903490c31725166009105",
+    "_file": "i1040s8812-2026__8be36c33bc.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040s8--2026.pdf"
    }
   ],
   "_rulefile": "family_credits.yaml"
@@ -4419,8 +4419,8 @@
     "doc": "p596-2026",
     "quote": "Enter any royalty income from Schedule E (Form 1040), line 23b",
     "page": 7,
-    "sha256": "e3834ba44254b49098e7d42a21b4df464aa4091e077274e0c03b35bff1cdb262",
-    "_file": "p596-2026__e3834ba442.pdf",
+    "sha256": "b849a1a05a4f99dc45923eb490a7ef70badc6f58024b9fb5be9f4ef68e52fa22",
+    "_file": "p596-2026__b849a1a05a.pdf",
     "_page": 7,
     "_url": "https://www.irs.gov/pub/irs-prior/p596--2026.pdf"
    },
@@ -4428,8 +4428,8 @@
     "doc": "p596-2026",
     "quote": "Subtract the amount on line 9 of this worksheet from the amount on line 8 of this worksheet. (If the result is less than zero, enter -0-.)",
     "page": 7,
-    "sha256": "e3834ba44254b49098e7d42a21b4df464aa4091e077274e0c03b35bff1cdb262",
-    "_file": "p596-2026__e3834ba442.pdf",
+    "sha256": "b849a1a05a4f99dc45923eb490a7ef70badc6f58024b9fb5be9f4ef68e52fa22",
+    "_file": "p596-2026__b849a1a05a.pdf",
     "_page": 7,
     "_url": "https://www.irs.gov/pub/irs-prior/p596--2026.pdf"
    },
@@ -4437,8 +4437,8 @@
     "doc": "p596-2026",
     "quote": "Enter the total of any net income from passive activities (such as income included on Schedule E, line 26",
     "page": 7,
-    "sha256": "e3834ba44254b49098e7d42a21b4df464aa4091e077274e0c03b35bff1cdb262",
-    "_file": "p596-2026__e3834ba442.pdf",
+    "sha256": "b849a1a05a4f99dc45923eb490a7ef70badc6f58024b9fb5be9f4ef68e52fa22",
+    "_file": "p596-2026__b849a1a05a.pdf",
     "_page": 7,
     "_url": "https://www.irs.gov/pub/irs-prior/p596--2026.pdf"
    }
@@ -4583,22 +4583,22 @@
   ],
   "sources": [
    {
-    "doc": "i2441-draft",
+    "doc": "i2441-2026",
     "quote": "A qualifying child under age 13 whom you can claim as a dependent.",
-    "page": 2,
-    "sha256": "7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7",
-    "_file": "i2441-draft__7fdecfe193.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i2441--dft.pdf"
+    "page": 1,
+    "sha256": "a0bc7b58bc41890c9b52dd73019cc9de0ae0519c8926c690d012b3557226781b",
+    "_file": "i2441-2026__a0bc7b58bc.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2441--2026.pdf"
    },
    {
-    "doc": "i2441-draft",
+    "doc": "i2441-2026",
     "quote": "Any disabled person who wasn't physically or mentally able to care for themselves who lived with you for more than half the year",
-    "page": 2,
-    "sha256": "7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7",
-    "_file": "i2441-draft__7fdecfe193.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i2441--dft.pdf"
+    "page": 1,
+    "sha256": "a0bc7b58bc41890c9b52dd73019cc9de0ae0519c8926c690d012b3557226781b",
+    "_file": "i2441-2026__a0bc7b58bc.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2441--2026.pdf"
    }
   ],
   "_rulefile": "family_credits.yaml"
@@ -4613,31 +4613,31 @@
   ],
   "sources": [
    {
-    "doc": "i2441-draft",
+    "doc": "i2441-2026",
     "quote": "The care was provided so you (or your spouse if filing jointly) could work or look for work.",
-    "page": 3,
-    "sha256": "7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7",
-    "_file": "i2441-draft__7fdecfe193.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i2441--dft.pdf"
-   },
-   {
-    "doc": "i2441-draft",
-    "quote": "The person who provided the care wasn't your spouse, the parent of your qualifying child, or a person whom you can claim as a dependent.",
-    "page": 3,
-    "sha256": "7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7",
-    "_file": "i2441-draft__7fdecfe193.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i2441--dft.pdf"
-   },
-   {
-    "doc": "i2441-draft",
-    "quote": "Generally, married persons must file a joint return to claim the credit.",
     "page": 2,
-    "sha256": "7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7",
-    "_file": "i2441-draft__7fdecfe193.pdf",
+    "sha256": "a0bc7b58bc41890c9b52dd73019cc9de0ae0519c8926c690d012b3557226781b",
+    "_file": "i2441-2026__a0bc7b58bc.pdf",
     "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i2441--dft.pdf"
+    "_url": "https://www.irs.gov/pub/irs-prior/i2441--2026.pdf"
+   },
+   {
+    "doc": "i2441-2026",
+    "quote": "The person who provided the care wasn't your spouse, the parent of your qualifying child, or a person whom you can claim as a dependent.",
+    "page": 2,
+    "sha256": "a0bc7b58bc41890c9b52dd73019cc9de0ae0519c8926c690d012b3557226781b",
+    "_file": "i2441-2026__a0bc7b58bc.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2441--2026.pdf"
+   },
+   {
+    "doc": "i2441-2026",
+    "quote": "Generally, married persons must file a joint return to claim the credit.",
+    "page": 1,
+    "sha256": "a0bc7b58bc41890c9b52dd73019cc9de0ae0519c8926c690d012b3557226781b",
+    "_file": "i2441-2026__a0bc7b58bc.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2441--2026.pdf"
    }
   ],
   "_rulefile": "family_credits.yaml"
@@ -4654,58 +4654,58 @@
   ],
   "sources": [
    {
-    "doc": "f2441-draft",
+    "doc": "f2441-2026",
     "quote": "Don't enter more than $3,000 if you had one qualifying person or $6,000 if you had two or more persons",
-    "page": 2,
-    "sha256": "67eca7567ce5ff06e72d40a07db487f406da33139e664c0c0d9c67a4e31e9385",
-    "_file": "f2441-draft__67eca7567c.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f2441--dft.pdf"
+    "page": 1,
+    "sha256": "c2ce8c73aba7257f08716ea4345b47c1284fda17b05d77807b5ac7582447a360",
+    "_file": "f2441-2026__c2ce8c73ab.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f2441--2026.pdf"
    },
    {
-    "doc": "i2441-draft",
+    "doc": "i2441-2026",
     "quote": "The amount shown on Form 1040, 1040-SR, or 1040-NR, line 1z",
-    "page": 5,
-    "sha256": "7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7",
-    "_file": "i2441-draft__7fdecfe193.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i2441--dft.pdf"
+    "page": 4,
+    "sha256": "a0bc7b58bc41890c9b52dd73019cc9de0ae0519c8926c690d012b3557226781b",
+    "_file": "i2441-2026__a0bc7b58bc.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2441--2026.pdf"
    },
    {
-    "doc": "i2441-draft",
+    "doc": "i2441-2026",
     "quote": "The amount shown on Schedule SE (Form 1040), line 3, minus any deduction you claim on Schedule 1 (Form 1040), line 15.",
-    "page": 5,
-    "sha256": "7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7",
-    "_file": "i2441-draft__7fdecfe193.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i2441--dft.pdf"
+    "page": 4,
+    "sha256": "a0bc7b58bc41890c9b52dd73019cc9de0ae0519c8926c690d012b3557226781b",
+    "_file": "i2441-2026__a0bc7b58bc.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2441--2026.pdf"
    },
    {
-    "doc": "f2441-draft",
+    "doc": "f2441-2026",
     "quote": "Enter the smallest of line 3, 4, or 5. If zero or less, enter -0-",
-    "page": 2,
-    "sha256": "67eca7567ce5ff06e72d40a07db487f406da33139e664c0c0d9c67a4e31e9385",
-    "_file": "f2441-draft__67eca7567c.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f2441--dft.pdf"
+    "page": 1,
+    "sha256": "c2ce8c73aba7257f08716ea4345b47c1284fda17b05d77807b5ac7582447a360",
+    "_file": "f2441-2026__c2ce8c73ab.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f2441--2026.pdf"
    },
    {
-    "doc": "i2441-draft",
+    "doc": "i2441-2026",
     "quote": "For each month or part of a month your spouse was a student or was disabled, they are considered to have worked and earned income.",
-    "page": 5,
-    "sha256": "7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7",
-    "_file": "i2441-draft__7fdecfe193.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i2441--dft.pdf"
+    "page": 4,
+    "sha256": "a0bc7b58bc41890c9b52dd73019cc9de0ae0519c8926c690d012b3557226781b",
+    "_file": "i2441-2026__a0bc7b58bc.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2441--2026.pdf"
    },
    {
-    "doc": "i2441-draft",
+    "doc": "i2441-2026",
     "quote": "If you had qualified expenses for 2025 that you didn't pay until 2026",
-    "page": 6,
-    "sha256": "7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7",
-    "_file": "i2441-draft__7fdecfe193.pdf",
-    "_page": 6,
-    "_url": "https://www.irs.gov/pub/irs-dft/i2441--dft.pdf"
+    "page": 5,
+    "sha256": "a0bc7b58bc41890c9b52dd73019cc9de0ae0519c8926c690d012b3557226781b",
+    "_file": "i2441-2026__a0bc7b58bc.pdf",
+    "_page": 5,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2441--2026.pdf"
    }
   ],
   "_rulefile": "family_credits.yaml"
@@ -4720,22 +4720,22 @@
   ],
   "sources": [
    {
-    "doc": "i2441-draft",
+    "doc": "i2441-2026",
     "quote": "Use the table that follows to find the decimal amount that applies to the amount on line 7.",
-    "page": 5,
-    "sha256": "7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7",
-    "_file": "i2441-draft__7fdecfe193.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i2441--dft.pdf"
+    "page": 4,
+    "sha256": "a0bc7b58bc41890c9b52dd73019cc9de0ae0519c8926c690d012b3557226781b",
+    "_file": "i2441-2026__a0bc7b58bc.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2441--2026.pdf"
    },
    {
-    "doc": "f2441-draft",
+    "doc": "f2441-2026",
     "quote": "Multiply line 6 by the decimal amount on line 8",
-    "page": 2,
-    "sha256": "67eca7567ce5ff06e72d40a07db487f406da33139e664c0c0d9c67a4e31e9385",
-    "_file": "f2441-draft__67eca7567c.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f2441--dft.pdf"
+    "page": 1,
+    "sha256": "c2ce8c73aba7257f08716ea4345b47c1284fda17b05d77807b5ac7582447a360",
+    "_file": "f2441-2026__c2ce8c73ab.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f2441--2026.pdf"
    }
   ],
   "_rulefile": "family_credits.yaml"
@@ -4751,31 +4751,31 @@
   ],
   "sources": [
    {
-    "doc": "i2441-draft",
+    "doc": "i2441-2026",
     "quote": "Enter the amount from Form 1040, 1040-SR, or 1040-NR, line 18",
-    "page": 6,
-    "sha256": "7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7",
-    "_file": "i2441-draft__7fdecfe193.pdf",
-    "_page": 6,
-    "_url": "https://www.irs.gov/pub/irs-dft/i2441--dft.pdf"
+    "page": 5,
+    "sha256": "a0bc7b58bc41890c9b52dd73019cc9de0ae0519c8926c690d012b3557226781b",
+    "_file": "i2441-2026__a0bc7b58bc.pdf",
+    "_page": 5,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2441--2026.pdf"
    },
    {
-    "doc": "i2441-draft",
+    "doc": "i2441-2026",
     "quote": "Enter the amount from Schedule 3 (Form 1040), line 1 (foreign tax credit)",
-    "page": 6,
-    "sha256": "7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7",
-    "_file": "i2441-draft__7fdecfe193.pdf",
-    "_page": 6,
-    "_url": "https://www.irs.gov/pub/irs-dft/i2441--dft.pdf"
+    "page": 5,
+    "sha256": "a0bc7b58bc41890c9b52dd73019cc9de0ae0519c8926c690d012b3557226781b",
+    "_file": "i2441-2026__a0bc7b58bc.pdf",
+    "_page": 5,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2441--2026.pdf"
    },
    {
-    "doc": "f2441-draft",
+    "doc": "f2441-2026",
     "quote": "Enter the smaller of line 9c or line 10 here and on Schedule 3 (Form 1040), line 2",
-    "page": 2,
-    "sha256": "67eca7567ce5ff06e72d40a07db487f406da33139e664c0c0d9c67a4e31e9385",
-    "_file": "f2441-draft__67eca7567c.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f2441--dft.pdf"
+    "page": 1,
+    "sha256": "c2ce8c73aba7257f08716ea4345b47c1284fda17b05d77807b5ac7582447a360",
+    "_file": "f2441-2026__c2ce8c73ab.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f2441--2026.pdf"
    }
   ],
   "_rulefile": "family_credits.yaml"
@@ -4793,67 +4793,67 @@
   ],
   "sources": [
    {
-    "doc": "f2441-draft",
+    "doc": "f2441-2026",
     "quote": "Enter the total amount of dependent care benefits you received in 2026.",
-    "page": 3,
-    "sha256": "67eca7567ce5ff06e72d40a07db487f406da33139e664c0c0d9c67a4e31e9385",
-    "_file": "f2441-draft__67eca7567c.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f2441--dft.pdf"
+    "page": 2,
+    "sha256": "c2ce8c73aba7257f08716ea4345b47c1284fda17b05d77807b5ac7582447a360",
+    "_file": "f2441-2026__c2ce8c73ab.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f2441--2026.pdf"
    },
    {
-    "doc": "f2441-draft",
+    "doc": "f2441-2026",
     "quote": "Enter the smallest of line 17, 18, or 19.",
-    "page": 3,
-    "sha256": "67eca7567ce5ff06e72d40a07db487f406da33139e664c0c0d9c67a4e31e9385",
-    "_file": "f2441-draft__67eca7567c.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f2441--dft.pdf"
+    "page": 2,
+    "sha256": "c2ce8c73aba7257f08716ea4345b47c1284fda17b05d77807b5ac7582447a360",
+    "_file": "f2441-2026__c2ce8c73ab.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f2441--2026.pdf"
    },
    {
-    "doc": "f2441-draft",
+    "doc": "f2441-2026",
     "quote": "Excluded benefits. If you checked \"No\" on line 22, enter the smaller of line 20 or line 21.",
-    "page": 3,
-    "sha256": "67eca7567ce5ff06e72d40a07db487f406da33139e664c0c0d9c67a4e31e9385",
-    "_file": "f2441-draft__67eca7567c.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f2441--dft.pdf"
+    "page": 2,
+    "sha256": "c2ce8c73aba7257f08716ea4345b47c1284fda17b05d77807b5ac7582447a360",
+    "_file": "f2441-2026__c2ce8c73ab.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f2441--2026.pdf"
    },
    {
-    "doc": "i2441-draft",
+    "doc": "i2441-2026",
     "quote": "Don't enter more than the maximum amount allowed under your dependent care plan.",
-    "page": 7,
-    "sha256": "7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7",
-    "_file": "i2441-draft__7fdecfe193.pdf",
-    "_page": 7,
-    "_url": "https://www.irs.gov/pub/irs-dft/i2441--dft.pdf"
+    "page": 6,
+    "sha256": "a0bc7b58bc41890c9b52dd73019cc9de0ae0519c8926c690d012b3557226781b",
+    "_file": "i2441-2026__a0bc7b58bc.pdf",
+    "_page": 6,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2441--2026.pdf"
    },
    {
-    "doc": "i2441-draft",
+    "doc": "i2441-2026",
     "quote": "If line 26 is more than zero, you have taxable dependent care benefits. Enter this amount on Form 1040, 1040-SR, or 1040-NR, line 1e.",
-    "page": 7,
-    "sha256": "7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7",
-    "_file": "i2441-draft__7fdecfe193.pdf",
-    "_page": 7,
-    "_url": "https://www.irs.gov/pub/irs-dft/i2441--dft.pdf"
+    "page": 6,
+    "sha256": "a0bc7b58bc41890c9b52dd73019cc9de0ae0519c8926c690d012b3557226781b",
+    "_file": "i2441-2026__a0bc7b58bc.pdf",
+    "_page": 6,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2441--2026.pdf"
    },
    {
-    "doc": "i2441-draft",
+    "doc": "i2441-2026",
     "quote": "earned income doesn't include any dependent care benefits shown on line 12",
-    "page": 7,
-    "sha256": "7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7",
-    "_file": "i2441-draft__7fdecfe193.pdf",
-    "_page": 7,
-    "_url": "https://www.irs.gov/pub/irs-dft/i2441--dft.pdf"
+    "page": 6,
+    "sha256": "a0bc7b58bc41890c9b52dd73019cc9de0ae0519c8926c690d012b3557226781b",
+    "_file": "i2441-2026__a0bc7b58bc.pdf",
+    "_page": 6,
+    "_url": "https://www.irs.gov/pub/irs-prior/i2441--2026.pdf"
    },
    {
-    "doc": "f2441-draft",
+    "doc": "f2441-2026",
     "quote": "Subtract line 28 from line 27. If zero or less, stop.",
-    "page": 3,
-    "sha256": "67eca7567ce5ff06e72d40a07db487f406da33139e664c0c0d9c67a4e31e9385",
-    "_file": "f2441-draft__67eca7567c.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f2441--dft.pdf"
+    "page": 2,
+    "sha256": "c2ce8c73aba7257f08716ea4345b47c1284fda17b05d77807b5ac7582447a360",
+    "_file": "f2441-2026__c2ce8c73ab.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f2441--2026.pdf"
    }
   ],
   "_rulefile": "family_credits.yaml"
@@ -5540,37 +5540,37 @@
    {
     "doc": "p590a-draft",
     "quote": "Enter: • $10,000 if filing a joint return or qualifying surviving spouse or married filing a separate return and you lived with your spouse at any time during the year, or • $15,000 for all others",
-    "page": 45,
-    "sha256": "b8f1818c8c17b82c636080d036fb56a977975e82b0d7f149f7b4e9aec265ca57",
-    "_file": "p590a-draft__b8f1818c8c.pdf",
-    "_page": 45,
+    "page": 46,
+    "sha256": "6f6c7a9cc0695eb5a8b6c2e5a00fa432f678a181689acf2979f46d38d1560c86",
+    "_file": "p590a-draft__6f6c7a9cc0.pdf",
+    "_page": 46,
     "_url": "https://www.irs.gov/pub/irs-dft/p590a--dft.pdf"
    },
    {
     "doc": "p590a-draft",
     "quote": "Divide line 3 by line 4 and enter the result as a decimal (rounded to at least three places). If the result is 1.000 or more, enter 1.000",
-    "page": 45,
-    "sha256": "b8f1818c8c17b82c636080d036fb56a977975e82b0d7f149f7b4e9aec265ca57",
-    "_file": "p590a-draft__b8f1818c8c.pdf",
-    "_page": 45,
+    "page": 46,
+    "sha256": "6f6c7a9cc0695eb5a8b6c2e5a00fa432f678a181689acf2979f46d38d1560c86",
+    "_file": "p590a-draft__6f6c7a9cc0.pdf",
+    "_page": 46,
     "_url": "https://www.irs.gov/pub/irs-dft/p590a--dft.pdf"
    },
    {
     "doc": "p590a-draft",
     "quote": "Subtract line 7 from line 6. Round the result up to the nearest $10. If the result is less than $200, enter $200",
-    "page": 45,
-    "sha256": "b8f1818c8c17b82c636080d036fb56a977975e82b0d7f149f7b4e9aec265ca57",
-    "_file": "p590a-draft__b8f1818c8c.pdf",
-    "_page": 45,
+    "page": 46,
+    "sha256": "6f6c7a9cc0695eb5a8b6c2e5a00fa432f678a181689acf2979f46d38d1560c86",
+    "_file": "p590a-draft__6f6c7a9cc0.pdf",
+    "_page": 46,
     "_url": "https://www.irs.gov/pub/irs-dft/p590a--dft.pdf"
    },
    {
     "doc": "p590a-draft",
     "quote": "Enter the lesser of line 8 or line 10. This is your reduced Roth IRA contribution limit",
-    "page": 45,
-    "sha256": "b8f1818c8c17b82c636080d036fb56a977975e82b0d7f149f7b4e9aec265ca57",
-    "_file": "p590a-draft__b8f1818c8c.pdf",
-    "_page": 45,
+    "page": 46,
+    "sha256": "6f6c7a9cc0695eb5a8b6c2e5a00fa432f678a181689acf2979f46d38d1560c86",
+    "_file": "p590a-draft__6f6c7a9cc0.pdf",
+    "_page": 46,
     "_url": "https://www.irs.gov/pub/irs-dft/p590a--dft.pdf"
    }
   ],
@@ -5588,8 +5588,8 @@
     "doc": "p590a-draft",
     "quote": "Enter any income resulting from the conversion of an IRA (other than a Roth IRA) to a Roth IRA",
     "page": 43,
-    "sha256": "b8f1818c8c17b82c636080d036fb56a977975e82b0d7f149f7b4e9aec265ca57",
-    "_file": "p590a-draft__b8f1818c8c.pdf",
+    "sha256": "6f6c7a9cc0695eb5a8b6c2e5a00fa432f678a181689acf2979f46d38d1560c86",
+    "_file": "p590a-draft__6f6c7a9cc0.pdf",
     "_page": 43,
     "_url": "https://www.irs.gov/pub/irs-dft/p590a--dft.pdf"
    },
@@ -5597,8 +5597,8 @@
     "doc": "p590a-draft",
     "quote": "Enter any student loan interest deduction from Schedule 1 (Form 1040), line 21",
     "page": 17,
-    "sha256": "b8f1818c8c17b82c636080d036fb56a977975e82b0d7f149f7b4e9aec265ca57",
-    "_file": "p590a-draft__b8f1818c8c.pdf",
+    "sha256": "6f6c7a9cc0695eb5a8b6c2e5a00fa432f678a181689acf2979f46d38d1560c86",
+    "_file": "p590a-draft__6f6c7a9cc0.pdf",
     "_page": 17,
     "_url": "https://www.irs.gov/pub/irs-dft/p590a--dft.pdf"
    }
@@ -6118,8 +6118,8 @@
     "doc": "i8949-draft",
     "quote": "Report on Part I with box C or box I checked all short-term transactions for which you can't check box A, B, G",
     "page": 4,
-    "sha256": "357c6bc47453021b14427ecc69832e3e5dea79d2837f49f976d926c4f4faa2c2",
-    "_file": "i8949-draft__357c6bc474.pdf",
+    "sha256": "c6e60986a10614e22289dbaeea7d2b6d49b31dc6749024b9c61efb0b5a828b15",
+    "_file": "i8949-draft__c6e60986a1.pdf",
     "_page": 4,
     "_url": "https://www.irs.gov/pub/irs-dft/i8949--dft.pdf"
    },
@@ -6165,6 +6165,186 @@
   "_rulefile": "gambling.yaml"
  },
  {
+  "id": "ippin.what",
+  "statement": "An IP PIN is a six-digit number known only to the filer and the IRS. It helps stop a thief from filing a return with the filer's Social Security number. Anyone who can verify their identity may ask for one.",
+  "kind": "judgment",
+  "facts": [],
+  "sources": [
+   {
+    "doc": "p5477",
+    "quote": "It helps prevent identity thieves from filing fraudulent tax returns using a taxpayer's Social Security number.",
+    "page": 1,
+    "sha256": "b50cf65a314f3129243d11e38989c2d373446b83b97bac58dcd75d31a6aca2f3",
+    "_file": "p5477__b50cf65a31.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-pdf/p5477.pdf"
+   },
+   {
+    "doc": "p5477",
+    "quote": "Spouses and dependents are eligible for an IP PIN if they can verify their identities.",
+    "page": 1,
+    "sha256": "b50cf65a314f3129243d11e38989c2d373446b83b97bac58dcd75d31a6aca2f3",
+    "_file": "p5477__b50cf65a31.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-pdf/p5477.pdf"
+   }
+  ],
+  "_rulefile": "identity_pin.yaml"
+ },
+ {
+  "id": "ippin.new_each_year",
+  "statement": "The number changes every year. Use the one for the calendar year the return is filed in, also on a late return for an earlier year.",
+  "kind": "judgment",
+  "facts": [],
+  "sources": [
+   {
+    "doc": "i1040gi-draft",
+    "quote": "New IP PINs are generated every year.",
+    "page": 72,
+    "sha256": "d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f",
+    "_file": "i1040gi-draft__d25f70df65.pdf",
+    "_page": 72,
+    "_url": "https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf"
+   },
+   {
+    "doc": "i1040gi-draft",
+    "quote": "Use this IP PIN on your 2026 return as well as any prior-year returns you file in 2027.",
+    "page": 72,
+    "sha256": "d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f",
+    "_file": "i1040gi-draft__d25f70df65.pdf",
+    "_page": 72,
+    "_url": "https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf"
+   },
+   {
+    "doc": "p5477",
+    "quote": "Taxpayers must obtain a new IP PIN each filing season.",
+    "page": 1,
+    "sha256": "b50cf65a314f3129243d11e38989c2d373446b83b97bac58dcd75d31a6aca2f3",
+    "_file": "p5477__b50cf65a31.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-pdf/p5477.pdf"
+   }
+  ],
+  "_rulefile": "identity_pin.yaml"
+ },
+ {
+  "id": "ippin.on_return",
+  "statement": "Anyone who has an IP PIN must put it on the return. An e-filed return without it is rejected. On a joint return each spouse enters their own. With no IP PIN, leave the spaces blank.",
+  "kind": "judgment",
+  "facts": [],
+  "sources": [
+   {
+    "doc": "i1040gi-draft",
+    "quote": "Failure to include an issued IP PIN on the electronic return will result in an invalid signature and a rejected return.",
+    "page": 71,
+    "sha256": "d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f",
+    "_file": "i1040gi-draft__d25f70df65.pdf",
+    "_page": 71,
+    "_url": "https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf"
+   },
+   {
+    "doc": "i1040gi-draft",
+    "quote": "If you didn't receive an IP PIN, leave these spaces blank.",
+    "page": 72,
+    "sha256": "d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f",
+    "_file": "i1040gi-draft__d25f70df65.pdf",
+    "_page": 72,
+    "_url": "https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf"
+   }
+  ],
+  "_rulefile": "identity_pin.yaml"
+ },
+ {
+  "id": "ippin.routes",
+  "statement": "Three ways to get one - the IRS online account, Form 15227 (last filed AGI under $84,000, or $168,000 married filing jointly), or an appointment at a Taxpayer Assistance Center.",
+  "kind": "judgment",
+  "facts": [],
+  "sources": [
+   {
+    "doc": "i1040gi-draft",
+    "quote": "to request an IP PIN through your online account, file Form 15227 if your AGI on your last filed return is less than $84,000 ($168,000 if married filing jointly), or make an appointment to visit a Taxpayer Assistance Center.",
+    "page": 87,
+    "sha256": "d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f",
+    "_file": "i1040gi-draft__d25f70df65.pdf",
+    "_page": 87,
+    "_url": "https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf"
+   },
+   {
+    "doc": "f15227",
+    "quote": "Do not submit this form if you already have an IP PIN or received notification from IRS you've been assigned an IP PIN.",
+    "page": 1,
+    "sha256": "748613f36ec222481a622c8ede39c6d46e33cfc8f8c5928148c2f7079e6e8d44",
+    "_file": "f15227__748613f36e.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-pdf/f15227.pdf"
+   },
+   {
+    "doc": "f15227",
+    "quote": "We are required to contact this taxpayer to validate their identity before issuing the IP PIN.",
+    "page": 1,
+    "sha256": "748613f36ec222481a622c8ede39c6d46e33cfc8f8c5928148c2f7079e6e8d44",
+    "_file": "f15227__748613f36e.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-pdf/f15227.pdf"
+   }
+  ],
+  "_rulefile": "identity_pin.yaml"
+ },
+ {
+  "id": "ippin.never_share",
+  "statement": "The IRS never calls, texts or emails to ask for an IP PIN. Give it only to a trusted preparer or type it into the tax software when filing.",
+  "kind": "judgment",
+  "facts": [],
+  "sources": [
+   {
+    "doc": "p5477",
+    "quote": "Taxpayers should never share their IP PIN with anyone but their trusted tax provider. The IRS will never call, text or email requesting a taxpayer's IP PIN.",
+    "page": 1,
+    "sha256": "b50cf65a314f3129243d11e38989c2d373446b83b97bac58dcd75d31a6aca2f3",
+    "_file": "p5477__b50cf65a31.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-pdf/p5477.pdf"
+   }
+  ],
+  "_rulefile": "identity_pin.yaml"
+ },
+ {
+  "id": "ippin.lost",
+  "statement": "A lost IP PIN is looked up online or mailed again after a call to 800-908-4490. Form 15227 is not for a lost one.",
+  "kind": "judgment",
+  "facts": [],
+  "sources": [
+   {
+    "doc": "i1040gi-draft",
+    "quote": "If you're unable to retrieve your IP PIN online, you can call 800-908-4490.",
+    "page": 72,
+    "sha256": "d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f",
+    "_file": "i1040gi-draft__d25f70df65.pdf",
+    "_page": 72,
+    "_url": "https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf"
+   }
+  ],
+  "_rulefile": "identity_pin.yaml"
+ },
+ {
+  "id": "ippin.already_filed",
+  "statement": "If an e-filed return is rejected because someone already filed with the same Social Security number, file on paper with Form 14039 attached.",
+  "kind": "judgment",
+  "facts": [],
+  "sources": [
+   {
+    "doc": "p5027",
+    "quote": "Complete IRS Form 14039, Identity Theft Affidavit, if your e-file return rejects because of a duplicate filing under your SSN or you are instructed to do so.",
+    "page": 1,
+    "sha256": "fdffcfc09ff43520c2f51e11c8e2fda12b80eb8d0b86193303592a1eda620fad",
+    "_file": "p5027__fdffcfc09f.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-pdf/p5027.pdf"
+   }
+  ],
+  "_rulefile": "identity_pin.yaml"
+ },
+ {
   "id": "niit.formula",
   "statement": "An individual whose modified AGI is over the threshold for the filing status owes 3.8% of the smaller of net investment income (line 12) or MAGI over the threshold (line 15). Line 16 is the smaller amount; line 17 is 3.8% of line 16.",
   "kind": "exact",
@@ -6178,8 +6358,8 @@
     "doc": "i8960-draft",
     "quote": "Individuals who have MAGI over the applicable threshold for the tax year and NII must pay 3.8% of the smaller of: • MAGI above the applicable threshold amount, or • NII.",
     "page": 3,
-    "sha256": "e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40",
-    "_file": "i8960-draft__e0af7d3441.pdf",
+    "sha256": "fcf06c3f4e3e24fa717542febc05e72b6eae3335b0352e61b1f83bd96198a11a",
+    "_file": "i8960-draft__fcf06c3f4e.pdf",
     "_page": 3,
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    },
@@ -6207,8 +6387,8 @@
     "doc": "i8960-draft",
     "quote": "Married filing jointly $250,000 Qualifying surviving spouse $250,000 Married filing separately $125,000 Single or Head of household $200,000",
     "page": 23,
-    "sha256": "e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40",
-    "_file": "i8960-draft__e0af7d3441.pdf",
+    "sha256": "fcf06c3f4e3e24fa717542febc05e72b6eae3335b0352e61b1f83bd96198a11a",
+    "_file": "i8960-draft__fcf06c3f4e.pdf",
     "_page": 23,
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    }
@@ -6226,10 +6406,10 @@
    {
     "doc": "i8960-draft",
     "quote": "If you didn't exclude any amounts from your gross income under section 911 and you don't own an interest in a CFC or PFIC, your MAGI is your AGI as reported on Form 1040 or 1040-SR.",
-    "page": 22,
-    "sha256": "e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40",
-    "_file": "i8960-draft__e0af7d3441.pdf",
-    "_page": 22,
+    "page": 23,
+    "sha256": "fcf06c3f4e3e24fa717542febc05e72b6eae3335b0352e61b1f83bd96198a11a",
+    "_file": "i8960-draft__fcf06c3f4e.pdf",
+    "_page": 23,
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    }
   ],
@@ -6247,10 +6427,10 @@
    {
     "doc": "i8960-draft",
     "quote": "If you exclude amounts under section 911 or own certain CFCs or PFICs, your MAGI is your AGI as modified under the rules in Regulations section 1.1411-10(e)(1).",
-    "page": 22,
-    "sha256": "e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40",
-    "_file": "i8960-draft__e0af7d3441.pdf",
-    "_page": 22,
+    "page": 23,
+    "sha256": "fcf06c3f4e3e24fa717542febc05e72b6eae3335b0352e61b1f83bd96198a11a",
+    "_file": "i8960-draft__fcf06c3f4e.pdf",
+    "_page": 23,
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    }
   ],
@@ -6269,8 +6449,8 @@
     "doc": "i8960-draft",
     "quote": "Enter your taxable interest. Include the applicable amount from your return: • Form 1040 or 1040-SR, line 2b.",
     "page": 8,
-    "sha256": "e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40",
-    "_file": "i8960-draft__e0af7d3441.pdf",
+    "sha256": "fcf06c3f4e3e24fa717542febc05e72b6eae3335b0352e61b1f83bd96198a11a",
+    "_file": "i8960-draft__fcf06c3f4e.pdf",
     "_page": 8,
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    }
@@ -6290,8 +6470,8 @@
     "doc": "i8960-draft",
     "quote": "Interest income earned in the ordinary course of your non-section 1411 trade or business is excluded from NII. If this type of interest income is included on line 1, use line 7 to adjust your NII.",
     "page": 8,
-    "sha256": "e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40",
-    "_file": "i8960-draft__e0af7d3441.pdf",
+    "sha256": "fcf06c3f4e3e24fa717542febc05e72b6eae3335b0352e61b1f83bd96198a11a",
+    "_file": "i8960-draft__fcf06c3f4e.pdf",
     "_page": 8,
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    }
@@ -6311,8 +6491,8 @@
     "doc": "i8960-draft",
     "quote": "Enter your ordinary dividends. Include the applicable amount from your return: • Form 1040 or 1040-SR, line 3b.",
     "page": 8,
-    "sha256": "e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40",
-    "_file": "i8960-draft__e0af7d3441.pdf",
+    "sha256": "fcf06c3f4e3e24fa717542febc05e72b6eae3335b0352e61b1f83bd96198a11a",
+    "_file": "i8960-draft__fcf06c3f4e.pdf",
     "_page": 8,
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    }
@@ -6332,8 +6512,8 @@
     "doc": "i8960-draft",
     "quote": "If line 2 includes dividends from employer securities held in an employee stock ownership plan (ESOP) that are deductible under section 404(k), or Alaska Permanent Fund dividends, include those amounts as negative modifications on line 7.",
     "page": 9,
-    "sha256": "e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40",
-    "_file": "i8960-draft__e0af7d3441.pdf",
+    "sha256": "fcf06c3f4e3e24fa717542febc05e72b6eae3335b0352e61b1f83bd96198a11a",
+    "_file": "i8960-draft__fcf06c3f4e.pdf",
     "_page": 9,
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    }
@@ -6352,8 +6532,8 @@
     "doc": "i8960-draft",
     "quote": "Examples of excluded items include: • Wages, • Unemployment compensation, • Alaska Permanent Fund dividends, • Alimony, • Social security benefits, • Tax-exempt interest income, • Income from certain qualified retirement plan distributions, and • Income subject to self-employment taxes.",
     "page": 2,
-    "sha256": "e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40",
-    "_file": "i8960-draft__e0af7d3441.pdf",
+    "sha256": "fcf06c3f4e3e24fa717542febc05e72b6eae3335b0352e61b1f83bd96198a11a",
+    "_file": "i8960-draft__fcf06c3f4e.pdf",
     "_page": 2,
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    }
@@ -6372,8 +6552,8 @@
     "doc": "i8960-draft",
     "quote": "Amounts subject to NIIT should be identified with code D in box 7a. If code D is shown in box 7a of Form 1099-R, enter the taxable amount reported in box 2a of Form 1099-R on Form 8960, line 3.",
     "page": 9,
-    "sha256": "e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40",
-    "_file": "i8960-draft__e0af7d3441.pdf",
+    "sha256": "fcf06c3f4e3e24fa717542febc05e72b6eae3335b0352e61b1f83bd96198a11a",
+    "_file": "i8960-draft__fcf06c3f4e.pdf",
     "_page": 9,
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    }
@@ -6402,8 +6582,8 @@
     "doc": "i8960-draft",
     "quote": "Generally, NII includes gross income from interest, dividends, annuities, royalties, and rents, unless the income is derived in the ordinary course of a trade or business that isn't (a) a passive activity, or (b) a trade or business of trading in financial instruments or commodities.",
     "page": 2,
-    "sha256": "e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40",
-    "_file": "i8960-draft__e0af7d3441.pdf",
+    "sha256": "fcf06c3f4e3e24fa717542febc05e72b6eae3335b0352e61b1f83bd96198a11a",
+    "_file": "i8960-draft__fcf06c3f4e.pdf",
     "_page": 2,
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    }
@@ -6424,8 +6604,8 @@
     "doc": "i8960-draft",
     "quote": "Figure and enter your net gain or loss from the disposition of property by combining the following amounts from your return. • Form 1040 or 1040-SR, line 7a, and Schedule 1 (Form 1040), line 4.",
     "page": 10,
-    "sha256": "e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40",
-    "_file": "i8960-draft__e0af7d3441.pdf",
+    "sha256": "fcf06c3f4e3e24fa717542febc05e72b6eae3335b0352e61b1f83bd96198a11a",
+    "_file": "i8960-draft__fcf06c3f4e.pdf",
     "_page": 10,
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    },
@@ -6454,8 +6634,8 @@
     "doc": "i8960-draft",
     "quote": "Use line 5b to adjust the amounts included on line 5a for gains and losses that are excluded from NII.",
     "page": 10,
-    "sha256": "e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40",
-    "_file": "i8960-draft__e0af7d3441.pdf",
+    "sha256": "fcf06c3f4e3e24fa717542febc05e72b6eae3335b0352e61b1f83bd96198a11a",
+    "_file": "i8960-draft__fcf06c3f4e.pdf",
     "_page": 10,
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    },
@@ -6463,8 +6643,8 @@
     "doc": "i8960-draft",
     "quote": "Gain attributable to net unrealized appreciation (NUA) in employer securities held by a qualified plan.",
     "page": 10,
-    "sha256": "e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40",
-    "_file": "i8960-draft__e0af7d3441.pdf",
+    "sha256": "fcf06c3f4e3e24fa717542febc05e72b6eae3335b0352e61b1f83bd96198a11a",
+    "_file": "i8960-draft__fcf06c3f4e.pdf",
     "_page": 10,
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    }
@@ -6503,10 +6683,10 @@
   "sources": [
    {
     "doc": "i8960-draft",
-    "quote": "Enter on Form 8960, line 9a, the interest expense you paid or accrued during the tax year deducted on Schedule A (Form 1040), line 9.",
+    "quote": "enter on Form 8960, line 9a, the investment interest expense you paid or accrued during the tax year deducted on Schedule A (Form 1040), line 9.",
     "page": 19,
-    "sha256": "e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40",
-    "_file": "i8960-draft__e0af7d3441.pdf",
+    "sha256": "fcf06c3f4e3e24fa717542febc05e72b6eae3335b0352e61b1f83bd96198a11a",
+    "_file": "i8960-draft__fcf06c3f4e.pdf",
     "_page": 19,
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    }
@@ -6525,28 +6705,28 @@
    {
     "doc": "i8960-draft",
     "quote": "You can use any reasonable method to determine the portion of your state, local, and foreign income taxes; state, local, and foreign real property taxes; and state and local personal property taxes that is allocable to NII.",
-    "page": 19,
-    "sha256": "e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40",
-    "_file": "i8960-draft__e0af7d3441.pdf",
-    "_page": 19,
+    "page": 20,
+    "sha256": "fcf06c3f4e3e24fa717542febc05e72b6eae3335b0352e61b1f83bd96198a11a",
+    "_file": "i8960-draft__fcf06c3f4e.pdf",
+    "_page": 20,
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    },
    {
     "doc": "i8960-draft",
     "quote": "Reasonable methods of allocation include allocating the deduction based on the ratio of the taxpayer's gross investment income (Form 8960, line 8) to the taxpayer's AGI.",
     "page": 19,
-    "sha256": "e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40",
-    "_file": "i8960-draft__e0af7d3441.pdf",
+    "sha256": "fcf06c3f4e3e24fa717542febc05e72b6eae3335b0352e61b1f83bd96198a11a",
+    "_file": "i8960-draft__fcf06c3f4e.pdf",
     "_page": 19,
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    },
    {
     "doc": "i8960-draft",
     "quote": "Sales taxes aren't deductible in figuring NII.",
-    "page": 19,
-    "sha256": "e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40",
-    "_file": "i8960-draft__e0af7d3441.pdf",
-    "_page": 19,
+    "page": 20,
+    "sha256": "fcf06c3f4e3e24fa717542febc05e72b6eae3335b0352e61b1f83bd96198a11a",
+    "_file": "i8960-draft__fcf06c3f4e.pdf",
+    "_page": 20,
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    }
   ],
@@ -6554,7 +6734,7 @@
  },
  {
   "id": "niit.section68",
-  "statement": "New for 2026. When taxable income plus itemized deductions is over the 37% bracket start ($768,700 joint/QSS, $640,600 single/HOH, $384,350 MFS), the line 9 and 10 deductions are cut by their share of the 5.4% section 68 reduction. The tool enters 0 on line 9b and stops on investment interest (9a), so the cut never comes up here.",
+  "statement": "New for 2026. When taxable income plus itemized deductions is over the 37% bracket start ($768,700 joint/QSS, $640,600 single/HOH, $384,350 MFS), itemized deductions lose 5.4% under section 68, and the line 9 and 10 deductions can't be more than what is left of the total. The December 14, 2026 draft changed this (the October draft cut them by their share). The tool enters 0 on line 9b and stops on investment interest (9a), so the cut never comes up here.",
   "kind": "judgment",
   "facts": [
    "/form8960Line9b"
@@ -6564,17 +6744,17 @@
     "doc": "i8960-draft",
     "quote": "2. Enter $768,700 if married filing jointly or qualifying surviving spouse; $640,600 if head of household or single; $384,350 if married filing separately.",
     "page": 21,
-    "sha256": "e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40",
-    "_file": "i8960-draft__e0af7d3441.pdf",
+    "sha256": "fcf06c3f4e3e24fa717542febc05e72b6eae3335b0352e61b1f83bd96198a11a",
+    "_file": "i8960-draft__fcf06c3f4e.pdf",
     "_page": 21,
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    },
    {
     "doc": "i8960-draft",
-    "quote": "8. Enter the smaller of line 3 or line 7 ... 9. Multiply line 8 by 5.4% (0.054). This is your total reduction in itemized deductions under section 68. ... 10. Divide line 6 by line 7. ... 11. Multiply line 9 by line 10.",
+    "quote": "8. Enter the smaller of line 3 or line 7 ... 9. Multiply line 8 by 5.4% (0.054). This is your total reduction in itemized deductions under section 68. ... 10. Subtract line 9 from line 7. ... 11. Enter the smaller of line 6 or line 10.",
     "page": 21,
-    "sha256": "e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40",
-    "_file": "i8960-draft__e0af7d3441.pdf",
+    "sha256": "fcf06c3f4e3e24fa717542febc05e72b6eae3335b0352e61b1f83bd96198a11a",
+    "_file": "i8960-draft__fcf06c3f4e.pdf",
     "_page": 21,
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    }
@@ -6593,8 +6773,8 @@
     "doc": "i8960-draft",
     "quote": "Because miscellaneous itemized deductions aren't allowed in calculating taxable income, they also aren't deductible in calculating NII.",
     "page": 20,
-    "sha256": "e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40",
-    "_file": "i8960-draft__e0af7d3441.pdf",
+    "sha256": "fcf06c3f4e3e24fa717542febc05e72b6eae3335b0352e61b1f83bd96198a11a",
+    "_file": "i8960-draft__fcf06c3f4e.pdf",
     "_page": 20,
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    },
@@ -6602,8 +6782,8 @@
     "doc": "i8960-draft",
     "quote": "Examples of disallowed miscellaneous investment expenses include investment advisory and brokerage fees, investment publications and research, custodial fees, and other expenses paid to manage investments that produce taxable income.",
     "page": 20,
-    "sha256": "e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40",
-    "_file": "i8960-draft__e0af7d3441.pdf",
+    "sha256": "fcf06c3f4e3e24fa717542febc05e72b6eae3335b0352e61b1f83bd96198a11a",
+    "_file": "i8960-draft__fcf06c3f4e.pdf",
     "_page": 20,
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    }
@@ -6641,10 +6821,10 @@
    {
     "doc": "i8960-draft",
     "quote": "If you file Form 1040 or 1040-SR, include this amount on Schedule 2 (Form 1040), line 6.",
-    "page": 23,
-    "sha256": "e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40",
-    "_file": "i8960-draft__e0af7d3441.pdf",
-    "_page": 23,
+    "page": 24,
+    "sha256": "fcf06c3f4e3e24fa717542febc05e72b6eae3335b0352e61b1f83bd96198a11a",
+    "_file": "i8960-draft__fcf06c3f4e.pdf",
+    "_page": 24,
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    }
   ],
@@ -6662,8 +6842,8 @@
     "doc": "i8960-draft",
     "quote": "Attach Form 8960 to your return if your modified adjusted gross income (MAGI) is greater than the applicable threshold amount.",
     "page": 2,
-    "sha256": "e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40",
-    "_file": "i8960-draft__e0af7d3441.pdf",
+    "sha256": "fcf06c3f4e3e24fa717542febc05e72b6eae3335b0352e61b1f83bd96198a11a",
+    "_file": "i8960-draft__fcf06c3f4e.pdf",
     "_page": 2,
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    }
@@ -6683,8 +6863,8 @@
     "doc": "i8960-draft",
     "quote": "The NIIT doesn't apply to nonresident alien (NRA) individuals. If you're a U.S. citizen or resident married to an NRA, your filing status will be married filing separately for purposes of determining your MAGI, NII, and whether you're subject to the NIIT.",
     "page": 3,
-    "sha256": "e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40",
-    "_file": "i8960-draft__e0af7d3441.pdf",
+    "sha256": "fcf06c3f4e3e24fa717542febc05e72b6eae3335b0352e61b1f83bd96198a11a",
+    "_file": "i8960-draft__fcf06c3f4e.pdf",
     "_page": 3,
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    }
@@ -6700,22 +6880,22 @@
   ],
   "sources": [
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "Attach Form 6251 to your return if any of the following statements are true. 1. Form 6251, line 7, is greater than line 10.",
-    "page": 2,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 1,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    },
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "or the credit for prior year minimum tax (Form 8801).",
-    "page": 2,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 1,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -6730,22 +6910,22 @@
   ],
   "sources": [
    {
-    "doc": "f6251-draft",
+    "doc": "f6251-2026",
     "quote": "1a Subtract Schedule 1-A (Form 1040), line 43, from Form 1040, 1040-SR, or 1040-NR, line 14",
-    "page": 2,
-    "sha256": "a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc",
-    "_file": "f6251-draft__a547fc9d62.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f6251--dft.pdf"
+    "page": 1,
+    "sha256": "e5fda128e9345ae30e3ac45d21abb093303018882e378b39b80303280d60d38c",
+    "_file": "f6251-2026__e5fda128e9.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f6251--2026.pdf"
    },
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "The deduction is treated as a personal exemption that is added back to alternative minimum taxable income (AMTI) as an adjustment under section 56(b)(1)(D).",
-    "page": 2,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 1,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -6759,13 +6939,13 @@
   ],
   "sources": [
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "Line 1b. Enter on Form 6251, line 1b, the difference between line 1a of Form 6251 and line 11b of your Form 1040, 1040-SR, or 1040-NR. If less than zero, enter as a negative amount.",
-    "page": 3,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 2,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -6781,22 +6961,22 @@
   ],
   "sources": [
    {
-    "doc": "f6251-draft",
+    "doc": "f6251-2026",
     "quote": "If filing Schedule A (Form 1040), enter the taxes from Schedule A, line 7; otherwise, enter the amount from Form 1040 or 1040-SR, line 12e",
-    "page": 2,
-    "sha256": "a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc",
-    "_file": "f6251-draft__a547fc9d62.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f6251--dft.pdf"
+    "page": 1,
+    "sha256": "e5fda128e9345ae30e3ac45d21abb093303018882e378b39b80303280d60d38c",
+    "_file": "f6251-2026__e5fda128e9.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f6251--2026.pdf"
    },
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "If you aren't filing Schedule A (Form 1040), then enter the standard deduction amount that you reported on Form 1040 or 1040-SR, line 12e.",
-    "page": 3,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 2,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -6810,13 +6990,13 @@
   ],
   "sources": [
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "Tip: If you owe AMT, you may be able to lower your total tax (regular tax plus AMT) by claiming itemized deductions on Form 1040 or 1040-SR, even if your total itemized deductions are less than the standard deduction.",
-    "page": 3,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 2,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -6831,13 +7011,13 @@
   ],
   "sources": [
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "If you filed Schedule A to claim a net qualified disaster loss in addition to your standard deduction, enter -0- on line 2a and go to line 2b.",
-    "page": 3,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 2,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -6852,13 +7032,13 @@
   ],
   "sources": [
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "Include any refund from Schedule 1 (Form 1040), line 1, that is attributable to state or local income taxes.",
-    "page": 3,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 2,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -6872,22 +7052,22 @@
   ],
   "sources": [
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "Enter on line 2g interest income from \"specified private activity bonds\" reduced (but not below zero) by any deduction that would have been allowable if the interest were includible in gross income for the regular tax.",
-    "page": 4,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 4,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 3,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 3,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    },
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "This specified private activity bond interest dividends amount should be reported to you in box 13 of Form 1099-DIV.",
-    "page": 5,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 4,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -6902,22 +7082,22 @@
   ],
   "sources": [
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "Instead, you must generally include on line 2i the excess, if any, of: 1. The fair market value (FMV) of the stock acquired through exercise of the option (determined without regard to any lapse restriction) when your rights in the acquired stock first become transferable or when these rights are no longer subject to a substantial risk of forfeiture; over 2. The amount you paid for the stock, including any amount you paid for the ISO used to acquire the stock.",
-    "page": 5,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 4,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    },
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "If you acquired stock by exercising an ISO and you disposed of that stock in the same year, the tax treatment under the regular tax and the AMT is the same, and no adjustment is required.",
-    "page": 5,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 4,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -6933,13 +7113,13 @@
   ],
   "sources": [
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "To figure your adjustment, multiply the amount in box 4, $25, by the 100 shares in box 5. The result is $2,500, the FMV of all the shares. Then multiply the amount in box 3, $10, by the 100 shares in box 5. The result is $1,000, the amount you paid for all the shares. Your adjustment is $1,500 ($2,500 - $1,000). Enter it on Form 6251, line 2i.",
-    "page": 5,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 4,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -6953,13 +7133,13 @@
   ],
   "sources": [
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "Even if your rights in the stock aren't transferable and are subject to a substantial risk of forfeiture, you may elect to include in AMTI the excess of the stock's FMV (determined without regard to any lapse restriction) over the exercise price upon the transfer to you of the stock acquired through exercise of the option. You must make the election by the 30th day after the date of the transfer.",
-    "page": 5,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 4,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    },
    {
     "doc": "p525-draft",
@@ -6984,22 +7164,22 @@
   ],
   "sources": [
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "Increase your AMT basis in any stock acquired through the exercise of an ISO by the amount of the adjustment.",
-    "page": 5,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 4,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    },
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "such as a disqualifying disposition of stock acquired in a prior year by exercising an incentive stock option",
-    "page": 5,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 4,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -7014,22 +7194,22 @@
   ],
   "sources": [
    {
-    "doc": "f6251-draft",
+    "doc": "f6251-2026",
     "quote": "2c Investment interest expense (difference between regular tax and AMT) ... 2k Disposition of property (difference between AMT and regular tax gain or loss) ... 2t Intangible drilling costs preference",
-    "page": 2,
-    "sha256": "a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc",
-    "_file": "f6251-draft__a547fc9d62.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f6251--dft.pdf"
+    "page": 1,
+    "sha256": "e5fda128e9345ae30e3ac45d21abb093303018882e378b39b80303280d60d38c",
+    "_file": "f6251-2026__e5fda128e9.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f6251--2026.pdf"
    },
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "If you deducted home mortgage interest on Schedule A for a dwelling that isn't a principal residence (within the meaning of section 121) or qualified dwelling for AMT, include that deducted interest on line 3.",
-    "page": 9,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 9,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 8,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 8,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -7043,13 +7223,13 @@
   ],
   "sources": [
    {
-    "doc": "f6251-draft",
+    "doc": "f6251-2026",
     "quote": "Alternative minimum taxable income. Combine lines 1b through 3.",
-    "page": 2,
-    "sha256": "a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc",
-    "_file": "f6251-draft__a547fc9d62.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f6251--dft.pdf"
+    "page": 1,
+    "sha256": "e5fda128e9345ae30e3ac45d21abb093303018882e378b39b80303280d60d38c",
+    "_file": "f6251-2026__e5fda128e9.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f6251--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -7063,13 +7243,13 @@
   ],
   "sources": [
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "If your filing status is married filing separately and line 4 is more than $640,200, you must include an additional amount on line 4. If line 4 is $780,400 or more, include an additional $70,100. Otherwise, include 50% of the excess of the amount on line 4 over $640,200.",
-    "page": 10,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 10,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 9,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 9,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -7083,13 +7263,13 @@
   ],
   "sources": [
    {
-    "doc": "f6251-draft",
+    "doc": "f6251-2026",
     "quote": "Single or head of household . . . . . . $ 500,000 . . . . . $ 90,100 Married filing jointly or qualifying surviving spouse 1,000,000 . . . . . 140,200 Married filing separately . . . . . . . 500,000 . . . . . 70,100",
-    "page": 2,
-    "sha256": "a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc",
-    "_file": "f6251-draft__a547fc9d62.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f6251--dft.pdf"
+    "page": 1,
+    "sha256": "e5fda128e9345ae30e3ac45d21abb093303018882e378b39b80303280d60d38c",
+    "_file": "f6251-2026__e5fda128e9.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f6251--2026.pdf"
    },
    {
     "doc": "rp-25-32",
@@ -7112,22 +7292,22 @@
   ],
   "sources": [
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "3. Enter $500,000 if single or head of household; $1,000,000 if married filing jointly or qualifying surviving spouse; or $500,000 if married filing separately ... 5. Multiply line 4 by 50% (0.50) ... 6. Subtract line 5 from line 1. If zero or less, enter -0-.",
-    "page": 10,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 10,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 9,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 9,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    },
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "Note: If Form 6251, line 4, is equal to or more than $680,200 if single or head of household, $1,280,400 if married filing jointly or qualifying surviving spouse, or $640,200 if married filing separately, your exemption is zero.",
-    "page": 10,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 10,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 9,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 9,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    },
    {
     "doc": "rp-25-32",
@@ -7150,13 +7330,13 @@
   ],
   "sources": [
    {
-    "doc": "f6251-draft",
+    "doc": "f6251-2026",
     "quote": "Subtract line 5 from line 4. If more than zero, go to line 7. If zero or less, enter -0- here and on lines 7, 9, and 11, and go to line 10",
-    "page": 2,
-    "sha256": "a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc",
-    "_file": "f6251-draft__a547fc9d62.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f6251--dft.pdf"
+    "page": 1,
+    "sha256": "e5fda128e9345ae30e3ac45d21abb093303018882e378b39b80303280d60d38c",
+    "_file": "f6251-2026__e5fda128e9.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f6251--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -7170,13 +7350,13 @@
   ],
   "sources": [
    {
-    "doc": "f6251-draft",
+    "doc": "f6251-2026",
     "quote": "All others: If line 6 is $244,500 or less ($122,250 or less if married filing separately), multiply line 6 by 26% (0.26). Otherwise, multiply line 6 by 28% (0.28) and subtract $4,890 ($2,445 if married filing separately) from the result.",
-    "page": 2,
-    "sha256": "a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc",
-    "_file": "f6251-draft__a547fc9d62.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f6251--dft.pdf"
+    "page": 1,
+    "sha256": "e5fda128e9345ae30e3ac45d21abb093303018882e378b39b80303280d60d38c",
+    "_file": "f6251-2026__e5fda128e9.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f6251--2026.pdf"
    },
    {
     "doc": "rp-25-32",
@@ -7199,13 +7379,13 @@
   ],
   "sources": [
    {
-    "doc": "f6251-draft",
+    "doc": "f6251-2026",
     "quote": "If you reported capital gain distributions directly on Form 1040 or 1040-SR, line 7a; you reported qualified dividends on Form 1040 or 1040-SR, line 3a; or you had a gain on both lines 15 and 16 of Schedule D (Form 1040) (as refigured for the AMT, if necessary), complete Part III on the back and enter the amount from line 40 here.",
-    "page": 2,
-    "sha256": "a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc",
-    "_file": "f6251-draft__a547fc9d62.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f6251--dft.pdf"
+    "page": 1,
+    "sha256": "e5fda128e9345ae30e3ac45d21abb093303018882e378b39b80303280d60d38c",
+    "_file": "f6251-2026__e5fda128e9.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f6251--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -7219,13 +7399,13 @@
   ],
   "sources": [
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "If you claimed the foreign earned income exclusion, housing exclusion, or housing deduction on Form 2555, you must use the Foreign Earned Income Tax Worksheet in these instructions to figure the amount to enter on line 7.",
-    "page": 11,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 11,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 10,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 10,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -7242,31 +7422,31 @@
   ],
   "sources": [
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "None of the statements apply. If (1), (2), or (3) don't apply, then for Part III of these instructions, the AMT versions of your Qualified Dividends and Capital Gain Tax Worksheet, Schedule D Tax Worksheet, Unrecaptured Section 1250 Gain Worksheet, 28% Rate Gain Worksheet, and Schedule D will be the same as those you used for regular tax purposes.",
-    "page": 14,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 14,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 13,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 13,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    },
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "Step 1. Complete lines 2 through 4 of an AMT Qualified Dividends and Capital Gain Tax Worksheet or lines 2 through 13 of an AMT Schedule D Tax Worksheet, whichever applies.",
-    "page": 14,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 14,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 13,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 13,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    },
    {
-    "doc": "f6251-draft",
+    "doc": "f6251-2026",
     "quote": "If you did not complete a Schedule D Tax Worksheet for the regular tax or the AMT, enter the amount from line 13.",
-    "page": 3,
-    "sha256": "a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc",
-    "_file": "f6251-draft__a547fc9d62.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f6251--dft.pdf"
+    "page": 2,
+    "sha256": "e5fda128e9345ae30e3ac45d21abb093303018882e378b39b80303280d60d38c",
+    "_file": "f6251-2026__e5fda128e9.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f6251--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -7281,40 +7461,40 @@
   ],
   "sources": [
    {
-    "doc": "f6251-draft",
+    "doc": "f6251-2026",
     "quote": "• $98,900 if married filing jointly or qualifying surviving spouse, . . • $49,450 if single or married filing separately, or • $66,200 if head of household.",
-    "page": 3,
-    "sha256": "a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc",
-    "_file": "f6251-draft__a547fc9d62.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f6251--dft.pdf"
+    "page": 2,
+    "sha256": "e5fda128e9345ae30e3ac45d21abb093303018882e378b39b80303280d60d38c",
+    "_file": "f6251-2026__e5fda128e9.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f6251--2026.pdf"
    },
    {
-    "doc": "f6251-draft",
+    "doc": "f6251-2026",
     "quote": "• $545,500 if single, • $306,850 if married filing separately, • $613,700 if married filing jointly or qualifying surviving spouse, or • $579,600 if head of household.",
-    "page": 3,
-    "sha256": "a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc",
-    "_file": "f6251-draft__a547fc9d62.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f6251--dft.pdf"
+    "page": 2,
+    "sha256": "e5fda128e9345ae30e3ac45d21abb093303018882e378b39b80303280d60d38c",
+    "_file": "f6251-2026__e5fda128e9.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f6251--2026.pdf"
    },
    {
-    "doc": "f6251-draft",
+    "doc": "f6251-2026",
     "quote": "If lines 32 and 12 are the same, skip lines 33 through 37 and go to line 38. Otherwise, go to line 33. Subtract line 32 from line 22",
-    "page": 3,
-    "sha256": "a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc",
-    "_file": "f6251-draft__a547fc9d62.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f6251--dft.pdf"
+    "page": 2,
+    "sha256": "e5fda128e9345ae30e3ac45d21abb093303018882e378b39b80303280d60d38c",
+    "_file": "f6251-2026__e5fda128e9.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f6251--2026.pdf"
    },
    {
-    "doc": "f6251-draft",
+    "doc": "f6251-2026",
     "quote": "40 Enter the smaller of line 38 or line 39 here and on line 7.",
-    "page": 3,
-    "sha256": "a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc",
-    "_file": "f6251-draft__a547fc9d62.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f6251--dft.pdf"
+    "page": 2,
+    "sha256": "e5fda128e9345ae30e3ac45d21abb093303018882e378b39b80303280d60d38c",
+    "_file": "f6251-2026__e5fda128e9.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f6251--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -7329,13 +7509,13 @@
   ],
   "sources": [
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "1. The gain or loss from any transaction reported on Form 8949 or Schedule D is different for the AMT (for example, because of a different basis for the AMT due to depreciation adjustments, an ISO adjustment, or a different AMT capital loss carryover from 2025).",
-    "page": 14,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 14,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 13,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 13,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -7350,22 +7530,22 @@
   ],
   "sources": [
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "If you made an election to claim the foreign tax credit on your 2026 tax return without filing Form 1116, your AMTFTC is the same as the foreign tax credit",
-    "page": 11,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 11,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 10,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 10,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    },
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "If the amount on line 10 is greater than or equal to the amount on line 7, do the following. • Leave line 8 blank and enter -0- on line 11.",
-    "page": 11,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 11,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 10,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 10,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -7379,13 +7559,13 @@
   ],
   "sources": [
    {
-    "doc": "f6251-draft",
+    "doc": "f6251-2026",
     "quote": "Tentative minimum tax. Subtract line 8 from line 7",
-    "page": 2,
-    "sha256": "a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc",
-    "_file": "f6251-draft__a547fc9d62.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f6251--dft.pdf"
+    "page": 1,
+    "sha256": "e5fda128e9345ae30e3ac45d21abb093303018882e378b39b80303280d60d38c",
+    "_file": "f6251-2026__e5fda128e9.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f6251--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -7401,13 +7581,13 @@
   ],
   "sources": [
    {
-    "doc": "f6251-draft",
+    "doc": "f6251-2026",
     "quote": "Add Form 1040 or 1040-SR, line 16 (minus any tax from Form 4972), and Schedule 2 (Form 1040), line 1z. Subtract from the result Schedule 3 (Form 1040), line 1 and any negative amount reported on Form 8978, line 14 (treated as a positive number). If zero or less, enter -0-.",
-    "page": 2,
-    "sha256": "a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc",
-    "_file": "f6251-draft__a547fc9d62.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f6251--dft.pdf"
+    "page": 1,
+    "sha256": "e5fda128e9345ae30e3ac45d21abb093303018882e378b39b80303280d60d38c",
+    "_file": "f6251-2026__e5fda128e9.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f6251--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -7422,13 +7602,13 @@
   ],
   "sources": [
    {
-    "doc": "f6251-draft",
+    "doc": "f6251-2026",
     "quote": "AMT. Subtract line 10 from line 9. If zero or less, enter -0-. Enter here and on Schedule 2 (Form 1040), line 2",
-    "page": 2,
-    "sha256": "a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc",
-    "_file": "f6251-draft__a547fc9d62.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f6251--dft.pdf"
+    "page": 1,
+    "sha256": "e5fda128e9345ae30e3ac45d21abb093303018882e378b39b80303280d60d38c",
+    "_file": "f6251-2026__e5fda128e9.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f6251--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -7443,31 +7623,31 @@
   ],
   "sources": [
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "If you pay AMT for 2026, you may be able to take a credit on Form 8801 for 2027.",
-    "page": 3,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 2,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    },
    {
-    "doc": "i8801-draft",
+    "doc": "i8801-2026",
     "quote": "Deferral items (for example, depreciation) generally don't cause a permanent difference in taxable income over time. Exclusion items (for example, the standard deduction), on the other hand, do cause a permanent difference. The minimum tax credit is allowed only for the AMT caused by deferral items.",
-    "page": 2,
-    "sha256": "e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064",
-    "_file": "i8801-draft__e2a8cfdd31.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8801--dft.pdf"
+    "page": 1,
+    "sha256": "c696800b2b19823b4d51e6e659e59697094295676c98c2b938bb0aafe69ca9b5",
+    "_file": "i8801-2026__c696800b2b.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8801--2026.pdf"
    },
    {
-    "doc": "i8801-draft",
+    "doc": "i8801-2026",
     "quote": "certain itemized deductions (including any investment interest expense reported on Schedule E), certain tax-exempt interest, depletion, the section 1202 exclusion, the standard deduction, and any other adjustments related to exclusion items.",
-    "page": 2,
-    "sha256": "e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064",
-    "_file": "i8801-draft__e2a8cfdd31.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8801--dft.pdf"
+    "page": 1,
+    "sha256": "c696800b2b19823b4d51e6e659e59697094295676c98c2b938bb0aafe69ca9b5",
+    "_file": "i8801-2026__c696800b2b.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8801--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -7481,13 +7661,13 @@
   ],
   "sources": [
    {
-    "doc": "i6251-draft",
+    "doc": "i6251-2026",
     "quote": "Enter the amount of all taxes from Schedule A (Form 1040), line 7, except any generation-skipping transfer taxes on income distributions.",
-    "page": 3,
-    "sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
-    "_file": "i6251-draft__e8d862034f.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+    "page": 2,
+    "sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+    "_file": "i6251-2026__85534d9475.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i6251--2026.pdf"
    }
   ],
   "_rulefile": "niit_amt.yaml"
@@ -7908,22 +8088,22 @@
   ],
   "sources": [
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "Complete a separate Form 8889 for each spouse.",
-    "page": 5,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 4,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    },
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "If you (or your spouse, if filing jointly) received HSA distributions in 2026, you must file Form 8889",
-    "page": 3,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 2,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    }
   ],
   "_rulefile": "other_forms.yaml"
@@ -7937,22 +8117,22 @@
   ],
   "sources": [
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "Include on line 2 only those amounts you, or others on your behalf, contributed to your HSA for 2026.",
-    "page": 5,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 4,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    },
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "Payroll contributions through a salary reduction agreement elected by an employee (a cafeteria plan) are treated as employer contributions and are not included on line 2.",
-    "page": 5,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 4,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    }
   ],
   "_rulefile": "other_forms.yaml"
@@ -7967,31 +8147,31 @@
   ],
   "sources": [
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "To be eligible to have contributions made to your HSA, you must be covered under an HDHP and have no other health plan except certain disregarded coverage.",
-    "page": 3,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 2,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    },
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "However, you cannot be enrolled in Medicare or be another person's dependent.",
-    "page": 3,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 2,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    },
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "You must be, or be considered, an eligible individual on the first day of a month to take an HSA deduction for that month",
-    "page": 3,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 2,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    }
   ],
   "_rulefile": "other_forms.yaml"
@@ -8006,40 +8186,40 @@
   ],
   "sources": [
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "If you were, or were considered, an eligible individual for the entire year and you did not change your type of coverage, enter $4,400 for a self-only HDHP or $8,750 for a family HDHP on line 3.",
-    "page": 5,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 4,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    },
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "If you were, or were considered, an eligible individual for the entire year and you changed your type of coverage during the year, enter on line 3 (see (6) in this list) the greater of",
-    "page": 5,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 4,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    },
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "If you were not an eligible individual on the first day of the last month of your tax year, use the Line 3 Limitation Chart and Worksheet",
-    "page": 5,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 4,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    },
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "Limitation. Divide the total by 12.",
-    "page": 7,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 7,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 6,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 6,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    }
   ],
   "_rulefile": "other_forms.yaml"
@@ -8054,31 +8234,31 @@
   ],
   "sources": [
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "You may consider yourself an \"eligible individual\" for the entire year if you are an eligible individual on the 1st day of the last month of the tax year (December 1, for most individuals).",
-    "page": 3,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 2,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    },
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "You are treated as having the same HDHP coverage for the entire year as you had on the first day of the last month of your tax year.",
-    "page": 5,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 4,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    },
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "This amount is also subject to a 10% additional tax.",
-    "page": 3,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 2,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    }
   ],
   "_rulefile": "other_forms.yaml"
@@ -8094,31 +8274,31 @@
   ],
   "sources": [
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "If, at the end of 2026, you were age 55 or older and unmarried or married with self-only HDHP coverage for the entire year, you can increase the amount determined in (3) or (4) by $1,000",
-    "page": 6,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 6,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 5,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 5,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    },
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "If you are married and had family coverage at any time during the year, the additional contribution amount is figured on line 7 and is not included on line 3.",
-    "page": 6,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 6,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 5,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 5,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    },
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "If items (1) and (2) apply to all months during 2026, enter $1,000 on line 7.",
-    "page": 8,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 8,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 7,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 7,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    }
   ],
   "_rulefile": "other_forms.yaml"
@@ -8132,13 +8312,13 @@
   ],
   "sources": [
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "If you are treated as having family coverage for each month, divide the amount on line 5 equally between you and your spouse, unless you both agree on a different allocation (such as allocating nothing to one spouse).",
-    "page": 8,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 8,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 7,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 7,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    }
   ],
   "_rulefile": "other_forms.yaml"
@@ -8153,22 +8333,22 @@
   ],
   "sources": [
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "Employer contributions (including employee payroll contributions through a cafeteria plan) include any amount an employer contributes to any HSA for you for 2026.",
-    "page": 8,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 8,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 7,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 7,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    },
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "These contributions should be shown on Form W-2, box 12, code W. If either of the following applies, complete the Employer Contribution Worksheet.",
-    "page": 8,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 8,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 7,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 7,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    }
   ],
   "_rulefile": "other_forms.yaml"
@@ -8182,13 +8362,13 @@
   ],
   "sources": [
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "A distribution from your traditional IRA or Roth IRA to your HSA in a direct trustee-to-trustee transfer is called an HSA funding distribution.",
-    "page": 8,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 8,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 7,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 7,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    }
   ],
   "_rulefile": "other_forms.yaml"
@@ -8203,13 +8383,13 @@
   ],
   "sources": [
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "Generally, enter the smaller of line 2 or line 12 on line 13 and on Schedule 1 (Form 1040), Part II, line 13.",
-    "page": 9,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 9,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 8,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 8,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    },
    {
     "doc": "f8889-2026",
@@ -8233,31 +8413,31 @@
   ],
   "sources": [
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "To figure your excess contributions (including those made on your behalf), subtract your deductible contributions (line 13) from your actual contributions (line 2).",
-    "page": 9,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 9,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 8,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 8,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    },
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "You make the withdrawal by the due date, including extensions, of your 2026 tax return",
-    "page": 9,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 9,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 8,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 8,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    },
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "Excess employer contributions are the excess, if any, of your employer's contributions over your limitation on line 8.",
-    "page": 9,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 9,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 8,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 8,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    }
   ],
   "_rulefile": "other_forms.yaml"
@@ -8273,22 +8453,22 @@
   ],
   "sources": [
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "Enter the total distributions your HSAs made in 2026. These amounts should be shown on Form 1099-SA, box 1.",
-    "page": 9,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 9,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 8,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 8,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    },
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "Only include on line 15 distributions from your HSA that were used to pay you for qualified medical expenses not reimbursed by insurance or other coverage and that you incurred after the HSA was established.",
-    "page": 9,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 9,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 8,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 8,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    },
    {
     "doc": "f8889-2026",
@@ -8300,13 +8480,13 @@
     "_url": "https://www.irs.gov/pub/irs-prior/f8889--2026.pdf"
    },
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "You cannot take a deduction on Schedule A (Form 1040) for any amount you include on line 15.",
-    "page": 10,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 10,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 9,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 9,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    }
   ],
   "_rulefile": "other_forms.yaml"
@@ -8321,22 +8501,22 @@
   ],
   "sources": [
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "The additional 20% tax does not apply to distributions made after the account beneficiary",
-    "page": 10,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 10,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 9,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 9,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    },
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "Enter on line 17b only 20% (0.20) of any amount included on line 16 that does not meet any of the exceptions.",
-    "page": 10,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 10,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 9,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 9,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    },
    {
     "doc": "f8889-2026",
@@ -8360,13 +8540,13 @@
   ],
   "sources": [
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "Also include any excess contributions (and the earnings on those excess contributions) included on line 14a that were withdrawn by the due date, including extensions, of your return.",
-    "page": 9,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 9,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 8,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 8,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    },
    {
     "doc": "f1099sa",
@@ -8418,13 +8598,13 @@
   ],
   "sources": [
    {
-    "doc": "i8889-draft",
+    "doc": "i8889-2026",
     "quote": "Part III-Income and Additional Tax for Failure To Maintain HDHP Coverage Use Part III to figure any additional income and adjustments to income that must be reported on Schedule 1 (Form 1040)",
-    "page": 10,
-    "sha256": "c7f6165c62f63ee7eee9e59ea0c1bde038bc4f0a4d8bf6c3bebdc264c2e3c01c",
-    "_file": "i8889-draft__c7f6165c62.pdf",
-    "_page": 10,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8889--dft.pdf"
+    "page": 9,
+    "sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+    "_file": "i8889-2026__198d8e1bd1.pdf",
+    "_page": 9,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8889--2026.pdf"
    }
   ],
   "_rulefile": "other_forms.yaml"
@@ -8440,31 +8620,31 @@
   ],
   "sources": [
    {
-    "doc": "f8995-draft",
+    "doc": "f8995-2026",
     "quote": "Use this form if your taxable income, before your qualified business income deduction, is at or below $201,750 ($201,775 if married filing separately; $403,500 if married filing jointly), and you aren't a patron of an agricultural or horticultural cooperative.",
-    "page": 2,
-    "sha256": "d698390e2990de21b8df9ccb485f9309b817707d4871581118337bf7c1b14fd8",
-    "_file": "f8995-draft__d698390e29.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8995--dft.pdf"
+    "page": 1,
+    "sha256": "0fb592629ef37955168192667511df712cc2a78393568b01f0f0d9d2ebb1a5b2",
+    "_file": "f8995-2026__0fb592629e.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8995--2026.pdf"
    },
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
     "quote": "Your 2026 taxable income before your QBI deduction is less than or equal to $403,500 if married filing jointly, $201,775 if married filing separately, and $201,750 for all other returns; and",
-    "page": 2,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 1,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    },
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
     "quote": "Otherwise, use Form 8995-A, Qualified Business Income Deduction, to figure your QBI deduction.",
-    "page": 2,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 1,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    }
   ],
   "_rulefile": "qbi.yaml"
@@ -8479,22 +8659,22 @@
   ],
   "sources": [
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
     "quote": "You aren't a patron in a specified agricultural or horticultural cooperative.",
-    "page": 2,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 1,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    },
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
     "quote": "If you received qualified payments reported to you on Form 1099-PATR from a specified agricultural or horticultural cooperative, you must reduce your QBI by the patron reduction and use Form 8995-A to compute your QBI deduction.",
-    "page": 4,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 4,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 3,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 3,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    }
   ],
   "_rulefile": "qbi.yaml"
@@ -8509,13 +8689,13 @@
   ],
   "sources": [
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
     "quote": "Note: If you aggregated trades or businesses, you must attach Schedule B (Form 8995-A) or similar schedule.",
-    "page": 5,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 4,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    }
   ],
   "_rulefile": "qbi.yaml"
@@ -8530,22 +8710,22 @@
   ],
   "sources": [
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
     "quote": "The amounts reported on your Schedule K-1 as \"QBI/Qualified PTP Items Subject to Taxpayer-Specific Determinations\" from a partnership, S corporation, estate, or trust aren't automatically included in your QBI.",
-    "page": 4,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 4,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 3,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 3,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    },
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
     "quote": "Qualified PTP income or loss includes your share of qualified items of income, gain, deduction, and loss from a PTP that is not treated as a corporation for federal income tax purposes.",
-    "page": 5,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 4,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    }
   ],
   "_rulefile": "qbi.yaml"
@@ -8560,13 +8740,13 @@
   ],
   "sources": [
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
     "quote": "Losses or deductions from a qualified trade or business that are suspended by other provisions of the Internal Revenue Code are not qualified losses or deductions and, therefore, are not included in your QBI for the year. Such Code provisions include, but aren't limited to, sections 163(j), 179, 461(l), 465, 469, 704(d), and 1366(d).",
-    "page": 4,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 4,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 3,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 3,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    }
   ],
   "_rulefile": "qbi.yaml"
@@ -8581,13 +8761,13 @@
   ],
   "sources": [
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
     "quote": "The net gain or loss reported on your Schedule C (Form 1040) isn't automatically included in your QBI.",
-    "page": 4,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 4,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 3,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 3,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    }
   ],
   "_rulefile": "qbi.yaml"
@@ -8603,13 +8783,13 @@
   ],
   "sources": [
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
     "quote": "This includes, but isn't limited to, unreimbursed partnership expenses, business interest expense, deductible part of self-employment tax, self-employment health insurance deduction, and contributions to qualified retirement plans.",
-    "page": 4,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 4,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 3,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 3,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    }
   ],
   "_rulefile": "qbi.yaml"
@@ -8624,13 +8804,13 @@
   ],
   "sources": [
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
     "quote": "Therefore, any amounts reported on Form W-2, box 1, other than amounts reported in box 1 if \"Statutory Employee\" on Form W-2, box 13, is checked, aren't QBI.",
-    "page": 3,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 2,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    }
   ],
   "_rulefile": "qbi.yaml"
@@ -8644,13 +8824,13 @@
   ],
   "sources": [
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
     "quote": "Note: Do not include any amount with respect to which a deduction is allowable as a qualified tip under section 224(a) for the tax year.",
-    "page": 5,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 4,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    }
   ],
   "_rulefile": "qbi.yaml"
@@ -8665,13 +8845,13 @@
   ],
   "sources": [
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
     "quote": "Exception 1. If your 2026 taxable income before the QBI deduction is less than or equal to $403,500 if married filing jointly, $201,775 if married filing separately, and $201,750 for all others, your SSTB is treated as a qualified trade or business.",
-    "page": 3,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 2,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    }
   ],
   "_rulefile": "qbi.yaml"
@@ -8686,13 +8866,13 @@
   ],
   "sources": [
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
     "quote": "Exception 2. If your taxable income before the QBI deduction is more than $403,500 but not more than $553,500 if married filing jointly, is more than $201,775 but not more than $276,775 if married filing separately, and is more than $201,750 but not more than $276,750 for all other returns, an applicable percentage of your SSTB is treated as a qualified trade or business, you must complete Schedule A (Form 8995-A).",
-    "page": 3,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 2,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    },
    {
     "doc": "rp-25-32",
@@ -8715,22 +8895,22 @@
   ],
   "sources": [
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
     "quote": "Enter on line 1(c) the net QBI or (loss) for the trade, business, or aggregation reported in the corresponding row.",
-    "page": 5,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 4,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    },
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
     "quote": "If you have more than five trades or businesses, attach a statement with the name and taxpayer identification number of the trade(s) or business(es) and include the income and loss from those trade(s) or business(es) in the total for line 2.",
-    "page": 5,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 4,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    }
   ],
   "_rulefile": "qbi.yaml"
@@ -8744,13 +8924,13 @@
   ],
   "sources": [
    {
-    "doc": "f8995-draft",
+    "doc": "f8995-2026",
     "quote": "Total qualified business income or (loss). Combine lines 1i through 1v, column (c)",
-    "page": 2,
-    "sha256": "d698390e2990de21b8df9ccb485f9309b817707d4871581118337bf7c1b14fd8",
-    "_file": "f8995-draft__d698390e29.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8995--dft.pdf"
+    "page": 1,
+    "sha256": "0fb592629ef37955168192667511df712cc2a78393568b01f0f0d9d2ebb1a5b2",
+    "_file": "f8995-2026__0fb592629e.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8995--2026.pdf"
    }
   ],
   "_rulefile": "qbi.yaml"
@@ -8766,22 +8946,22 @@
   ],
   "sources": [
    {
-    "doc": "f8995-draft",
+    "doc": "f8995-2026",
     "quote": "Qualified business net (loss) carryforward from the prior year",
-    "page": 2,
-    "sha256": "d698390e2990de21b8df9ccb485f9309b817707d4871581118337bf7c1b14fd8",
-    "_file": "f8995-draft__d698390e29.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8995--dft.pdf"
+    "page": 1,
+    "sha256": "0fb592629ef37955168192667511df712cc2a78393568b01f0f0d9d2ebb1a5b2",
+    "_file": "f8995-2026__0fb592629e.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8995--2026.pdf"
    },
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
     "quote": "Include here the qualified portion of trade or business (loss) carryforward allowed in calculating taxable income in the current year, even if the loss was from a trade or business that is no longer in existence.",
-    "page": 5,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 4,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    }
   ],
   "_rulefile": "qbi.yaml"
@@ -8795,22 +8975,22 @@
   ],
   "sources": [
    {
-    "doc": "f8995-draft",
+    "doc": "f8995-2026",
     "quote": "Total qualified business income. Combine lines 2 and 3. If zero or less, enter -0",
-    "page": 2,
-    "sha256": "d698390e2990de21b8df9ccb485f9309b817707d4871581118337bf7c1b14fd8",
-    "_file": "f8995-draft__d698390e29.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8995--dft.pdf"
+    "page": 1,
+    "sha256": "0fb592629ef37955168192667511df712cc2a78393568b01f0f0d9d2ebb1a5b2",
+    "_file": "f8995-2026__0fb592629e.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8995--2026.pdf"
    },
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
     "quote": "If you have a qualified business net loss for the year, you don't qualify for the QBI deduction unless you have qualified REIT dividends or qualified PTP income. The loss will be carried forward to next year.",
-    "page": 5,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 4,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    }
   ],
   "_rulefile": "qbi.yaml"
@@ -8824,13 +9004,13 @@
   ],
   "sources": [
    {
-    "doc": "f8995-draft",
+    "doc": "f8995-2026",
     "quote": "Qualified business income component. Multiply line 4 by 20% (0.20)",
-    "page": 2,
-    "sha256": "d698390e2990de21b8df9ccb485f9309b817707d4871581118337bf7c1b14fd8",
-    "_file": "f8995-draft__d698390e29.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8995--dft.pdf"
+    "page": 1,
+    "sha256": "0fb592629ef37955168192667511df712cc2a78393568b01f0f0d9d2ebb1a5b2",
+    "_file": "f8995-2026__0fb592629e.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8995--2026.pdf"
    }
   ],
   "_rulefile": "qbi.yaml"
@@ -8845,22 +9025,22 @@
   ],
   "sources": [
    {
-    "doc": "f8995-draft",
+    "doc": "f8995-2026",
     "quote": "Qualified REIT dividends and publicly traded partnership (PTP) income or (loss) (see instructions)",
-    "page": 2,
-    "sha256": "d698390e2990de21b8df9ccb485f9309b817707d4871581118337bf7c1b14fd8",
-    "_file": "f8995-draft__d698390e29.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8995--dft.pdf"
+    "page": 1,
+    "sha256": "0fb592629ef37955168192667511df712cc2a78393568b01f0f0d9d2ebb1a5b2",
+    "_file": "f8995-2026__0fb592629e.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8995--2026.pdf"
    },
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
     "quote": "Qualified REIT dividends include any dividends you received from a REIT held for more than 45 days and for which the payment isn't obligated to someone else and that isn't a capital gain dividend or qualified dividend, plus your qualified REIT dividends received from a regulated investment company (RIC). This amount is reported to you on Form 1099-DIV, line 5.",
-    "page": 5,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 4,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    }
   ],
   "_rulefile": "qbi.yaml"
@@ -8875,13 +9055,13 @@
   ],
   "sources": [
    {
-    "doc": "f8995-draft",
+    "doc": "f8995-2026",
     "quote": "Qualified REIT dividends and qualified PTP (loss) carryforward from the prior year",
-    "page": 2,
-    "sha256": "d698390e2990de21b8df9ccb485f9309b817707d4871581118337bf7c1b14fd8",
-    "_file": "f8995-draft__d698390e29.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8995--dft.pdf"
+    "page": 1,
+    "sha256": "0fb592629ef37955168192667511df712cc2a78393568b01f0f0d9d2ebb1a5b2",
+    "_file": "f8995-2026__0fb592629e.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8995--2026.pdf"
    }
   ],
   "_rulefile": "qbi.yaml"
@@ -8895,13 +9075,13 @@
   ],
   "sources": [
    {
-    "doc": "f8995-draft",
+    "doc": "f8995-2026",
     "quote": "Total qualified REIT dividends and PTP income. Combine lines 6 and 7. If zero or less, enter -0-",
-    "page": 2,
-    "sha256": "d698390e2990de21b8df9ccb485f9309b817707d4871581118337bf7c1b14fd8",
-    "_file": "f8995-draft__d698390e29.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8995--dft.pdf"
+    "page": 1,
+    "sha256": "0fb592629ef37955168192667511df712cc2a78393568b01f0f0d9d2ebb1a5b2",
+    "_file": "f8995-2026__0fb592629e.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8995--2026.pdf"
    }
   ],
   "_rulefile": "qbi.yaml"
@@ -8915,13 +9095,13 @@
   ],
   "sources": [
    {
-    "doc": "f8995-draft",
+    "doc": "f8995-2026",
     "quote": "REIT and PTP component. Multiply line 8 by 20% (0.20)",
-    "page": 2,
-    "sha256": "d698390e2990de21b8df9ccb485f9309b817707d4871581118337bf7c1b14fd8",
-    "_file": "f8995-draft__d698390e29.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8995--dft.pdf"
+    "page": 1,
+    "sha256": "0fb592629ef37955168192667511df712cc2a78393568b01f0f0d9d2ebb1a5b2",
+    "_file": "f8995-2026__0fb592629e.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8995--2026.pdf"
    }
   ],
   "_rulefile": "qbi.yaml"
@@ -8935,13 +9115,13 @@
   ],
   "sources": [
    {
-    "doc": "f8995-draft",
+    "doc": "f8995-2026",
     "quote": "Qualified business income deduction before the income limitation. Add lines 5 and 9",
-    "page": 2,
-    "sha256": "d698390e2990de21b8df9ccb485f9309b817707d4871581118337bf7c1b14fd8",
-    "_file": "f8995-draft__d698390e29.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8995--dft.pdf"
+    "page": 1,
+    "sha256": "0fb592629ef37955168192667511df712cc2a78393568b01f0f0d9d2ebb1a5b2",
+    "_file": "f8995-2026__0fb592629e.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8995--2026.pdf"
    }
   ],
   "_rulefile": "qbi.yaml"
@@ -8955,31 +9135,31 @@
   ],
   "sources": [
    {
-    "doc": "f8995-draft",
+    "doc": "f8995-2026",
     "quote": "Taxable income before qualified business income deduction (see instructions)",
-    "page": 2,
-    "sha256": "d698390e2990de21b8df9ccb485f9309b817707d4871581118337bf7c1b14fd8",
-    "_file": "f8995-draft__d698390e29.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8995--dft.pdf"
+    "page": 1,
+    "sha256": "0fb592629ef37955168192667511df712cc2a78393568b01f0f0d9d2ebb1a5b2",
+    "_file": "f8995-2026__0fb592629e.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8995--2026.pdf"
    },
    {
-    "doc": "i8995-draft",
-    "quote": "Form 1040 or 1040-SR filers who do not file Schedule A: Form 1040 or 1040-SR, line 11a, minus lines 12e, 12f, and 13a.",
-    "page": 6,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 6,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "doc": "i8995-2026",
+    "quote": "Form 1040 or 1040-SR filers who do not file Schedule A: Form 1040 or 1040-SR, line 11a, minus lines 12e,12f, and 13a.",
+    "page": 5,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 5,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    },
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
     "quote": "Form 1040 or 1040-SR filers who file Schedule A: Form 1040 or 1040-SR, line 11a, minus the amounts on Schedule A (Form 1040) lines 4,7,10,15,16, and 17z, and Form 1040 or 1040-SR, line 13a.",
-    "page": 6,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 6,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 5,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 5,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    }
   ],
   "_rulefile": "qbi.yaml"
@@ -8994,22 +9174,22 @@
   ],
   "sources": [
    {
-    "doc": "f8995-draft",
+    "doc": "f8995-2026",
     "quote": "Enter your net capital gain, if any, increased by any qualified dividends. See instructions",
-    "page": 2,
-    "sha256": "d698390e2990de21b8df9ccb485f9309b817707d4871581118337bf7c1b14fd8",
-    "_file": "f8995-draft__d698390e29.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8995--dft.pdf"
+    "page": 1,
+    "sha256": "0fb592629ef37955168192667511df712cc2a78393568b01f0f0d9d2ebb1a5b2",
+    "_file": "f8995-2026__0fb592629e.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8995--2026.pdf"
    },
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
     "quote": "Form 1040, 1040-SR, or 1040-NR, line 3a, plus your net capital gain. If you're not required to file Schedule D (Form 1040), your net capital gain is the amount reported on Form 1040, 1040-SR, or 1040-NR, line 7a. If you file Schedule D (Form 1040), your net capital gain is the smaller of Schedule D (Form 1040), line 15 or 16, unless line 15 or 16 is zero or less, in which case nothing is added to the qualified dividends.",
-    "page": 6,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 6,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 5,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 5,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    }
   ],
   "_rulefile": "qbi.yaml"
@@ -9023,13 +9203,13 @@
   ],
   "sources": [
    {
-    "doc": "f8995-draft",
+    "doc": "f8995-2026",
     "quote": "Subtract line 12 from line 11. If zero or less, enter -0-",
-    "page": 2,
-    "sha256": "d698390e2990de21b8df9ccb485f9309b817707d4871581118337bf7c1b14fd8",
-    "_file": "f8995-draft__d698390e29.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8995--dft.pdf"
+    "page": 1,
+    "sha256": "0fb592629ef37955168192667511df712cc2a78393568b01f0f0d9d2ebb1a5b2",
+    "_file": "f8995-2026__0fb592629e.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8995--2026.pdf"
    }
   ],
   "_rulefile": "qbi.yaml"
@@ -9043,22 +9223,22 @@
   ],
   "sources": [
    {
-    "doc": "f8995-draft",
+    "doc": "f8995-2026",
     "quote": "Income limitation. Multiply line 13 by 20% (0.20)",
-    "page": 2,
-    "sha256": "d698390e2990de21b8df9ccb485f9309b817707d4871581118337bf7c1b14fd8",
-    "_file": "f8995-draft__d698390e29.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8995--dft.pdf"
+    "page": 1,
+    "sha256": "0fb592629ef37955168192667511df712cc2a78393568b01f0f0d9d2ebb1a5b2",
+    "_file": "f8995-2026__0fb592629e.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8995--2026.pdf"
    },
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
     "quote": "However, your total QBI deduction is limited to 20% of your taxable income, calculated before the QBI deduction, minus net capital gain (increased by any qualified dividends).",
-    "page": 2,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 1,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    }
   ],
   "_rulefile": "qbi.yaml"
@@ -9073,54 +9253,64 @@
   ],
   "sources": [
    {
-    "doc": "f8995-draft",
+    "doc": "f8995-2026",
     "quote": "Qualified business income deduction before the minimum deduction for active qualified business income. Enter the smaller of line 10 or line 14",
-    "page": 2,
-    "sha256": "d698390e2990de21b8df9ccb485f9309b817707d4871581118337bf7c1b14fd8",
-    "_file": "f8995-draft__d698390e29.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8995--dft.pdf"
+    "page": 1,
+    "sha256": "0fb592629ef37955168192667511df712cc2a78393568b01f0f0d9d2ebb1a5b2",
+    "_file": "f8995-2026__0fb592629e.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8995--2026.pdf"
    }
   ],
   "_rulefile": "qbi.yaml"
  },
  {
   "id": "qbi.line16_minimum",
-  "statement": "New for 2026, line 16 = $400 when QBI from businesses the filer materially participates in (section 469(h)) totals at least $1,000; otherwise 0. The tool asks about participation only when it could change the deduction (line 15 under $400); otherwise it assumes participation, which can't change line 17. If some businesses are active and others not, it stops, because the per-business split is a judgment call.",
+  "statement": "New for 2026, line 16 = $400 when QBI from businesses the filer materially participates in (section 469(h)) totals at least $1,000; otherwise 0. Last year's business loss carryforward (line 3) comes off first; the tool treats it as an active business's loss and flags it when that decides the $400. The tool asks about participation only when it could change the deduction (line 15 under $400); otherwise it assumes participation, which can't change line 17. If some businesses are active and others not, it stops, because the per-business split is a judgment call.",
   "kind": "judgment",
   "facts": [
    "/businesses/*/materiallyParticipated",
    "/form8995ActiveQbi",
    "/form8995Line16",
-   "/stopsQbiMinimumMixed"
+   "/stopsQbiMinimumMixed",
+   "/flagsQbiMinimumCarryforward"
   ],
   "sources": [
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
+    "quote": "Include any qualified business net loss carryforward from the prior year attributable to an active qualified trade or business.",
+    "page": 5,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 5,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
+   },
+   {
+    "doc": "i8995-2026",
     "quote": "Enter $400 if your active qualified business income is at least $1,000. If you aren't eligible for a minimum deduction for active qualified business income, enter zero.",
-    "page": 6,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 6,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 5,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 5,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    },
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
     "quote": "The minimum deduction is available only with respect to active qualified business income. Passive activity income, as determined under section 469, does not qualify for the minimum deduction.",
-    "page": 6,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 6,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 5,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 5,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    },
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
     "quote": "An active qualified trade or business means, with respect to any taxpayer for any tax year, any qualified trade or business of the taxpayer in which the taxpayer materially participates within the meaning of section 469(h).",
-    "page": 4,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 4,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 3,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 3,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    },
    {
     "doc": "rp-25-32",
@@ -9145,22 +9335,22 @@
   ],
   "sources": [
    {
-    "doc": "f8995-draft",
+    "doc": "f8995-2026",
     "quote": "Qualified business income deduction. Enter the greater of line 15 or line 16. Also enter this amount on the applicable line of your return.",
-    "page": 2,
-    "sha256": "d698390e2990de21b8df9ccb485f9309b817707d4871581118337bf7c1b14fd8",
-    "_file": "f8995-draft__d698390e29.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8995--dft.pdf"
+    "page": 1,
+    "sha256": "0fb592629ef37955168192667511df712cc2a78393568b01f0f0d9d2ebb1a5b2",
+    "_file": "f8995-2026__0fb592629e.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8995--2026.pdf"
    },
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
     "quote": "Enter this amount on your Form 1040, Form 1040-SR, or Form 1040-NR, line 13b",
-    "page": 6,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 6,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 5,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 5,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    },
    {
     "doc": "i1040gi-draft",
@@ -9184,22 +9374,22 @@
   ],
   "sources": [
    {
-    "doc": "f8995-draft",
+    "doc": "f8995-2026",
     "quote": "Total qualified business (loss) carryforward. Combine lines 2 and 3. If greater than zero, enter -0-",
-    "page": 2,
-    "sha256": "d698390e2990de21b8df9ccb485f9309b817707d4871581118337bf7c1b14fd8",
-    "_file": "f8995-draft__d698390e29.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8995--dft.pdf"
+    "page": 1,
+    "sha256": "0fb592629ef37955168192667511df712cc2a78393568b01f0f0d9d2ebb1a5b2",
+    "_file": "f8995-2026__0fb592629e.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8995--2026.pdf"
    },
    {
-    "doc": "i8995-draft",
+    "doc": "i8995-2026",
     "quote": "This is the amount to be carried forward to the next year. This amount will offset QBI in later tax years regardless of whether the trade(s) or business(es) that generated the loss is still in existence.",
-    "page": 6,
-    "sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
-    "_file": "i8995-draft__08734962e6.pdf",
-    "_page": 6,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf"
+    "page": 5,
+    "sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+    "_file": "i8995-2026__dfde9f28f7.pdf",
+    "_page": 5,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8995--2026.pdf"
    }
   ],
   "_rulefile": "qbi.yaml"
@@ -9214,13 +9404,13 @@
   ],
   "sources": [
    {
-    "doc": "f8995-draft",
+    "doc": "f8995-2026",
     "quote": "Total qualified REIT dividends and PTP (loss) carryforward. Combine lines 6 and 7. If greater than zero, enter -0-",
-    "page": 2,
-    "sha256": "d698390e2990de21b8df9ccb485f9309b817707d4871581118337bf7c1b14fd8",
-    "_file": "f8995-draft__d698390e29.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f8995--dft.pdf"
+    "page": 1,
+    "sha256": "0fb592629ef37955168192667511df712cc2a78393568b01f0f0d9d2ebb1a5b2",
+    "_file": "f8995-2026__0fb592629e.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8995--2026.pdf"
    }
   ],
   "_rulefile": "qbi.yaml"
@@ -9323,13 +9513,13 @@
   ],
   "sources": [
    {
-    "doc": "f1040sd-draft",
+    "doc": "f1040sd-2026",
     "quote": "(h) Gain or (loss) Subtract column (e) from column (d) and combine the result with column (g)",
-    "page": 2,
-    "sha256": "0df9af0711964b3198ea04bb0037b29d6afa85578a671553daed46251630b5f1",
-    "_file": "f1040sd-draft__0df9af0711.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040sd--dft.pdf"
+    "page": 1,
+    "sha256": "740d5abb79630ef1ef30e2b199e53685b666f9ec8aaf3137b221204eca6d0f9e",
+    "_file": "f1040sd-2026__740d5abb79.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040sd--2026.pdf"
    },
    {
     "doc": "f1099b-2026",
@@ -9539,8 +9729,8 @@
     "doc": "f1099da",
     "quote": "If box 1g is blank, you will need to determine your basis based on your own books and records. If box 1g has any entry, including zero, the information within that box has been reported to the IRS as basis.",
     "page": 5,
-    "sha256": "e6f397924211a3a887cacd75f5ca6378ed728cf0bbce99909f15f4da09dad258",
-    "_file": "f1099da__e6f3979242.pdf",
+    "sha256": "fbda134e166b2e76b480dcfc86d7955331a6dc8e80800a980b9aaf7087c3c337",
+    "_file": "f1099da__fbda134e16.pdf",
     "_page": 5,
     "_url": "https://www.irs.gov/pub/irs-pdf/f1099da.pdf"
    },
@@ -9628,8 +9818,8 @@
     "doc": "f1099da",
     "quote": "If you received a Form 1099-DA, you generally sold, exchanged, or otherwise disposed of a financial interest in a digital asset and should check the “Yes” box next to the question on page 1 of Form 1040.",
     "page": 5,
-    "sha256": "e6f397924211a3a887cacd75f5ca6378ed728cf0bbce99909f15f4da09dad258",
-    "_file": "f1099da__e6f3979242.pdf",
+    "sha256": "fbda134e166b2e76b480dcfc86d7955331a6dc8e80800a980b9aaf7087c3c337",
+    "_file": "f1099da__fbda134e16.pdf",
     "_page": 5,
     "_url": "https://www.irs.gov/pub/irs-pdf/f1099da.pdf"
    }
@@ -10499,31 +10689,31 @@
   ],
   "sources": [
    {
-    "doc": "f1040sd-draft",
+    "doc": "f1040sd-2026",
     "quote": "Net short-term capital gain or (loss). Combine lines 1a through 6 in column (h).",
-    "page": 2,
-    "sha256": "0df9af0711964b3198ea04bb0037b29d6afa85578a671553daed46251630b5f1",
-    "_file": "f1040sd-draft__0df9af0711.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040sd--dft.pdf"
+    "page": 1,
+    "sha256": "740d5abb79630ef1ef30e2b199e53685b666f9ec8aaf3137b221204eca6d0f9e",
+    "_file": "f1040sd-2026__740d5abb79.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040sd--2026.pdf"
    },
    {
-    "doc": "f1040sd-draft",
+    "doc": "f1040sd-2026",
     "quote": "Net long-term capital gain or (loss). Combine lines 8a through 14 in column (h).",
-    "page": 2,
-    "sha256": "0df9af0711964b3198ea04bb0037b29d6afa85578a671553daed46251630b5f1",
-    "_file": "f1040sd-draft__0df9af0711.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040sd--dft.pdf"
+    "page": 1,
+    "sha256": "740d5abb79630ef1ef30e2b199e53685b666f9ec8aaf3137b221204eca6d0f9e",
+    "_file": "f1040sd-2026__740d5abb79.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040sd--2026.pdf"
    },
    {
-    "doc": "f1040sd-draft",
+    "doc": "f1040sd-2026",
     "quote": "Combine lines 7 and 15 and enter the result",
-    "page": 3,
-    "sha256": "0df9af0711964b3198ea04bb0037b29d6afa85578a671553daed46251630b5f1",
-    "_file": "f1040sd-draft__0df9af0711.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040sd--dft.pdf"
+    "page": 2,
+    "sha256": "740d5abb79630ef1ef30e2b199e53685b666f9ec8aaf3137b221204eca6d0f9e",
+    "_file": "f1040sd-2026__740d5abb79.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040sd--2026.pdf"
    }
   ],
   "_rulefile": "scheduleD.yaml"
@@ -10537,13 +10727,13 @@
   ],
   "sources": [
    {
-    "doc": "f1040sd-draft",
+    "doc": "f1040sd-2026",
     "quote": "If line 16 is a gain, enter the amount from line 16 on Form 1040, 1040-SR, or 1040-NR, line 7a.",
-    "page": 3,
-    "sha256": "0df9af0711964b3198ea04bb0037b29d6afa85578a671553daed46251630b5f1",
-    "_file": "f1040sd-draft__0df9af0711.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040sd--dft.pdf"
+    "page": 2,
+    "sha256": "740d5abb79630ef1ef30e2b199e53685b666f9ec8aaf3137b221204eca6d0f9e",
+    "_file": "f1040sd-2026__740d5abb79.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040sd--2026.pdf"
    }
   ],
   "_rulefile": "scheduleD.yaml"
@@ -10558,13 +10748,13 @@
   ],
   "sources": [
    {
-    "doc": "f1040sd-draft",
+    "doc": "f1040sd-2026",
     "quote": "If line 16 is a loss, enter here and on Form 1040, 1040-SR, or 1040-NR, line 7a, the smaller of: • The loss on line 16; or • ($3,000), or if married filing separately, ($1,500)",
-    "page": 3,
-    "sha256": "0df9af0711964b3198ea04bb0037b29d6afa85578a671553daed46251630b5f1",
-    "_file": "f1040sd-draft__0df9af0711.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040sd--dft.pdf"
+    "page": 2,
+    "sha256": "740d5abb79630ef1ef30e2b199e53685b666f9ec8aaf3137b221204eca6d0f9e",
+    "_file": "f1040sd-2026__740d5abb79.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040sd--2026.pdf"
    },
    {
     "doc": "i1040sd-draft",
@@ -10600,22 +10790,22 @@
     "_url": "https://www.irs.gov/pub/irs-dft/i1040sd--dft.pdf"
    },
    {
-    "doc": "f1040sd-draft",
+    "doc": "f1040sd-2026",
     "quote": "Short-term capital loss carryover. Enter the amount, if any, from line 8 of your Capital Loss Carryover Worksheet in the instructions",
-    "page": 2,
-    "sha256": "0df9af0711964b3198ea04bb0037b29d6afa85578a671553daed46251630b5f1",
-    "_file": "f1040sd-draft__0df9af0711.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040sd--dft.pdf"
+    "page": 1,
+    "sha256": "740d5abb79630ef1ef30e2b199e53685b666f9ec8aaf3137b221204eca6d0f9e",
+    "_file": "f1040sd-2026__740d5abb79.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040sd--2026.pdf"
    },
    {
-    "doc": "f1040sd-draft",
+    "doc": "f1040sd-2026",
     "quote": "Long-term capital loss carryover. Enter the amount, if any, from line 13 of your Capital Loss Carryover Worksheet in the instructions",
-    "page": 2,
-    "sha256": "0df9af0711964b3198ea04bb0037b29d6afa85578a671553daed46251630b5f1",
-    "_file": "f1040sd-draft__0df9af0711.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040sd--dft.pdf"
+    "page": 1,
+    "sha256": "740d5abb79630ef1ef30e2b199e53685b666f9ec8aaf3137b221204eca6d0f9e",
+    "_file": "f1040sd-2026__740d5abb79.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040sd--2026.pdf"
    }
   ],
   "_rulefile": "scheduleD.yaml"
@@ -10629,13 +10819,13 @@
   ],
   "sources": [
    {
-    "doc": "f1040sd-draft",
+    "doc": "f1040sd-2026",
     "quote": "Are lines 18 and 19 both zero or blank and you are not filing Form 4952? Yes. Complete the Qualified Dividends and Capital Gain Tax Worksheet in the instructions for Form 1040, line 16. Don’t complete lines 21 and 22 below. No. Complete the Schedule D Tax Worksheet in the instructions.",
-    "page": 3,
-    "sha256": "0df9af0711964b3198ea04bb0037b29d6afa85578a671553daed46251630b5f1",
-    "_file": "f1040sd-draft__0df9af0711.pdf",
-    "_page": 3,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040sd--dft.pdf"
+    "page": 2,
+    "sha256": "740d5abb79630ef1ef30e2b199e53685b666f9ec8aaf3137b221204eca6d0f9e",
+    "_file": "f1040sd-2026__740d5abb79.pdf",
+    "_page": 2,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040sd--2026.pdf"
    }
   ],
   "_rulefile": "scheduleD.yaml"
@@ -10670,22 +10860,22 @@
   ],
   "sources": [
    {
-    "doc": "f1040sd-draft",
+    "doc": "f1040sd-2026",
     "quote": "Net short-term gain or (loss) from partnerships, S corporations, estates, and trusts from Schedule(s) K-1",
-    "page": 2,
-    "sha256": "0df9af0711964b3198ea04bb0037b29d6afa85578a671553daed46251630b5f1",
-    "_file": "f1040sd-draft__0df9af0711.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040sd--dft.pdf"
+    "page": 1,
+    "sha256": "740d5abb79630ef1ef30e2b199e53685b666f9ec8aaf3137b221204eca6d0f9e",
+    "_file": "f1040sd-2026__740d5abb79.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040sd--2026.pdf"
    },
    {
-    "doc": "f1040sd-draft",
+    "doc": "f1040sd-2026",
     "quote": "Gain from Form 4797, Part I; long-term gain from Forms 2439 and 6252; and long-term gain or (loss) from Forms 4684, 6781, and 8824",
-    "page": 2,
-    "sha256": "0df9af0711964b3198ea04bb0037b29d6afa85578a671553daed46251630b5f1",
-    "_file": "f1040sd-draft__0df9af0711.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/f1040sd--dft.pdf"
+    "page": 1,
+    "sha256": "740d5abb79630ef1ef30e2b199e53685b666f9ec8aaf3137b221204eca6d0f9e",
+    "_file": "f1040sd-2026__740d5abb79.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f1040sd--2026.pdf"
    }
   ],
   "_rulefile": "scheduleD.yaml"
@@ -10851,13 +11041,13 @@
   ],
   "sources": [
    {
-    "doc": "i8582-draft",
+    "doc": "i8582-2026",
     "quote": "An activity is not a rental activity if any of the following apply. 1. The average period of customer use is: a. 7 days or less, or b. 30 days or less and significant personal services were provided",
-    "page": 4,
-    "sha256": "16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074",
-    "_file": "i8582-draft__16d1b214f8.pdf",
-    "_page": 4,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8582--dft.pdf"
+    "page": 3,
+    "sha256": "c0375945d7a038018cd3fb176a56ad4f947f052facee7398fb6002ba881c54a9",
+    "_file": "i8582-2026__c0375945d7.pdf",
+    "_page": 3,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8582--2026.pdf"
    }
   ],
   "_rulefile": "scheduleE.yaml"
@@ -11113,13 +11303,13 @@
   ],
   "sources": [
    {
-    "doc": "i8582-draft",
+    "doc": "i8582-2026",
     "quote": "Generally, passive activities include the following. • Trade or business activities in which you did not materially participate for the tax year. • Rental activities, regardless of your participation.",
-    "page": 2,
-    "sha256": "16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074",
-    "_file": "i8582-draft__16d1b214f8.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8582--dft.pdf"
+    "page": 1,
+    "sha256": "c0375945d7a038018cd3fb176a56ad4f947f052facee7398fb6002ba881c54a9",
+    "_file": "i8582-2026__c0375945d7.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8582--2026.pdf"
    },
    {
     "doc": "i1040se-2026",
@@ -11145,22 +11335,22 @@
   ],
   "sources": [
    {
-    "doc": "i8582-draft",
+    "doc": "i8582-2026",
     "quote": "Column (c). Enter the prior-year unallowed losses for each activity.",
-    "page": 11,
-    "sha256": "16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074",
-    "_file": "i8582-draft__16d1b214f8.pdf",
-    "_page": 11,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8582--dft.pdf"
+    "page": 10,
+    "sha256": "c0375945d7a038018cd3fb176a56ad4f947f052facee7398fb6002ba881c54a9",
+    "_file": "i8582-2026__c0375945d7.pdf",
+    "_page": 10,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8582--2026.pdf"
    },
    {
-    "doc": "i8582-draft",
+    "doc": "i8582-2026",
     "quote": "Columns (d) and (e). Combine income and losses in columns (a) through (c) for each activity",
-    "page": 11,
-    "sha256": "16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074",
-    "_file": "i8582-draft__16d1b214f8.pdf",
-    "_page": 11,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8582--dft.pdf"
+    "page": 10,
+    "sha256": "c0375945d7a038018cd3fb176a56ad4f947f052facee7398fb6002ba881c54a9",
+    "_file": "i8582-2026__c0375945d7.pdf",
+    "_page": 10,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8582--2026.pdf"
    }
   ],
   "_rulefile": "scheduleE.yaml"
@@ -11218,13 +11408,13 @@
   ],
   "sources": [
    {
-    "doc": "i8582-draft",
+    "doc": "i8582-2026",
     "quote": "You find these amounts on your 2025 Form 8582 in column (c) of Part VII.",
-    "page": 11,
-    "sha256": "16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074",
-    "_file": "i8582-draft__16d1b214f8.pdf",
-    "_page": 11,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8582--dft.pdf"
+    "page": 10,
+    "sha256": "c0375945d7a038018cd3fb176a56ad4f947f052facee7398fb6002ba881c54a9",
+    "_file": "i8582-2026__c0375945d7.pdf",
+    "_page": 10,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8582--2026.pdf"
    }
   ],
   "_rulefile": "scheduleE.yaml"
@@ -11260,13 +11450,13 @@
   ],
   "sources": [
    {
-    "doc": "i8582-draft",
+    "doc": "i8582-2026",
     "quote": "Married persons filing separate returns who lived apart from their spouses at all times during the year must enter $75,000 on line 5 instead of $150,000.",
-    "page": 12,
-    "sha256": "16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074",
-    "_file": "i8582-draft__16d1b214f8.pdf",
-    "_page": 12,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8582--dft.pdf"
+    "page": 11,
+    "sha256": "c0375945d7a038018cd3fb176a56ad4f947f052facee7398fb6002ba881c54a9",
+    "_file": "i8582-2026__c0375945d7.pdf",
+    "_page": 11,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8582--2026.pdf"
    },
    {
     "doc": "f8582-2026",
@@ -11282,7 +11472,7 @@
  },
  {
   "id": "pal.line6",
-  "statement": "Line 6, modified AGI, is AGI without passive losses, taxable social security, IRA deductions or the student loan interest deduction. With other income the filer types it.",
+  "statement": "Line 6, modified AGI, is AGI without passive losses, taxable social security, IRA deductions, the student loan interest deduction or the deduction for half of self-employment tax (so that deduction does not lower it). With other income the filer types it.",
   "kind": "exact",
   "facts": [
    "/form8582/line6",
@@ -11290,31 +11480,40 @@
   ],
   "sources": [
    {
-    "doc": "i8582-draft",
+    "doc": "i8582-2026",
     "quote": "To figure MAGI, combine all the amounts used to figure adjusted gross income (AGI), except don't take into account: • Any passive activity loss as defined in section 469(d) (1),",
-    "page": 12,
-    "sha256": "16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074",
-    "_file": "i8582-draft__16d1b214f8.pdf",
-    "_page": 12,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8582--dft.pdf"
+    "page": 11,
+    "sha256": "c0375945d7a038018cd3fb176a56ad4f947f052facee7398fb6002ba881c54a9",
+    "_file": "i8582-2026__c0375945d7.pdf",
+    "_page": 11,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8582--2026.pdf"
    },
    {
-    "doc": "i8582-draft",
+    "doc": "i8582-2026",
     "quote": "The taxable amount of social security and tier 1 railroad retirement benefits, • Deductible contributions to traditional individual retirement accounts (IRAs)",
-    "page": 12,
-    "sha256": "16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074",
-    "_file": "i8582-draft__16d1b214f8.pdf",
-    "_page": 12,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8582--dft.pdf"
+    "page": 11,
+    "sha256": "c0375945d7a038018cd3fb176a56ad4f947f052facee7398fb6002ba881c54a9",
+    "_file": "i8582-2026__c0375945d7.pdf",
+    "_page": 11,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8582--2026.pdf"
    },
    {
-    "doc": "i8582-draft",
+    "doc": "i8582-2026",
+    "quote": "Deductible part of self-employment tax, • The exclusion from income of interest from series EE and I U.S. savings bonds",
+    "page": 11,
+    "sha256": "c0375945d7a038018cd3fb176a56ad4f947f052facee7398fb6002ba881c54a9",
+    "_file": "i8582-2026__c0375945d7.pdf",
+    "_page": 11,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8582--2026.pdf"
+   },
+   {
+    "doc": "i8582-2026",
     "quote": "The student loan interest deduction",
-    "page": 12,
-    "sha256": "16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074",
-    "_file": "i8582-draft__16d1b214f8.pdf",
-    "_page": 12,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8582--dft.pdf"
+    "page": 11,
+    "sha256": "c0375945d7a038018cd3fb176a56ad4f947f052facee7398fb6002ba881c54a9",
+    "_file": "i8582-2026__c0375945d7.pdf",
+    "_page": 11,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8582--2026.pdf"
    }
   ],
   "_rulefile": "scheduleE.yaml"
@@ -11350,22 +11549,22 @@
   ],
   "sources": [
    {
-    "doc": "i8582-draft",
+    "doc": "i8582-2026",
     "quote": "If you actively participated in a passive rental real estate activity, you may be able to deduct up to $25,000 of loss from the activity from your nonpassive income.",
-    "page": 5,
-    "sha256": "16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074",
-    "_file": "i8582-draft__16d1b214f8.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8582--dft.pdf"
+    "page": 4,
+    "sha256": "c0375945d7a038018cd3fb176a56ad4f947f052facee7398fb6002ba881c54a9",
+    "_file": "i8582-2026__c0375945d7.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8582--2026.pdf"
    },
    {
-    "doc": "i8582-draft",
+    "doc": "i8582-2026",
     "quote": "your interest (including your spouse's interest) in the activity was less than 10% (by value) of all interests in the activity.",
-    "page": 5,
-    "sha256": "16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074",
-    "_file": "i8582-draft__16d1b214f8.pdf",
-    "_page": 5,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8582--dft.pdf"
+    "page": 4,
+    "sha256": "c0375945d7a038018cd3fb176a56ad4f947f052facee7398fb6002ba881c54a9",
+    "_file": "i8582-2026__c0375945d7.pdf",
+    "_page": 4,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8582--2026.pdf"
    }
   ],
   "_rulefile": "scheduleE.yaml"
@@ -11400,22 +11599,22 @@
   ],
   "sources": [
    {
-    "doc": "i8582-draft",
+    "doc": "i8582-2026",
     "quote": "Divide each of the individual losses shown in column (a) by the total of all the losses in column (a), and enter this ratio for each activity in column (b).",
-    "page": 13,
-    "sha256": "16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074",
-    "_file": "i8582-draft__16d1b214f8.pdf",
-    "_page": 13,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8582--dft.pdf"
+    "page": 12,
+    "sha256": "c0375945d7a038018cd3fb176a56ad4f947f052facee7398fb6002ba881c54a9",
+    "_file": "i8582-2026__c0375945d7.pdf",
+    "_page": 12,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8582--2026.pdf"
    },
    {
-    "doc": "i8582-draft",
+    "doc": "i8582-2026",
     "quote": "Multiply each ratio in column (b) by the amount on Form 8582, Part II, line 9",
-    "page": 13,
-    "sha256": "16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074",
-    "_file": "i8582-draft__16d1b214f8.pdf",
-    "_page": 13,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8582--dft.pdf"
+    "page": 12,
+    "sha256": "c0375945d7a038018cd3fb176a56ad4f947f052facee7398fb6002ba881c54a9",
+    "_file": "i8582-2026__c0375945d7.pdf",
+    "_page": 12,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8582--2026.pdf"
    }
   ],
   "_rulefile": "scheduleE.yaml"
@@ -11430,13 +11629,13 @@
   ],
   "sources": [
    {
-    "doc": "i8582-draft",
+    "doc": "i8582-2026",
     "quote": "Subtract column (c) from column (a) and enter the results in column (d). Also enter the amounts from column (d) of Part VI in column (a) of Part VII.",
-    "page": 14,
-    "sha256": "16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074",
-    "_file": "i8582-draft__16d1b214f8.pdf",
-    "_page": 14,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8582--dft.pdf"
+    "page": 12,
+    "sha256": "c0375945d7a038018cd3fb176a56ad4f947f052facee7398fb6002ba881c54a9",
+    "_file": "i8582-2026__c0375945d7.pdf",
+    "_page": 12,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8582--2026.pdf"
    }
   ],
   "_rulefile": "scheduleE.yaml"
@@ -11450,13 +11649,13 @@
   ],
   "sources": [
    {
-    "doc": "i8582-draft",
+    "doc": "i8582-2026",
     "quote": "Use Part VIII for any activity listed in Part VII if all the loss from that activity is reported on one form or schedule",
-    "page": 14,
-    "sha256": "16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074",
-    "_file": "i8582-draft__16d1b214f8.pdf",
-    "_page": 14,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8582--dft.pdf"
+    "page": 13,
+    "sha256": "c0375945d7a038018cd3fb176a56ad4f947f052facee7398fb6002ba881c54a9",
+    "_file": "i8582-2026__c0375945d7.pdf",
+    "_page": 13,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8582--2026.pdf"
    }
   ],
   "_rulefile": "scheduleE.yaml"
@@ -11471,13 +11670,13 @@
   ],
   "sources": [
    {
-    "doc": "i8582-draft",
+    "doc": "i8582-2026",
     "quote": "Use Form 8582, Parts IV through IX, and the related instructions to figure the unallowed loss to be carried forward",
-    "page": 13,
-    "sha256": "16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074",
-    "_file": "i8582-draft__16d1b214f8.pdf",
-    "_page": 13,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8582--dft.pdf"
+    "page": 11,
+    "sha256": "c0375945d7a038018cd3fb176a56ad4f947f052facee7398fb6002ba881c54a9",
+    "_file": "i8582-2026__c0375945d7.pdf",
+    "_page": 11,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8582--2026.pdf"
    }
   ],
   "_rulefile": "scheduleE.yaml"
@@ -11492,22 +11691,22 @@
   ],
   "sources": [
    {
-    "doc": "i8582-draft",
+    "doc": "i8582-2026",
     "quote": "Rental of property if less than 30% of the unadjusted basis of the property is subject to depreciation.",
-    "page": 9,
-    "sha256": "16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074",
-    "_file": "i8582-draft__16d1b214f8.pdf",
-    "_page": 9,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8582--dft.pdf"
+    "page": 8,
+    "sha256": "c0375945d7a038018cd3fb176a56ad4f947f052facee7398fb6002ba881c54a9",
+    "_file": "i8582-2026__c0375945d7.pdf",
+    "_page": 8,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8582--2026.pdf"
    },
    {
-    "doc": "i8582-draft",
+    "doc": "i8582-2026",
     "quote": "Rental of property to a nonpassive activity.",
-    "page": 9,
-    "sha256": "16d1b214f8755d76b5a903aee800960c3b47cc1d4eb64ff12111d29dc420e074",
-    "_file": "i8582-draft__16d1b214f8.pdf",
-    "_page": 9,
-    "_url": "https://www.irs.gov/pub/irs-dft/i8582--dft.pdf"
+    "page": 8,
+    "sha256": "c0375945d7a038018cd3fb176a56ad4f947f052facee7398fb6002ba881c54a9",
+    "_file": "i8582-2026__c0375945d7.pdf",
+    "_page": 8,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8582--2026.pdf"
    }
   ],
   "_rulefile": "scheduleE.yaml"
@@ -11534,8 +11733,8 @@
     "doc": "i8960-draft",
     "quote": "Enter the applicable amounts from your return. • Schedule 1 (Form 1040), line 3. • Schedule 1 (Form 1040), line 5.",
     "page": 9,
-    "sha256": "e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40",
-    "_file": "i8960-draft__e0af7d3441.pdf",
+    "sha256": "fcf06c3f4e3e24fa717542febc05e72b6eae3335b0352e61b1f83bd96198a11a",
+    "_file": "i8960-draft__fcf06c3f4e.pdf",
     "_page": 9,
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    }
@@ -11970,13 +12169,13 @@
   ],
   "sources": [
    {
-    "doc": "i461-draft",
+    "doc": "i461-2026",
     "quote": "$256,000 ($512,000 for taxpayers filing a joint return)",
-    "page": 2,
-    "sha256": "e3ba90d00f657eed6b83a4555fc5acffb823401a4a6ddda29160fc33a8376399",
-    "_file": "i461-draft__e3ba90d00f.pdf",
-    "_page": 2,
-    "_url": "https://www.irs.gov/pub/irs-dft/i461--dft.pdf"
+    "page": 1,
+    "sha256": "f6f684296ba661012516b642fb92ccf3a4bec501f734ffc3dc389b73ac5e282f",
+    "_file": "i461-2026__f6f684296b.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/i461--2026.pdf"
    },
    {
     "doc": "i1040sc-2026",
@@ -12388,8 +12587,8 @@
     "doc": "i8960-draft",
     "quote": "Married filing separately is $125,000. • Single or Head of household is $200,000.",
     "page": 3,
-    "sha256": "e0af7d344185a3dc0d50975261ab7cb3e7e0777d12c00cb2a91a83c61220cf40",
-    "_file": "i8960-draft__e0af7d3441.pdf",
+    "sha256": "fcf06c3f4e3e24fa717542febc05e72b6eae3335b0352e61b1f83bd96198a11a",
+    "_file": "i8960-draft__fcf06c3f4e.pdf",
     "_page": 3,
     "_url": "https://www.irs.gov/pub/irs-dft/i8960--dft.pdf"
    }

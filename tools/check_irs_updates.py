@@ -53,6 +53,10 @@ def first_page_year(pdf_bytes):
     return max(set(years), key=years.count) if years else None
 
 
+# Our name for a document when the IRS file name differs. Without this the 2026 Schedule 8812 went unnoticed.
+IRS_FILE = {'f1040s8812': 'f1040s8', 'i1040s8812': 'i1040s8'}
+
+
 def finals_watch(tax_year):
     """Drafts we pin whose final for tax_year is now at irs-pdf."""
     out = []
@@ -61,8 +65,9 @@ def finals_watch(tax_year):
         base = name[:-len('-draft')]
         if f'{base}-{tax_year}' in m:
             continue   # final already pinned
+        irs = IRS_FILE.get(base, base)
         # The final can appear in either place first (2026: Form 8959 was in irs-prior before irs-pdf).
-        for url in (f'https://www.irs.gov/pub/irs-prior/{base}--{tax_year}.pdf', f'https://www.irs.gov/pub/irs-pdf/{base}.pdf'):
+        for url in (f'https://www.irs.gov/pub/irs-prior/{irs}--{tax_year}.pdf', f'https://www.irs.gov/pub/irs-pdf/{irs}.pdf'):
             try:
                 with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
                     data = r.read()

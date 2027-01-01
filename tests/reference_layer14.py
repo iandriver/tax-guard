@@ -85,10 +85,10 @@ def form8960(h):
         if ws3 > 0:
             ws6 = a9 + b9; ws7 = g("itemized_subject_to_68")
             ws9 = min(ws3, ws7) * Y["sec68_rate"]
-            ws10 = ws6 / ws7 if ws7 else D(0)
-            ws11 = ws9 * ws10
-            keep = (ws6 - ws11) / ws6
-            a9, b9 = a9 * keep, b9 * keep               # split back pro rata (see notes.md, open doubt)
+            ws10 = ws7 - ws9                            # December 14, 2026 draft: what is left of all itemized deductions
+            ws11 = min(ws6, ws10)                       # caps the NII share (the instructions' example, Terry: 77,000 stays 77,000)
+            keep = ws11 / ws6
+            a9, b9 = a9 * keep, b9 * keep
             L["s68_reduction"] = ws9; L["s68_allocated"] = ws11
     L["9a"] = a9; L["9b"] = b9; L["9c"] = D(0); L["9d"] = a9 + b9; L["10"] = D(0); L["11"] = L["9d"] + L["10"]
     L["12"] = max(D(0), L["8"] - L["11"])

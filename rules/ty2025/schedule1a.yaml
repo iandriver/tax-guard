@@ -196,7 +196,7 @@
   port: manual
 - id: s1a.seniors
   statement: $6,000 for each spouse born before January 2, 1961 (with a valid SSN), reduced by 6% of MAGI
-    over $15,000 ($15,000 joint). It is in addition to the regular extra standard deduction for age 65.
+    over $75,000 ($150,000 joint). It is in addition to the regular extra standard deduction for age 65.
   kind: exact
   facts:
   - /youBornBefore1962

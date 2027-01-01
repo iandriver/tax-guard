@@ -1612,8 +1612,8 @@ else:
          "The $400 minimum could raise the deduction (line 15 under $400, QBI at least $1,000): participation is asked")
     fact(f"{B}/qbiPassive", all_(D("../qbiRow"), not_(D("../materiallyParticipated"))), ["qbi.line16_minimum"], "A business you did not materially participate in")
     fact(f"{B}/qbiActive", all_(D("../qbiRow"), D("../materiallyParticipated")), ["qbi.line16_minimum"], "A business you materially participated in")
-    fact("/form8995ActiveQbi", switch((not_(some(f"{B}/qbiPassive")), D(F95 + "2")), (TRUE, z)), ["qbi.line16_minimum"],
-         "Active QBI: line 2 when every business is one you materially participate in (assumed when line 15 is already $400 or more)")
+    fact("/form8995ActiveQbi", switch((not_(some(f"{B}/qbiPassive")), add(D(F95 + "2"), D(F95 + "3"))), (TRUE, z)), ["qbi.line16_minimum"],
+         "Active QBI: line 2 less last year's loss carryforward (line 3) when every business is one you materially participate in (assumed when line 15 is already $400 or more)")
     fact(F95 + "16", switch((gte(D("/form8995ActiveQbi"), dollar(MD["active_qbi_floor"])), dollar(MD["value"])), (TRUE, z)), ["qbi.line16_minimum"],
          "Line 16: $400 minimum deduction if active QBI is at least $1,000")
     fact(F95 + "17", greater(D(F95 + "15"), D(F95 + "16")), ["qbi.line17"], "Line 17: the greater of line 15 or line 16 (the deduction)")
@@ -1639,6 +1639,10 @@ if not Y25:
     fact("/stops/qbiMinimumMixed", all_(D("/form8995/minimumCouldMatter"), some(f"{B}/qbiPassive"), some(f"{B}/qbiActive")), ["qbi.line16_minimum"],
          "The $400 minimum could apply and you materially participate in some businesses but not others: active QBI needs a per-business split, not encoded")
     STOPS.append("qbiMinimumMixed")
+    fact("/flags/qbiMinimumCarryforward", all_(D("/form8995/minimumCouldMatter"), not_(some(f"{B}/qbiPassive")), lt(D("/form8995ActiveQbi"), dollar(MD["active_qbi_floor"]))),
+         ["qbi.line16_minimum"],
+         "Last year's business loss took active QBI under $1,000, so the $400 minimum deduction isn't given. If that loss came from a business you did not "
+         "materially participate in, it doesn't count here and line 16 may be $400: check it against last year's Form 8995")
 
 # ---------- NIIT (Form 8960) and AMT (Form 6251) (layer 14) ----------
 CURRENT = "niitAmt"

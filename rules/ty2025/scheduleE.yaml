@@ -367,8 +367,9 @@
     sha256: d929884fe07b58aca9561aefbfe9fe2196d9e8526b4726e49460589501080537
   port: auto
 - id: pal.line6
-  statement: Line 6, modified AGI, is AGI without passive losses, taxable social security, IRA deductions
-    or the student loan interest deduction. With other income the filer types it.
+  statement: Line 6, modified AGI, is AGI without passive losses, taxable social security, IRA deductions,
+    the student loan interest deduction or the deduction for half of self-employment tax (so that deduction
+    does not lower it). With other income the filer types it.
   kind: exact
   facts:
   - /form8582/line6
@@ -383,6 +384,10 @@
   - doc: i8582-2025
     quote: The taxable amount of social security and tier 1 railroad retirement benefits, • Deductible
       contributions to traditional individual retirement accounts (IRAs)
+    page: 11
+    sha256: 76787e11a385d1205faf70a07924cdec4efd5e66628e6f47e5316d29e6035f71
+  - doc: i8582-2025
+    quote: The deduction allowed for the deductible part of self-employment taxes,
     page: 11
     sha256: 76787e11a385d1205faf70a07924cdec4efd5e66628e6f47e5316d29e6035f71
   - doc: i8582-2025

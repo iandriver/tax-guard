@@ -220,7 +220,7 @@
       If box 1g has any entry, including zero, the information within that box has been reported to the
       IRS as basis.
     page: 5
-    sha256: e6f397924211a3a887cacd75f5ca6378ed728cf0bbce99909f15f4da09dad258
+    sha256: fbda134e166b2e76b480dcfc86d7955331a6dc8e80800a980b9aaf7087c3c337
   - doc: f1099b-2025
     quote: If box 5 is checked, box 1e may be blank.
     page: 5
@@ -276,5 +276,5 @@
       interest in a digital asset and should check the “Yes” box next to the question on page 1 of Form
       1040.
     page: 5
-    sha256: e6f397924211a3a887cacd75f5ca6378ed728cf0bbce99909f15f4da09dad258
+    sha256: fbda134e166b2e76b480dcfc86d7955331a6dc8e80800a980b9aaf7087c3c337
   port: auto

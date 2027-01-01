@@ -75,13 +75,15 @@ Federal returns for tax years 2025 and 2026:
 - Reading last year's fillable 2025 PDFs, and filling the 2025 forms as drafts, after you
   confirm every yes/no answer yourself on a private page on your own computer
 - Head of household and qualifying surviving spouse eligibility checks
+- The IRS Identity Protection PIN: how to get one, what to do if it is lost or a return is
+  rejected, and how to spot a scam. The tool never asks for or takes the PIN itself.
 
 When a case falls outside this list, the tools stop and say so rather than guess.
 State returns are not covered.
 
-Most 2026 rules now cite the final 2026 IRS forms. A few (including the Form 1040
-instructions and Schedules A and D) still cite drafts until those finals come out; the
-tool warns when its rules are out of date.
+Most 2026 rules now cite the final 2026 IRS forms (last checked January 1, 2027). A few,
+including the Form 1040 instructions, Schedule A and Form 8949, still cite drafts until those
+finals come out; the tool warns when its rules are out of date.
 
 ## Your data
 

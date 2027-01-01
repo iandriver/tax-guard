@@ -411,13 +411,13 @@ fact(PA + "1d", sub(D(PA + "1a"), D(PA + "1b"), D(PA + "1c")), ["pal.part1"], "L
 fact(PA + "3", D(PA + "1d"), ["pal.line3"], "Line 3: line 1d (no other passive activities here)")
 fact("/form8582/hasLoss", lt(D(PA + "3"), z), ["pal.line3"], "Line 3 is a loss: the special allowance limits it")
 asked_if("/form8582/magiTyped", all_(D("/form8582/hasLoss"), D("/hasOtherIncomeOrAdjustments")), ["pal.line6"],
-         "Form 8582 line 6: your modified AGI for the rental allowance: AGI figured without any rental loss, taxable social security, IRA deduction or student loan "
-         "interest deduction (you have other income, so it can't be added up here)", typ="Dollar", default=z)
+         "Form 8582 line 6: your modified AGI for the rental allowance: AGI figured without any rental loss, taxable social security, IRA deduction, student loan "
+         "interest deduction or deduction for half of self-employment tax (you have other income, so it can't be added up here)", typ="Dollar", default=z)
 magi_parts = sub(add(D("/form1040/line1z"), D("/form1040/line2b"), D("/form1040/line3b"), D("/form1040/line4b"), D("/form1040/line5b"), D("/form1040/line7a"),
                      D("/schedule1/line3"), D("/schedule1/line8b"), D("/schedule1/line8f"), D("/schedule1/line8i"), D("/schedule1/line8z"), D("/scheduleE/royaltyNet")),
-                 D("/schedule1/line13"), D("/schedule1/line15"), D("/schedule1/line18"))
+                 D("/schedule1/line13"), D("/schedule1/line18"))   # not line 15: MAGI leaves out the self-employment tax deduction
 fact(PA + "6", greater(switch((D("/hasOtherIncomeOrAdjustments"), D("/form8582/magiTyped")), (TRUE, magi_parts)), z), ["pal.line6"],
-     "Line 6: modified AGI, without the rental losses, taxable social security, IRA deduction or student loan interest (not below 0)")
+     "Line 6: modified AGI, without the rental losses, taxable social security, or the IRA, student loan interest and self-employment tax deductions (not below 0)")
 mfsApart = all_(mfsS, not_(D("/mfsLivedWithSpouse")))
 fact(PA + "4", switch((D("/form8582/hasLoss"), sub(z, D(PA + "3"))), (TRUE, z)), ["pal.part2"], "Line 4: the loss on line 1d (= line 3), as a positive number")
 fact(PA + "5", switch((mfsApart, dollar(RT["allowance_phaseout_start"]["mfs_apart"])), (TRUE, dollar(RT["allowance_phaseout_start"]["value"]))), ["pal.line5"],

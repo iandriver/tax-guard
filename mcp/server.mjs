@@ -15,6 +15,8 @@ import { checkInputs, INPUT_CHECKS_HOW_TO_USE } from './input_checks.mjs'
 import { seal, trace, TOOL } from './provenance.mjs'
 import { PRIVACY_NOTICE, PRIVACY_SHORT } from './privacy.mjs'
 import { freshness, draftNotice, RULES_CHECKED } from './freshness.mjs'
+import { ipPinAdvice, IP_PIN_SUGGESTION, SITUATIONS } from './ip_pin.mjs'
+let pinSuggested = false   // tax1099_prepare suggests an IP PIN once per session, with the first finished return
 const drafts = y => { const d = draftNotice(y ?? 2026); return d ? { based_on_draft_irs_forms: d } : {} }
 import path from 'node:path'
 import { createRequire } from 'node:module'
@@ -441,8 +443,10 @@ tool('tax1099_prepare',
     // An impossible or unconfirmed unusual number means the return isn't done either, whatever the rules say.
     const open = checks.unusual.filter(u => !u.confirmed)
     const because = [...out.not_complete_because, ...checks.impossible.map(x => `Impossible number at ${x.where}: ${x.problem}`), ...(open.length ? [`${open.length} unusual number(s) the filer hasn't confirmed`] : [])]
+    const complete = out.complete && !checks.impossible.length && !open.length
+    const suggest = complete && !pinSuggested; if (suggest) pinSuggested = true
     return text({ ...drafts(taxYear), how_to_use: HOW_TO_USE, input_checks: { ...checks, how_to_use: INPUT_CHECKS_HOW_TO_USE }, where_numbers_came_from: trace(args, args.sources), ...out,
-      complete: out.complete && !checks.impossible.length && !open.length, not_complete_because: because })
+      complete, not_complete_because: because, ...(suggest ? { before_filing: `${IP_PIN_SUGGESTION} Mention it once; tax_ip_pin has the steps.` } : {}) })
   }))
 
 tool('tax1099_check_answer',
@@ -503,7 +507,7 @@ tool('tax_fill_forms',
     const wrote = writeFilled(outDir, r, args, { taxYear, allowSyncedFolder })
     return text({ wrote, folder: outDir, where_numbers_came_from: r.sources, filled: r.filled.length, left_blank: r.blanks, stops: r.stops.map(s => s.reason), flags: r.flags.map(f => f.label),
       answers_checked_by_filer: !remote, ...(remote ? { answers_not_checked: `${remote}, so the private answer check page could not be used. The page "how each line was figured" lists every yes/no answer: the filer must read each one before signing.` } : {}),
-      how_to_use: 'Tell the filer these are drafts: they must read every line against their documents, fill the blanks listed in left_blank (including names, SSNs and signatures), and sign. Do not describe the forms as complete or ready to file while left_blank or stops are non-empty.' })
+      how_to_use: 'Tell the filer these are drafts: they must read every line against their documents, fill the blanks listed in left_blank (including names, SSNs and signatures), and sign. Do not describe the forms as complete or ready to file while left_blank or stops are non-empty. An IRS IP PIN, if they have one, also goes on the return: the filer types it on the tax_add_identity page or in their software, never in the chat.' })
   }))
 
 // The answer check page (mcp/confirm_answers.mjs): the filer confirms every yes/no answer, the filing status and
@@ -601,7 +605,7 @@ tool('tax_add_identity_status',
   guard(async () => {
     const { identityStatus } = await import('./identity.mjs')
     const s = identityStatus()
-    return text({ ...s, how_to_use: s.state === 'done' ? IDENTITY_TELL + ' Ask them to open the finished forms, read every name and number against their cards and bank records, finish still_for_you, and sign. Run tax_verify_filled_forms on finalDir first.' : s.state === 'waiting' ? 'Still waiting for the filer to submit the page.' : 'Nothing was written. Call tax_add_identity again if the filer wants to.' })
+    return text({ ...s, how_to_use: s.state === 'done' ? IDENTITY_TELL + ' Ask them to open the finished forms, read every name and number against their cards and bank records, finish still_for_you, and sign. Run tax_verify_filled_forms on finalDir first. If anyone on the return has an IRS IP PIN that was left off the page, it goes in the signature area of Form 1040, or in the software when e-filing: they type it themselves, never in the chat (tax_ip_pin has more).' : s.state === 'waiting' ? 'Still waiting for the filer to submit the page.' : 'Nothing was written. Call tax_add_identity again if the filer wants to.' })
   }))
 
 const Contracts = zo({
@@ -719,6 +723,19 @@ tool('tax_what_if',
 tool('tax_privacy',
   'Where the filer\'s tax data goes and how to protect it: what stays on this computer, what goes to the AI company, the training and retention settings to check in Claude and ChatGPT (personal and work accounts), and safe habits. Call it when the filer asks about privacy or before they share any documents.',
   {}, guard(async () => text({ ...PRIVACY_NOTICE, how_to_use: 'Walk the filer through the settings for the app they are using now. Do not claim the chat itself is private.' })))
+
+tool('tax_ip_pin',
+  'The IRS Identity Protection PIN (IP PIN), a free six-digit number that helps stop a thief from filing a return with the filer\'s SSN: how to get one and which route fits, what to do when it is lost or never came, why an e-filed return was rejected, and how to spot a scam about it. Call it when the filer mentions an IP PIN, identity theft, a rejected return, or a call, text, email or letter claiming to be from the IRS. Takes no personal details: never ask for, repeat or write down a PIN.',
+  { situation: z.enum(SITUATIONS).describe('get_one; lost_or_not_received; return_rejected; suspicious_message (any contact asking for a PIN or claiming to be the IRS)'),
+    canUseOnlineAccount: z.boolean().optional().describe('The filer can sign in to, or verify their identity for, an IRS online account. Leave out if unknown.'),
+    under18: z.boolean().optional().describe('The PIN is for someone under 18'),
+    lastFiledAgi: z.number().optional().describe('get_one only: adjusted gross income on the last return filed. Form 15227 has an income limit.'),
+    lastFiledJointly: z.boolean().optional().describe('get_one only: that return was married filing jointly') },
+  guard(async args => {
+    const { rules, ...advice } = ipPinAdvice(args)
+    return text({ ...advice, citations: eng(2026).cite(rules),
+      how_to_use: 'Explain this in plain words, shortest route first. Never ask for the PIN. If the filer typed one in the chat, do not repeat it: tell them to delete that message and to enter it only in their tax software. pages_checked is when the web-page details were read; send them to official_pages for today\'s status.' })
+  }))
 
 tool('tax_import_pm_statement',
   'Read prediction-market profit-and-loss or trade-history exports (CSV files from Kalshi, Polymarket, Robinhood and similar) into the totals tax_prediction_markets needs: wins, losses and the part held over a year. Columns are matched by name; unclear rows are reported, not guessed. Check the totals against the platform\'s yearly statement.',

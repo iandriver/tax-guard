@@ -1,28 +1,28 @@
 # Layer 11 (family credits) param checks, run by check_params.py for both years (same names in scope).
 import re as _re, subprocess as _sp
 FAM, EIC, DC = P["family"], P["eic"], P["dependent_care"]
-f8812, i8812 = " ".join(doc_pages(f"f1040s8812-{SUF}")), " ".join(doc_pages(f"i1040s8812-{SUF}"))
-gi_ = " ".join(doc_pages(f"i1040gi-{SUF}"))
-f2441 = " ".join(doc_pages(f"f2441-{SUF}"))
+f8812, i8812 = " ".join(doc_pages(ed("f1040s8812"))), " ".join(doc_pages(ed("i1040s8812")))
+gi_ = " ".join(doc_pages(ed("i1040gi")))
+f2441 = " ".join(doc_pages(ed("f2441")))
 for name in ("qualifying_relative_income", "actc_earned_floor", "actc_three_children"):
     for doc in FAM[name]["sources"]:
         need(money(FAM[name]["value"]) in " ".join(doc_pages(doc)), f"family {name} {money(FAM[name]['value'])} in {doc}")
 for doc, text, phrase in [
-    (f"f1040s8812-{SUF}", f8812, f"Multiply line 4 by {money(FAM['ctc']['per_child'])}"),
-    (f"i1040s8812-{SUF}", i8812, f"{money(FAM['ctc']['per_child'])}"),
-    (f"f1040s8812-{SUF}", f8812, f"Multiply line 6 by {money(FAM['odc']['per_dependent'])}"),
-    (f"f1040s8812-{SUF}", f8812, f"Married filing jointly-{money(FAM['ctc_phaseout']['mfj'])}"),
-    (f"f1040s8812-{SUF}", f8812, f"All other filing statuses-{money(FAM['ctc_phaseout']['other'])}"),
-    (f"f1040s8812-{SUF}", f8812, f"Multiply line 10 by {FAM['ctc_phaseout_rate']['rate']*100:g}% ({FAM['ctc_phaseout_rate']['rate']:.2f})"),
-    (f"f1040s8812-{SUF}", f8812, f"x {money(FAM['ctc']['refundable_per_child'])}"),
-    (f"f1040s8812-{SUF}", f8812, f"more than {money(FAM['actc_earned_floor']['value'])}"),
-    (f"f1040s8812-{SUF}", f8812, f"{FAM['actc_rate']['rate']*100:g}% ({FAM['actc_rate']['rate']:.2f})"),
-    (f"f1040s8812-{SUF}", f8812, f"{money(FAM['actc_three_children']['value'])} or more"),
-    (f"f1040s8812-{SUF}", f8812, f"under age {FAM['ctc_age']['under']}"),
-    (f"i1040gi-{SUF}", gi_, f"Is your investment income more than {money(EIC['investment_income_limit']['value'])}?"),
-    (f"i1040gi-{SUF}", gi_, f"at least age {EIC['childless_age']['min']} but under age {EIC['childless_age']['max']}"),
-    (f"f2441-{SUF}", f2441, f"Don't enter more than {money(DC['expense_limit']['one'])} if you had one qualifying person or {money(DC['expense_limit']['two'])} if you had two or more persons"),
-    (f"f2441-{SUF}", f2441, f"Enter {money(DC['benefit_exclusion']['value'])} ({money(DC['benefit_exclusion']['mfs'])} if married filing separately"),
+    (ed("f1040s8812"), f8812, f"Multiply line 4 by {money(FAM['ctc']['per_child'])}"),
+    (ed("i1040s8812"), i8812, f"{money(FAM['ctc']['per_child'])}"),
+    (ed("f1040s8812"), f8812, f"Multiply line 6 by {money(FAM['odc']['per_dependent'])}"),
+    (ed("f1040s8812"), f8812, f"Married filing jointly-{money(FAM['ctc_phaseout']['mfj'])}"),
+    (ed("f1040s8812"), f8812, f"All other filing statuses-{money(FAM['ctc_phaseout']['other'])}"),
+    (ed("f1040s8812"), f8812, f"Multiply line 10 by {FAM['ctc_phaseout_rate']['rate']*100:g}% ({FAM['ctc_phaseout_rate']['rate']:.2f})"),
+    (ed("f1040s8812"), f8812, f"x {money(FAM['ctc']['refundable_per_child'])}"),
+    (ed("f1040s8812"), f8812, f"more than {money(FAM['actc_earned_floor']['value'])}"),
+    (ed("f1040s8812"), f8812, f"{FAM['actc_rate']['rate']*100:g}% ({FAM['actc_rate']['rate']:.2f})"),
+    (ed("f1040s8812"), f8812, f"{money(FAM['actc_three_children']['value'])} or more"),
+    (ed("f1040s8812"), f8812, f"under age {FAM['ctc_age']['under']}"),
+    (ed("i1040gi"), gi_, f"Is your investment income more than {money(EIC['investment_income_limit']['value'])}?"),
+    (ed("i1040gi"), gi_, f"at least age {EIC['childless_age']['min']} but under age {EIC['childless_age']['max']}"),
+    (ed("f2441"), f2441, f"Don't enter more than {money(DC['expense_limit']['one'])} if you had one qualifying person or {money(DC['expense_limit']['two'])} if you had two or more persons"),
+    (ed("f2441"), f2441, f"Enter {money(DC['benefit_exclusion']['value'])} ({money(DC['benefit_exclusion']['mfs'])} if married filing separately"),
 ]:
     need(phrase in text, f"family: '{phrase}' in {doc}")
 need(FAM["actc_three_children"]["value"] == 3 * FAM["ctc"]["refundable_per_child"], "family: line 20 test amount is 3 x the refundable amount per child")
@@ -34,7 +34,7 @@ for key in ("earned_amount", "max_credit", "threshold_mfj", "completed_mfj", "th
     for k, v in enumerate(EIC[key]):
         need(money(v) in rp_, f"eic {key}[{k}] {money(v)} in {EIC['sources'][0]}")
 for k in range(4):
-    need(f"less than {money(EIC['completed_other'][k])} ({money(EIC['completed_mfj'][k])} if married filing jointly)" in gi_, f"eic completed amounts for {k} children in i1040gi-{SUF} Step 1")
+    need(f"less than {money(EIC['completed_other'][k])} ({money(EIC['completed_mfj'][k])} if married filing jointly)" in gi_, f"eic completed amounts for {k} children in {ed('i1040gi')} Step 1")
     need(abs(EIC["credit_rate"][k] * EIC["earned_amount"][k] - EIC["max_credit"][k]) <= 1, f"eic {k} children: max credit = rate x earned income amount (within $1)")
     for st in ("mfj", "other"):
         c = EIC[f"threshold_{st}"][k] + EIC["max_credit"][k] / EIC["phaseout_rate"][k]
@@ -48,7 +48,7 @@ def dc_rate(agi, st):
     if agi > t2 and agi > R["first_threshold"] + (R["start"] - R["middle"]) / 0.01 * R["first_step"] or (R["start"] == R["middle"] and agi > t2):
         r = max(R["floor"], R["middle"] - 0.01 * -(-(agi - max(t2, R["first_threshold"])) // s2))
     return round(r, 2)
-tdoc = f"i2441-{SUF}" if YEAR == "2026" else f"f2441-{SUF}"
+tdoc = ed("i2441") if YEAR == "2026" else ed("f2441")
 lay = _sp.run(["pdftotext", "-layout", str(SRC / manifest[tdoc]["versions"][-1]["file"]), "-"], capture_output=True, text=True).stdout
 rows = _re.findall(r"\$?([\d,]+)\s*[—–-]\s*\$?([\d,]+|No limit)\s+\.(\d\d)", lay)
 cols = {"mfj": [], "other": []}

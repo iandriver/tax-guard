@@ -109,7 +109,7 @@ Settings and retention periods change. The links say what is current.
 
 ## Habits
 
-- Never type or paste SSNs, names, addresses, bank or account numbers, IRS PINs or passwords into the chat. Use the
+- Never type or paste SSNs, names, addresses, bank or account numbers, IRS PINs (including an Identity Protection PIN) or passwords into the chat. Use the
   identity page for the forms.
 - Don't let the assistant open tax documents directly. Use `tax_import_forms` and `tax_import_prior_return`.
 - Keep filled forms in a folder that isn't synced. Delete them, or move them to encrypted storage, after you file.

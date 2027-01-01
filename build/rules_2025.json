@@ -1572,6 +1572,105 @@
   "_rulefile": "8606.yaml"
  },
  {
+  "id": "ira.record_traditional",
+  "statement": "The traditional IRA basis carried to next year is this year's Form 8606 line 14 (line 3 when there was no payout or conversion). Keep every Form 8606 until all IRA money is paid out.",
+  "kind": "exact",
+  "facts": [
+   "/form8606You/line14"
+  ],
+  "sources": [
+   {
+    "doc": "f8606-2025",
+    "quote": "Subtract line 13 from line 3. This is your total basis in traditional IRAs for 2025 and earlier years",
+    "page": 1,
+    "sha256": "748a2bf2ef45918eac8d48fab8b1958c8c0c24102b7d2103c78f6f92a69486ae",
+    "_file": "f8606-2025__748a2bf2ef.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-prior/f8606--2025.pdf"
+   },
+   {
+    "doc": "i8606-2025",
+    "quote": "To verify the nontaxable part of distributions from your IRAs, including Roth IRAs, keep a copy of the following forms and records until all distributions are made.",
+    "page": 8,
+    "sha256": "735fb7aebc36f6c933d0623a5ba680e7133b9fe62549ddd9652319fc8cac7e8f",
+    "_file": "i8606-2025__735fb7aebc.pdf",
+    "_page": 8,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8606--2025.pdf"
+   }
+  ],
+  "port": "auto",
+  "_rulefile": "8606.yaml"
+ },
+ {
+  "id": "ira.record_roth_contributions",
+  "statement": "Next year's line 22 is this year's line 22 less this year's line 19 (not below 0), plus regular Roth contributions made after this year (Basis in Regular Roth IRA Contributions Worksheet). Qualified payouts (code Q, or T after five years) are not on line 19 and do not reduce it.",
+  "kind": "exact",
+  "facts": [
+   "/form8606You/line22"
+  ],
+  "sources": [
+   {
+    "doc": "i8606-2025",
+    "quote": "Enter your Roth IRA distributions* reported on Form 8606 for the year entered on line 1",
+    "page": 18,
+    "sha256": "735fb7aebc36f6c933d0623a5ba680e7133b9fe62549ddd9652319fc8cac7e8f",
+    "_file": "i8606-2025__735fb7aebc.pdf",
+    "_page": 18,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8606--2025.pdf"
+   },
+   {
+    "doc": "i8606-2025",
+    "quote": "Subtract line 3 from line 2. Enter -0- if the resulting amount is zero or less",
+    "page": 18,
+    "sha256": "735fb7aebc36f6c933d0623a5ba680e7133b9fe62549ddd9652319fc8cac7e8f",
+    "_file": "i8606-2025__735fb7aebc.pdf",
+    "_page": 18,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8606--2025.pdf"
+   },
+   {
+    "doc": "i8606-2025",
+    "quote": "Enter the total of all your regular contributions** to Roth IRAs after the year entered on line 1",
+    "page": 18,
+    "sha256": "735fb7aebc36f6c933d0623a5ba680e7133b9fe62549ddd9652319fc8cac7e8f",
+    "_file": "i8606-2025__735fb7aebc.pdf",
+    "_page": 18,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8606--2025.pdf"
+   }
+  ],
+  "port": "auto",
+  "_rulefile": "8606.yaml"
+ },
+ {
+  "id": "ira.record_roth_conversions",
+  "statement": "Next year's line 24 is the excess of this year's line 24 over line 23 (what this year's payout took from conversions), plus later conversions (line 16) and plan rollovers to a Roth IRA. The record keeps it year by year, oldest first, so the five-year recapture can be figured.",
+  "kind": "exact",
+  "facts": [
+   "/form8606You/line24"
+  ],
+  "sources": [
+   {
+    "doc": "i8606-2025",
+    "quote": "the excess, if any, of your 2024 Form 8606, line 24, over",
+    "page": 19,
+    "sha256": "735fb7aebc36f6c933d0623a5ba680e7133b9fe62549ddd9652319fc8cac7e8f",
+    "_file": "i8606-2025__735fb7aebc.pdf",
+    "_page": 19,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8606--2025.pdf"
+   },
+   {
+    "doc": "i8606-2025",
+    "quote": "line 16 of your 2025 Form 8606 and",
+    "page": 19,
+    "sha256": "735fb7aebc36f6c933d0623a5ba680e7133b9fe62549ddd9652319fc8cac7e8f",
+    "_file": "i8606-2025__735fb7aebc.pdf",
+    "_page": 19,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8606--2025.pdf"
+   }
+  ],
+  "port": "auto",
+  "_rulefile": "8606.yaml"
+ },
+ {
   "id": "mtc.who_files",
   "statement": "Form 8801 gives back AMT paid in an earlier year on deferral items (such as ISO exercises). It is figured only when last year's numbers are entered (input amtCredit). File it only if line 21 is more than zero.",
   "kind": "exact",
@@ -2817,7 +2916,7 @@
  },
  {
   "id": "aotc.lines27_30",
-  "statement": "Line 27 is the student's adjusted qualified expenses, at most $2,000; line 28 is line 27 less $2,000 (not below zero); line 29 is 25% of line 28; line 30 is line 27 if line 28 is zero, else line 29 plus $2,000. At most $2,500 per student.",
+  "statement": "Line 27 is the student's adjusted qualified expenses, at most $4,000; line 28 is line 27 less $2,000 (not below zero); line 29 is 25% of line 28; line 30 is line 27 if line 28 is zero, else line 29 plus $2,000. At most $2,500 per student.",
   "kind": "exact",
   "facts": [
    "/students/*/line27",
@@ -6170,6 +6269,193 @@
   "_rulefile": "gambling.yaml"
  },
  {
+  "id": "ippin.what",
+  "statement": "An IP PIN is a six-digit number known only to the filer and the IRS. It helps stop a thief from filing a return with the filer's Social Security number. Anyone who can verify their identity may ask for one.",
+  "kind": "judgment",
+  "facts": [],
+  "sources": [
+   {
+    "doc": "p5477",
+    "quote": "It helps prevent identity thieves from filing fraudulent tax returns using a taxpayer's Social Security number.",
+    "page": 1,
+    "sha256": "b50cf65a314f3129243d11e38989c2d373446b83b97bac58dcd75d31a6aca2f3",
+    "_file": "p5477__b50cf65a31.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-pdf/p5477.pdf"
+   },
+   {
+    "doc": "p5477",
+    "quote": "Spouses and dependents are eligible for an IP PIN if they can verify their identities.",
+    "page": 1,
+    "sha256": "b50cf65a314f3129243d11e38989c2d373446b83b97bac58dcd75d31a6aca2f3",
+    "_file": "p5477__b50cf65a31.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-pdf/p5477.pdf"
+   }
+  ],
+  "port": "auto",
+  "_rulefile": "identity_pin.yaml"
+ },
+ {
+  "id": "ippin.new_each_year",
+  "statement": "The number changes every year. Use the one for the calendar year the return is filed in, also on a late return for an earlier year.",
+  "kind": "judgment",
+  "facts": [],
+  "sources": [
+   {
+    "doc": "i1040gi-2025",
+    "quote": "New IP PINs are generated every year.",
+    "page": 66,
+    "sha256": "482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a",
+    "_file": "i1040gi-2025__482e9c487c.pdf",
+    "_page": 66,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf"
+   },
+   {
+    "doc": "i1040gi-2025",
+    "quote": "Use this IP PIN on your 2025 return as well as any prior-year returns you file in 2026.",
+    "page": 66,
+    "sha256": "482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a",
+    "_file": "i1040gi-2025__482e9c487c.pdf",
+    "_page": 66,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf"
+   },
+   {
+    "doc": "p5477",
+    "quote": "Taxpayers must obtain a new IP PIN each filing season.",
+    "page": 1,
+    "sha256": "b50cf65a314f3129243d11e38989c2d373446b83b97bac58dcd75d31a6aca2f3",
+    "_file": "p5477__b50cf65a31.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-pdf/p5477.pdf"
+   }
+  ],
+  "port": "auto",
+  "_rulefile": "identity_pin.yaml"
+ },
+ {
+  "id": "ippin.on_return",
+  "statement": "Anyone who has an IP PIN must put it on the return. An e-filed return without it is rejected. On a joint return each spouse enters their own. With no IP PIN, leave the spaces blank.",
+  "kind": "judgment",
+  "facts": [],
+  "sources": [
+   {
+    "doc": "i1040gi-2025",
+    "quote": "Failure to include an issued IP PIN on the electronic return will result in an invalid signature and a rejected return.",
+    "page": 66,
+    "sha256": "482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a",
+    "_file": "i1040gi-2025__482e9c487c.pdf",
+    "_page": 66,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf"
+   },
+   {
+    "doc": "i1040gi-2025",
+    "quote": "If you didn't receive an IP PIN, leave these spaces blank.",
+    "page": 66,
+    "sha256": "482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a",
+    "_file": "i1040gi-2025__482e9c487c.pdf",
+    "_page": 66,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf"
+   }
+  ],
+  "port": "auto",
+  "_rulefile": "identity_pin.yaml"
+ },
+ {
+  "id": "ippin.routes",
+  "statement": "Three ways to get one - the IRS online account, Form 15227 (last filed AGI under $84,000, or $165,000 married filing jointly), or an appointment at a Taxpayer Assistance Center.",
+  "kind": "judgment",
+  "facts": [],
+  "sources": [
+   {
+    "doc": "i1040gi-2025",
+    "quote": "to request an IP PIN through your online account, file Form 15227 if your AGI on your last filed return is less than $84,000 ($168,000 if married filing jointly), or make an appointment to visit a Taxpayer Assistance Center.",
+    "page": 82,
+    "sha256": "482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a",
+    "_file": "i1040gi-2025__482e9c487c.pdf",
+    "_page": 82,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf"
+   },
+   {
+    "doc": "f15227",
+    "quote": "Do not submit this form if you already have an IP PIN or received notification from IRS you've been assigned an IP PIN.",
+    "page": 1,
+    "sha256": "748613f36ec222481a622c8ede39c6d46e33cfc8f8c5928148c2f7079e6e8d44",
+    "_file": "f15227__748613f36e.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-pdf/f15227.pdf"
+   },
+   {
+    "doc": "f15227",
+    "quote": "We are required to contact this taxpayer to validate their identity before issuing the IP PIN.",
+    "page": 1,
+    "sha256": "748613f36ec222481a622c8ede39c6d46e33cfc8f8c5928148c2f7079e6e8d44",
+    "_file": "f15227__748613f36e.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-pdf/f15227.pdf"
+   }
+  ],
+  "port": "auto",
+  "_rulefile": "identity_pin.yaml"
+ },
+ {
+  "id": "ippin.never_share",
+  "statement": "The IRS never calls, texts or emails to ask for an IP PIN. Give it only to a trusted preparer or type it into the tax software when filing.",
+  "kind": "judgment",
+  "facts": [],
+  "sources": [
+   {
+    "doc": "p5477",
+    "quote": "Taxpayers should never share their IP PIN with anyone but their trusted tax provider. The IRS will never call, text or email requesting a taxpayer's IP PIN.",
+    "page": 1,
+    "sha256": "b50cf65a314f3129243d11e38989c2d373446b83b97bac58dcd75d31a6aca2f3",
+    "_file": "p5477__b50cf65a31.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-pdf/p5477.pdf"
+   }
+  ],
+  "port": "auto",
+  "_rulefile": "identity_pin.yaml"
+ },
+ {
+  "id": "ippin.lost",
+  "statement": "A lost IP PIN is looked up online or mailed again after a call to 800-908-4490. Form 15227 is not for a lost one.",
+  "kind": "judgment",
+  "facts": [],
+  "sources": [
+   {
+    "doc": "i1040gi-2025",
+    "quote": "If you're unable to retrieve your IP PIN online, you can call 800-908-4490.",
+    "page": 66,
+    "sha256": "482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a",
+    "_file": "i1040gi-2025__482e9c487c.pdf",
+    "_page": 66,
+    "_url": "https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf"
+   }
+  ],
+  "port": "auto",
+  "_rulefile": "identity_pin.yaml"
+ },
+ {
+  "id": "ippin.already_filed",
+  "statement": "If an e-filed return is rejected because someone already filed with the same Social Security number, file on paper with Form 14039 attached.",
+  "kind": "judgment",
+  "facts": [],
+  "sources": [
+   {
+    "doc": "p5027",
+    "quote": "Complete IRS Form 14039, Identity Theft Affidavit, if your e-file return rejects because of a duplicate filing under your SSN or you are instructed to do so.",
+    "page": 1,
+    "sha256": "fdffcfc09ff43520c2f51e11c8e2fda12b80eb8d0b86193303592a1eda620fad",
+    "_file": "p5027__fdffcfc09f.pdf",
+    "_page": 1,
+    "_url": "https://www.irs.gov/pub/irs-pdf/p5027.pdf"
+   }
+  ],
+  "port": "auto",
+  "_rulefile": "identity_pin.yaml"
+ },
+ {
   "id": "niit.formula",
   "statement": "An individual whose modified AGI is over the threshold for the filing status owes 3.8% of the smaller of net investment income (line 12) or MAGI over the threshold (line 15). Line 16 is the smaller amount; line 17 is 3.8% of line 16.",
   "kind": "exact",
@@ -9514,8 +9800,8 @@
     "doc": "f1099da",
     "quote": "If box 1g is blank, you will need to determine your basis based on your own books and records. If box 1g has any entry, including zero, the information within that box has been reported to the IRS as basis.",
     "page": 5,
-    "sha256": "e6f397924211a3a887cacd75f5ca6378ed728cf0bbce99909f15f4da09dad258",
-    "_file": "f1099da__e6f3979242.pdf",
+    "sha256": "fbda134e166b2e76b480dcfc86d7955331a6dc8e80800a980b9aaf7087c3c337",
+    "_file": "f1099da__fbda134e16.pdf",
     "_page": 5,
     "_url": "https://www.irs.gov/pub/irs-pdf/f1099da.pdf"
    },
@@ -9606,8 +9892,8 @@
     "doc": "f1099da",
     "quote": "If you received a Form 1099-DA, you generally sold, exchanged, or otherwise disposed of a financial interest in a digital asset and should check the “Yes” box next to the question on page 1 of Form 1040.",
     "page": 5,
-    "sha256": "e6f397924211a3a887cacd75f5ca6378ed728cf0bbce99909f15f4da09dad258",
-    "_file": "f1099da__e6f3979242.pdf",
+    "sha256": "fbda134e166b2e76b480dcfc86d7955331a6dc8e80800a980b9aaf7087c3c337",
+    "_file": "f1099da__fbda134e16.pdf",
     "_page": 5,
     "_url": "https://www.irs.gov/pub/irs-pdf/f1099da.pdf"
    }
@@ -9940,7 +10226,7 @@
  },
  {
   "id": "s1a.seniors",
-  "statement": "$6,000 for each spouse born before January 2, 1961 (with a valid SSN), reduced by 6% of MAGI over $15,000 ($15,000 joint). It is in addition to the regular extra standard deduction for age 65.",
+  "statement": "$6,000 for each spouse born before January 2, 1961 (with a valid SSN), reduced by 6% of MAGI over $75,000 ($150,000 joint). It is in addition to the regular extra standard deduction for age 65.",
   "kind": "exact",
   "facts": [
    "/youBornBefore1962",
@@ -11317,7 +11603,7 @@
  },
  {
   "id": "pal.line6",
-  "statement": "Line 6, modified AGI, is AGI without passive losses, taxable social security, IRA deductions or the student loan interest deduction. With other income the filer types it.",
+  "statement": "Line 6, modified AGI, is AGI without passive losses, taxable social security, IRA deductions, the student loan interest deduction or the deduction for half of self-employment tax (so that deduction does not lower it). With other income the filer types it.",
   "kind": "exact",
   "facts": [
    "/form8582/line6",
@@ -11336,6 +11622,15 @@
    {
     "doc": "i8582-2025",
     "quote": "The taxable amount of social security and tier 1 railroad retirement benefits, • Deductible contributions to traditional individual retirement accounts (IRAs)",
+    "page": 11,
+    "sha256": "76787e11a385d1205faf70a07924cdec4efd5e66628e6f47e5316d29e6035f71",
+    "_file": "i8582-2025__76787e11a3.pdf",
+    "_page": 11,
+    "_url": "https://www.irs.gov/pub/irs-prior/i8582--2025.pdf"
+   },
+   {
+    "doc": "i8582-2025",
+    "quote": "The deduction allowed for the deductible part of self-employment taxes,",
     "page": 11,
     "sha256": "76787e11a385d1205faf70a07924cdec4efd5e66628e6f47e5316d29e6035f71",
     "_file": "i8582-2025__76787e11a3.pdf",

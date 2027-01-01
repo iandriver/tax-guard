@@ -9,16 +9,16 @@
   facts:
   - /form8801/entered
   sources:
-  - doc: i8801-draft
+  - doc: i8801-2026
     quote: 'Complete Form 8801 if you are an individual, estate, or trust that for 2025 had: • An AMT
       liability and adjustments or preferences other than exclusion items, • A credit carryforward to
       2026 (on 2025 Form 8801, line 26), or • An unallowed qualified electric vehicle credit'
-    page: 2
-    sha256: e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064
-  - doc: i8801-draft
+    page: 1
+    sha256: c696800b2b19823b4d51e6e659e59697094295676c98c2b938bb0aafe69ca9b5
+  - doc: i8801-2026
     quote: File Form 8801 only if line 21 is more than zero.
-    page: 2
-    sha256: e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064
+    page: 1
+    sha256: c696800b2b19823b4d51e6e659e59697094295676c98c2b938bb0aafe69ca9b5
 - id: mtc.prior_status
   statement: Lines 5, 6, 11 and Part III use last year's filing status, not this year's (input amtCredit.priorFilingStatus;
     defaults to this year's).
@@ -73,15 +73,15 @@
   facts:
   - /form8801/line2
   sources:
-  - doc: i8801-draft
+  - doc: i8801-2026
     quote: Combine lines 2a, 2b, 2c, 2d, 2g, and 2h of your 2025 Form 6251. Don't include any amount from
       line 2j of the 2025 Form 6251.
-    page: 2
-    sha256: e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064
-  - doc: i8801-draft
+    page: 1
+    sha256: c696800b2b19823b4d51e6e659e59697094295676c98c2b938bb0aafe69ca9b5
+  - doc: i8801-2026
     quote: If you didn't file a Schedule A in 2025, include your 2025 standard deduction.
-    page: 2
-    sha256: e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064
+    page: 1
+    sha256: c696800b2b19823b4d51e6e659e59697094295676c98c2b938bb0aafe69ca9b5
 - id: mtc.line3
   statement: 'Line 3, the minimum tax credit net operating loss deduction, is 0 here: any prior-year net
     operating loss is a stop.'
@@ -91,11 +91,11 @@
   - /stops/form8801SpecialCase
   - /stops/form8801PriorScheduleD
   sources:
-  - doc: i8801-draft
+  - doc: i8801-2026
     quote: Your minimum tax credit net operating loss deduction (MTCNOLD) is the total of the minimum
       tax credit net operating loss (MTCNOL) carryovers and carrybacks to 2025.
-    page: 2
-    sha256: e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064
+    page: 1
+    sha256: c696800b2b19823b4d51e6e659e59697094295676c98c2b938bb0aafe69ca9b5
 - id: mtc.exemption
   statement: 'Lines 5-9: last year''s AMT exemption for last year''s filing status, reduced by 25% of
     line 4 over the phase-out start.'
@@ -137,10 +137,10 @@
     quote: If more than $900,350 and you were married filing separately for 2025, see instructions
     page: 1
     sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
-  - doc: i8801-draft
+  - doc: i8801-2026
     quote: include 25% of the excess of the amount on line 4 over $900,350.
-    page: 3
-    sha256: e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064
+    page: 2
+    sha256: c696800b2b19823b4d51e6e659e59697094295676c98c2b938bb0aafe69ca9b5
 - id: mtc.line11
   statement: 'Line 11: 26% of line 10 up to last year''s break point, 28% above it less the subtraction
     amount; or Part III line 55 when last year had qualified dividends or capital gain distributions taxed
@@ -165,12 +165,12 @@
   facts:
   - /stops/form8801SpecialCase
   sources:
-  - doc: i8801-draft
+  - doc: i8801-2026
     quote: If for 2025 you claimed the foreign earned income exclusion, housing exclusion, or housing
       deduction on Form 2555, you must use the Foreign Earned Income Tax Worksheet in these instructions
       to figure the amount to enter on line 11.
-    page: 3
-    sha256: e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064
+    page: 2
+    sha256: c696800b2b19823b4d51e6e659e59697094295676c98c2b938bb0aafe69ca9b5
 - id: mtc.line12
   statement: 'Line 12: if last year''s foreign tax credit was claimed without Form 1116, it is the Schedule
     3 line 1 amount; a Form 1116 AMT foreign tax credit is a stop.'
@@ -178,12 +178,12 @@
   facts:
   - /form8801/line12
   sources:
-  - doc: i8801-draft
+  - doc: i8801-2026
     quote: If you made an election to claim the foreign tax credit on your 2025 Form 1040, 1040-SR, or
       1040-NR without filing Form 1116, your MTFTCE is the same as the foreign tax credit on your 2025
       Schedule 3 (Form 1040), line 1. Enter that amount on Form 8801, line 12.
-    page: 3
-    sha256: e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064
+    page: 2
+    sha256: c696800b2b19823b4d51e6e659e59697094295676c98c2b938bb0aafe69ca9b5
 - id: mtc.line14
   statement: Line 14 is last year's Form 6251 line 10.
   kind: exact
@@ -205,10 +205,10 @@
     quote: Net minimum tax on exclusion items. Subtract line 14 from line 13. If zero or less, enter -0-
     page: 1
     sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
-  - doc: i8801-draft
+  - doc: i8801-2026
     quote: The minimum tax credit is allowed only for the AMT caused by deferral items.
-    page: 2
-    sha256: e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064
+    page: 1
+    sha256: c696800b2b19823b4d51e6e659e59697094295676c98c2b938bb0aafe69ca9b5
 - id: mtc.line16
   statement: Line 16 is last year's AMT (Form 6251 line 11).
   kind: exact
@@ -235,10 +235,10 @@
     quote: Combine lines 18 through 20. If zero or less, stop here and see the instructions
     page: 2
     sha256: 782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1
-  - doc: i8801-draft
+  - doc: i8801-2026
     quote: If line 21 is zero or less, you don't have a minimum tax credit or a credit carryforward.
-    page: 5
-    sha256: e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064
+    page: 4
+    sha256: c696800b2b19823b4d51e6e659e59697094295676c98c2b938bb0aafe69ca9b5
 - id: mtc.line19
   statement: Line 19 is the credit carried forward on last year's Form 8801 line 26.
   kind: exact
@@ -267,13 +267,13 @@
   facts:
   - /form8801/line22
   sources:
-  - doc: i8801-draft
+  - doc: i8801-2026
     quote: Add the amounts from Form 1040, 1040-SR, or 1040-NR, line 16 and Schedule 2 (Form 1040), line
       1z. Subtract from the result the total of any credits from Form 1040, 1040-SR, or 1040-NR, line
       19 and Schedule 3 (Form 1040), lines 1 through 6z (not including any credit for prior year minimum
       tax on line 6b
-    page: 5
-    sha256: e2a8cfdd31debb59efb78e42401c47e00573d1ee7c06930222d8f7d0ee923064
+    page: 4
+    sha256: c696800b2b19823b4d51e6e659e59697094295676c98c2b938bb0aafe69ca9b5
 - id: mtc.line23
   statement: Line 23 is this year's tentative minimum tax (Form 6251 line 9).
   kind: exact
